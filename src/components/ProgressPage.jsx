@@ -362,7 +362,7 @@ export function ProgressPage({ active, onGoMenu, vocabKnown, kanjiKnown }) {
                     <b>
                       {s.ok}/{tot}
                     </b>{' '}
-                    · {Math.round((s.ok / tot) * 100)}%
+                    · {tot ? Math.round((s.ok / tot) * 100) : 0}%
                     {sec
                       ? ` · ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`
                       : ''}

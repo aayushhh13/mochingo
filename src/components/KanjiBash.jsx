@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { KANJI_BASH_BANK, byCh } from '../utils/kanjiBank.js';
 import { KAN, kata, norm } from '../utils/japanese.js';
 import { useInert } from '../hooks/useInert.js';
@@ -49,7 +49,8 @@ export function KanjiBash({ active, onGoMenu }) {
     gameState,
     inputVal,
     inputTone,
-    shakeKey,
+    shaking,
+    clearShake,
     cardInKey,
     bumpOkKey,
     bumpNoKey,
@@ -97,7 +98,7 @@ export function KanjiBash({ active, onGoMenu }) {
     };
   }, [active, screen, cur, measureCard]);
 
-  const poolCount = getKanjiBashPool(cfg).length;
+  const poolCount = useMemo(() => getKanjiBashPool(cfg).length, [cfg]);
   const subText =
     screen === 'game'
       ? 'Kanji bash · typing'
@@ -268,11 +269,10 @@ export function KanjiBash({ active, onGoMenu }) {
           </div>
           <div className="b-answer">
             <input
-              key={shakeKey > 0 ? `b-inp-sh-${shakeKey}` : 'b-inp'}
               ref={inputRef}
               id="bInput"
               className={`b-input jp${inputTone ? ' ' + inputTone : ''}${
-                shakeKey > 0 ? ' shake' : ''
+                shaking ? ' shake' : ''
               }`}
               type="text"
               lang="ja"
@@ -286,6 +286,7 @@ export function KanjiBash({ active, onGoMenu }) {
               value={inputVal}
               onChange={handleInputChange}
               onCompositionEnd={handleCompositionEnd}
+              onAnimationEnd={clearShake}
             />
             <div className="b-actions">
               <button

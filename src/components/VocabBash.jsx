@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { CARDS } from '../data/vocabData.js';
 import { nv } from '../utils/japanese.js';
 import { progressTracker } from '../utils/storage.js';
@@ -63,7 +63,8 @@ export function VocabBash({ active, onGoMenu }) {
     gameState,
     inputVal,
     inputTone,
-    shakeKey,
+    shaking,
+    clearShake,
     cardInKey,
     bumpOkKey,
     bumpNoKey,
@@ -111,7 +112,10 @@ export function VocabBash({ active, onGoMenu }) {
     };
   }, [active, screen, cur, measureCard]);
 
-  const poolCount = getVocabBashPairs(cfg).length;
+  const poolCount = useMemo(
+    () => (active && screen === 'setup' ? getVocabBashPairs(cfg).length : 0),
+    [cfg, screen, active]
+  );
   const subText =
     screen === 'game'
       ? 'Vocab bash · typing'
@@ -289,11 +293,10 @@ export function VocabBash({ active, onGoMenu }) {
           </div>
           <div className="b-answer">
             <input
-              key={shakeKey > 0 ? `vb-inp-sh-${shakeKey}` : 'vb-inp'}
               ref={inputRef}
               id="vbInput"
               className={`b-input jp${inputTone ? ' ' + inputTone : ''}${
-                shakeKey > 0 ? ' shake' : ''
+                shaking ? ' shake' : ''
               }`}
               type="text"
               lang="ja"
@@ -307,6 +310,7 @@ export function VocabBash({ active, onGoMenu }) {
               value={inputVal}
               onChange={handleInputChange}
               onCompositionEnd={handleCompositionEnd}
+              onAnimationEnd={clearShake}
             />
             <div className="b-actions">
               <button

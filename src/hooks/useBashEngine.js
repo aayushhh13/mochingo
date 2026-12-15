@@ -23,7 +23,7 @@ export function useBashEngine({
   const [gameState, setGameState] = useState(null);
   const [inputVal, setInputVal] = useState('');
   const [inputTone, setInputTone] = useState('');
-  const [shakeKey, setShakeKey] = useState(0);
+  const [shaking, setShaking] = useState(false);
   const [cardInKey, setCardInKey] = useState(0);
   const [bumpOkKey, setBumpOkKey] = useState(0);
   const [bumpNoKey, setBumpNoKey] = useState(0);
@@ -36,6 +36,12 @@ export function useBashEngine({
   const nextBtnRef = useRef(null);
   const lockUntilRef = useRef(0);
   const stRef = useRef(null);
+  const cfgRef = useRef(cfg);
+  const onSessionLogMetaRef = useRef(onSessionLogMeta);
+  const shakeTimerRef = useRef(null);
+
+  cfgRef.current = cfg;
+  onSessionLogMetaRef.current = onSessionLogMeta;
 
   const updateCfg = useCallback(
     (key, value) => {
@@ -50,17 +56,19 @@ export function useBashEngine({
     (st) => {
       if (!st || st.logged) return;
       st.logged = true;
+      const curCfg = cfgRef.current;
+      const metaFn = onSessionLogMetaRef.current;
       progressTracker.session(modeCode, {
         ok: st.ok,
         no: st.no,
         skip: st.skip,
         best: st.bestStreak,
-        lvl: cfg.level,
-        ...(onSessionLogMeta ? onSessionLogMeta(cfg) : {}),
+        lvl: curCfg.level,
+        ...(metaFn ? metaFn(curCfg) : {}),
         ms: Date.now() - st.t0,
       });
     },
-    [modeCode, cfg, onSessionLogMeta]
+    [modeCode]
   );
 
   const finish = useCallback(() => {
@@ -210,13 +218,33 @@ export function useBashEngine({
     [modeCode, cfg.rounds]
   );
 
+  const clearShake = useCallback(() => {
+    if (shakeTimerRef.current) {
+      clearTimeout(shakeTimerRef.current);
+      shakeTimerRef.current = null;
+    }
+    setShaking(false);
+  }, []);
+
+  useEffect(() => () => {
+    if (shakeTimerRef.current) clearTimeout(shakeTimerRef.current);
+  }, []);
+
   const submit = useCallback(() => {
     const st = stRef.current;
     if (!st || st.locked || st.done) return;
     const typed = toKana(inputVal, true);
     if (!norm(typed)) {
-      setShakeKey((k) => k + 1);
-      inputRef.current?.focus();
+      if (shakeTimerRef.current) clearTimeout(shakeTimerRef.current);
+      setShaking(false);
+      requestAnimationFrame(() => {
+        setShaking(true);
+        shakeTimerRef.current = setTimeout(() => {
+          setShaking(false);
+          shakeTimerRef.current = null;
+        }, 450);
+      });
+      inputRef.current?.focus({ preventScroll: true });
       return;
     }
     setInputVal(typed);
@@ -353,7 +381,8 @@ export function useBashEngine({
     gameState,
     inputVal,
     inputTone,
-    shakeKey,
+    shaking,
+    clearShake,
     cardInKey,
     bumpOkKey,
     bumpNoKey,

@@ -9,8 +9,7 @@ import {
   SpeakerIcon,
 } from './Icons.jsx';
 import { canSpeak, speak } from '../utils/japanese.js';
-import { CARDS } from '../data/vocabData.js';
-import { KCARDS } from '../data/kanjiData.js';
+import { DECK_STATS } from '../data/deckStats.js';
 import { downloadProgressJson } from '../utils/storage.js';
 
 export function ThemeButton({ onToggle, showLabels = false }) {
@@ -459,8 +458,8 @@ export function ProfileSections({
         <h3>About Mochingo</h3>
         <p>
           Flashcards and practice for JLPT N5 to N2:{' '}
-          <b id={vocabCountId}>{CARDS.length.toLocaleString('en-US')}</b> vocab words and{' '}
-          <b id={kanjiCountId}>{KCARDS.length.toLocaleString('en-US')}</b> kanji with example words
+          <b id={vocabCountId}>{DECK_STATS.vocab.toLocaleString('en-US')}</b> vocab words and{' '}
+          <b id={kanjiCountId}>{DECK_STATS.kanji.toLocaleString('en-US')}</b> kanji with example words
           and readings.
         </p>
         <p>

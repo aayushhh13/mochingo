@@ -1,11 +1,32 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { CARDS } from '../data/vocabData.js';
-import { KCARDS } from '../data/kanjiData.js';
-import { BUMPO_WORDS } from '../data/bumpoData.js';
-import { KANJI_BASH_BANK } from '../utils/kanjiBank.js';
+import { DECK_STATS } from '../data/deckStats.js';
+import { progressTracker } from '../utils/storage.js';
 import { Petals } from './Petals.jsx';
 import { ArrowRightIcon, ChevronRightIcon, MochiUse } from './Icons.jsx';
 import { ProfileSections, ThemeButton } from './SharedControls.jsx';
+
+function getGreeting() {
+  const hr = new Date().getHours();
+  if (hr >= 5 && hr < 11) {
+    return {
+      jp: 'おはようございます！',
+      hero: 'Ohayou!',
+      sub: 'Morning focus — fresh mind, fresh Japanese words.',
+    };
+  }
+  if (hr >= 11 && hr < 18) {
+    return {
+      jp: 'こんにちは！',
+      hero: 'Konnichiwa!',
+      sub: 'Ready for a little Japanese today? Pick a section below, or jump back in.',
+    };
+  }
+  return {
+    jp: 'こんばんは！',
+    hero: 'Konbanwa!',
+    sub: 'Evening review — lock in what you learned today.',
+  };
+}
 
 export function IntroHome({
   introOpen,
@@ -15,6 +36,7 @@ export function IntroHome({
   pickerOn,
   onIntroAdvance,
   onStart,
+  onPrefetch,
   theme,
   onToggleTheme,
   vocabKnownCount,
@@ -25,22 +47,18 @@ export function IntroHome({
   const dVocabRef = useRef(null);
   const dKanjiRef = useRef(null);
 
-  const counts = useMemo(() => {
-    const n5 = CARDS.filter((c) => c.lvl === 5).length;
-    const n4 = CARDS.filter((c) => c.lvl === 4).length;
-    const n3 = CARDS.filter((c) => c.lvl === 3).length;
-    const n2 = CARDS.filter((c) => c.lvl === 2).length;
+  const greeting = useMemo(() => getGreeting(), []);
+
+  // Recompute live bash activity when intro is visible
+  const activity = useMemo(() => {
+    void introOpen;
+    const total = progressTracker.total();
     return {
-      n5,
-      n4,
-      n3,
-      n2,
-      vocab: CARDS.length,
-      kanji: KCARDS.length,
-      bash: KANJI_BASH_BANK.length,
-      bumpo: BUMPO_WORDS.length,
+      streak: progressTracker.streak(),
+      today: total.today,
+      answers: total.a,
     };
-  }, []);
+  }, [introOpen]);
 
   useEffect(() => {
     if (introOpen && !introLeaving) {
@@ -60,11 +78,16 @@ export function IntroHome({
     });
   };
 
-  const vk = Math.min(counts.vocab, vocabKnownCount);
-  const kk = Math.min(counts.kanji, kanjiKnownCount);
-  const vPct = counts.vocab ? (vk / counts.vocab) * 100 : 0;
-  const kPct = counts.kanji ? (kk / counts.kanji) * 100 : 0;
+  const vk = Math.min(DECK_STATS.vocab, vocabKnownCount);
+  const kk = Math.min(DECK_STATS.kanji, kanjiKnownCount);
+  const vPct = DECK_STATS.vocab ? (vk / DECK_STATS.vocab) * 100 : 0;
+  const kPct = DECK_STATS.kanji ? (kk / DECK_STATS.kanji) * 100 : 0;
   const fmt = (n) => n.toLocaleString('en-US');
+
+  const prefetchHandlers = (mode) => ({
+    onPointerEnter: () => onPrefetch?.(mode),
+    onFocus: () => onPrefetch?.(mode),
+  });
 
   return (
     <section
@@ -142,6 +165,7 @@ export function IntroHome({
             <button
               className="dn"
               data-start="progress"
+              {...prefetchHandlers('progress')}
               onClick={(e) => {
                 e.stopPropagation();
                 onStart('progress');
@@ -172,32 +196,42 @@ export function IntroHome({
           <div className="d-wrap" id="dvHome" hidden={deskView !== 'home'}>
             <section className="d-hero">
               <MochiUse />
-              <div>
-                <h1 className="jp">Konnichiwa!</h1>
-                <p>
-                  Ready for a little Japanese today? Pick a section below, or jump back in where
-                  you stopped.
-                </p>
+              <div className="d-hero-body">
+                <div className="d-hero-badges">
+                  <span className="d-hero-jp jp">{greeting.jp}</span>
+                  {activity.streak > 0 && (
+                    <span className="d-hero-stat">
+                      🔥 {activity.streak} day{activity.streak === 1 ? '' : 's'} streak
+                    </span>
+                  )}
+                  {activity.today > 0 && (
+                    <span className="d-hero-stat">{fmt(activity.today)} today</span>
+                  )}
+                </div>
+                <h1 className="jp">{greeting.hero}</h1>
+                <p>{greeting.sub}</p>
                 <div className="d-row">
                   <button
                     className="d-btn dark"
                     data-start="vocab"
+                    {...prefetchHandlers('vocab')}
                     onClick={(e) => {
                       e.stopPropagation();
                       onStart('vocab');
                     }}
                   >
-                    Continue vocab
+                    Continue vocab <kbd className="kbd-cap">1</kbd>
                   </button>
                   <button
                     className="d-btn light"
                     data-start="kanji"
+                    {...prefetchHandlers('kanji')}
                     onClick={(e) => {
                       e.stopPropagation();
                       onStart('kanji');
                     }}
                   >
-                    Continue kanji
+                    Continue kanji <kbd className="kbd-cap">2</kbd>
                   </button>
                 </div>
               </div>
@@ -205,7 +239,10 @@ export function IntroHome({
 
             <section id="dVocab" ref={dVocabRef}>
               <h2 className="d-h2">Pick a section</h2>
-              <p className="d-sub">Four areas, one app. Two are open now, two are on the way.</p>
+              <p className="d-sub">
+                Five active practice modes across N5–N2, plus more on the way. Press 1–6 to jump
+                straight in.
+              </p>
               <div className="d-grid">
                 <div className="d-card vocab">
                   <div className="d-ch">
@@ -227,16 +264,17 @@ export function IntroHome({
                     </div>
                     <p>Flashcards for N5 to N2 with examples, kanji and readings.</p>
                     <div className="f">
-                      <span id="dnV">{fmt(counts.vocab)} words</span>
+                      <span id="dnV">{fmt(DECK_STATS.vocab)} words</span>
                       <button
                         className="d-btn"
                         data-start="vocab"
+                        {...prefetchHandlers('vocab')}
                         onClick={(e) => {
                           e.stopPropagation();
                           onStart('vocab');
                         }}
                       >
-                        Start
+                        Start <kbd className="kbd-cap">1</kbd>
                       </button>
                     </div>
                   </div>
@@ -247,16 +285,17 @@ export function IntroHome({
                     </div>
                     <p>Type the reading or the Japanese word, quick-fire.</p>
                     <div className="f">
-                      <span id="dnVB">{fmt(counts.vocab)} words</span>
+                      <span id="dnVB">{fmt(DECK_STATS.vocab)} words</span>
                       <button
                         className="d-btn amber"
                         data-start="vbash"
+                        {...prefetchHandlers('vbash')}
                         onClick={(e) => {
                           e.stopPropagation();
                           onStart('vbash');
                         }}
                       >
-                        Start
+                        Start <kbd className="kbd-cap">5</kbd>
                       </button>
                     </div>
                   </div>
@@ -267,16 +306,17 @@ export function IntroHome({
                     </div>
                     <p>Type the verb or adjective form asked, quick-fire.</p>
                     <div className="f">
-                      <span id="dnP">{fmt(counts.bumpo)} words</span>
+                      <span id="dnP">{fmt(DECK_STATS.bumpo)} words</span>
                       <button
                         className="d-btn amber"
                         data-start="bumpo"
+                        {...prefetchHandlers('bumpo')}
                         onClick={(e) => {
                           e.stopPropagation();
                           onStart('bumpo');
                         }}
                       >
-                        Start
+                        Start <kbd className="kbd-cap">4</kbd>
                       </button>
                     </div>
                   </div>
@@ -302,16 +342,17 @@ export function IntroHome({
                     </div>
                     <p>Meaning, on and kun readings and example words.</p>
                     <div className="f">
-                      <span id="dnK">{fmt(counts.kanji)} kanji</span>
+                      <span id="dnK">{fmt(DECK_STATS.kanji)} kanji</span>
                       <button
                         className="d-btn red"
                         data-start="kanji"
+                        {...prefetchHandlers('kanji')}
                         onClick={(e) => {
                           e.stopPropagation();
                           onStart('kanji');
                         }}
                       >
-                        Start
+                        Start <kbd className="kbd-cap">2</kbd>
                       </button>
                     </div>
                   </div>
@@ -322,16 +363,17 @@ export function IntroHome({
                     </div>
                     <p>Type the reading, quick-fire.</p>
                     <div className="f">
-                      <span id="dnB">{fmt(counts.bash)} words</span>
+                      <span id="dnB">{fmt(DECK_STATS.bash)} words</span>
                       <button
                         className="d-btn amber"
                         data-start="bash"
+                        {...prefetchHandlers('bash')}
                         onClick={(e) => {
                           e.stopPropagation();
                           onStart('bash');
                         }}
                       >
-                        Start
+                        Start <kbd className="kbd-cap">3</kbd>
                       </button>
                     </div>
                   </div>
@@ -365,22 +407,48 @@ export function IntroHome({
               </div>
             </section>
 
-            <section id="dProgress">
-              <h2 className="d-h2">My progress</h2>
-              <p className="d-sub">
-                Every Bash answer is tracked on its own page: accuracy, mastered words, weak spots
-                and daily activity.
-              </p>
+            <section id="dProgress" className="d-prog">
+              <div className="t">
+                <h3>Your study snapshot</h3>
+                <span>
+                  {activity.answers
+                    ? `${fmt(activity.answers)} Bash answers logged`
+                    : 'Every flashcard & Bash answer is saved on this device'}
+                </span>
+              </div>
+              <div className="d-lv">
+                <div className="l">
+                  <span>Vocab flashcards</span>
+                  <span>
+                    {fmt(vk)} / {fmt(DECK_STATS.vocab)} known
+                  </span>
+                </div>
+                <div className="d-track">
+                  <i style={{ width: `${vPct}%`, background: 'linear-gradient(90deg, #ffb340, #ee6a0b)' }}></i>
+                </div>
+              </div>
+              <div className="d-lv">
+                <div className="l">
+                  <span>Kanji flashcards</span>
+                  <span>
+                    {fmt(kk)} / {fmt(DECK_STATS.kanji)} known
+                  </span>
+                </div>
+                <div className="d-track">
+                  <i style={{ width: `${kPct}%`, background: 'linear-gradient(90deg, #de5a62, #c44350)' }}></i>
+                </div>
+              </div>
               <div className="d-row">
                 <button
                   className="d-btn dark"
                   data-start="progress"
+                  {...prefetchHandlers('progress')}
                   onClick={(e) => {
                     e.stopPropagation();
                     onStart('progress');
                   }}
                 >
-                  Open my progress
+                  Open my progress <kbd className="kbd-cap">6</kbd>
                 </button>
               </div>
             </section>
@@ -470,7 +538,7 @@ export function IntroHome({
           <div className="hero">
             <span className="sun" aria-hidden="true"></span>
             <div className="hero-mochi" aria-hidden="true">
-              <span className="bubble jp">こんにちは！</span>
+              <span className="bubble jp">{greeting.jp}</span>
               <MochiUse />
             </div>
             <h1 className="intro-title jp">Mochingo</h1>
@@ -480,31 +548,43 @@ export function IntroHome({
           <div className="facts">
             <span className="fact">
               <b className="jp">N5</b>
-              <span id="introN5">{fmt(counts.n5)}</span> words
+              <span id="introN5">{fmt(DECK_STATS.n5)}</span> words
             </span>
             <span className="fact n4">
               <b className="jp">N4</b>
-              <span id="introN4">{fmt(counts.n4)}</span> words
+              <span id="introN4">{fmt(DECK_STATS.n4)}</span> words
             </span>
             <span className="fact n3">
               <b className="jp">N3</b>
-              <span id="introN3">{fmt(counts.n3)}</span> words
+              <span id="introN3">{fmt(DECK_STATS.n3)}</span> words
             </span>
             <span className="fact n2">
               <b className="jp">N2</b>
-              <span id="introN2">{fmt(counts.n2)}</span> words
+              <span id="introN2">{fmt(DECK_STATS.n2)}</span> words
             </span>
             <span className="fact k">
               <b className="jp">字</b>
-              <span id="introK">{counts.kanji}</span> kanji
+              <span id="introK">{fmt(DECK_STATS.kanji)}</span> kanji
             </span>
           </div>
 
           <section className="progress-card" aria-label="Your progress">
+            {(activity.streak > 0 || activity.today > 0) && (
+              <div className="pg-chips">
+                {activity.streak > 0 && (
+                  <span className="pg-chip">
+                    🔥 {activity.streak} day{activity.streak === 1 ? '' : 's'} streak
+                  </span>
+                )}
+                {activity.today > 0 && (
+                  <span className="pg-chip">{fmt(activity.today)} answers today</span>
+                )}
+              </div>
+            )}
             <div className="pg-row">
               <span>Words you know</span>
               <b>
-                <span id="pgV">{fmt(vk)}</span> / <span id="pgVT">{fmt(counts.vocab)}</span>
+                <span id="pgV">{fmt(vk)}</span> / <span id="pgVT">{fmt(DECK_STATS.vocab)}</span>
               </b>
             </div>
             <div className="pg-bar">
@@ -513,7 +593,7 @@ export function IntroHome({
             <div className="pg-row">
               <span>Kanji you know</span>
               <b>
-                <span id="pgK">{fmt(kk)}</span> / <span id="pgKT">{fmt(counts.kanji)}</span>
+                <span id="pgK">{fmt(kk)}</span> / <span id="pgKT">{fmt(DECK_STATS.kanji)}</span>
               </b>
             </div>
             <div className="pg-bar k">
@@ -539,6 +619,7 @@ export function IntroHome({
             <button
               className="mode m-vocab"
               data-mode="vocab"
+              {...prefetchHandlers('vocab')}
               onClick={(e) => {
                 e.stopPropagation();
                 onStart('vocab');
@@ -550,7 +631,7 @@ export function IntroHome({
               <span className="mt">
                 <b>Vocab practice</b>
                 <small>
-                  <span id="modeV">{fmt(counts.vocab)}</span> words · N5 to N2
+                  <span id="modeV">{fmt(DECK_STATS.vocab)}</span> words · N5 to N2
                 </small>
               </span>
               <ChevronRightIcon className="go" size={22} strokeWidth={3} />
@@ -558,6 +639,7 @@ export function IntroHome({
             <button
               className="mode m-kanji"
               data-mode="kanji"
+              {...prefetchHandlers('kanji')}
               onClick={(e) => {
                 e.stopPropagation();
                 onStart('kanji');
@@ -569,7 +651,7 @@ export function IntroHome({
               <span className="mt">
                 <b>Kanji practice</b>
                 <small>
-                  <span id="modeK">{counts.kanji}</span> kanji · meaning, readings, words
+                  <span id="modeK">{fmt(DECK_STATS.kanji)}</span> kanji · meaning, readings, words
                 </small>
               </span>
               <ChevronRightIcon className="go" size={22} strokeWidth={3} />
@@ -577,6 +659,7 @@ export function IntroHome({
             <button
               className="mode m-bash"
               data-mode="vbash"
+              {...prefetchHandlers('vbash')}
               onClick={(e) => {
                 e.stopPropagation();
                 onStart('vbash');
@@ -588,7 +671,8 @@ export function IntroHome({
               <span className="mt">
                 <b>Vocab bash</b>
                 <small>
-                  <span id="modeVB">{fmt(counts.vocab)}</span> words · type the reading or the word
+                  <span id="modeVB">{fmt(DECK_STATS.vocab)}</span> words · type the reading or the
+                  word
                 </small>
               </span>
               <ChevronRightIcon className="go" size={22} strokeWidth={3} />
@@ -596,6 +680,7 @@ export function IntroHome({
             <button
               className="mode m-bash"
               data-mode="bumpo"
+              {...prefetchHandlers('bumpo')}
               onClick={(e) => {
                 e.stopPropagation();
                 onStart('bumpo');
@@ -607,7 +692,7 @@ export function IntroHome({
               <span className="mt">
                 <b>Bumpo bash</b>
                 <small>
-                  <span id="modeP">{fmt(counts.bumpo)}</span> words · type the verb or adjective
+                  <span id="modeP">{fmt(DECK_STATS.bumpo)}</span> words · type the verb or adjective
                   form
                 </small>
               </span>
@@ -616,6 +701,7 @@ export function IntroHome({
             <button
               className="mode m-bash"
               data-mode="bash"
+              {...prefetchHandlers('bash')}
               onClick={(e) => {
                 e.stopPropagation();
                 onStart('bash');
@@ -627,7 +713,7 @@ export function IntroHome({
               <span className="mt">
                 <b>Kanji bash</b>
                 <small>
-                  <span id="modeB">{fmt(counts.bash)}</span> words · type the reading, quick-fire
+                  <span id="modeB">{fmt(DECK_STATS.bash)}</span> words · type the reading, quick-fire
                 </small>
               </span>
               <ChevronRightIcon className="go" size={22} strokeWidth={3} />

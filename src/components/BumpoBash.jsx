@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { BB_FORMS, BUMPO_WORDS, FORMS_MAP } from '../data/bumpoData.js';
 import { norm } from '../utils/japanese.js';
 import { useInert } from '../hooks/useInert.js';
@@ -63,7 +63,8 @@ export function BumpoBash({ active, onGoMenu }) {
     gameState,
     inputVal,
     inputTone,
-    shakeKey,
+    shaking,
+    clearShake,
     cardInKey,
     bumpOkKey,
     bumpNoKey,
@@ -111,7 +112,7 @@ export function BumpoBash({ active, onGoMenu }) {
     };
   }, [active, screen, cur, measureCard]);
 
-  const poolCount = getBumpoPairs(cfg).length;
+  const poolCount = useMemo(() => getBumpoPairs(cfg).length, [cfg]);
   const subText =
     screen === 'game'
       ? 'Bumpo bash · typing'
@@ -308,11 +309,10 @@ export function BumpoBash({ active, onGoMenu }) {
           </div>
           <div className="b-answer">
             <input
-              key={shakeKey > 0 ? `p-inp-sh-${shakeKey}` : 'p-inp'}
               ref={inputRef}
               id="pInput"
               className={`b-input jp${inputTone ? ' ' + inputTone : ''}${
-                shakeKey > 0 ? ' shake' : ''
+                shaking ? ' shake' : ''
               }`}
               type="text"
               lang="ja"
@@ -326,6 +326,7 @@ export function BumpoBash({ active, onGoMenu }) {
               value={inputVal}
               onChange={handleInputChange}
               onCompositionEnd={handleCompositionEnd}
+              onAnimationEnd={clearShake}
             />
             <div className="b-actions">
               <button

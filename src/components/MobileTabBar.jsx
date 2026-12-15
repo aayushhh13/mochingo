@@ -1,7 +1,7 @@
 import React from 'react';
 import { HomeNavIcon, ProfileNavIcon, ProgressNavIcon } from './Icons.jsx';
 
-export function MobileTabBar({ currentTab, onSelectTab }) {
+export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
   return (
     <nav className="tabbar" id="tabbar" aria-label="Main">
       <button
@@ -20,6 +20,8 @@ export function MobileTabBar({ currentTab, onSelectTab }) {
         data-tab="kana"
         aria-label="Hiragana and katakana, coming soon"
         aria-current={currentTab === 'kana' ? 'page' : undefined}
+        onPointerEnter={() => onPrefetch?.('kana')}
+        onFocus={() => onPrefetch?.('kana')}
         onClick={(e) => {
           e.stopPropagation();
           onSelectTab('kana');
@@ -34,6 +36,8 @@ export function MobileTabBar({ currentTab, onSelectTab }) {
         data-tab="progress"
         aria-label="My progress"
         aria-current={currentTab === 'progress' ? 'page' : undefined}
+        onPointerEnter={() => onPrefetch?.('progress')}
+        onFocus={() => onPrefetch?.('progress')}
         onClick={(e) => {
           e.stopPropagation();
           onSelectTab('progress');
@@ -46,6 +50,8 @@ export function MobileTabBar({ currentTab, onSelectTab }) {
         data-tab="about"
         aria-label="Profile and about"
         aria-current={currentTab === 'about' ? 'page' : undefined}
+        onPointerEnter={() => onPrefetch?.('about')}
+        onFocus={() => onPrefetch?.('about')}
         onClick={(e) => {
           e.stopPropagation();
           onSelectTab('about');

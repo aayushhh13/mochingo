@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { shuffle } from '../utils/japanese.js';
 import { store as storage } from '../utils/storage.js';
 
@@ -123,8 +123,11 @@ export function useFlashcardDeck({
   }, [settings, saveSettings, rebuildQueue, knownSet]);
 
   // Track known count bump
-  const deckPool = getPool(settings);
-  const knownCount = deckPool.filter((c) => knownSet.has(c.id)).length;
+  const deckPool = useMemo(() => getPool(settings), [getPool, settings]);
+  const knownCount = useMemo(
+    () => deckPool.filter((c) => knownSet.has(c.id)).length,
+    [deckPool, knownSet]
+  );
   useEffect(() => {
     if (lastKnownRef.current !== -1 && knownCount > lastKnownRef.current) {
       setBumpKey((k) => k + 1);
@@ -272,6 +275,11 @@ export function useFlashcardDeck({
     if (!active) return;
     const onKeyDown = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Escape' && optOpen) {
+        e.preventDefault();
+        setOptOpen(false);
+        return;
+      }
       const t = e.target;
       if (ignoreSelectInKbd && t.closest && t.closest('select')) return;
       const onControl =
@@ -292,7 +300,7 @@ export function useFlashcardDeck({
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [active, ignoreSelectInKbd, queue, idx, flipped, setFlipped, go, mark, onSpeakCard]);
+  }, [active, optOpen, ignoreSelectInKbd, queue, idx, flipped, setFlipped, go, mark, onSpeakCard]);
 
   return {
     settings,

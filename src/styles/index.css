@@ -173,9 +173,10 @@
   .deck[aria-selected="true"] small { color: inherit; opacity: .85; }
 
   /* options */
-  .panel-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+  .panel-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s cubic-bezier(.2,.8,.2,1); }
   .panel-wrap.open { grid-template-rows: 1fr; }
-  .panel-wrap > div { overflow: hidden; }
+  .panel-wrap > div { overflow: hidden; opacity: 0; transition: opacity .22s ease; }
+  .panel-wrap.open > div { opacity: 1; }
   .panel {
     margin-top: 2px; padding: 16px;
     background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
@@ -620,11 +621,12 @@
   @media (max-height: 720px) { .intro-main { gap: 8px; } .intro-desc { font-size: .96rem; } .intro-title { font-size: clamp(2.2rem, 11vw, 3.2rem); } }
   @media (max-height: 560px) { .fan, .facts, .phrase span { display: none; } .intro-main { gap: 6px; } }
   @media (prefers-reduced-motion: reduce) {
+    .petals, .intro-petals, .hero-mochi { animation: none; }
     .petals, .intro-petals { display: none; }
     .fan, .fc-in, .start::after { animation: none; }
     .brush path { animation: none; stroke-dashoffset: 0; }
-    .app, .intro { transition-duration: .01s; }
-    .card { transition-duration: .01s; }
+    .app, .intro { transition-duration: 150ms; transform: none; }
+    .card { transition: transform 150ms ease; }
     .card-wrap.in-r, .card-wrap.in-l, .card-wrap.out-l, .card-wrap.out-r, .hint, .empty, .bump { animation: none; }
     .card-wrap:hover { transform: none; }
   }
@@ -1013,7 +1015,10 @@
   .b-miss .m { font-size: .84rem; font-weight: 700; color: var(--muted); }
   .b-allright { text-align: center; font-weight: 800; color: var(--good); }
   @media (max-width: 400px) { .b-score { font-size: 3.8rem; } .b-btn { font-size: .88rem; padding: 0 8px; } }
-  @media (prefers-reduced-motion: reduce) { .bfb::before, .bfb-card, .fb-ico, .b-card.in, .b-input.shake { animation-duration: .01s !important; animation-delay: 0s !important; } .bfx { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .bfb::before, .bfb-card, .fb-ico, .b-card.in, .b-input.shake { animation: none; }
+    .bfx { display: none; }
+  }
 
   /* ---- my progress page ---- */
   #prapp { max-width: 1000px; }
@@ -1104,3 +1109,95 @@
   .ab-links a, .ab-credits a { color: var(--primary); font-weight: 800; overflow-wrap: anywhere; }
   .ab-credits ul { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: .84rem; color: var(--muted); font-weight: 700; line-height: 1.5; }
   .ab-credits li b { color: var(--ink); }
+
+  /* =====================================================================
+     Intro enhancements & app-like motion
+     ===================================================================== */
+  .d-hero-body { flex: 1 1 280px; min-width: 0; }
+  .d-hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .d-hero-jp {
+    display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, .36); color: #3a2013; font-weight: 900; font-size: .86rem;
+  }
+  .d-hero-stat {
+    display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px;
+    background: rgba(58, 32, 19, .14); color: #3a2013; font-weight: 800; font-size: .8rem;
+  }
+  .d-btn { gap: 8px; transition: transform .15s ease-out, filter .15s ease-out, box-shadow .15s ease-out; }
+  .kbd-cap {
+    display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px;
+    border-radius: 6px; font-family: inherit; font-size: .72rem; font-weight: 900; line-height: 1;
+    background: rgba(0, 0, 0, .14); color: inherit;
+  }
+  .d-btn.dark .kbd-cap { background: rgba(255, 255, 255, .18); }
+  @media (hover: none) { .kbd-cap { display: none; } }
+
+  .pg-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+  .pg-chip {
+    display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+    background: var(--primary-soft); color: var(--primary); font-size: .78rem; font-weight: 900;
+  }
+
+  .d-tile { transition: transform .18s ease-out, box-shadow .18s ease-out; }
+  .dn { transition: background-color .15s ease-out, transform .15s ease-out; }
+  .dn:active:not(:disabled) { transform: scale(.98); }
+  .opt-btn:active, .small-btn:active, .tabbar button:active { transform: scale(.96); }
+  @media (hover: hover) {
+    .d-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -8px rgba(58, 32, 19, .18); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      transition: transform .62s cubic-bezier(.2, .85, .25, 1.05);
+      transition: transform .62s linear(0, 0.08 8%, 0.42 22%, 0.88 44%, 1.03 64%, 0.99 82%, 1);
+    }
+    .bfb-card {
+      animation: bPop .42s cubic-bezier(.2, 1.3, .4, 1);
+      animation: bPop .44s linear(0, 0.45 15%, 1.06 42%, 0.98 68%, 1);
+    }
+
+    .app:not([hidden]),
+    .d-wrap:not([hidden]),
+    .b-screen:not([hidden]) {
+      opacity: 1;
+      translate: 0 0;
+      transition: opacity .34s ease-out, translate .38s cubic-bezier(.2, .85, .25, 1);
+    }
+    @starting-style {
+      .app:not([hidden]),
+      .d-wrap:not([hidden]),
+      .b-screen:not([hidden]) {
+        opacity: 0;
+        translate: 0 12px;
+      }
+    }
+
+    .bfb:not([hidden]) {
+      opacity: 1;
+      transition: opacity .18s ease-out;
+    }
+    @starting-style {
+      .bfb:not([hidden]) {
+        opacity: 0;
+      }
+    }
+
+    @keyframes introRise {
+      from { opacity: 0; translate: 0 14px; }
+    }
+    .intro:not(.leaving) .d-hero { animation: introRise .42s cubic-bezier(.2, .85, .25, 1) both; }
+    .intro:not(.leaving) .d-card.vocab { animation: introRise .42s .06s cubic-bezier(.2, .85, .25, 1) both; }
+    .intro:not(.leaving) .d-card.kanji { animation: introRise .42s .12s cubic-bezier(.2, .85, .25, 1) both; }
+    .intro:not(.leaving) .d-card.quiz { animation: introRise .42s .16s cubic-bezier(.2, .85, .25, 1) both; }
+    .intro:not(.leaving) .d-card.mock { animation: introRise .42s .20s cubic-bezier(.2, .85, .25, 1) both; }
+    .intro:not(.leaving) .d-prog { animation: introRise .42s .22s cubic-bezier(.2, .85, .25, 1) both; }
+
+    .intro:not(.leaving) .hero { animation: introRise .38s cubic-bezier(.2, .85, .25, 1) both; }
+    .intro:not(.leaving) .facts { animation: introRise .38s .05s cubic-bezier(.2, .85, .25, 1) both; }
+    .intro:not(.leaving) .progress-card { animation: introRise .38s .1s cubic-bezier(.2, .85, .25, 1) both; }
+    .intro:not(.leaving) .modes .mode:nth-of-type(1) { animation: introRise .36s .13s cubic-bezier(.2, .85, .25, 1) both; }
+    .intro:not(.leaving) .modes .mode:nth-of-type(2) { animation: introRise .36s .17s cubic-bezier(.2, .85, .25, 1) both; }
+    .intro:not(.leaving) .modes .mode:nth-of-type(3) { animation: introRise .36s .21s cubic-bezier(.2, .85, .25, 1) both; }
+    .intro:not(.leaving) .modes .mode:nth-of-type(4) { animation: introRise .36s .25s cubic-bezier(.2, .85, .25, 1) both; }
+    .intro:not(.leaving) .modes .mode:nth-of-type(5) { animation: introRise .36s .29s cubic-bezier(.2, .85, .25, 1) both; }
+  }

@@ -1,17 +1,41 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { store } from './utils/storage.js';
 import { MochiSymbol } from './components/Icons.jsx';
 import { Petals } from './components/Petals.jsx';
 import { IntroHome } from './components/IntroHome.jsx';
-import { VocabFlashcards } from './components/VocabFlashcards.jsx';
-import { KanjiFlashcards } from './components/KanjiFlashcards.jsx';
-import { KanjiBash } from './components/KanjiBash.jsx';
-import { BumpoBash } from './components/BumpoBash.jsx';
-import { VocabBash } from './components/VocabBash.jsx';
-import { ProgressPage } from './components/ProgressPage.jsx';
-import { KanaPage } from './components/KanaPage.jsx';
-import { ProfilePage } from './components/ProfilePage.jsx';
 import { MobileTabBar } from './components/MobileTabBar.jsx';
+
+const modeLoaders = {
+  vocab: () => import('./components/VocabFlashcards.jsx'),
+  kanji: () => import('./components/KanjiFlashcards.jsx'),
+  bash: () => import('./components/KanjiBash.jsx'),
+  bumpo: () => import('./components/BumpoBash.jsx'),
+  vbash: () => import('./components/VocabBash.jsx'),
+  progress: () => import('./components/ProgressPage.jsx'),
+  kana: () => import('./components/KanaPage.jsx'),
+  about: () => import('./components/ProfilePage.jsx'),
+};
+
+const VocabFlashcards = lazy(() =>
+  modeLoaders.vocab().then((m) => ({ default: m.VocabFlashcards }))
+);
+const KanjiFlashcards = lazy(() =>
+  modeLoaders.kanji().then((m) => ({ default: m.KanjiFlashcards }))
+);
+const KanjiBash = lazy(() => modeLoaders.bash().then((m) => ({ default: m.KanjiBash })));
+const BumpoBash = lazy(() => modeLoaders.bumpo().then((m) => ({ default: m.BumpoBash })));
+const VocabBash = lazy(() => modeLoaders.vbash().then((m) => ({ default: m.VocabBash })));
+const ProgressPage = lazy(() => modeLoaders.progress().then((m) => ({ default: m.ProgressPage })));
+const KanaPage = lazy(() => modeLoaders.kana().then((m) => ({ default: m.KanaPage })));
+const ProfilePage = lazy(() => modeLoaders.about().then((m) => ({ default: m.ProfilePage })));
 
 const TABPAGES = new Set(['progress', 'kana', 'about']);
 
@@ -21,6 +45,7 @@ export default function App() {
   );
   const [started, setStarted] = useState(false);
   const [activeMode, setActiveMode] = useState(null);
+  const [visitedModes, setVisitedModes] = useState(() => new Set());
   const [introOpen, setIntroOpen] = useState(true);
   const [introLeaving, setIntroLeaving] = useState(false);
   const [introHidden, setIntroHidden] = useState(false);
@@ -42,6 +67,11 @@ export default function App() {
   const handleKanjiKnownChange = useCallback((nextSet) => {
     setKanjiKnown(nextSet);
     store.set('jk:known', [...nextSet]);
+  }, []);
+
+  const prefetchMode = useCallback((mode) => {
+    const load = modeLoaders[mode];
+    if (load) load().catch(() => {});
   }, []);
 
   const toggleTheme = useCallback(() => {
@@ -82,6 +112,12 @@ export default function App() {
       clearTimeout(hideTimerRef.current);
       hideTimerRef.current = null;
     }
+    setVisitedModes((prev) => {
+      if (prev.has(mode)) return prev;
+      const next = new Set(prev);
+      next.add(mode);
+      return next;
+    });
     setActiveMode(mode);
     setStarted(true);
     setCurrentTab(TABPAGES.has(mode) ? mode : '');
@@ -170,49 +206,72 @@ export default function App() {
         pickerOn={pickerOn}
         onIntroAdvance={introAdvance}
         onStart={start}
+        onPrefetch={prefetchMode}
         theme={theme}
         onToggleTheme={toggleTheme}
         vocabKnownCount={vocabKnown.size}
         kanjiKnownCount={kanjiKnown.size}
       />
 
-      <VocabFlashcards
-        active={started && activeMode === 'vocab'}
-        started={started}
-        knownSet={vocabKnown}
-        onKnownChange={handleVocabKnownChange}
-        onGoMenu={goMenu}
+      <Suspense fallback={null}>
+        {visitedModes.has('vocab') && (
+          <VocabFlashcards
+            active={started && activeMode === 'vocab'}
+            started={started}
+            knownSet={vocabKnown}
+            onKnownChange={handleVocabKnownChange}
+            onGoMenu={goMenu}
+          />
+        )}
+
+        {visitedModes.has('kanji') && (
+          <KanjiFlashcards
+            active={started && activeMode === 'kanji'}
+            knownSet={kanjiKnown}
+            onKnownChange={handleKanjiKnownChange}
+            onGoMenu={goMenu}
+          />
+        )}
+
+        {visitedModes.has('bash') && (
+          <KanjiBash active={started && activeMode === 'bash'} onGoMenu={goMenu} />
+        )}
+
+        {visitedModes.has('bumpo') && (
+          <BumpoBash active={started && activeMode === 'bumpo'} onGoMenu={goMenu} />
+        )}
+
+        {visitedModes.has('vbash') && (
+          <VocabBash active={started && activeMode === 'vbash'} onGoMenu={goMenu} />
+        )}
+
+        {visitedModes.has('progress') && (
+          <ProgressPage
+            active={started && activeMode === 'progress'}
+            onGoMenu={goMenu}
+            vocabKnown={vocabKnown}
+            kanjiKnown={kanjiKnown}
+          />
+        )}
+
+        {visitedModes.has('kana') && (
+          <KanaPage active={started && activeMode === 'kana'} onGoMenu={goMenu} />
+        )}
+
+        {visitedModes.has('about') && (
+          <ProfilePage
+            active={started && activeMode === 'about'}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+          />
+        )}
+      </Suspense>
+
+      <MobileTabBar
+        currentTab={currentTab}
+        onSelectTab={handleSelectTab}
+        onPrefetch={prefetchMode}
       />
-
-      <KanjiFlashcards
-        active={started && activeMode === 'kanji'}
-        knownSet={kanjiKnown}
-        onKnownChange={handleKanjiKnownChange}
-        onGoMenu={goMenu}
-      />
-
-      <KanjiBash active={started && activeMode === 'bash'} onGoMenu={goMenu} />
-
-      <BumpoBash active={started && activeMode === 'bumpo'} onGoMenu={goMenu} />
-
-      <VocabBash active={started && activeMode === 'vbash'} onGoMenu={goMenu} />
-
-      <ProgressPage
-        active={started && activeMode === 'progress'}
-        onGoMenu={goMenu}
-        vocabKnown={vocabKnown}
-        kanjiKnown={kanjiKnown}
-      />
-
-      <KanaPage active={started && activeMode === 'kana'} onGoMenu={goMenu} />
-
-      <ProfilePage
-        active={started && activeMode === 'about'}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-      />
-
-      <MobileTabBar currentTab={currentTab} onSelectTab={handleSelectTab} />
     </>
   );
 }
