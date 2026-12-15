@@ -1,0 +1,392 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { useInert } from '../hooks/useInert.js';
+import { CARDS } from '../data/vocabData.js';
+import { KCARDS } from '../data/kanjiData.js';
+import { BUMPO_WORDS, FORMS_MAP } from '../data/bumpoData.js';
+import { findKanjiBashWord, countKanjiBashByLevel } from '../utils/kanjiBank.js';
+import { downloadProgressJson, progressTracker } from '../utils/storage.js';
+import { AppHeader } from './SharedControls.jsx';
+
+const byVocabId = new Map(CARDS.map((c) => [c.id, c]));
+const NAMES = { v: 'Vocab Bash', k: 'Kanji Bash', p: 'Bumpo Bash' };
+const DAY_NAMES = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+
+const fmt = (n) => n.toLocaleString('en-US');
+const pct = (a, b) => (b ? Math.min(100, (a / b) * 100) : 0);
+const accStr = (o) => (o.a ? Math.round((o.c / o.a) * 100) + '%' : '–');
+
+const vocabPoolCount = (l) => CARDS.filter((c) => c.lvl === l).length;
+const bumpoPairCount = (l) =>
+  BUMPO_WORDS.filter((e) => e.lvl === l).reduce((n, e) => n + Object.keys(e.f).length, 0);
+const bumpoFormName = (k) => (FORMS_MAP.get(k) || { name: k }).name;
+const findBumpo = (id) => BUMPO_WORDS.find((e) => e.id === id);
+
+export function ProgressPage({ active, onGoMenu, vocabKnown, kanjiKnown }) {
+  const ref = useRef(null);
+  useInert(ref, !active);
+  const [, setResetTick] = useState(0);
+
+  useEffect(() => {
+    if (active) {
+      window.scrollTo(0, 0);
+    }
+  }, [active]);
+
+  const total = progressTracker.total();
+  const streak = progressTracker.streak();
+  const days = progressTracker.days(14);
+  const maxDay = Math.max(5, ...days.map((d) => d.a));
+  const total14 = days.reduce((n, d) => n + d.a, 0);
+
+  let vt = 0;
+  let vn = 0;
+  let kt = 0;
+  let kn = 0;
+  const flashVocabRows = [];
+  const flashKanjiRows = [];
+  for (const n of [5, 4, 3, 2]) {
+    const vc = CARDS.filter((c) => c.lvl === n);
+    const kc = KCARDS.filter((c) => c.lvl === n);
+    const a = vc.filter((c) => vocabKnown.has(c.id)).length;
+    const b = kc.filter((c) => kanjiKnown.has(c.id)).length;
+    vt += vc.length;
+    vn += a;
+    kt += kc.length;
+    kn += b;
+    flashVocabRows.push({ n, a, t: vc.length });
+    flashKanjiRows.push({ n, a: b, t: kc.length });
+  }
+
+  const bashModes = [
+    { mode: 'v', title: 'Vocab Bash', jp: 'あ', pool: vocabPoolCount },
+    { mode: 'k', title: 'Kanji Bash', jp: '打', pool: countKanjiBashByLevel },
+    { mode: 'p', title: 'Bumpo Bash', jp: '文', pool: bumpoPairCount },
+  ];
+
+  const weakVocab = progressTracker
+    .weak('v', 8)
+    .map((x) => {
+      const c = byVocabId.get(x.id);
+      if (!c) return null;
+      return {
+        key: `v-${x.id}`,
+        w: c.kanji || c.kana,
+        sub: (c.kanji ? c.kana.split('/')[0] + ' · ' : '') + c.en,
+        r: `${x.c}/${x.a}`,
+        bad: true,
+      };
+    })
+    .filter(Boolean);
+
+  const weakKanji = progressTracker.weak('k', 8).map((x) => {
+    const e = findKanjiBashWord(x.id);
+    return {
+      key: `k-${x.id}`,
+      w: x.id,
+      sub: e ? `${e.defs[0].r.split('/')[0]} · ${e.defs[0].m}` : '',
+      r: `${x.c}/${x.a}`,
+      bad: true,
+    };
+  });
+
+  const weakForms = progressTracker
+    .subs('p')
+    .filter((x) => x.a >= 4)
+    .sort((a, b) => a.c / a.a - b.c / b.a)
+    .slice(0, 5)
+    .map((x) => ({
+      key: `pf-${x.k}`,
+      w: bumpoFormName(x.k),
+      sub: `${x.a} tries`,
+      r: `${Math.round((x.c / x.a) * 100)}%`,
+      bad: x.c / x.a < 0.7,
+    }));
+
+  const weakBumpo = progressTracker
+    .weak('p', 6)
+    .map((x) => {
+      const [id, f] = x.id.split('|');
+      const e = findBumpo(id);
+      if (!e) return null;
+      return {
+        key: `p-${x.id}`,
+        w: e.w,
+        sub: bumpoFormName(f),
+        r: `${x.c}/${x.a}`,
+        bad: true,
+      };
+    })
+    .filter(Boolean);
+
+  const weakGroups = [
+    { title: 'Vocab to review', rows: weakVocab },
+    { title: 'Kanji words to review', rows: weakKanji },
+    { title: 'Bumpo forms to practise', rows: weakForms },
+    { title: 'Bumpo words to review', rows: weakBumpo },
+  ].filter((g) => g.rows.length > 0);
+
+  const recentSessions = progressTracker.sessions(8);
+
+  const handleReset = () => {
+    if (
+      window.confirm(
+        'Clear all bash progress on this device? Your flashcard "known" marks stay.'
+      )
+    ) {
+      progressTracker.reset();
+      setResetTick((t) => t + 1);
+    }
+  };
+
+  return (
+    <main className="app gp" id="prapp" ref={ref} hidden={!active}>
+      <AppHeader
+        logo="進"
+        sub="My progress"
+        onMenu={onGoMenu}
+        menuBtnId="gpMenuBtn"
+      />
+
+      <section className="gp-hero" aria-label="Summary">
+        <div className="gp-stat">
+          <b id="gpStreak">{streak}</b>
+          <span>Day streak</span>
+        </div>
+        <div className="gp-stat">
+          <b id="gpToday">{fmt(total.today)}</b>
+          <span>Answers today</span>
+        </div>
+        <div className="gp-stat">
+          <b id="gpAns">{fmt(total.a)}</b>
+          <span>Total answers</span>
+        </div>
+        <div className="gp-stat">
+          <b id="gpAcc">{total.a ? Math.round((total.c / total.a) * 100) + '%' : '–'}</b>
+          <span>Accuracy</span>
+        </div>
+      </section>
+
+      <section className="panel gp-card" aria-label="Flashcards">
+        <div id="gpFlash">
+          <div className="gp-two">
+            <div>
+              <div className="gp-h">
+                <h3>Vocab flashcards</h3>
+                <span>
+                  {fmt(vn)} of {fmt(vt)} known
+                </span>
+              </div>
+              {flashVocabRows.map((row) => (
+                <div className="gp-lv" key={`fv-${row.n}`}>
+                  <div className="l">
+                    <span>N{row.n}</span>
+                    <span>
+                      {fmt(row.a)} of {fmt(row.t)}
+                    </span>
+                  </div>
+                  <div className="gp-track">
+                    <i className={`n${row.n}`} style={{ width: `${pct(row.a, row.t)}%` }}></i>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div>
+              <div className="gp-h">
+                <h3>Kanji flashcards</h3>
+                <span>
+                  {fmt(kn)} of {fmt(kt)} known
+                </span>
+              </div>
+              {flashKanjiRows.map((row) => (
+                <div className="gp-lv" key={`fk-${row.n}`}>
+                  <div className="l">
+                    <span>N{row.n}</span>
+                    <span>
+                      {fmt(row.a)} of {fmt(row.t)}
+                    </span>
+                  </div>
+                  <div className="gp-track">
+                    <i className={`n${row.n}`} style={{ width: `${pct(row.a, row.t)}%` }}></i>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p className="gp-key">
+        <span>
+          <i className="m"></i>Mastered
+        </span>
+        <span>
+          <i className="f"></i>Familiar
+        </span>
+        <span>
+          <i className="l"></i>Learning
+        </span>{' '}
+        <small>Right answers in a row build a word up; a slip sets it back.</small>
+      </p>
+
+      <div className="gp-grid" id="gpBash">
+        {bashModes.map(({ mode, title, jp, pool }) => {
+          const s = progressTracker.stats(mode);
+          const tot = [5, 4, 3, 2].reduce((n, l) => n + pool(l), 0);
+          return (
+            <section className="panel gp-card" key={mode}>
+              <div className="gp-h">
+                <h3>
+                  <span className="gp-ico jp" aria-hidden="true">
+                    {jp}
+                  </span>
+                  {title}
+                </h3>
+                <span>{accStr(s.all)} accuracy</span>
+              </div>
+              <div className="gp-mini">
+                <div>
+                  <b>{fmt(s.all.items)}</b>
+                  <span>tried of {fmt(tot)}</span>
+                </div>
+                <div>
+                  <b>{fmt(s.all.m)}</b>
+                  <span>mastered</span>
+                </div>
+                <div>
+                  <b>{fmt(s.all.a)}</b>
+                  <span>answers</span>
+                </div>
+              </div>
+              {[5, 4, 3, 2].map((n) => {
+                const o = s.lv[n];
+                const p = pool(n);
+                return (
+                  <div className="gp-lv" key={`${mode}-${n}`}>
+                    <div className="l">
+                      <span>N{n}</span>
+                      <span>
+                        {fmt(o.items)} of {fmt(p)} tried · {fmt(o.m)} mastered · {accStr(o)}
+                      </span>
+                    </div>
+                    <div
+                      className="gp-stack"
+                      role="img"
+                      aria-label={`${o.m} mastered, ${o.f} familiar, ${o.l} learning, of ${p}`}
+                    >
+                      <i className="m" style={{ width: `${pct(o.m, p)}%` }}></i>
+                      <i className="f" style={{ width: `${pct(o.f, p)}%` }}></i>
+                      <i className="l" style={{ width: `${pct(o.l, p)}%` }}></i>
+                    </div>
+                  </div>
+                );
+              })}
+            </section>
+          );
+        })}
+      </div>
+
+      <section className="panel gp-card" aria-label="Activity">
+        <div className="gp-h">
+          <h3>Last 14 days</h3>
+          <span id="gpChartSub">
+            {total14 ? `${fmt(total14)} answers in 14 days` : 'No answers yet'}
+          </span>
+        </div>
+        <div className="gp-chart" id="gpChart">
+          {days.map((d, i) => {
+            const h = (d.a / maxDay) * 100;
+            const ok = d.a ? (d.c / d.a) * 100 : 0;
+            return (
+              <div
+                key={d.key}
+                className={`gp-col${i === days.length - 1 ? ' today' : ''}`}
+                title={`${d.key}: ${d.c} right of ${d.a}`}
+              >
+                <div className="gp-bar" style={{ height: `${h}%` }}>
+                  {!d.a && <b></b>}
+                  <i className="w" style={{ height: `${d.a ? 100 - ok : 0}%` }}></i>
+                  <i className="r" style={{ height: `${ok}%` }}></i>
+                </div>
+                <span>{DAY_NAMES[d.dow]}</span>
+                <small>{d.d}</small>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="panel gp-card" aria-label="Needs review">
+        <div className="gp-h">
+          <h3>Needs review</h3>
+        </div>
+        <div id="gpWeak">
+          {weakGroups.length ? (
+            weakGroups.map((grp) => (
+              <div className="gp-wk" key={grp.title}>
+                <h4>{grp.title}</h4>
+                {grp.rows.map((it) => (
+                  <div className="gp-it" key={it.key}>
+                    <span className="w jp">{it.w}</span>
+                    <span className="s">{it.sub}</span>
+                    <span className={`r${it.bad ? ' bad' : ''}`}>{it.r}</span>
+                  </div>
+                ))}
+              </div>
+            ))
+          ) : (
+            <p className="gp-empty">
+              Play a bash round and your tricky words will show up here.
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section className="panel gp-card" aria-label="Recent rounds">
+        <div className="gp-h">
+          <h3>Recent rounds</h3>
+        </div>
+        <div id="gpSes">
+          {recentSessions.length ? (
+            recentSessions.map((s, idx) => {
+              const tot = s.ok + s.no;
+              const d = new Date(s.t);
+              const sec = Math.round((s.ms || 0) / 1000);
+              return (
+                <div className="gp-s" key={`${s.t}-${idx}`}>
+                  <span className="m">{NAMES[s.m] || s.m}</span>
+                  <span className="t">
+                    {d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} ·{' '}
+                    {d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}
+                  </span>
+                  <span className="sc">
+                    <b>
+                      {s.ok}/{tot}
+                    </b>{' '}
+                    · {Math.round((s.ok / tot) * 100)}%
+                    {sec
+                      ? ` · ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`
+                      : ''}
+                  </span>
+                </div>
+              );
+            })
+          ) : (
+            <p className="gp-empty">Finished rounds will be listed here.</p>
+          )}
+        </div>
+      </section>
+
+      <div className="gp-data">
+        <button className="b-btn" id="gpExport" onClick={downloadProgressJson}>
+          Download my progress
+        </button>
+        <button className="b-btn" id="gpReset" onClick={handleReset}>
+          Clear bash progress
+        </button>
+      </div>
+      <p className="gp-note">
+        Progress is saved on this device only. Download a copy before clearing your browser data.
+      </p>
+    </main>
+  );
+}
