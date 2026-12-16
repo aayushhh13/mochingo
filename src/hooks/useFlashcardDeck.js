@@ -12,6 +12,7 @@ export function useFlashcardDeck({
   onSpeakCard,
   ignoreSelectInKbd = false,
   onAfterDirectionChange,
+  onMarkCard,
 }) {
   const [settings, setSettings] = useState(() =>
     Object.assign({}, defaultSettings, storage.get(settingsKey, {}))
@@ -178,6 +179,7 @@ export function useFlashcardDeck({
       if (good) nextKnown.add(c.id);
       else nextKnown.delete(c.id);
       onKnownChange(nextKnown);
+      onMarkCard?.(c, good);
 
       if (good && settings.filter === 'learning') {
         const nextQueue = queue.slice();
@@ -193,7 +195,7 @@ export function useFlashcardDeck({
         }, 1);
       }
     },
-    [queue, idx, knownSet, onKnownChange, settings.filter, changeCard]
+    [queue, idx, knownSet, onKnownChange, onMarkCard, settings.filter, changeCard]
   );
 
   const handleResetClick = useCallback(() => {

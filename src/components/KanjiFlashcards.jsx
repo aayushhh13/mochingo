@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { KCARDS } from '../data/kanjiData.js';
 import { canSpeak, enSize, kata, speak } from '../utils/japanese.js';
+import { progressTracker } from '../utils/storage.js';
 import { useInert } from '../hooks/useInert.js';
 import { useFlashcardDeck } from '../hooks/useFlashcardDeck.js';
 import {
@@ -67,6 +68,10 @@ export function KanjiFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
     else if (arg && arg.show && arg.show[0]) speak(arg.show[0][1]);
   }, []);
 
+  const markKanjiCard = useCallback((card, good) => {
+    progressTracker.recCard('k', card.id, card.lvl, good);
+  }, []);
+
   const deck = useFlashcardDeck({
     active,
     settingsKey: 'jk:settings',
@@ -76,6 +81,7 @@ export function KanjiFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
     getPool: getKanjiPool,
     onSpeakCard: speakKanjiCard,
     ignoreSelectInKbd: true,
+    onMarkCard: markKanjiCard,
   });
 
   const {

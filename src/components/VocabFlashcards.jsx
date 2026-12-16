@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { CARDS, TAGS } from '../data/vocabData.js';
 import { canSpeak, enSize, jpSize, speak } from '../utils/japanese.js';
+import { progressTracker } from '../utils/storage.js';
 import { useInert } from '../hooks/useInert.js';
 import { useFlashcardDeck } from '../hooks/useFlashcardDeck.js';
 import {
@@ -53,6 +54,10 @@ export function VocabFlashcards({ active, started, knownSet, onKnownChange, onGo
     else if (arg && arg.kana) speak(arg.kana);
   }, []);
 
+  const markVocabCard = useCallback((card, good) => {
+    progressTracker.recCard('v', card.id, card.lvl, good);
+  }, []);
+
   const deck = useFlashcardDeck({
     active,
     settingsKey: 'jv:settings',
@@ -61,6 +66,7 @@ export function VocabFlashcards({ active, started, knownSet, onKnownChange, onGo
     onKnownChange,
     getPool: getVocabPool,
     onSpeakCard: speakCard,
+    onMarkCard: markVocabCard,
   });
 
   const {

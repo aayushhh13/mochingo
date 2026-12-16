@@ -8,7 +8,9 @@
     "check:stats": "node scripts/check-deck-stats.mjs",
     "prebuild": "npm run check:stats",
     "build": "vite build",
+    "build:gh": "node scripts/check-deck-stats.mjs && vite build --base=/mochingo/",
     "lint": "eslint .",
+    "test": "vitest run",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -22,6 +24,8 @@
     "eslint-plugin-react-hooks": "^5.0.0",
     "eslint-plugin-react-refresh": "^0.4.16",
     "globals": "^15.14.0",
-    "vite": "^6.1.1"
+    "vite": "^6.1.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
   }
 }

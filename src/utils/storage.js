@@ -17,13 +17,89 @@ export const store = {
   },
 };
 
-/* ---------- progress tracker (all bash modes write here) ---------- */
+/* ---------- SRS & progress tracker ---------- */
 const KEY = 'mc:prog';
+export const DAY_MS = 86_400_000;
+
+export function computeNextSrs(prev = {}, ok, now = Date.now()) {
+  const prevEase = typeof prev.ease === 'number' ? prev.ease : 2.5;
+  if (ok) {
+    const reps = (prev.reps || 0) + 1;
+    const ease = Math.min(3.0, Math.max(1.3, +(prevEase + 0.05).toFixed(2)));
+    const ivl =
+      reps === 1
+        ? 1
+        : reps === 2
+        ? 3
+        : Math.min(180, Math.round((prev.ivl || 3) * ease));
+    return {
+      reps,
+      ease,
+      ivl,
+      due: now + ivl * DAY_MS,
+    };
+  }
+  return {
+    reps: 0,
+    ease: Math.max(1.3, +(prevEase - 0.2).toFixed(2)),
+    ivl: 0,
+    due: now,
+  };
+}
+
+function estimateSrsFromBox(r) {
+  const b = r.b || 0;
+  const ivl = b >= 4 ? 7 : b === 3 ? 3 : b === 2 ? 1 : b === 1 ? 0.5 : 0;
+  return {
+    reps: b,
+    ease: 2.5,
+    ivl,
+    due: r.t ? r.t + Math.round(ivl * DAY_MS) : 0,
+  };
+}
+
+export function migrateProgress(raw, now = Date.now()) {
+  if (!raw || typeof raw !== 'object' || !raw.it) {
+    return { v: 2, updatedAt: now, it: {}, fc: {}, day: {}, sub: {}, ses: [] };
+  }
+  if (raw.v === 2) {
+    return {
+      v: 2,
+      updatedAt: raw.updatedAt || now,
+      it: raw.it || {},
+      fc: raw.fc || {},
+      day: raw.day || {},
+      sub: raw.sub || {},
+      ses: Array.isArray(raw.ses) ? raw.ses : [],
+    };
+  }
+  if (raw.v === 1) {
+    const it = {};
+    for (const k of Object.keys(raw.it)) {
+      const r = raw.it[k];
+      if (!r || typeof r !== 'object') continue;
+      it[k] = r.ivl === undefined ? { ...r, ...estimateSrsFromBox(r) } : { ...r };
+    }
+    return {
+      v: 2,
+      updatedAt: now,
+      it,
+      fc: {},
+      day: raw.day || {},
+      sub: raw.sub || {},
+      ses: Array.isArray(raw.ses) ? raw.ses : [],
+    };
+  }
+  return { v: 2, updatedAt: now, it: {}, fc: {}, day: {}, sub: {}, ses: [] };
+}
 
 function loadProgress() {
-  const d = store.get(KEY, null);
-  if (!d || d.v !== 1 || !d.it) return { v: 1, it: {}, day: {}, sub: {}, ses: [] };
-  return d;
+  const raw = store.get(KEY, null);
+  const migrated = migrateProgress(raw);
+  if (raw && raw.v === 1) {
+    store.set(KEY, migrated);
+  }
+  return migrated;
 }
 
 let d = loadProgress();
@@ -61,10 +137,19 @@ if (typeof window !== 'undefined') {
 const tier = (r) => (r.b >= 4 ? 'm' : r.b >= 2 ? 'f' : 'l');
 
 export const progressTracker = {
-  /* one answer. mode: v (vocab bash), k (kanji bash), p (bumpo bash) */
-  rec(mode, id, lvl, ok, sub) {
+  schemaVersion() {
+    return d.v;
+  },
+
+  reload() {
+    d = loadProgress();
+    return d;
+  },
+
+  /* one bash answer. mode: v (vocab bash), k (kanji bash), p (bumpo bash) */
+  rec(mode, id, lvl, ok, sub, now = Date.now()) {
     const k = mode + ':' + id;
-    const r = d.it[k] || (d.it[k] = { a: 0, c: 0, b: 0, l: lvl, t: 0 });
+    const r = d.it[k] || (d.it[k] = { a: 0, c: 0, b: 0, l: lvl, t: 0, reps: 0, ease: 2.5, ivl: 0, due: 0 });
     r.a++;
     if (ok) {
       r.c++;
@@ -72,8 +157,11 @@ export const progressTracker = {
     } else {
       r.b = Math.max(0, r.b - 2);
     }
-    r.t = Date.now();
-    const day = dk();
+    Object.assign(r, computeNextSrs(r, ok, now));
+    r.t = now;
+    d.updatedAt = now;
+
+    const day = dk(now);
     const x = d.day[day] || (d.day[day] = {});
     const y = x[mode] || (x[mode] = [0, 0]);
     y[0]++;
@@ -91,15 +179,60 @@ export const progressTracker = {
     later();
   },
 
+  /* one flashcard rating (v = vocab, k = kanji) stored separately for SRS review queues */
+  recCard(mode, id, lvl, ok, now = Date.now()) {
+    const k = mode + ':' + id;
+    const r = d.fc[k] || (d.fc[k] = { a: 0, c: 0, l: lvl, t: 0, reps: 0, ease: 2.5, ivl: 0, due: 0 });
+    r.a++;
+    if (ok) r.c++;
+    Object.assign(r, computeNextSrs(r, ok, now));
+    r.t = now;
+    d.updatedAt = now;
+    later();
+  },
+
+  due(mode, now = Date.now(), source = 'it') {
+    const map = source === 'fc' ? d.fc : d.it;
+    const pre = mode + ':';
+    const out = [];
+    for (const k in map) {
+      if (k.lastIndexOf(pre, 0) !== 0) continue;
+      const r = map[k];
+      if ((r.due || 0) <= now) {
+        out.push({
+          id: k.slice(pre.length),
+          due: r.due || 0,
+          ivl: r.ivl || 0,
+          ease: r.ease || 2.5,
+          reps: r.reps || 0,
+          l: r.l,
+          t: r.t,
+        });
+      }
+    }
+    out.sort((a, b) => a.due - b.due || a.t - b.t);
+    return out;
+  },
+
+  dueCount(mode, now = Date.now(), source = 'it') {
+    return this.due(mode, now, source).length;
+  },
+
   session(mode, info) {
     if (!info || info.ok + info.no <= 0) return;
-    d.ses.unshift(Object.assign({ m: mode, t: Date.now() }, info));
+    const now = Date.now();
+    d.ses.unshift(Object.assign({ m: mode, t: now }, info));
     if (d.ses.length > 40) d.ses.length = 40;
+    d.updatedAt = now;
     flush();
   },
 
   get(mode, id) {
     return d.it[mode + ':' + id] || null;
+  },
+
+  getCard(mode, id) {
+    return d.fc[mode + ':' + id] || null;
   },
 
   stats(mode) {
@@ -209,7 +342,7 @@ export const progressTracker = {
   },
 
   reset() {
-    d = { v: 1, it: {}, day: {}, sub: {}, ses: [] };
+    d = { v: 2, updatedAt: Date.now(), it: {}, fc: {}, day: {}, sub: {}, ses: [] };
     flush();
   },
 };
