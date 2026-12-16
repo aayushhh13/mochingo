@@ -4,8 +4,8 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 // https://vite.dev/config/
-export default defineConfig({
-  base: process.env.VITE_BASE || '/',
+export default defineConfig(({ command }) => ({
+  base: command === 'serve' ? '/' : process.env.VITE_BASE || '/mochingo/',
   plugins: [
     react(),
     VitePWA({
@@ -40,7 +40,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest}'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/^\/(?:mochingo\/)?api\//],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\/.*/i,
@@ -61,4 +61,4 @@ export default defineConfig({
       },
     }),
   ],
-});
+}));

@@ -8,7 +8,7 @@
     "check:stats": "node scripts/check-deck-stats.mjs",
     "prebuild": "npm run check:stats",
     "build": "vite build",
-    "build:gh": "node scripts/check-deck-stats.mjs && vite build --base=/mochingo/",
+    "build:root": "node scripts/check-deck-stats.mjs && vite build --base=/",
     "lint": "eslint .",
     "test": "vitest run",
     "preview": "vite preview"
