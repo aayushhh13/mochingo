@@ -38,19 +38,31 @@ const KanaPage = lazy(() => modeLoaders.kana().then((m) => ({ default: m.KanaPag
 const ProfilePage = lazy(() => modeLoaders.about().then((m) => ({ default: m.ProfilePage })));
 
 const TABPAGES = new Set(['progress', 'kana', 'about']);
+const VALID_MODES = new Set(Object.keys(modeLoaders));
+
+function parseHashMode() {
+  if (typeof window === 'undefined') return null;
+  const raw = window.location.hash.replace(/^#\/?/, '').trim();
+  return VALID_MODES.has(raw) ? raw : null;
+}
 
 export default function App() {
+  const [initialMode] = useState(() => parseHashMode());
   const [theme, setTheme] = useState(() =>
     document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
   );
-  const [started, setStarted] = useState(false);
-  const [activeMode, setActiveMode] = useState(null);
-  const [visitedModes, setVisitedModes] = useState(() => new Set());
-  const [introOpen, setIntroOpen] = useState(true);
+  const [started, setStarted] = useState(() => Boolean(initialMode));
+  const [activeMode, setActiveMode] = useState(() => initialMode);
+  const [visitedModes, setVisitedModes] = useState(() =>
+    initialMode ? new Set([initialMode]) : new Set()
+  );
+  const [introOpen, setIntroOpen] = useState(() => !initialMode);
   const [introLeaving, setIntroLeaving] = useState(false);
-  const [introHidden, setIntroHidden] = useState(false);
+  const [introHidden, setIntroHidden] = useState(() => Boolean(initialMode));
   const [pickerOn, setPickerOn] = useState(true);
-  const [currentTab, setCurrentTab] = useState('home');
+  const [currentTab, setCurrentTab] = useState(() =>
+    initialMode ? (TABPAGES.has(initialMode) ? initialMode : '') : 'home'
+  );
 
   const [vocabKnown, setVocabKnown] = useState(() => new Set(store.get('jv:known', [])));
   const [kanjiKnown, setKanjiKnown] = useState(() => new Set(store.get('jk:known', [])));
@@ -58,6 +70,13 @@ export default function App() {
   const introRef = useRef(null);
   const hideTimerRef = useRef(null);
   const returningToMenuRef = useRef(false);
+  const introHiddenRef = useRef(introHidden);
+  const activeModeRef = useRef(activeMode);
+  const startedRef = useRef(started);
+
+  introHiddenRef.current = introHidden;
+  activeModeRef.current = activeMode;
+  startedRef.current = started;
 
   const handleVocabKnownChange = useCallback((nextSet) => {
     setVocabKnown(nextSet);
@@ -107,10 +126,14 @@ export default function App() {
     };
   }, []);
 
-  const start = useCallback((mode) => {
+  const activateMode = useCallback((mode, { pushHistory = true } = {}) => {
+    if (!VALID_MODES.has(mode)) return;
     if (hideTimerRef.current) {
       clearTimeout(hideTimerRef.current);
       hideTimerRef.current = null;
+    }
+    if (pushHistory && parseHashMode() !== mode) {
+      window.history.pushState(null, '', `#${mode}`);
     }
     setVisitedModes((prev) => {
       if (prev.has(mode)) return prev;
@@ -122,12 +145,21 @@ export default function App() {
     setStarted(true);
     setCurrentTab(TABPAGES.has(mode) ? mode : '');
     window.scrollTo(0, 0);
-    setIntroLeaving(true);
-    hideTimerRef.current = setTimeout(() => {
-      setIntroHidden(true);
-      setIntroOpen(false);
-    }, 700);
+    if (!introHiddenRef.current) {
+      setIntroLeaving(true);
+      hideTimerRef.current = setTimeout(() => {
+        setIntroHidden(true);
+        setIntroOpen(false);
+      }, 700);
+    }
   }, []);
+
+  const start = useCallback(
+    (mode) => {
+      activateMode(mode, { pushHistory: true });
+    },
+    [activateMode]
+  );
 
   useLayoutEffect(() => {
     if (returningToMenuRef.current && !introHidden) {
@@ -140,10 +172,13 @@ export default function App() {
     }
   }, [introHidden, started]);
 
-  const goMenu = useCallback(() => {
+  const openMenu = useCallback(({ pushHistory = true } = {}) => {
     if (hideTimerRef.current) {
       clearTimeout(hideTimerRef.current);
       hideTimerRef.current = null;
+    }
+    if (pushHistory && window.location.hash) {
+      window.history.pushState(null, '', window.location.pathname + window.location.search);
     }
     returningToMenuRef.current = true;
     setStarted(false);
@@ -153,6 +188,30 @@ export default function App() {
     setPickerOn(true);
     setCurrentTab('home');
   }, []);
+
+  const goMenu = useCallback(() => {
+    openMenu({ pushHistory: true });
+  }, [openMenu]);
+
+  // Sync browser Back/Forward and manual hash navigation
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const target = parseHashMode();
+      if (target) {
+        if (target !== activeModeRef.current || !startedRef.current) {
+          activateMode(target, { pushHistory: false });
+        }
+      } else if (startedRef.current || activeModeRef.current !== null) {
+        openMenu({ pushHistory: false });
+      }
+    };
+    window.addEventListener('popstate', syncFromUrl);
+    window.addEventListener('hashchange', syncFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncFromUrl);
+      window.removeEventListener('hashchange', syncFromUrl);
+    };
+  }, [activateMode, openMenu]);
 
   const introAdvance = useCallback(() => {
     if (!pickerOn) setPickerOn(true);

@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "check:stats": "node scripts/check-deck-stats.mjs",
+    "prebuild": "npm run check:stats",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
