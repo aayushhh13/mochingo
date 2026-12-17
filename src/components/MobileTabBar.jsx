@@ -18,7 +18,7 @@ export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
       </button>
       <button
         data-tab="kana"
-        aria-label="Hiragana and katakana, coming soon"
+        aria-label="Kana Bash, hiragana and katakana practice"
         aria-current={currentTab === 'kana' ? 'page' : undefined}
         onPointerEnter={() => onPrefetch?.('kana')}
         onFocus={() => onPrefetch?.('kana')}
@@ -30,7 +30,7 @@ export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
         <b className="jp" aria-hidden="true">
           あ
         </b>
-        <span>Kana</span>
+        <span>Kana Bash</span>
       </button>
       <button
         data-tab="progress"

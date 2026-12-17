@@ -144,17 +144,15 @@ export function IntroHome({
               Kanji
             </button>
             <button
-              className={`dn${deskView === 'kana' ? ' on' : ''}`}
-              data-v="kana"
+              className="dn"
+              data-start="kana"
+              {...prefetchHandlers('kana')}
               onClick={(e) => {
                 e.stopPropagation();
-                switchDeskView('kana');
+                onStart('kana');
               }}
             >
-              <span>
-                <span className="jp">あ</span> Kana
-              </span>{' '}
-              <span className="d-pill">Soon</span>
+              <span className="jp">あ</span> Kana Bash
             </button>
             <button className="dn" disabled>
               Mochi Quizz <span className="d-pill">Soon</span>
@@ -505,30 +503,6 @@ export function IntroHome({
                 Back to home
               </button>
             </div>
-          </div>
-
-          <div className="d-wrap" id="dvKana" hidden={deskView !== 'kana'}>
-            <section className="soon">
-              <div className="soon-mochi" aria-hidden="true">
-                <MochiUse />
-              </div>
-              <span className="d-pill">Coming soon</span>
-              <h2 className="jp">ひらがな・カタカナ</h2>
-              <p>
-                Hiragana and katakana practice is on its way: stroke order, sound matching and quick
-                drills to get every kana sorted before you start on words.
-              </p>
-              <button
-                className="d-btn"
-                data-v="home"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  switchDeskView('home');
-                }}
-              >
-                Back to home
-              </button>
-            </section>
           </div>
         </div>
       </div>

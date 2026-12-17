@@ -8,7 +8,7 @@ import { downloadProgressJson, progressTracker } from '../utils/storage.js';
 import { AppHeader } from './SharedControls.jsx';
 
 const byVocabId = new Map(CARDS.map((c) => [c.id, c]));
-const NAMES = { v: 'Vocab Bash', k: 'Kanji Bash', p: 'Bumpo Bash' };
+const NAMES = { v: 'Vocab Bash', k: 'Kanji Bash', p: 'Bumpo Bash', a: 'Kana Practice' };
 const DAY_NAMES = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
 const fmt = (n) => n.toLocaleString('en-US');

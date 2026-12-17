@@ -1,0 +1,4579 @@
+{
+ "meta": {
+  "name": "Mochingo Kana Practice Dataset",
+  "version": "1.0.0",
+  "language": "ja",
+  "romanization_default": "Hepburn",
+  "contents": {
+   "basic_sounds": 46,
+   "dakuten_handakuten": 25,
+   "yoon": 33,
+   "extended_katakana": 24,
+   "total_entries": 128
+  },
+  "schema_note": "One entry represents one SOUND with both its hiragana and katakana forms. extended_katakana entries have hiragana = null."
+ },
+ "lessons": [
+  {
+   "lesson": 1,
+   "title": "Vowels + K-row",
+   "groups": [
+    "vowel",
+    "k"
+   ]
+  },
+  {
+   "lesson": 2,
+   "title": "S-row + T-row",
+   "groups": [
+    "s",
+    "t"
+   ]
+  },
+  {
+   "lesson": 3,
+   "title": "N-row + H-row",
+   "groups": [
+    "n",
+    "h"
+   ]
+  },
+  {
+   "lesson": 4,
+   "title": "M, Y, R, W rows + ん/ン",
+   "groups": [
+    "m",
+    "y",
+    "r",
+    "w",
+    "nn"
+   ]
+  },
+  {
+   "lesson": 5,
+   "title": "Dakuten (G, Z, D, B)",
+   "groups": [
+    "g",
+    "z",
+    "d",
+    "b"
+   ]
+  },
+  {
+   "lesson": 6,
+   "title": "Handakuten (P)",
+   "groups": [
+    "p"
+   ]
+  },
+  {
+   "lesson": 7,
+   "title": "Combination sounds (yōon)",
+   "groups": [
+    "yoon_k",
+    "yoon_sh",
+    "yoon_ch",
+    "yoon_ny",
+    "yoon_hy",
+    "yoon_my",
+    "yoon_ry"
+   ]
+  },
+  {
+   "lesson": 8,
+   "title": "Voiced combination sounds",
+   "groups": [
+    "yoon_gy",
+    "yoon_j",
+    "yoon_by",
+    "yoon_py"
+   ]
+  },
+  {
+   "lesson": 9,
+   "title": "Special marks: っ/ッ, long vowels, ー",
+   "groups": [],
+   "content": "special_rules"
+  },
+  {
+   "lesson": 10,
+   "title": "Extended katakana (loanword sounds)",
+   "groups": [
+    "extended"
+   ],
+   "scripts": [
+    "katakana"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "group": "vowel",
+   "label": "Vowels",
+   "type": "basic",
+   "lesson": 1,
+   "ids": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ]
+  },
+  {
+   "group": "k",
+   "label": "K-row",
+   "type": "basic",
+   "lesson": 1,
+   "ids": [
+    "ka",
+    "ki",
+    "ku",
+    "ke",
+    "ko"
+   ]
+  },
+  {
+   "group": "s",
+   "label": "S-row",
+   "type": "basic",
+   "lesson": 2,
+   "ids": [
+    "sa",
+    "shi",
+    "su",
+    "se",
+    "so"
+   ]
+  },
+  {
+   "group": "t",
+   "label": "T-row",
+   "type": "basic",
+   "lesson": 2,
+   "ids": [
+    "ta",
+    "chi",
+    "tsu",
+    "te",
+    "to"
+   ]
+  },
+  {
+   "group": "n",
+   "label": "N-row",
+   "type": "basic",
+   "lesson": 3,
+   "ids": [
+    "na",
+    "ni",
+    "nu",
+    "ne",
+    "no"
+   ]
+  },
+  {
+   "group": "h",
+   "label": "H-row",
+   "type": "basic",
+   "lesson": 3,
+   "ids": [
+    "ha",
+    "hi",
+    "fu",
+    "he",
+    "ho"
+   ]
+  },
+  {
+   "group": "m",
+   "label": "M-row",
+   "type": "basic",
+   "lesson": 4,
+   "ids": [
+    "ma",
+    "mi",
+    "mu",
+    "me",
+    "mo"
+   ]
+  },
+  {
+   "group": "y",
+   "label": "Y-row",
+   "type": "basic",
+   "lesson": 4,
+   "ids": [
+    "ya",
+    "yu",
+    "yo"
+   ]
+  },
+  {
+   "group": "r",
+   "label": "R-row",
+   "type": "basic",
+   "lesson": 4,
+   "ids": [
+    "ra",
+    "ri",
+    "ru",
+    "re",
+    "ro"
+   ]
+  },
+  {
+   "group": "w",
+   "label": "W-row",
+   "type": "basic",
+   "lesson": 4,
+   "ids": [
+    "wa",
+    "wo"
+   ]
+  },
+  {
+   "group": "nn",
+   "label": "N (standalone)",
+   "type": "basic",
+   "lesson": 4,
+   "ids": [
+    "n"
+   ]
+  },
+  {
+   "group": "g",
+   "label": "G-row (dakuten)",
+   "type": "dakuten",
+   "lesson": 5,
+   "ids": [
+    "ga",
+    "gi",
+    "gu",
+    "ge",
+    "go"
+   ]
+  },
+  {
+   "group": "z",
+   "label": "Z-row (dakuten)",
+   "type": "dakuten",
+   "lesson": 5,
+   "ids": [
+    "za",
+    "ji",
+    "zu",
+    "ze",
+    "zo"
+   ]
+  },
+  {
+   "group": "d",
+   "label": "D-row (dakuten)",
+   "type": "dakuten",
+   "lesson": 5,
+   "ids": [
+    "da",
+    "di",
+    "du",
+    "de",
+    "do"
+   ]
+  },
+  {
+   "group": "b",
+   "label": "B-row (dakuten)",
+   "type": "dakuten",
+   "lesson": 5,
+   "ids": [
+    "ba",
+    "bi",
+    "bu",
+    "be",
+    "bo"
+   ]
+  },
+  {
+   "group": "p",
+   "label": "P-row (handakuten)",
+   "type": "handakuten",
+   "lesson": 6,
+   "ids": [
+    "pa",
+    "pi",
+    "pu",
+    "pe",
+    "po"
+   ]
+  },
+  {
+   "group": "yoon_k",
+   "label": "K-yoon",
+   "type": "yoon",
+   "lesson": 7,
+   "ids": [
+    "kya",
+    "kyu",
+    "kyo"
+   ]
+  },
+  {
+   "group": "yoon_sh",
+   "label": "SH-yoon",
+   "type": "yoon",
+   "lesson": 7,
+   "ids": [
+    "sha",
+    "shu",
+    "sho"
+   ]
+  },
+  {
+   "group": "yoon_ch",
+   "label": "CH-yoon",
+   "type": "yoon",
+   "lesson": 7,
+   "ids": [
+    "cha",
+    "chu",
+    "cho"
+   ]
+  },
+  {
+   "group": "yoon_ny",
+   "label": "NY-yoon",
+   "type": "yoon",
+   "lesson": 7,
+   "ids": [
+    "nya",
+    "nyu",
+    "nyo"
+   ]
+  },
+  {
+   "group": "yoon_hy",
+   "label": "HY-yoon",
+   "type": "yoon",
+   "lesson": 7,
+   "ids": [
+    "hya",
+    "hyu",
+    "hyo"
+   ]
+  },
+  {
+   "group": "yoon_my",
+   "label": "MY-yoon",
+   "type": "yoon",
+   "lesson": 7,
+   "ids": [
+    "mya",
+    "myu",
+    "myo"
+   ]
+  },
+  {
+   "group": "yoon_ry",
+   "label": "RY-yoon",
+   "type": "yoon",
+   "lesson": 7,
+   "ids": [
+    "rya",
+    "ryu",
+    "ryo"
+   ]
+  },
+  {
+   "group": "yoon_gy",
+   "label": "GY-yoon",
+   "type": "yoon_voiced",
+   "lesson": 8,
+   "ids": [
+    "gya",
+    "gyu",
+    "gyo"
+   ]
+  },
+  {
+   "group": "yoon_j",
+   "label": "J-yoon",
+   "type": "yoon_voiced",
+   "lesson": 8,
+   "ids": [
+    "ja",
+    "ju",
+    "jo"
+   ]
+  },
+  {
+   "group": "yoon_by",
+   "label": "BY-yoon",
+   "type": "yoon_voiced",
+   "lesson": 8,
+   "ids": [
+    "bya",
+    "byu",
+    "byo"
+   ]
+  },
+  {
+   "group": "yoon_py",
+   "label": "PY-yoon",
+   "type": "yoon_voiced",
+   "lesson": 8,
+   "ids": [
+    "pya",
+    "pyu",
+    "pyo"
+   ]
+  },
+  {
+   "group": "extended",
+   "label": "Extended katakana",
+   "type": "extended_katakana",
+   "lesson": 10,
+   "ids": [
+    "ext_she",
+    "ext_je",
+    "ext_che",
+    "ext_tsa",
+    "ext_tse",
+    "ext_tso",
+    "ext_ti",
+    "ext_tu",
+    "ext_di",
+    "ext_du",
+    "ext_dyu",
+    "ext_fa",
+    "ext_fi",
+    "ext_fe",
+    "ext_fo",
+    "ext_fyu",
+    "ext_wi",
+    "ext_we",
+    "ext_wo",
+    "ext_va",
+    "ext_vi",
+    "ext_vu",
+    "ext_ve",
+    "ext_vo"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "id": "a",
+   "romaji": "a",
+   "alt_romaji": [],
+   "hiragana": "あ",
+   "katakana": "ア",
+   "type": "basic",
+   "group": "vowel",
+   "row": "Vowels",
+   "lesson": 1,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 2
+   },
+   "audio": "audio/kana/a.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "o",
+     "me"
+    ],
+    "katakana": [
+     "ma",
+     "mu"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "あめ",
+     "reading": "ame",
+     "meaning": "rain"
+    },
+    "katakana": {
+     "word": "アイス",
+     "reading": "aisu",
+     "meaning": "ice (cream)"
+    }
+   },
+   "order": 1
+  },
+  {
+   "id": "i",
+   "romaji": "i",
+   "alt_romaji": [],
+   "hiragana": "い",
+   "katakana": "イ",
+   "type": "basic",
+   "group": "vowel",
+   "row": "Vowels",
+   "lesson": 1,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 2
+   },
+   "audio": "audio/kana/i.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "ri"
+    ],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "いぬ",
+     "reading": "inu",
+     "meaning": "dog"
+    },
+    "katakana": {
+     "word": "インク",
+     "reading": "inku",
+     "meaning": "ink"
+    }
+   },
+   "order": 2
+  },
+  {
+   "id": "u",
+   "romaji": "u",
+   "alt_romaji": [],
+   "hiragana": "う",
+   "katakana": "ウ",
+   "type": "basic",
+   "group": "vowel",
+   "row": "Vowels",
+   "lesson": 1,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 3
+   },
+   "audio": "audio/kana/u.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": [
+     "wa",
+     "fu"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "うみ",
+     "reading": "umi",
+     "meaning": "sea"
+    },
+    "katakana": {
+     "word": "ウール",
+     "reading": "uuru",
+     "meaning": "wool"
+    }
+   },
+   "order": 3
+  },
+  {
+   "id": "e",
+   "romaji": "e",
+   "alt_romaji": [],
+   "hiragana": "え",
+   "katakana": "エ",
+   "type": "basic",
+   "group": "vowel",
+   "row": "Vowels",
+   "lesson": 1,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 3
+   },
+   "audio": "audio/kana/e.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "えき",
+     "reading": "eki",
+     "meaning": "station"
+    },
+    "katakana": {
+     "word": "エアコン",
+     "reading": "eakon",
+     "meaning": "air conditioner"
+    }
+   },
+   "order": 4
+  },
+  {
+   "id": "o",
+   "romaji": "o",
+   "alt_romaji": [],
+   "hiragana": "お",
+   "katakana": "オ",
+   "type": "basic",
+   "group": "vowel",
+   "row": "Vowels",
+   "lesson": 1,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 3
+   },
+   "audio": "audio/kana/o.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "a",
+     "me"
+    ],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "おちゃ",
+     "reading": "ocha",
+     "meaning": "tea"
+    },
+    "katakana": {
+     "word": "オレンジ",
+     "reading": "orenji",
+     "meaning": "orange"
+    }
+   },
+   "order": 5
+  },
+  {
+   "id": "ka",
+   "romaji": "ka",
+   "alt_romaji": [],
+   "hiragana": "か",
+   "katakana": "カ",
+   "type": "basic",
+   "group": "k",
+   "row": "K-row",
+   "lesson": 1,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 2
+   },
+   "audio": "audio/kana/ka.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "かさ",
+     "reading": "kasa",
+     "meaning": "umbrella"
+    },
+    "katakana": {
+     "word": "カメラ",
+     "reading": "kamera",
+     "meaning": "camera"
+    }
+   },
+   "order": 6
+  },
+  {
+   "id": "ki",
+   "romaji": "ki",
+   "alt_romaji": [],
+   "hiragana": "き",
+   "katakana": "キ",
+   "type": "basic",
+   "group": "k",
+   "row": "K-row",
+   "lesson": 1,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 3
+   },
+   "audio": "audio/kana/ki.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "sa",
+     "chi"
+    ],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "きつね",
+     "reading": "kitsune",
+     "meaning": "fox"
+    },
+    "katakana": {
+     "word": "キウイ",
+     "reading": "kiui",
+     "meaning": "kiwi"
+    }
+   },
+   "order": 7
+  },
+  {
+   "id": "ku",
+   "romaji": "ku",
+   "alt_romaji": [],
+   "hiragana": "く",
+   "katakana": "ク",
+   "type": "basic",
+   "group": "k",
+   "row": "K-row",
+   "lesson": 1,
+   "stroke_count": {
+    "hiragana": 1,
+    "katakana": 2
+   },
+   "audio": "audio/kana/ku.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": [
+     "ke",
+     "ta"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "くつ",
+     "reading": "kutsu",
+     "meaning": "shoes"
+    },
+    "katakana": {
+     "word": "クラス",
+     "reading": "kurasu",
+     "meaning": "class"
+    }
+   },
+   "order": 8
+  },
+  {
+   "id": "ke",
+   "romaji": "ke",
+   "alt_romaji": [],
+   "hiragana": "け",
+   "katakana": "ケ",
+   "type": "basic",
+   "group": "k",
+   "row": "K-row",
+   "lesson": 1,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 3
+   },
+   "audio": "audio/kana/ke.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "ha",
+     "ho"
+    ],
+    "katakana": [
+     "ku",
+     "ta"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "けむり",
+     "reading": "kemuri",
+     "meaning": "smoke"
+    },
+    "katakana": {
+     "word": "ケーキ",
+     "reading": "keeki",
+     "meaning": "cake"
+    }
+   },
+   "order": 9
+  },
+  {
+   "id": "ko",
+   "romaji": "ko",
+   "alt_romaji": [],
+   "hiragana": "こ",
+   "katakana": "コ",
+   "type": "basic",
+   "group": "k",
+   "row": "K-row",
+   "lesson": 1,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 2
+   },
+   "audio": "audio/kana/ko.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "ni"
+    ],
+    "katakana": [
+     "yu"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "こえ",
+     "reading": "koe",
+     "meaning": "voice"
+    },
+    "katakana": {
+     "word": "コーヒー",
+     "reading": "koohii",
+     "meaning": "coffee"
+    }
+   },
+   "order": 10
+  },
+  {
+   "id": "sa",
+   "romaji": "sa",
+   "alt_romaji": [],
+   "hiragana": "さ",
+   "katakana": "サ",
+   "type": "basic",
+   "group": "s",
+   "row": "S-row",
+   "lesson": 2,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 3
+   },
+   "audio": "audio/kana/sa.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "ki",
+     "chi"
+    ],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "さかな",
+     "reading": "sakana",
+     "meaning": "fish"
+    },
+    "katakana": {
+     "word": "サラダ",
+     "reading": "sarada",
+     "meaning": "salad"
+    }
+   },
+   "order": 11
+  },
+  {
+   "id": "shi",
+   "romaji": "shi",
+   "alt_romaji": [
+    "si"
+   ],
+   "hiragana": "し",
+   "katakana": "シ",
+   "type": "basic",
+   "group": "s",
+   "row": "S-row",
+   "lesson": 2,
+   "stroke_count": {
+    "hiragana": 1,
+    "katakana": 3
+   },
+   "audio": "audio/kana/shi.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": [
+     "tsu",
+     "n",
+     "so",
+     "mi"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "しお",
+     "reading": "shio",
+     "meaning": "salt"
+    },
+    "katakana": {
+     "word": "シール",
+     "reading": "shiiru",
+     "meaning": "sticker"
+    }
+   },
+   "order": 12
+  },
+  {
+   "id": "su",
+   "romaji": "su",
+   "alt_romaji": [],
+   "hiragana": "す",
+   "katakana": "ス",
+   "type": "basic",
+   "group": "s",
+   "row": "S-row",
+   "lesson": 2,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 2
+   },
+   "audio": "audio/kana/su.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "mu"
+    ],
+    "katakana": [
+     "nu"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "すし",
+     "reading": "sushi",
+     "meaning": "sushi"
+    },
+    "katakana": {
+     "word": "スープ",
+     "reading": "suupu",
+     "meaning": "soup"
+    }
+   },
+   "order": 13
+  },
+  {
+   "id": "se",
+   "romaji": "se",
+   "alt_romaji": [],
+   "hiragana": "せ",
+   "katakana": "セ",
+   "type": "basic",
+   "group": "s",
+   "row": "S-row",
+   "lesson": 2,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 2
+   },
+   "audio": "audio/kana/se.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": [
+     "hi"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "せかい",
+     "reading": "sekai",
+     "meaning": "world"
+    },
+    "katakana": {
+     "word": "セーター",
+     "reading": "seetaa",
+     "meaning": "sweater"
+    }
+   },
+   "order": 14
+  },
+  {
+   "id": "so",
+   "romaji": "so",
+   "alt_romaji": [],
+   "hiragana": "そ",
+   "katakana": "ソ",
+   "type": "basic",
+   "group": "s",
+   "row": "S-row",
+   "lesson": 2,
+   "stroke_count": {
+    "hiragana": 1,
+    "katakana": 2
+   },
+   "audio": "audio/kana/so.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": [
+     "shi",
+     "tsu",
+     "n"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "そら",
+     "reading": "sora",
+     "meaning": "sky"
+    },
+    "katakana": {
+     "word": "ソース",
+     "reading": "soosu",
+     "meaning": "sauce"
+    }
+   },
+   "order": 15
+  },
+  {
+   "id": "ta",
+   "romaji": "ta",
+   "alt_romaji": [],
+   "hiragana": "た",
+   "katakana": "タ",
+   "type": "basic",
+   "group": "t",
+   "row": "T-row",
+   "lesson": 2,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 3
+   },
+   "audio": "audio/kana/ta.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "na"
+    ],
+    "katakana": [
+     "ku",
+     "ke"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "たまご",
+     "reading": "tamago",
+     "meaning": "egg"
+    },
+    "katakana": {
+     "word": "タクシー",
+     "reading": "takushii",
+     "meaning": "taxi"
+    }
+   },
+   "order": 16
+  },
+  {
+   "id": "chi",
+   "romaji": "chi",
+   "alt_romaji": [
+    "ti"
+   ],
+   "hiragana": "ち",
+   "katakana": "チ",
+   "type": "basic",
+   "group": "t",
+   "row": "T-row",
+   "lesson": 2,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 3
+   },
+   "audio": "audio/kana/chi.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "sa",
+     "ki",
+     "ra"
+    ],
+    "katakana": [
+     "te"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "ちず",
+     "reading": "chizu",
+     "meaning": "map"
+    },
+    "katakana": {
+     "word": "チーズ",
+     "reading": "chiizu",
+     "meaning": "cheese"
+    }
+   },
+   "order": 17
+  },
+  {
+   "id": "tsu",
+   "romaji": "tsu",
+   "alt_romaji": [
+    "tu"
+   ],
+   "hiragana": "つ",
+   "katakana": "ツ",
+   "type": "basic",
+   "group": "t",
+   "row": "T-row",
+   "lesson": 2,
+   "stroke_count": {
+    "hiragana": 1,
+    "katakana": 3
+   },
+   "audio": "audio/kana/tsu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": [
+     "shi",
+     "n",
+     "so",
+     "mi"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "つき",
+     "reading": "tsuki",
+     "meaning": "moon"
+    },
+    "katakana": {
+     "word": "ツナ",
+     "reading": "tsuna",
+     "meaning": "tuna"
+    }
+   },
+   "order": 18
+  },
+  {
+   "id": "te",
+   "romaji": "te",
+   "alt_romaji": [],
+   "hiragana": "て",
+   "katakana": "テ",
+   "type": "basic",
+   "group": "t",
+   "row": "T-row",
+   "lesson": 2,
+   "stroke_count": {
+    "hiragana": 1,
+    "katakana": 3
+   },
+   "audio": "audio/kana/te.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": [
+     "chi"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "てがみ",
+     "reading": "tegami",
+     "meaning": "letter"
+    },
+    "katakana": {
+     "word": "テレビ",
+     "reading": "terebi",
+     "meaning": "television"
+    }
+   },
+   "order": 19
+  },
+  {
+   "id": "to",
+   "romaji": "to",
+   "alt_romaji": [],
+   "hiragana": "と",
+   "katakana": "ト",
+   "type": "basic",
+   "group": "t",
+   "row": "T-row",
+   "lesson": 2,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 2
+   },
+   "audio": "audio/kana/to.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": [
+     "na"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "とり",
+     "reading": "tori",
+     "meaning": "bird"
+    },
+    "katakana": {
+     "word": "トマト",
+     "reading": "tomato",
+     "meaning": "tomato"
+    }
+   },
+   "order": 20
+  },
+  {
+   "id": "na",
+   "romaji": "na",
+   "alt_romaji": [],
+   "hiragana": "な",
+   "katakana": "ナ",
+   "type": "basic",
+   "group": "n",
+   "row": "N-row",
+   "lesson": 3,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 2
+   },
+   "audio": "audio/kana/na.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "ta"
+    ],
+    "katakana": [
+     "me",
+     "to"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "なつ",
+     "reading": "natsu",
+     "meaning": "summer"
+    },
+    "katakana": {
+     "word": "ナイフ",
+     "reading": "naifu",
+     "meaning": "knife"
+    }
+   },
+   "order": 21
+  },
+  {
+   "id": "ni",
+   "romaji": "ni",
+   "alt_romaji": [],
+   "hiragana": "に",
+   "katakana": "ニ",
+   "type": "basic",
+   "group": "n",
+   "row": "N-row",
+   "lesson": 3,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 2
+   },
+   "audio": "audio/kana/ni.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "ko"
+    ],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "にく",
+     "reading": "niku",
+     "meaning": "meat"
+    },
+    "katakana": {
+     "word": "ニット",
+     "reading": "nitto",
+     "meaning": "knitwear"
+    }
+   },
+   "order": 22
+  },
+  {
+   "id": "nu",
+   "romaji": "nu",
+   "alt_romaji": [],
+   "hiragana": "ぬ",
+   "katakana": "ヌ",
+   "type": "basic",
+   "group": "n",
+   "row": "N-row",
+   "lesson": 3,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 2
+   },
+   "audio": "audio/kana/nu.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "me",
+     "ne"
+    ],
+    "katakana": [
+     "no",
+     "me",
+     "su"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "ぬの",
+     "reading": "nuno",
+     "meaning": "cloth"
+    },
+    "katakana": {
+     "word": "ヌードル",
+     "reading": "nuudoru",
+     "meaning": "noodle"
+    }
+   },
+   "order": 23
+  },
+  {
+   "id": "ne",
+   "romaji": "ne",
+   "alt_romaji": [],
+   "hiragana": "ね",
+   "katakana": "ネ",
+   "type": "basic",
+   "group": "n",
+   "row": "N-row",
+   "lesson": 3,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 4
+   },
+   "audio": "audio/kana/ne.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "nu",
+     "me",
+     "wa",
+     "re"
+    ],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "ねこ",
+     "reading": "neko",
+     "meaning": "cat"
+    },
+    "katakana": {
+     "word": "ネクタイ",
+     "reading": "nekutai",
+     "meaning": "necktie"
+    }
+   },
+   "order": 24
+  },
+  {
+   "id": "no",
+   "romaji": "no",
+   "alt_romaji": [],
+   "hiragana": "の",
+   "katakana": "ノ",
+   "type": "basic",
+   "group": "n",
+   "row": "N-row",
+   "lesson": 3,
+   "stroke_count": {
+    "hiragana": 1,
+    "katakana": 1
+   },
+   "audio": "audio/kana/no.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "me"
+    ],
+    "katakana": [
+     "me",
+     "nu"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "のり",
+     "reading": "nori",
+     "meaning": "seaweed"
+    },
+    "katakana": {
+     "word": "ノート",
+     "reading": "nooto",
+     "meaning": "notebook"
+    }
+   },
+   "order": 25
+  },
+  {
+   "id": "ha",
+   "romaji": "ha",
+   "alt_romaji": [],
+   "hiragana": "は",
+   "katakana": "ハ",
+   "type": "basic",
+   "group": "h",
+   "row": "H-row",
+   "lesson": 3,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 2
+   },
+   "audio": "audio/kana/ha.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "ho",
+     "ke"
+    ],
+    "katakana": [
+     "he"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "はな",
+     "reading": "hana",
+     "meaning": "flower"
+    },
+    "katakana": {
+     "word": "ハム",
+     "reading": "hamu",
+     "meaning": "ham"
+    }
+   },
+   "order": 26
+  },
+  {
+   "id": "hi",
+   "romaji": "hi",
+   "alt_romaji": [],
+   "hiragana": "ひ",
+   "katakana": "ヒ",
+   "type": "basic",
+   "group": "h",
+   "row": "H-row",
+   "lesson": 3,
+   "stroke_count": {
+    "hiragana": 1,
+    "katakana": 2
+   },
+   "audio": "audio/kana/hi.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": [
+     "se",
+     "he"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "ひと",
+     "reading": "hito",
+     "meaning": "person"
+    },
+    "katakana": {
+     "word": "ヒーター",
+     "reading": "hiitaa",
+     "meaning": "heater"
+    }
+   },
+   "order": 27
+  },
+  {
+   "id": "fu",
+   "romaji": "fu",
+   "alt_romaji": [
+    "hu"
+   ],
+   "hiragana": "ふ",
+   "katakana": "フ",
+   "type": "basic",
+   "group": "h",
+   "row": "H-row",
+   "lesson": 3,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 1
+   },
+   "audio": "audio/kana/fu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": [
+     "u",
+     "wa"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "ふね",
+     "reading": "fune",
+     "meaning": "ship"
+    },
+    "katakana": {
+     "word": "フルーツ",
+     "reading": "furuutsu",
+     "meaning": "fruit"
+    }
+   },
+   "order": 28
+  },
+  {
+   "id": "he",
+   "romaji": "he",
+   "alt_romaji": [],
+   "hiragana": "へ",
+   "katakana": "ヘ",
+   "type": "basic",
+   "group": "h",
+   "row": "H-row",
+   "lesson": 3,
+   "stroke_count": {
+    "hiragana": 1,
+    "katakana": 1
+   },
+   "audio": "audio/kana/he.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": [
+     "hi",
+     "ha"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "へや",
+     "reading": "heya",
+     "meaning": "room"
+    },
+    "katakana": {
+     "word": "ヘルメット",
+     "reading": "herumetto",
+     "meaning": "helmet"
+    }
+   },
+   "order": 29
+  },
+  {
+   "id": "ho",
+   "romaji": "ho",
+   "alt_romaji": [],
+   "hiragana": "ほ",
+   "katakana": "ホ",
+   "type": "basic",
+   "group": "h",
+   "row": "H-row",
+   "lesson": 3,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 4
+   },
+   "audio": "audio/kana/ho.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "ha",
+     "ke"
+    ],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "ほし",
+     "reading": "hoshi",
+     "meaning": "star"
+    },
+    "katakana": {
+     "word": "ホテル",
+     "reading": "hoteru",
+     "meaning": "hotel"
+    }
+   },
+   "order": 30
+  },
+  {
+   "id": "ma",
+   "romaji": "ma",
+   "alt_romaji": [],
+   "hiragana": "ま",
+   "katakana": "マ",
+   "type": "basic",
+   "group": "m",
+   "row": "M-row",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 2
+   },
+   "audio": "audio/kana/ma.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "mo"
+    ],
+    "katakana": [
+     "mu",
+     "a"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "まど",
+     "reading": "mado",
+     "meaning": "window"
+    },
+    "katakana": {
+     "word": "マスク",
+     "reading": "masuku",
+     "meaning": "mask"
+    }
+   },
+   "order": 31
+  },
+  {
+   "id": "mi",
+   "romaji": "mi",
+   "alt_romaji": [],
+   "hiragana": "み",
+   "katakana": "ミ",
+   "type": "basic",
+   "group": "m",
+   "row": "M-row",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 3
+   },
+   "audio": "audio/kana/mi.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": [
+     "tsu",
+     "shi"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "みず",
+     "reading": "mizu",
+     "meaning": "water"
+    },
+    "katakana": {
+     "word": "ミルク",
+     "reading": "miruku",
+     "meaning": "milk"
+    }
+   },
+   "order": 32
+  },
+  {
+   "id": "mu",
+   "romaji": "mu",
+   "alt_romaji": [],
+   "hiragana": "む",
+   "katakana": "ム",
+   "type": "basic",
+   "group": "m",
+   "row": "M-row",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 2
+   },
+   "audio": "audio/kana/mu.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "su"
+    ],
+    "katakana": [
+     "ma",
+     "a"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "むし",
+     "reading": "mushi",
+     "meaning": "insect"
+    },
+    "katakana": {
+     "word": "ムービー",
+     "reading": "muubii",
+     "meaning": "movie"
+    }
+   },
+   "order": 33
+  },
+  {
+   "id": "me",
+   "romaji": "me",
+   "alt_romaji": [],
+   "hiragana": "め",
+   "katakana": "メ",
+   "type": "basic",
+   "group": "m",
+   "row": "M-row",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 2
+   },
+   "audio": "audio/kana/me.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "nu",
+     "ne",
+     "a",
+     "o",
+     "no"
+    ],
+    "katakana": [
+     "no",
+     "nu",
+     "na"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "めがね",
+     "reading": "megane",
+     "meaning": "glasses"
+    },
+    "katakana": {
+     "word": "メール",
+     "reading": "meeru",
+     "meaning": "email"
+    }
+   },
+   "order": 34
+  },
+  {
+   "id": "mo",
+   "romaji": "mo",
+   "alt_romaji": [],
+   "hiragana": "も",
+   "katakana": "モ",
+   "type": "basic",
+   "group": "m",
+   "row": "M-row",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 3
+   },
+   "audio": "audio/kana/mo.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "ma"
+    ],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "もり",
+     "reading": "mori",
+     "meaning": "forest"
+    },
+    "katakana": {
+     "word": "モデル",
+     "reading": "moderu",
+     "meaning": "model"
+    }
+   },
+   "order": 35
+  },
+  {
+   "id": "ya",
+   "romaji": "ya",
+   "alt_romaji": [],
+   "hiragana": "や",
+   "katakana": "ヤ",
+   "type": "basic",
+   "group": "y",
+   "row": "Y-row",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 2
+   },
+   "audio": "audio/kana/ya.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "やま",
+     "reading": "yama",
+     "meaning": "mountain"
+    },
+    "katakana": {
+     "word": "ヤード",
+     "reading": "yaado",
+     "meaning": "yard"
+    }
+   },
+   "order": 36
+  },
+  {
+   "id": "yu",
+   "romaji": "yu",
+   "alt_romaji": [],
+   "hiragana": "ゆ",
+   "katakana": "ユ",
+   "type": "basic",
+   "group": "y",
+   "row": "Y-row",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 2
+   },
+   "audio": "audio/kana/yu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": [
+     "ko"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "ゆき",
+     "reading": "yuki",
+     "meaning": "snow"
+    },
+    "katakana": {
+     "word": "ユーモア",
+     "reading": "yuumoa",
+     "meaning": "humor"
+    }
+   },
+   "order": 37
+  },
+  {
+   "id": "yo",
+   "romaji": "yo",
+   "alt_romaji": [],
+   "hiragana": "よ",
+   "katakana": "ヨ",
+   "type": "basic",
+   "group": "y",
+   "row": "Y-row",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 3
+   },
+   "audio": "audio/kana/yo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "よる",
+     "reading": "yoru",
+     "meaning": "night"
+    },
+    "katakana": {
+     "word": "ヨーグルト",
+     "reading": "yooguruto",
+     "meaning": "yogurt"
+    }
+   },
+   "order": 38
+  },
+  {
+   "id": "ra",
+   "romaji": "ra",
+   "alt_romaji": [],
+   "hiragana": "ら",
+   "katakana": "ラ",
+   "type": "basic",
+   "group": "r",
+   "row": "R-row",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 2
+   },
+   "audio": "audio/kana/ra.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "chi"
+    ],
+    "katakana": [
+     "wo"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "らいねん",
+     "reading": "rainen",
+     "meaning": "next year"
+    },
+    "katakana": {
+     "word": "ラジオ",
+     "reading": "rajio",
+     "meaning": "radio"
+    }
+   },
+   "order": 39
+  },
+  {
+   "id": "ri",
+   "romaji": "ri",
+   "alt_romaji": [],
+   "hiragana": "り",
+   "katakana": "リ",
+   "type": "basic",
+   "group": "r",
+   "row": "R-row",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 2
+   },
+   "audio": "audio/kana/ri.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "i"
+    ],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "りんご",
+     "reading": "ringo",
+     "meaning": "apple"
+    },
+    "katakana": {
+     "word": "リモコン",
+     "reading": "rimokon",
+     "meaning": "remote control"
+    }
+   },
+   "order": 40
+  },
+  {
+   "id": "ru",
+   "romaji": "ru",
+   "alt_romaji": [],
+   "hiragana": "る",
+   "katakana": "ル",
+   "type": "basic",
+   "group": "r",
+   "row": "R-row",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 1,
+    "katakana": 2
+   },
+   "audio": "audio/kana/ru.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "ro"
+    ],
+    "katakana": [
+     "re"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "るす",
+     "reading": "rusu",
+     "meaning": "being out"
+    },
+    "katakana": {
+     "word": "ルール",
+     "reading": "ruuru",
+     "meaning": "rule"
+    }
+   },
+   "order": 41
+  },
+  {
+   "id": "re",
+   "romaji": "re",
+   "alt_romaji": [],
+   "hiragana": "れ",
+   "katakana": "レ",
+   "type": "basic",
+   "group": "r",
+   "row": "R-row",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 1
+   },
+   "audio": "audio/kana/re.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "wa",
+     "ne"
+    ],
+    "katakana": [
+     "ru"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "れきし",
+     "reading": "rekishi",
+     "meaning": "history"
+    },
+    "katakana": {
+     "word": "レモン",
+     "reading": "remon",
+     "meaning": "lemon"
+    }
+   },
+   "order": 42
+  },
+  {
+   "id": "ro",
+   "romaji": "ro",
+   "alt_romaji": [],
+   "hiragana": "ろ",
+   "katakana": "ロ",
+   "type": "basic",
+   "group": "r",
+   "row": "R-row",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 1,
+    "katakana": 3
+   },
+   "audio": "audio/kana/ro.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "ru"
+    ],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "ろく",
+     "reading": "roku",
+     "meaning": "six"
+    },
+    "katakana": {
+     "word": "ロボット",
+     "reading": "robotto",
+     "meaning": "robot"
+    }
+   },
+   "order": 43
+  },
+  {
+   "id": "wa",
+   "romaji": "wa",
+   "alt_romaji": [],
+   "hiragana": "わ",
+   "katakana": "ワ",
+   "type": "basic",
+   "group": "w",
+   "row": "W-row",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 2
+   },
+   "audio": "audio/kana/wa.mp3",
+   "confusable_with": {
+    "hiragana": [
+     "re",
+     "ne"
+    ],
+    "katakana": [
+     "u",
+     "fu"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "わに",
+     "reading": "wani",
+     "meaning": "crocodile"
+    },
+    "katakana": {
+     "word": "ワイン",
+     "reading": "wain",
+     "meaning": "wine"
+    }
+   },
+   "order": 44
+  },
+  {
+   "id": "wo",
+   "romaji": "wo",
+   "alt_romaji": [],
+   "hiragana": "を",
+   "katakana": "ヲ",
+   "type": "basic",
+   "group": "w",
+   "row": "W-row",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 3
+   },
+   "audio": "audio/kana/wo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": [
+     "ra"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "を",
+     "reading": "(particle)",
+     "meaning": "object marker particle, not used to start words"
+    },
+    "katakana": null
+   },
+   "order": 45
+  },
+  {
+   "id": "n",
+   "romaji": "n",
+   "alt_romaji": [],
+   "hiragana": "ん",
+   "katakana": "ン",
+   "type": "basic",
+   "group": "nn",
+   "row": "N (standalone)",
+   "lesson": 4,
+   "stroke_count": {
+    "hiragana": 1,
+    "katakana": 2
+   },
+   "audio": "audio/kana/n.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": [
+     "shi",
+     "tsu",
+     "so"
+    ]
+   },
+   "example_words": {
+    "hiragana": {
+     "word": "ほん",
+     "reading": "hon",
+     "meaning": "book"
+    },
+    "katakana": {
+     "word": "パン",
+     "reading": "pan",
+     "meaning": "bread"
+    }
+   },
+   "order": 46
+  },
+  {
+   "id": "ga",
+   "romaji": "ga",
+   "alt_romaji": [],
+   "hiragana": "が",
+   "katakana": "ガ",
+   "type": "dakuten",
+   "group": "g",
+   "row": "G-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 4
+   },
+   "audio": "audio/kana/ga.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 47
+  },
+  {
+   "id": "gi",
+   "romaji": "gi",
+   "alt_romaji": [],
+   "hiragana": "ぎ",
+   "katakana": "ギ",
+   "type": "dakuten",
+   "group": "g",
+   "row": "G-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 6,
+    "katakana": 5
+   },
+   "audio": "audio/kana/gi.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 48
+  },
+  {
+   "id": "gu",
+   "romaji": "gu",
+   "alt_romaji": [],
+   "hiragana": "ぐ",
+   "katakana": "グ",
+   "type": "dakuten",
+   "group": "g",
+   "row": "G-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 4
+   },
+   "audio": "audio/kana/gu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 49
+  },
+  {
+   "id": "ge",
+   "romaji": "ge",
+   "alt_romaji": [],
+   "hiragana": "げ",
+   "katakana": "ゲ",
+   "type": "dakuten",
+   "group": "g",
+   "row": "G-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 5
+   },
+   "audio": "audio/kana/ge.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 50
+  },
+  {
+   "id": "go",
+   "romaji": "go",
+   "alt_romaji": [],
+   "hiragana": "ご",
+   "katakana": "ゴ",
+   "type": "dakuten",
+   "group": "g",
+   "row": "G-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 4
+   },
+   "audio": "audio/kana/go.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 51
+  },
+  {
+   "id": "za",
+   "romaji": "za",
+   "alt_romaji": [],
+   "hiragana": "ざ",
+   "katakana": "ザ",
+   "type": "dakuten",
+   "group": "z",
+   "row": "Z-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 5
+   },
+   "audio": "audio/kana/za.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 52
+  },
+  {
+   "id": "ji",
+   "romaji": "ji",
+   "alt_romaji": [
+    "zi"
+   ],
+   "hiragana": "じ",
+   "katakana": "ジ",
+   "type": "dakuten",
+   "group": "z",
+   "row": "Z-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 5
+   },
+   "audio": "audio/kana/ji.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 53
+  },
+  {
+   "id": "zu",
+   "romaji": "zu",
+   "alt_romaji": [],
+   "hiragana": "ず",
+   "katakana": "ズ",
+   "type": "dakuten",
+   "group": "z",
+   "row": "Z-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 4
+   },
+   "audio": "audio/kana/zu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 54
+  },
+  {
+   "id": "ze",
+   "romaji": "ze",
+   "alt_romaji": [],
+   "hiragana": "ぜ",
+   "katakana": "ゼ",
+   "type": "dakuten",
+   "group": "z",
+   "row": "Z-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 4
+   },
+   "audio": "audio/kana/ze.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 55
+  },
+  {
+   "id": "zo",
+   "romaji": "zo",
+   "alt_romaji": [],
+   "hiragana": "ぞ",
+   "katakana": "ゾ",
+   "type": "dakuten",
+   "group": "z",
+   "row": "Z-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 4
+   },
+   "audio": "audio/kana/zo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 56
+  },
+  {
+   "id": "da",
+   "romaji": "da",
+   "alt_romaji": [],
+   "hiragana": "だ",
+   "katakana": "ダ",
+   "type": "dakuten",
+   "group": "d",
+   "row": "D-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 6,
+    "katakana": 5
+   },
+   "audio": "audio/kana/da.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 57
+  },
+  {
+   "id": "di",
+   "romaji": "ji",
+   "alt_romaji": [
+    "di",
+    "zi"
+   ],
+   "hiragana": "ぢ",
+   "katakana": "ヂ",
+   "type": "dakuten",
+   "group": "d",
+   "row": "D-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 5
+   },
+   "audio": "audio/kana/di.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 58
+  },
+  {
+   "id": "du",
+   "romaji": "zu",
+   "alt_romaji": [
+    "du"
+   ],
+   "hiragana": "づ",
+   "katakana": "ヅ",
+   "type": "dakuten",
+   "group": "d",
+   "row": "D-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 5
+   },
+   "audio": "audio/kana/du.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 59
+  },
+  {
+   "id": "de",
+   "romaji": "de",
+   "alt_romaji": [],
+   "hiragana": "で",
+   "katakana": "デ",
+   "type": "dakuten",
+   "group": "d",
+   "row": "D-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 5
+   },
+   "audio": "audio/kana/de.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 60
+  },
+  {
+   "id": "do",
+   "romaji": "do",
+   "alt_romaji": [],
+   "hiragana": "ど",
+   "katakana": "ド",
+   "type": "dakuten",
+   "group": "d",
+   "row": "D-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 4
+   },
+   "audio": "audio/kana/do.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 61
+  },
+  {
+   "id": "ba",
+   "romaji": "ba",
+   "alt_romaji": [],
+   "hiragana": "ば",
+   "katakana": "バ",
+   "type": "dakuten",
+   "group": "b",
+   "row": "B-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 4
+   },
+   "audio": "audio/kana/ba.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 62
+  },
+  {
+   "id": "bi",
+   "romaji": "bi",
+   "alt_romaji": [],
+   "hiragana": "び",
+   "katakana": "ビ",
+   "type": "dakuten",
+   "group": "b",
+   "row": "B-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 4
+   },
+   "audio": "audio/kana/bi.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 63
+  },
+  {
+   "id": "bu",
+   "romaji": "bu",
+   "alt_romaji": [],
+   "hiragana": "ぶ",
+   "katakana": "ブ",
+   "type": "dakuten",
+   "group": "b",
+   "row": "B-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 6,
+    "katakana": 3
+   },
+   "audio": "audio/kana/bu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 64
+  },
+  {
+   "id": "be",
+   "romaji": "be",
+   "alt_romaji": [],
+   "hiragana": "べ",
+   "katakana": "ベ",
+   "type": "dakuten",
+   "group": "b",
+   "row": "B-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 3
+   },
+   "audio": "audio/kana/be.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 65
+  },
+  {
+   "id": "bo",
+   "romaji": "bo",
+   "alt_romaji": [],
+   "hiragana": "ぼ",
+   "katakana": "ボ",
+   "type": "dakuten",
+   "group": "b",
+   "row": "B-row (dakuten)",
+   "lesson": 5,
+   "stroke_count": {
+    "hiragana": 6,
+    "katakana": 6
+   },
+   "audio": "audio/kana/bo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 66
+  },
+  {
+   "id": "pa",
+   "romaji": "pa",
+   "alt_romaji": [],
+   "hiragana": "ぱ",
+   "katakana": "パ",
+   "type": "handakuten",
+   "group": "p",
+   "row": "P-row (handakuten)",
+   "lesson": 6,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 3
+   },
+   "audio": "audio/kana/pa.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 67
+  },
+  {
+   "id": "pi",
+   "romaji": "pi",
+   "alt_romaji": [],
+   "hiragana": "ぴ",
+   "katakana": "ピ",
+   "type": "handakuten",
+   "group": "p",
+   "row": "P-row (handakuten)",
+   "lesson": 6,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 3
+   },
+   "audio": "audio/kana/pi.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 68
+  },
+  {
+   "id": "pu",
+   "romaji": "pu",
+   "alt_romaji": [],
+   "hiragana": "ぷ",
+   "katakana": "プ",
+   "type": "handakuten",
+   "group": "p",
+   "row": "P-row (handakuten)",
+   "lesson": 6,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 2
+   },
+   "audio": "audio/kana/pu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 69
+  },
+  {
+   "id": "pe",
+   "romaji": "pe",
+   "alt_romaji": [],
+   "hiragana": "ぺ",
+   "katakana": "ペ",
+   "type": "handakuten",
+   "group": "p",
+   "row": "P-row (handakuten)",
+   "lesson": 6,
+   "stroke_count": {
+    "hiragana": 2,
+    "katakana": 2
+   },
+   "audio": "audio/kana/pe.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 70
+  },
+  {
+   "id": "po",
+   "romaji": "po",
+   "alt_romaji": [],
+   "hiragana": "ぽ",
+   "katakana": "ポ",
+   "type": "handakuten",
+   "group": "p",
+   "row": "P-row (handakuten)",
+   "lesson": 6,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 5
+   },
+   "audio": "audio/kana/po.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 71
+  },
+  {
+   "id": "kya",
+   "romaji": "kya",
+   "alt_romaji": [],
+   "hiragana": "きゃ",
+   "katakana": "キャ",
+   "type": "yoon",
+   "group": "yoon_k",
+   "row": "K-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 7,
+    "katakana": 5
+   },
+   "audio": "audio/kana/kya.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 72
+  },
+  {
+   "id": "kyu",
+   "romaji": "kyu",
+   "alt_romaji": [],
+   "hiragana": "きゅ",
+   "katakana": "キュ",
+   "type": "yoon",
+   "group": "yoon_k",
+   "row": "K-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 6,
+    "katakana": 5
+   },
+   "audio": "audio/kana/kyu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 73
+  },
+  {
+   "id": "kyo",
+   "romaji": "kyo",
+   "alt_romaji": [],
+   "hiragana": "きょ",
+   "katakana": "キョ",
+   "type": "yoon",
+   "group": "yoon_k",
+   "row": "K-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 6,
+    "katakana": 6
+   },
+   "audio": "audio/kana/kyo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 74
+  },
+  {
+   "id": "sha",
+   "romaji": "sha",
+   "alt_romaji": [
+    "sya"
+   ],
+   "hiragana": "しゃ",
+   "katakana": "シャ",
+   "type": "yoon",
+   "group": "yoon_sh",
+   "row": "SH-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 5
+   },
+   "audio": "audio/kana/sha.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 75
+  },
+  {
+   "id": "shu",
+   "romaji": "shu",
+   "alt_romaji": [
+    "syu"
+   ],
+   "hiragana": "しゅ",
+   "katakana": "シュ",
+   "type": "yoon",
+   "group": "yoon_sh",
+   "row": "SH-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 5
+   },
+   "audio": "audio/kana/shu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 76
+  },
+  {
+   "id": "sho",
+   "romaji": "sho",
+   "alt_romaji": [
+    "syo"
+   ],
+   "hiragana": "しょ",
+   "katakana": "ショ",
+   "type": "yoon",
+   "group": "yoon_sh",
+   "row": "SH-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 6
+   },
+   "audio": "audio/kana/sho.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 77
+  },
+  {
+   "id": "cha",
+   "romaji": "cha",
+   "alt_romaji": [
+    "tya"
+   ],
+   "hiragana": "ちゃ",
+   "katakana": "チャ",
+   "type": "yoon",
+   "group": "yoon_ch",
+   "row": "CH-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 5
+   },
+   "audio": "audio/kana/cha.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 78
+  },
+  {
+   "id": "chu",
+   "romaji": "chu",
+   "alt_romaji": [
+    "tyu"
+   ],
+   "hiragana": "ちゅ",
+   "katakana": "チュ",
+   "type": "yoon",
+   "group": "yoon_ch",
+   "row": "CH-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 5
+   },
+   "audio": "audio/kana/chu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 79
+  },
+  {
+   "id": "cho",
+   "romaji": "cho",
+   "alt_romaji": [
+    "tyo"
+   ],
+   "hiragana": "ちょ",
+   "katakana": "チョ",
+   "type": "yoon",
+   "group": "yoon_ch",
+   "row": "CH-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 6
+   },
+   "audio": "audio/kana/cho.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 80
+  },
+  {
+   "id": "nya",
+   "romaji": "nya",
+   "alt_romaji": [],
+   "hiragana": "にゃ",
+   "katakana": "ニャ",
+   "type": "yoon",
+   "group": "yoon_ny",
+   "row": "NY-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 6,
+    "katakana": 4
+   },
+   "audio": "audio/kana/nya.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 81
+  },
+  {
+   "id": "nyu",
+   "romaji": "nyu",
+   "alt_romaji": [],
+   "hiragana": "にゅ",
+   "katakana": "ニュ",
+   "type": "yoon",
+   "group": "yoon_ny",
+   "row": "NY-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 4
+   },
+   "audio": "audio/kana/nyu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 82
+  },
+  {
+   "id": "nyo",
+   "romaji": "nyo",
+   "alt_romaji": [],
+   "hiragana": "にょ",
+   "katakana": "ニョ",
+   "type": "yoon",
+   "group": "yoon_ny",
+   "row": "NY-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 5
+   },
+   "audio": "audio/kana/nyo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 83
+  },
+  {
+   "id": "hya",
+   "romaji": "hya",
+   "alt_romaji": [],
+   "hiragana": "ひゃ",
+   "katakana": "ヒャ",
+   "type": "yoon",
+   "group": "yoon_hy",
+   "row": "HY-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 4
+   },
+   "audio": "audio/kana/hya.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 84
+  },
+  {
+   "id": "hyu",
+   "romaji": "hyu",
+   "alt_romaji": [],
+   "hiragana": "ひゅ",
+   "katakana": "ヒュ",
+   "type": "yoon",
+   "group": "yoon_hy",
+   "row": "HY-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 4
+   },
+   "audio": "audio/kana/hyu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 85
+  },
+  {
+   "id": "hyo",
+   "romaji": "hyo",
+   "alt_romaji": [],
+   "hiragana": "ひょ",
+   "katakana": "ヒョ",
+   "type": "yoon",
+   "group": "yoon_hy",
+   "row": "HY-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 3,
+    "katakana": 5
+   },
+   "audio": "audio/kana/hyo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 86
+  },
+  {
+   "id": "mya",
+   "romaji": "mya",
+   "alt_romaji": [],
+   "hiragana": "みゃ",
+   "katakana": "ミャ",
+   "type": "yoon",
+   "group": "yoon_my",
+   "row": "MY-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 5
+   },
+   "audio": "audio/kana/mya.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 87
+  },
+  {
+   "id": "myu",
+   "romaji": "myu",
+   "alt_romaji": [],
+   "hiragana": "みゅ",
+   "katakana": "ミュ",
+   "type": "yoon",
+   "group": "yoon_my",
+   "row": "MY-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 5
+   },
+   "audio": "audio/kana/myu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 88
+  },
+  {
+   "id": "myo",
+   "romaji": "myo",
+   "alt_romaji": [],
+   "hiragana": "みょ",
+   "katakana": "ミョ",
+   "type": "yoon",
+   "group": "yoon_my",
+   "row": "MY-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 6
+   },
+   "audio": "audio/kana/myo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 89
+  },
+  {
+   "id": "rya",
+   "romaji": "rya",
+   "alt_romaji": [],
+   "hiragana": "りゃ",
+   "katakana": "リャ",
+   "type": "yoon",
+   "group": "yoon_ry",
+   "row": "RY-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 4
+   },
+   "audio": "audio/kana/rya.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 90
+  },
+  {
+   "id": "ryu",
+   "romaji": "ryu",
+   "alt_romaji": [],
+   "hiragana": "りゅ",
+   "katakana": "リュ",
+   "type": "yoon",
+   "group": "yoon_ry",
+   "row": "RY-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 4
+   },
+   "audio": "audio/kana/ryu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 91
+  },
+  {
+   "id": "ryo",
+   "romaji": "ryo",
+   "alt_romaji": [],
+   "hiragana": "りょ",
+   "katakana": "リョ",
+   "type": "yoon",
+   "group": "yoon_ry",
+   "row": "RY-yoon",
+   "lesson": 7,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 5
+   },
+   "audio": "audio/kana/ryo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 92
+  },
+  {
+   "id": "gya",
+   "romaji": "gya",
+   "alt_romaji": [],
+   "hiragana": "ぎゃ",
+   "katakana": "ギャ",
+   "type": "yoon_voiced",
+   "group": "yoon_gy",
+   "row": "GY-yoon",
+   "lesson": 8,
+   "stroke_count": {
+    "hiragana": 9,
+    "katakana": 7
+   },
+   "audio": "audio/kana/gya.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 93
+  },
+  {
+   "id": "gyu",
+   "romaji": "gyu",
+   "alt_romaji": [],
+   "hiragana": "ぎゅ",
+   "katakana": "ギュ",
+   "type": "yoon_voiced",
+   "group": "yoon_gy",
+   "row": "GY-yoon",
+   "lesson": 8,
+   "stroke_count": {
+    "hiragana": 8,
+    "katakana": 7
+   },
+   "audio": "audio/kana/gyu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 94
+  },
+  {
+   "id": "gyo",
+   "romaji": "gyo",
+   "alt_romaji": [],
+   "hiragana": "ぎょ",
+   "katakana": "ギョ",
+   "type": "yoon_voiced",
+   "group": "yoon_gy",
+   "row": "GY-yoon",
+   "lesson": 8,
+   "stroke_count": {
+    "hiragana": 8,
+    "katakana": 8
+   },
+   "audio": "audio/kana/gyo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 95
+  },
+  {
+   "id": "ja",
+   "romaji": "ja",
+   "alt_romaji": [
+    "jya",
+    "zya"
+   ],
+   "hiragana": "じゃ",
+   "katakana": "ジャ",
+   "type": "yoon_voiced",
+   "group": "yoon_j",
+   "row": "J-yoon",
+   "lesson": 8,
+   "stroke_count": {
+    "hiragana": 6,
+    "katakana": 7
+   },
+   "audio": "audio/kana/ja.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 96
+  },
+  {
+   "id": "ju",
+   "romaji": "ju",
+   "alt_romaji": [
+    "jyu",
+    "zyu"
+   ],
+   "hiragana": "じゅ",
+   "katakana": "ジュ",
+   "type": "yoon_voiced",
+   "group": "yoon_j",
+   "row": "J-yoon",
+   "lesson": 8,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 7
+   },
+   "audio": "audio/kana/ju.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 97
+  },
+  {
+   "id": "jo",
+   "romaji": "jo",
+   "alt_romaji": [
+    "jyo",
+    "zyo"
+   ],
+   "hiragana": "じょ",
+   "katakana": "ジョ",
+   "type": "yoon_voiced",
+   "group": "yoon_j",
+   "row": "J-yoon",
+   "lesson": 8,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 8
+   },
+   "audio": "audio/kana/jo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 98
+  },
+  {
+   "id": "bya",
+   "romaji": "bya",
+   "alt_romaji": [],
+   "hiragana": "びゃ",
+   "katakana": "ビャ",
+   "type": "yoon_voiced",
+   "group": "yoon_by",
+   "row": "BY-yoon",
+   "lesson": 8,
+   "stroke_count": {
+    "hiragana": 6,
+    "katakana": 6
+   },
+   "audio": "audio/kana/bya.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 99
+  },
+  {
+   "id": "byu",
+   "romaji": "byu",
+   "alt_romaji": [],
+   "hiragana": "びゅ",
+   "katakana": "ビュ",
+   "type": "yoon_voiced",
+   "group": "yoon_by",
+   "row": "BY-yoon",
+   "lesson": 8,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 6
+   },
+   "audio": "audio/kana/byu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 100
+  },
+  {
+   "id": "byo",
+   "romaji": "byo",
+   "alt_romaji": [],
+   "hiragana": "びょ",
+   "katakana": "ビョ",
+   "type": "yoon_voiced",
+   "group": "yoon_by",
+   "row": "BY-yoon",
+   "lesson": 8,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 7
+   },
+   "audio": "audio/kana/byo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 101
+  },
+  {
+   "id": "pya",
+   "romaji": "pya",
+   "alt_romaji": [],
+   "hiragana": "ぴゃ",
+   "katakana": "ピャ",
+   "type": "yoon_voiced",
+   "group": "yoon_py",
+   "row": "PY-yoon",
+   "lesson": 8,
+   "stroke_count": {
+    "hiragana": 5,
+    "katakana": 5
+   },
+   "audio": "audio/kana/pya.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 102
+  },
+  {
+   "id": "pyu",
+   "romaji": "pyu",
+   "alt_romaji": [],
+   "hiragana": "ぴゅ",
+   "katakana": "ピュ",
+   "type": "yoon_voiced",
+   "group": "yoon_py",
+   "row": "PY-yoon",
+   "lesson": 8,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 5
+   },
+   "audio": "audio/kana/pyu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 103
+  },
+  {
+   "id": "pyo",
+   "romaji": "pyo",
+   "alt_romaji": [],
+   "hiragana": "ぴょ",
+   "katakana": "ピョ",
+   "type": "yoon_voiced",
+   "group": "yoon_py",
+   "row": "PY-yoon",
+   "lesson": 8,
+   "stroke_count": {
+    "hiragana": 4,
+    "katakana": 6
+   },
+   "audio": "audio/kana/pyo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 104
+  },
+  {
+   "id": "ext_she",
+   "romaji": "she",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "シェ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 6
+   },
+   "audio": "audio/kana/ext_she.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 105
+  },
+  {
+   "id": "ext_je",
+   "romaji": "je",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ジェ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 8
+   },
+   "audio": "audio/kana/ext_je.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 106
+  },
+  {
+   "id": "ext_che",
+   "romaji": "che",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "チェ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 6
+   },
+   "audio": "audio/kana/ext_che.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 107
+  },
+  {
+   "id": "ext_tsa",
+   "romaji": "tsa",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ツァ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 5
+   },
+   "audio": "audio/kana/ext_tsa.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 108
+  },
+  {
+   "id": "ext_tse",
+   "romaji": "tse",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ツェ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 6
+   },
+   "audio": "audio/kana/ext_tse.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 109
+  },
+  {
+   "id": "ext_tso",
+   "romaji": "tso",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ツォ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 6
+   },
+   "audio": "audio/kana/ext_tso.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 110
+  },
+  {
+   "id": "ext_ti",
+   "romaji": "ti",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ティ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 5
+   },
+   "audio": "audio/kana/ext_ti.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 111
+  },
+  {
+   "id": "ext_tu",
+   "romaji": "tu",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "トゥ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 5
+   },
+   "audio": "audio/kana/ext_tu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 112
+  },
+  {
+   "id": "ext_di",
+   "romaji": "di",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ディ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 7
+   },
+   "audio": "audio/kana/ext_di.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 113
+  },
+  {
+   "id": "ext_du",
+   "romaji": "du",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ドゥ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 7
+   },
+   "audio": "audio/kana/ext_du.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 114
+  },
+  {
+   "id": "ext_dyu",
+   "romaji": "dyu",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "デュ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 7
+   },
+   "audio": "audio/kana/ext_dyu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 115
+  },
+  {
+   "id": "ext_fa",
+   "romaji": "fa",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ファ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 3
+   },
+   "audio": "audio/kana/ext_fa.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 116
+  },
+  {
+   "id": "ext_fi",
+   "romaji": "fi",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "フィ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 3
+   },
+   "audio": "audio/kana/ext_fi.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 117
+  },
+  {
+   "id": "ext_fe",
+   "romaji": "fe",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "フェ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 4
+   },
+   "audio": "audio/kana/ext_fe.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 118
+  },
+  {
+   "id": "ext_fo",
+   "romaji": "fo",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "フォ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 4
+   },
+   "audio": "audio/kana/ext_fo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 119
+  },
+  {
+   "id": "ext_fyu",
+   "romaji": "fyu",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "フュ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 3
+   },
+   "audio": "audio/kana/ext_fyu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 120
+  },
+  {
+   "id": "ext_wi",
+   "romaji": "wi",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ウィ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 5
+   },
+   "audio": "audio/kana/ext_wi.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 121
+  },
+  {
+   "id": "ext_we",
+   "romaji": "we",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ウェ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 6
+   },
+   "audio": "audio/kana/ext_we.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 122
+  },
+  {
+   "id": "ext_wo",
+   "romaji": "wo",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ウォ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 6
+   },
+   "audio": "audio/kana/ext_wo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 123
+  },
+  {
+   "id": "ext_va",
+   "romaji": "va",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ヴァ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 7
+   },
+   "audio": "audio/kana/ext_va.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 124
+  },
+  {
+   "id": "ext_vi",
+   "romaji": "vi",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ヴィ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 7
+   },
+   "audio": "audio/kana/ext_vi.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 125
+  },
+  {
+   "id": "ext_vu",
+   "romaji": "vu",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ヴ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 5
+   },
+   "audio": "audio/kana/ext_vu.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 126
+  },
+  {
+   "id": "ext_ve",
+   "romaji": "ve",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ヴェ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 8
+   },
+   "audio": "audio/kana/ext_ve.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 127
+  },
+  {
+   "id": "ext_vo",
+   "romaji": "vo",
+   "alt_romaji": [],
+   "hiragana": null,
+   "katakana": "ヴォ",
+   "type": "extended_katakana",
+   "group": "extended",
+   "row": "Extended katakana",
+   "lesson": 10,
+   "stroke_count": {
+    "hiragana": null,
+    "katakana": 8
+   },
+   "audio": "audio/kana/ext_vo.mp3",
+   "confusable_with": {
+    "hiragana": [],
+    "katakana": []
+   },
+   "example_words": {
+    "hiragana": null,
+    "katakana": null
+   },
+   "order": 128
+  }
+ ],
+ "special_rules": [
+  {
+   "id": "sokuon",
+   "name": "Small tsu (sokuon)",
+   "hiragana": "っ",
+   "katakana": "ッ",
+   "rule": "Doubles the following consonant (a short pause). Written small. Not pronounced 'tsu'.",
+   "examples": [
+    {
+     "kana": "きって",
+     "romaji": "kitte",
+     "meaning": "stamp"
+    },
+    {
+     "kana": "ざっし",
+     "romaji": "zasshi",
+     "meaning": "magazine"
+    },
+    {
+     "kana": "カップ",
+     "romaji": "kappu",
+     "meaning": "cup"
+    },
+    {
+     "kana": "ベッド",
+     "romaji": "beddo",
+     "meaning": "bed"
+    }
+   ],
+   "romanization": "Repeat the next consonant; before 'ch' use 't' (まっちゃ = matcha).",
+   "practice": "type_word_with_doubled_consonant"
+  },
+  {
+   "id": "long_vowel_hiragana",
+   "name": "Long vowels in hiragana",
+   "rule": "Extend the vowel by adding a vowel kana: a-column+あ, i-column+い, u-column+う, e-column+い (usually), o-column+う (usually).",
+   "examples": [
+    {
+     "kana": "おかあさん",
+     "romaji": "okaasan",
+     "meaning": "mother"
+    },
+    {
+     "kana": "おにいさん",
+     "romaji": "oniisan",
+     "meaning": "older brother"
+    },
+    {
+     "kana": "くうき",
+     "romaji": "kuuki",
+     "meaning": "air"
+    },
+    {
+     "kana": "せんせい",
+     "romaji": "sensei",
+     "meaning": "teacher"
+    },
+    {
+     "kana": "ありがとう",
+     "romaji": "arigatou",
+     "meaning": "thank you"
+    }
+   ],
+   "exceptions": [
+    "おおきい (ookii), とおい (tooi), こおり (koori) use お for the long o"
+   ],
+   "romanization": "Hepburn variants: aa/ii/uu/ee/oo, or macrons ā ī ū ē ō; accept all."
+  },
+  {
+   "id": "long_vowel_katakana",
+   "name": "Long vowel mark (chōonpu)",
+   "katakana": "ー",
+   "rule": "In katakana a long vowel is written with ー (a horizontal line in horizontal text, vertical line in vertical text).",
+   "examples": [
+    {
+     "kana": "コーヒー",
+     "romaji": "koohii",
+     "meaning": "coffee"
+    },
+    {
+     "kana": "ケーキ",
+     "romaji": "keeki",
+     "meaning": "cake"
+    },
+    {
+     "kana": "ラーメン",
+     "romaji": "raamen",
+     "meaning": "ramen"
+    }
+   ],
+   "warning": "ー is NOT the kanji 一 (one). Never use ー in hiragana words (rare exceptions in casual/emphatic writing)."
+  },
+  {
+   "id": "n_sound",
+   "name": "ん / ン",
+   "rule": "A standalone nasal mora, never starts a word. Pronounced m, n or ng depending on the next sound but always romanized 'n'.",
+   "examples": [
+    {
+     "kana": "ほんや",
+     "romaji": "hon'ya",
+     "meaning": "bookstore"
+    },
+    {
+     "kana": "きんえん",
+     "romaji": "kin'en",
+     "meaning": "no smoking"
+    },
+    {
+     "kana": "しんぶん",
+     "romaji": "shinbun",
+     "meaning": "newspaper"
+    }
+   ],
+   "romanization": "Before a vowel or y, an apostrophe (n') distinguishes ん+vowel from な行 (kin'en vs. kinen). Accept with or without apostrophe in practice."
+  },
+  {
+   "id": "particles",
+   "name": "Particles written differently from pronounced",
+   "rule": "は is read 'wa', へ is read 'e', を is read 'o' when used as grammatical particles.",
+   "examples": [
+    {
+     "kana": "わたしは がくせいです",
+     "romaji": "watashi wa gakusei desu"
+    },
+    {
+     "kana": "がっこうへ いく",
+     "romaji": "gakkou e iku"
+    },
+    {
+     "kana": "みずを のむ",
+     "romaji": "mizu o nomu"
+    }
+   ],
+   "practice_note": "Do not quiz particle readings in single-kana mode; only in word/sentence mode."
+  },
+  {
+   "id": "dakuten_handakuten",
+   "name": "Dakuten and handakuten",
+   "dakuten": "゛",
+   "handakuten": "゜",
+   "rule": "゛ voices a consonant (k→g, s→z, t→d, h→b). ゜ changes h to p. Only valid on specific rows."
+  },
+  {
+   "id": "di_du",
+   "name": "ぢ/づ vs じ/ず",
+   "rule": "ぢ (di) and づ (du) sound the same as じ (ji) and ず (zu). Used in rendaku and repeated-sound words.",
+   "examples": [
+    {
+     "kana": "はなぢ",
+     "romaji": "hanaji",
+     "meaning": "nosebleed"
+    },
+    {
+     "kana": "つづく",
+     "romaji": "tsuzuku",
+     "meaning": "to continue"
+    },
+    {
+     "kana": "ちぢむ",
+     "romaji": "chijimu",
+     "meaning": "to shrink"
+    }
+   ],
+   "practice_note": "Accept ji/zi/di for ぢ and zu/du for づ. Introduce them late and flag as 'rare'."
+  },
+  {
+   "id": "yoon_rule",
+   "name": "Combination sounds (yōon)",
+   "rule": "An i-column kana (not い itself) + small ゃ/ゅ/ょ (ャ/ュ/ョ) forms ONE syllable (e.g. き+ゃ = kya). The small kana must be rendered small; 'きや' (ki-ya) is a different 2-syllable sound.",
+   "pairs_to_contrast": [
+    {
+     "yoon": "きゃ",
+     "two_kana": "きや"
+    },
+    {
+     "yoon": "にゅ",
+     "two_kana": "にゆ"
+    },
+    {
+     "yoon": "りょ",
+     "two_kana": "りよ"
+    }
+   ],
+   "mora_note": "Counts as 1 mora even though written with 2 characters."
+  },
+  {
+   "id": "extended_katakana",
+   "name": "Extended katakana",
+   "rule": "Small ァィゥェォ attach to a katakana to represent foreign sounds not native to Japanese (fa, ti, we, va...). Used only in loanwords. Hiragana has no standard equivalents."
+  },
+  {
+   "id": "devoiced_vowels",
+   "name": "Devoiced vowels",
+   "rule": "i and u are often nearly silent between voiceless consonants or at word end (です ≈ des, すき ≈ ski). Listening-mode note only; do not mark as a spelling error."
+  },
+  {
+   "id": "hepburn_variants",
+   "name": "Romaji input variants",
+   "rule": "Accept Hepburn (default) and Nihon-shiki/Kunrei variants when typing: si=shi, ti=chi, tu=tsu, hu=fu, zi=ji, sya=sha, tya=cha, jya/zya=ja, etc. Always display Hepburn."
+  }
+ ],
+ "cross_script_lookalikes": [
+  "へ/ヘ",
+  "り/リ",
+  "か/カ",
+  "く/ク",
+  "せ/セ",
+  "も/モ",
+  "ゆ/ユ",
+  "よ/ヨ",
+  "や/ヤ",
+  "ち/チ",
+  "て/テ",
+  "ろ/ロ",
+  "そ/ソ"
+ ],
+ "practice_config": {
+  "modes": [
+   {
+    "id": "recognition",
+    "prompt": "Show kana → choose/type romaji",
+    "input": [
+     "multiple_choice",
+     "typed"
+    ],
+    "direction": "kana_to_romaji"
+   },
+   {
+    "id": "reverse_recognition",
+    "prompt": "Show romaji → choose kana",
+    "input": [
+     "multiple_choice"
+    ],
+    "direction": "romaji_to_kana"
+   },
+   {
+    "id": "listening",
+    "prompt": "Play audio → choose kana",
+    "input": [
+     "multiple_choice"
+    ],
+    "requires": "audio"
+   },
+   {
+    "id": "typing",
+    "prompt": "Show kana → type romaji (validate with alt_romaji)",
+    "input": [
+     "typed"
+    ]
+   },
+   {
+    "id": "matching",
+    "prompt": "Match 6-8 kana to romaji pairs",
+    "input": [
+     "drag_drop",
+     "tap_pairs"
+    ]
+   },
+   {
+    "id": "script_switch",
+    "prompt": "Show hiragana → pick katakana equivalent (and vice versa)",
+    "input": [
+     "multiple_choice"
+    ]
+   },
+   {
+    "id": "write",
+    "prompt": "Show romaji/audio → draw the kana (use stroke_count to check/guide)",
+    "input": [
+     "canvas"
+    ],
+    "optional": true
+   },
+   {
+    "id": "word_reading",
+    "prompt": "Show example_words kana → pick/type reading",
+    "input": [
+     "multiple_choice",
+     "typed"
+    ],
+    "scope": "basic entries with example_words"
+   }
+  ],
+  "scripts": [
+   "hiragana",
+   "katakana",
+   "both"
+  ],
+  "answer_validation": {
+   "normalize": "lowercase, trim whitespace, strip apostrophes, treat 'ō'=='oo'=='ou' only for word mode",
+   "accept": "romaji OR any value in alt_romaji",
+   "strict_mode_option": "accept only 'romaji'",
+   "never_show_alt_as_wrong": true
+  },
+  "distractor_rules": [
+   "Prefer ids from confusable_with[script] for the active script (highest learning value).",
+   "Otherwise choose from the same group or lesson, then from previous lessons.",
+   "Never include two entries with the same romaji answer in one set (ji/zu appear twice: じ/ぢ, ず/づ; exclude ぢ/づ as distractors for じ/ず unless in advanced mode).",
+   "Use 3 distractors for 4-option questions; shuffle option order.",
+   "In yoon lessons include the matching 2-kana trap (e.g. きゃ vs きや) as an optional hard distractor."
+  ],
+  "session": {
+   "default_length": 15,
+   "min_pool_size_for_matching": 6,
+   "unlock": "a lesson unlocks when previous lesson mastery >= 80% or user skips",
+   "review_mix": "70% current lesson, 30% earlier lessons weighted by weakness"
+  },
+  "scoring_srs": {
+   "per_item_state": [
+    "id",
+    "script",
+    "mode",
+    "ease",
+    "interval_days",
+    "streak",
+    "correct",
+    "incorrect",
+    "last_seen",
+    "due"
+   ],
+   "algorithm_suggestion": "Leitner boxes [0,1,3,7,14,30 days]: correct → box+1, wrong → box 0 (or box-2). Track state per (id, script, direction) separately.",
+   "mastery": "box >= 3 in both directions for the script",
+   "xp": {
+    "correct": 10,
+    "streak_bonus_every": 5,
+    "typed_multiplier": 1.5
+   }
+  },
+  "feedback": {
+   "on_wrong": "Show correct kana + romaji, play audio, list confusable_with items, show example_word if present",
+   "confusion_tracking": "Log (shown_id, chosen_id) pairs to surface personal confusables"
+  },
+  "ui_notes": [
+   "Provide scope toggles: hiragana / katakana / both; rows (by group); basic / dakuten / yoon / extended.",
+   "Render Japanese with a font supporting both scripts (e.g. Noto Sans JP); small kana must be visibly small.",
+   "Audio filenames follow entry.audio; if missing, fall back to platform TTS with lang 'ja-JP' using the kana string.",
+   "Do not shuffle across a lesson boundary the user has not unlocked."
+  ]
+ },
+ "ai_implementation_guide": [
+  "Load 'characters' as the single source of truth. Filter by script (hiragana/katakana), lesson <= unlocked_lesson, and type.",
+  "For script='hiragana' use entry.hiragana; skip entries where that field is null (extended_katakana). For katakana use entry.katakana.",
+  "Question answer = entry.romaji; accepted answers = [romaji] + alt_romaji.",
+  "Build distractors per practice_config.distractor_rules using confusable_with and group membership.",
+  "Persist SRS state per (id, script, direction) keyed by the entry id (stable; do not renumber).",
+  "'special_rules' items power lesson 9 explainer cards and word-level quizzes; they are not single-kana questions.",
+  "Fields 'order' and 'lesson' define default teaching order; 'stroke_count' supports handwriting mode.",
+  "IDs: 'ji'/'zu' = じ/ず; 'di'/'du' = ぢ/づ; extended katakana ids are prefixed 'ext_'."
+ ]
+}
