@@ -84,9 +84,21 @@ export function IntroHome({
   const kPct = DECK_STATS.kanji ? (kk / DECK_STATS.kanji) * 100 : 0;
   const fmt = (n) => n.toLocaleString('en-US');
 
+function isKeyboardFocus(el) {
+  try {
+    return Boolean(el && el.matches(':focus-visible'));
+  } catch {
+    return false;
+  }
+}
+
   const prefetchHandlers = (mode) => ({
-    onPointerEnter: () => onPrefetch?.(mode),
-    onFocus: () => onPrefetch?.(mode),
+    onPointerEnter: (e) => {
+      if (e.pointerType === 'mouse') onPrefetch?.(mode);
+    },
+    onFocus: (e) => {
+      if (isKeyboardFocus(e.currentTarget)) onPrefetch?.(mode);
+    },
   });
 
   return (
@@ -94,14 +106,8 @@ export function IntroHome({
       ref={introRef}
       className={introLeaving ? 'intro leaving' : 'intro'}
       id="intro"
-      role="dialog"
-      aria-modal="true"
       aria-label="Welcome to Mochingo"
       hidden={introHidden}
-      onClick={(e) => {
-        if (e.target.closest('.modes') || e.target.closest('.desk')) return;
-        onIntroAdvance();
-      }}
     >
       <Petals id="introPetals" className="intro-petals" count={12} />
       <ThemeButton onToggle={onToggleTheme} />

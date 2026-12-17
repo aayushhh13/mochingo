@@ -1,7 +1,24 @@
 import React from 'react';
 import { HomeNavIcon, ProfileNavIcon, ProgressNavIcon } from './Icons.jsx';
 
+function isKeyboardFocus(el) {
+  try {
+    return Boolean(el && el.matches(':focus-visible'));
+  } catch {
+    return false;
+  }
+}
+
 export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
+  const prefetchHandlers = (tab) => ({
+    onPointerEnter: (e) => {
+      if (e.pointerType === 'mouse') onPrefetch?.(tab);
+    },
+    onFocus: (e) => {
+      if (isKeyboardFocus(e.currentTarget)) onPrefetch?.(tab);
+    },
+  });
+
   return (
     <nav className="tabbar" id="tabbar" aria-label="Main">
       <button
@@ -20,8 +37,7 @@ export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
         data-tab="kana"
         aria-label="Kana Bash, hiragana and katakana practice"
         aria-current={currentTab === 'kana' ? 'page' : undefined}
-        onPointerEnter={() => onPrefetch?.('kana')}
-        onFocus={() => onPrefetch?.('kana')}
+        {...prefetchHandlers('kana')}
         onClick={(e) => {
           e.stopPropagation();
           onSelectTab('kana');
@@ -36,8 +52,7 @@ export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
         data-tab="progress"
         aria-label="My progress"
         aria-current={currentTab === 'progress' ? 'page' : undefined}
-        onPointerEnter={() => onPrefetch?.('progress')}
-        onFocus={() => onPrefetch?.('progress')}
+        {...prefetchHandlers('progress')}
         onClick={(e) => {
           e.stopPropagation();
           onSelectTab('progress');
@@ -50,8 +65,7 @@ export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
         data-tab="about"
         aria-label="Profile and about"
         aria-current={currentTab === 'about' ? 'page' : undefined}
-        onPointerEnter={() => onPrefetch?.('about')}
-        onFocus={() => onPrefetch?.('about')}
+        {...prefetchHandlers('about')}
         onClick={(e) => {
           e.stopPropagation();
           onSelectTab('about');

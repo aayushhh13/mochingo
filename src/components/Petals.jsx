@@ -10,10 +10,10 @@ function createPetalStyles(count) {
   }));
 }
 
-export function Petals({ id, className, count }) {
+export function Petals({ id, className, count, hidden = false }) {
   const styles = useMemo(() => createPetalStyles(count), [count]);
   return (
-    <div className={className} id={id} aria-hidden="true">
+    <div className={className} id={id} aria-hidden="true" hidden={hidden}>
       {styles.map((style, i) => (
         <span key={i} className="petal" style={style} />
       ))}

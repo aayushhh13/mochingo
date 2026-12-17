@@ -144,14 +144,18 @@ export default function App() {
     setActiveMode(mode);
     setStarted(true);
     setCurrentTab(TABPAGES.has(mode) ? mode : '');
-    window.scrollTo(0, 0);
     if (!introHiddenRef.current) {
+      const leaveY = typeof window !== 'undefined' ? window.scrollY : 0;
+      if (introRef.current) {
+        introRef.current.style.setProperty('--intro-leave-y', leaveY ? `-${leaveY}px` : '0px');
+      }
       setIntroLeaving(true);
       hideTimerRef.current = setTimeout(() => {
         setIntroHidden(true);
         setIntroOpen(false);
       }, 700);
     }
+    window.scrollTo(0, 0);
   }, []);
 
   const start = useCallback(
@@ -165,9 +169,11 @@ export default function App() {
     if (returningToMenuRef.current && !introHidden) {
       returningToMenuRef.current = false;
       if (introRef.current) {
+        introRef.current.style.removeProperty('--intro-leave-y');
         introRef.current.scrollTop = 0;
         void introRef.current.offsetWidth;
       }
+      window.scrollTo(0, 0);
       setIntroLeaving(false);
     }
   }, [introHidden, started]);
@@ -221,7 +227,10 @@ export default function App() {
     (t) => {
       if (t === 'home') {
         if (currentTab !== 'home') goMenu();
-        else introRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+        else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          introRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       } else {
         start(t);
       }
@@ -255,7 +264,7 @@ export default function App() {
   return (
     <>
       <MochiSymbol />
-      <Petals id="petals" className="petals" count={9} />
+      <Petals id="petals" className="petals" count={9} hidden={introOpen && !introLeaving} />
 
       <IntroHome
         introOpen={introOpen}
