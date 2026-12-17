@@ -83,34 +83,25 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
-  @supports (overflow: clip) { html, body { overflow-x: clip; } }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     min-height: 100vh;
-    min-height: 100dvh;
+    min-height: 100svh;
     background-color: var(--bg-a);
+    background-image:
+      radial-gradient(900px 500px at 12% -5%, var(--bg-b), transparent 60%),
+      radial-gradient(800px 500px at 95% 105%, var(--bg-c), transparent 60%);
     color: var(--ink);
     font-family: "Nunito", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", system-ui, -apple-system, "Segoe UI", sans-serif;
     font-weight: 600;
     line-height: 1.5;
-    overflow-x: hidden;
-  }
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      radial-gradient(900px 500px at 12% -5%, var(--bg-b), transparent 60%),
-      radial-gradient(800px 500px at 95% 105%, var(--bg-c), transparent 60%);
   }
   button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 12px; }
   .jp { font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; }
 
   /* ambient petals */
-  .petals { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; contain: strict; }
+  .petals { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
   .petal {
     position: absolute; top: -40px; left: var(--x);
     width: var(--s); height: calc(var(--s) * 1.25);
@@ -439,18 +430,11 @@
   /* ---------- intro screen ---------- */
   body:not(.started) .app { opacity: 0; transform: translateY(18px); }
   .intro {
-    position: relative; z-index: 50;
-    min-height: 100vh; min-height: 100dvh;
-    background-color: var(--bg-a);
-    background-image:
-      radial-gradient(900px 520px at 15% -5%, var(--bg-b), transparent 60%),
-      radial-gradient(800px 520px at 95% 105%, var(--bg-c), transparent 60%);
-    transition: opacity .6s ease, transform .7s cubic-bezier(.7, 0, .3, 1);
+    position: relative; z-index: 1;
+    min-height: 100vh; min-height: 100svh;
+    overflow-x: hidden;
   }
-  .intro.leaving { position: fixed; inset: 0; overflow: hidden; opacity: 0; transform: translateY(-6vh) scale(1.03); pointer-events: none; }
-  @media (max-width: 999px) {
-    .intro.leaving .intro-inner { transform: translateY(var(--intro-leave-y, 0px)); }
-  }
+  @supports (overflow: clip) { .app, .intro { overflow-x: clip; } }
 
 
   /* ---------- bumpo bash extras ---------- */
@@ -476,7 +460,17 @@
   .desk { display: none; cursor: default; }
   @media (min-width: 1000px) {
     body.intro-open { overflow: hidden; }
-    .intro { position: fixed; inset: 0; min-height: 0; overflow: hidden; }
+    body.intro-open .petals { display: none; }
+    body { background-attachment: fixed; }
+    .intro {
+      position: fixed; inset: 0; z-index: 50; min-height: 0; overflow: hidden;
+      background-color: var(--bg-a);
+      background-image:
+        radial-gradient(900px 520px at 15% -5%, var(--bg-b), transparent 60%),
+        radial-gradient(800px 520px at 95% 105%, var(--bg-c), transparent 60%);
+      transition: opacity .6s ease, transform .7s cubic-bezier(.7, 0, .3, 1);
+    }
+    .intro.leaving { opacity: 0; transform: translateY(-6vh) scale(1.03); pointer-events: none; }
     .intro .desk { display: flex; position: absolute; inset: 0; }
     .intro .intro-inner { display: none; }
   }
@@ -544,9 +538,10 @@
   .d-about ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
   .d-about a { color: var(--primary); font-weight: 800; }
   .d-credit { background: rgba(255, 154, 46, .17); }
-  .intro-petals { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; contain: strict; }
+  .intro-petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  @media (max-width: 999px) { .intro-petals { display: none; } }
   .intro-inner {
-    position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh;
+    position: relative; z-index: 1; min-height: 100vh; min-height: 100svh;
     display: flex; flex-direction: column; align-items: center;
     padding: max(24px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left));
   }

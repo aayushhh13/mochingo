@@ -30,7 +30,7 @@ const DEFAULTS = {
 
 const getVocabPool = (s) => CARDS.filter((c) => s.deck === 'all' || String(c.lvl) === s.deck);
 
-export function VocabFlashcards({ active, started, knownSet, onKnownChange, onGoMenu }) {
+export function VocabFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
   const mainRef = useRef(null);
   const kanjiRef = useRef(null);
   const [wrapWidth, setWrapWidth] = useState(320);
@@ -132,12 +132,10 @@ export function VocabFlashcards({ active, started, knownSet, onKnownChange, onGo
   }, [backRef, wrapRef]);
 
   useLayoutEffect(() => {
-    if (!c) return;
+    if (!active || !c) return;
     fitKanji();
-    if (active) {
-      const raf = requestAnimationFrame(() => fitKanji());
-      return () => cancelAnimationFrame(raf);
-    }
+    const raf = requestAnimationFrame(() => fitKanji());
+    return () => cancelAnimationFrame(raf);
   }, [active, c, settings.dir, settings.ex, settings.kanji, resizeTick, fitKanji]);
 
   useEffect(() => {
@@ -165,7 +163,7 @@ export function VocabFlashcards({ active, started, knownSet, onKnownChange, onGo
   const kanjiText = c && c.kanji ? c.kanji.replace(/\//g, ' / ') : '';
 
   return (
-    <main className="app" id="app" ref={mainRef} hidden={started && !active}>
+    <main className="app" id="app" ref={mainRef} hidden={!active}>
       <AppHeader
         logo={<MochiUse />}
         logoClassName="logo mochi-logo"

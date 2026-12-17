@@ -153,12 +153,10 @@ export function KanjiFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
   }, [wrapRef, cardRef, backRef]);
 
   useLayoutEffect(() => {
-    if (!c) return;
+    if (!active || !c) return;
     fit();
-    if (active) {
-      const raf = requestAnimationFrame(() => fit());
-      return () => cancelAnimationFrame(raf);
-    }
+    const raf = requestAnimationFrame(() => fit());
+    return () => cancelAnimationFrame(raf);
   }, [active, c, settings.dir, settings.ex, resizeTick, fit]);
 
   useEffect(() => {

@@ -145,15 +145,21 @@ export default function App() {
     setStarted(true);
     setCurrentTab(TABPAGES.has(mode) ? mode : '');
     if (!introHiddenRef.current) {
-      const leaveY = typeof window !== 'undefined' ? window.scrollY : 0;
-      if (introRef.current) {
-        introRef.current.style.setProperty('--intro-leave-y', leaveY ? `-${leaveY}px` : '0px');
-      }
-      setIntroLeaving(true);
-      hideTimerRef.current = setTimeout(() => {
+      const isDesktop =
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(min-width: 1000px)').matches;
+      if (isDesktop) {
+        setIntroLeaving(true);
+        hideTimerRef.current = setTimeout(() => {
+          setIntroHidden(true);
+          setIntroOpen(false);
+        }, 700);
+      } else {
+        setIntroLeaving(false);
         setIntroHidden(true);
         setIntroOpen(false);
-      }, 700);
+      }
     }
     window.scrollTo(0, 0);
   }, []);
@@ -169,7 +175,6 @@ export default function App() {
     if (returningToMenuRef.current && !introHidden) {
       returningToMenuRef.current = false;
       if (introRef.current) {
-        introRef.current.style.removeProperty('--intro-leave-y');
         introRef.current.scrollTop = 0;
         void introRef.current.offsetWidth;
       }
@@ -264,7 +269,7 @@ export default function App() {
   return (
     <>
       <MochiSymbol />
-      <Petals id="petals" className="petals" count={9} hidden={introOpen && !introLeaving} />
+      <Petals id="petals" className="petals" count={9} />
 
       <IntroHome
         introOpen={introOpen}
@@ -285,7 +290,6 @@ export default function App() {
         {visitedModes.has('vocab') && (
           <VocabFlashcards
             active={started && activeMode === 'vocab'}
-            started={started}
             knownSet={vocabKnown}
             onKnownChange={handleVocabKnownChange}
             onGoMenu={goMenu}
