@@ -1,9 +1,20 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { DECK_STATS } from '../data/deckStats.js';
 import { progressTracker } from '../utils/storage.js';
+import { quoteOfTheDay } from '../data/quotes.js';
 import { Petals } from './Petals.jsx';
 import { ArrowRightIcon, ChevronRightIcon, MochiUse } from './Icons.jsx';
 import { ProfileSections, ThemeButton } from './SharedControls.jsx';
+
+const WEEKDAYS = [
+  { short: 'S', full: 'Sunday' },
+  { short: 'M', full: 'Monday' },
+  { short: 'T', full: 'Tuesday' },
+  { short: 'W', full: 'Wednesday' },
+  { short: 'T', full: 'Thursday' },
+  { short: 'F', full: 'Friday' },
+  { short: 'S', full: 'Saturday' },
+];
 
 function getGreeting() {
   const hr = new Date().getHours();
@@ -44,10 +55,9 @@ export function IntroHome({
 }) {
   const [deskView, setDeskView] = useState('home');
   const deskMainRef = useRef(null);
-  const dVocabRef = useRef(null);
-  const dKanjiRef = useRef(null);
 
   const greeting = useMemo(() => getGreeting(), []);
+  const quote = useMemo(() => quoteOfTheDay(), []);
 
   // Recompute live bash activity when intro is visible
   const activity = useMemo(() => {
@@ -57,6 +67,7 @@ export function IntroHome({
       streak: progressTracker.streak(),
       today: total.today,
       answers: total.a,
+      week: progressTracker.days(7),
     };
   }, [introOpen]);
 
@@ -69,13 +80,6 @@ export function IntroHome({
   const switchDeskView = (v) => {
     setDeskView(v);
     if (deskMainRef.current) deskMainRef.current.scrollTop = 0;
-  };
-
-  const scrollDeskSection = (ref) => {
-    setDeskView('home');
-    requestAnimationFrame(() => {
-      ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
   };
 
   const vk = Math.min(DECK_STATS.vocab, vocabKnownCount);
@@ -131,26 +135,6 @@ function isKeyboardFocus(el) {
             </button>
             <button
               className="dn"
-              data-go="dVocab"
-              onClick={(e) => {
-                e.stopPropagation();
-                scrollDeskSection(dVocabRef);
-              }}
-            >
-              Vocab and Grammar
-            </button>
-            <button
-              className="dn"
-              data-go="dKanji"
-              onClick={(e) => {
-                e.stopPropagation();
-                scrollDeskSection(dKanjiRef);
-              }}
-            >
-              Kanji
-            </button>
-            <button
-              className="dn"
               data-start="kana"
               {...prefetchHandlers('kana')}
               onClick={(e) => {
@@ -160,10 +144,24 @@ function isKeyboardFocus(el) {
             >
               <span className="jp">あ</span> Kana Bash
             </button>
-            <button className="dn" disabled>
+            <button
+              className="dn"
+              data-start="quiz"
+              onClick={(e) => {
+                e.stopPropagation();
+                onStart('quiz');
+              }}
+            >
               Mochi Quizz <span className="d-pill">Soon</span>
             </button>
-            <button className="dn" disabled>
+            <button
+              className="dn"
+              data-start="mock"
+              onClick={(e) => {
+                e.stopPropagation();
+                onStart('mock');
+              }}
+            >
               JLPT Mock tests <span className="d-pill">Soon</span>
             </button>
             <button
@@ -198,50 +196,88 @@ function isKeyboardFocus(el) {
 
         <div className="d-main" id="deskMain" ref={deskMainRef}>
           <div className="d-wrap" id="dvHome" hidden={deskView !== 'home'}>
-            <section className="d-hero">
-              <MochiUse />
-              <div className="d-hero-body">
-                <div className="d-hero-badges">
-                  <span className="d-hero-jp jp">{greeting.jp}</span>
-                  {activity.streak > 0 && (
-                    <span className="d-hero-stat">
+            <div className="d-top">
+              <section className="d-hero">
+                <MochiUse />
+                <div className="d-hero-body">
+                  <div className="d-hero-badges">
+                    <span className="d-hero-jp jp">{greeting.jp}</span>
+                  </div>
+                  <h1 className="jp">{greeting.hero}</h1>
+                  <p>{greeting.sub}</p>
+                  <div className="d-row">
+                    <button
+                      className="d-btn dark"
+                      data-start="vocab"
+                      {...prefetchHandlers('vocab')}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onStart('vocab');
+                      }}
+                    >
+                      Continue vocab <kbd className="kbd-cap">1</kbd>
+                    </button>
+                    <button
+                      className="d-btn light"
+                      data-start="kanji"
+                      {...prefetchHandlers('kanji')}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onStart('kanji');
+                      }}
+                    >
+                      Continue kanji <kbd className="kbd-cap">2</kbd>
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <div className="d-top-side">
+                <section className="d-week" aria-label="This week's streak">
+                  <div className="d-wk-top">
+                    <h3>This week</h3>
+                    <span className="d-wk-count">
                       🔥 {activity.streak} day{activity.streak === 1 ? '' : 's'} streak
                     </span>
-                  )}
-                  {activity.today > 0 && (
-                    <span className="d-hero-stat">{fmt(activity.today)} today</span>
-                  )}
-                </div>
-                <h1 className="jp">{greeting.hero}</h1>
-                <p>{greeting.sub}</p>
-                <div className="d-row">
-                  <button
-                    className="d-btn dark"
-                    data-start="vocab"
-                    {...prefetchHandlers('vocab')}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onStart('vocab');
-                    }}
-                  >
-                    Continue vocab <kbd className="kbd-cap">1</kbd>
-                  </button>
-                  <button
-                    className="d-btn light"
-                    data-start="kanji"
-                    {...prefetchHandlers('kanji')}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onStart('kanji');
-                    }}
-                  >
-                    Continue kanji <kbd className="kbd-cap">2</kbd>
-                  </button>
-                </div>
-              </div>
-            </section>
+                  </div>
+                  <ol className="d-wk-days">
+                    {activity.week.map((day, i) => {
+                      const label = WEEKDAYS[day.dow];
+                      const done = day.a > 0;
+                      return (
+                        <li
+                          key={day.key}
+                          className={`d-wk-day${done ? ' on' : ''}${i === activity.week.length - 1 ? ' today' : ''}`}
+                          aria-label={`${label.full}: ${done ? 'practised' : 'no practice'}`}
+                        >
+                          <span className="dc" aria-hidden="true">
+                            {done ? '✓' : ''}
+                          </span>
+                          <span className="dl" aria-hidden="true">
+                            {label.short}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                  <p className="d-wk-note">
+                    {activity.today > 0
+                      ? `${fmt(activity.today)} answers today. Keep it going!`
+                      : 'Answer a few Bash questions today to light up the streak.'}
+                  </p>
+                </section>
 
-            <section id="dVocab" ref={dVocabRef}>
+                <section className="d-quote" aria-label="Quote of the day">
+                  <span className="d-q-tag">Quote of the day</span>
+                  <p className="d-q-jp jp" lang="ja">
+                    {quote.jp}
+                  </p>
+                  <p className="d-q-en">{quote.en}</p>
+                </section>
+              </div>
+            </div>
+
+            <section id="dVocab">
               <h2 className="d-h2">Pick a section</h2>
               <p className="d-sub">
                 Five active practice modes across N5–N2, plus more on the way. Press 1–6 to jump
@@ -326,7 +362,7 @@ function isKeyboardFocus(el) {
                   </div>
                 </div>
 
-                <div className="d-card kanji" id="dKanji" ref={dKanjiRef}>
+                <div className="d-card kanji" id="dKanji">
                   <div className="d-ch">
                     <div>
                       <span
@@ -381,32 +417,6 @@ function isKeyboardFocus(el) {
                       </button>
                     </div>
                   </div>
-                </div>
-
-                <div className="d-card quiz">
-                  <div className="d-ch">
-                    <div>
-                      <span className="d-ico" style={{ background: '#2f8f64' }} aria-hidden="true">
-                        ?
-                      </span>
-                      <h3>Mochi Quizz</h3>
-                    </div>
-                    <span className="d-pill">Coming soon</span>
-                  </div>
-                  <p>Short quizzes that mix vocab and kanji.</p>
-                </div>
-
-                <div className="d-card mock">
-                  <div className="d-ch">
-                    <div>
-                      <span className="d-ico" style={{ background: '#7a4fd0' }} aria-hidden="true">
-                        N
-                      </span>
-                      <h3>JLPT Mock tests</h3>
-                    </div>
-                    <span className="d-pill">Coming soon</span>
-                  </div>
-                  <p>Timed practice papers in the real exam format.</p>
                 </div>
               </div>
             </section>

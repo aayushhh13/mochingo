@@ -508,8 +508,6 @@
   .d-card { border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
   .d-card.vocab { background: rgba(255, 154, 46, .17); }
   .d-card.kanji { background: rgba(228, 88, 75, .14); }
-  .d-card.quiz { background: rgba(63, 174, 124, .13); border: 2px dashed rgba(63, 174, 124, .45); }
-  .d-card.mock { background: rgba(122, 79, 208, .13); border: 2px dashed rgba(122, 79, 208, .45); }
   .d-ch { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .d-ch > div { display: flex; align-items: center; gap: 12px; }
   .d-ico { width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 900; color: #fff; }
@@ -1192,8 +1190,6 @@
     .intro:not(.leaving) .d-hero { animation: introRise .42s cubic-bezier(.2, .85, .25, 1) both; }
     .intro:not(.leaving) .d-card.vocab { animation: introRise .42s .06s cubic-bezier(.2, .85, .25, 1) both; }
     .intro:not(.leaving) .d-card.kanji { animation: introRise .42s .12s cubic-bezier(.2, .85, .25, 1) both; }
-    .intro:not(.leaving) .d-card.quiz { animation: introRise .42s .16s cubic-bezier(.2, .85, .25, 1) both; }
-    .intro:not(.leaving) .d-card.mock { animation: introRise .42s .20s cubic-bezier(.2, .85, .25, 1) both; }
     .intro:not(.leaving) .d-prog { animation: introRise .42s .22s cubic-bezier(.2, .85, .25, 1) both; }
 
     .intro:not(.leaving) .hero { animation: introRise .38s cubic-bezier(.2, .85, .25, 1) both; }
@@ -1372,3 +1368,42 @@
   @media (prefers-reduced-motion: reduce) {
     .ka-fb, .ka-opt.bad, .ka-mt.bad { animation: none; }
   }
+
+  /* ---------- desktop home: compact hero + weekly streak + quote ---------- */
+  .d-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+  .d-top .d-hero { gap: 18px; padding: 22px 26px; flex-wrap: nowrap; align-items: center; }
+  .d-top .d-hero svg { width: 96px; height: 74px; }
+  .d-top .d-hero h1 { font-size: 2.1rem; }
+  .d-top .d-hero p { font-size: .98rem; margin-top: 6px; }
+  .d-top .d-hero .d-row { margin-top: 14px; }
+  .d-top-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .d-week, .d-quote { background: var(--panel-solid); border-radius: 28px; padding: 18px 22px; box-shadow: 0 3px 0 rgba(58, 32, 19, .08); }
+  .d-wk-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .d-wk-top h3 { font-size: 1.1rem; font-weight: 900; color: var(--ink); }
+  .d-wk-count { font-size: .85rem; font-weight: 900; color: #c4570a; }
+  :root[data-theme="dark"] .d-wk-count { color: #ffb340; }
+  .d-wk-days { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 12px 0 8px; padding: 0; }
+  .d-wk-day { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .d-wk-day .dc { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 1rem; font-weight: 900; border: 2px dashed var(--line); color: #3a2013; }
+  .d-wk-day.on .dc { background: linear-gradient(135deg, #ffb340, #ee6a0b); border: 2px solid transparent; }
+  .d-wk-day.today .dc { border-style: solid; border-color: #ee6a0b; }
+  .d-wk-day .dl { font-size: .72rem; font-weight: 800; color: var(--muted); }
+  .d-wk-day.today .dl { color: var(--ink); }
+  .d-wk-note { font-size: .8rem; font-weight: 700; color: var(--muted); }
+  .d-quote { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 6px; background: rgba(122, 79, 208, .12); box-shadow: none; }
+  .d-q-tag { font-size: .68rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .d-q-jp { font-size: 1.15rem; font-weight: 900; line-height: 1.5; color: var(--ink); }
+  .d-q-en { font-size: .85rem; font-weight: 700; color: var(--muted); }
+  @media (max-width: 1200px) {
+    .d-top { grid-template-columns: minmax(0, 1fr); }
+  }
+  .intro:not(.leaving) .d-week { animation: introRise .42s .08s cubic-bezier(.2, .85, .25, 1) both; }
+  .intro:not(.leaving) .d-quote { animation: introRise .42s .14s cubic-bezier(.2, .85, .25, 1) both; }
+
+  /* ---------- coming soon pages ---------- */
+  .soon-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 40px 24px; }
+  .soon-mochi svg { width: 140px; height: 108px; }
+  .soon-title { font-size: 1.6rem; font-weight: 900; color: var(--ink); }
+  .soon-msg { font-size: 1.1rem; font-weight: 900; color: var(--primary); }
+  .soon-sub { font-size: .95rem; font-weight: 700; color: var(--muted); max-width: 40ch; }
+  .soon-back { margin-top: 12px; }
