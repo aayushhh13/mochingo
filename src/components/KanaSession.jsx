@@ -16,6 +16,7 @@ import {
   xpFor,
 } from '../utils/kanaEngine.js';
 import { ArrowRightIcon, CheckIcon, CloseIcon, SpeakerIcon } from './Icons.jsx';
+import { HoldButton } from './SharedControls.jsx';
 
 const CHEERS = ['Nice!', 'Yes!', 'Correct!', 'Spot on!', 'Sugoi!'];
 
@@ -383,16 +384,18 @@ export function KanaSession({ active, cfg, onDone, onCancel }) {
   return (
     <section className="b-screen ka-session" aria-label="Kana practice session">
       <div className="ka-top">
-        <button
+        <HoldButton
           className="b-btn ka-end"
-          onClick={() => {
+          onComplete={() => {
             stopSpeech();
             finish(stats);
           }}
-        >
-          <CloseIcon size={16} strokeWidth={3} />
-          End
-        </button>
+          icon={<CloseIcon size={16} strokeWidth={3} />}
+          label="End"
+          ariaLabel="End session and see my score. Press and hold to confirm."
+          hint="Press and hold to end"
+          hintAlign="left"
+        />
         <div className="ka-prog" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
           <i style={{ width: `${pct}%` }} />
         </div>

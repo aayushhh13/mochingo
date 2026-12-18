@@ -701,7 +701,13 @@ export function KanaPage({ active, onGoMenu }) {
 
   return (
     <main className="app ka-app" id="kaapp" ref={ref} hidden={!active}>
-      <AppHeader logo="あ" sub={subText} onMenu={onGoMenu} menuBtnId="kaMenuBtn" />
+      <AppHeader
+        logo="あ"
+        sub={subText}
+        onMenu={onGoMenu}
+        menuBtnId="kaMenuBtn"
+        hideMenu={view === 'session'}
+      />
       {view === 'path' && pathScreen()}
       {view === 'chart' && chartScreen()}
       {view === 'lesson' && lessonScreen()}

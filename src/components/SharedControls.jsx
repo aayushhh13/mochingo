@@ -95,13 +95,23 @@ export function DeckTabs({ id, ariaLabel, counts, selected, onSelect }) {
 
 const HOLD_MS = 650;
 
-/* Press and hold to go home: a fill sweeps across the button while held and the
-   page only changes once it is full. A short tap just shows a hint. Keyboard
-   users hold Enter or Space; assistive tech that sends a plain click goes home
+/* Press-and-hold-to-confirm button: a fill sweeps across it while held and the
+   action only runs once it is full. A short tap just shows a hint. Keyboard
+   users hold Enter or Space; assistive tech that sends a plain click confirms
    straight away. */
-export function HoldHomeButton({ id, onComplete }) {
+export function HoldButton({
+  id,
+  onComplete,
+  icon,
+  label,
+  ariaLabel,
+  hint = 'Press and hold to confirm',
+  hintAlign = 'right',
+  className = 'opt-btn',
+  hidden = false,
+}) {
   const [phase, setPhase] = useState('idle'); // idle | holding | done
-  const [hint, setHint] = useState(false);
+  const [hintShown, setHintShown] = useState(false);
   const holdTimer = useRef(null);
   const doneTimer = useRef(null);
   const hintTimer = useRef(null);
@@ -122,9 +132,9 @@ export function HoldHomeButton({ id, onComplete }) {
   );
 
   const showHint = useCallback(() => {
-    setHint(true);
+    setHintShown(true);
     clearTimeout(hintTimer.current);
-    hintTimer.current = setTimeout(() => setHint(false), 1800);
+    hintTimer.current = setTimeout(() => setHintShown(false), 1800);
   }, []);
 
   const finish = useCallback(() => {
@@ -137,7 +147,7 @@ export function HoldHomeButton({ id, onComplete }) {
 
   const start = useCallback(() => {
     if (phaseRef.current !== 'idle') return;
-    setHint(false);
+    setHintShown(false);
     setPhaseBoth('holding');
     holdTimer.current = setTimeout(finish, HOLD_MS);
   }, [finish, setPhaseBoth]);
@@ -149,17 +159,26 @@ export function HoldHomeButton({ id, onComplete }) {
     showHint();
   }, [setPhaseBoth, showHint]);
 
-  const cls = `opt-btn hold-home${phase === 'idle' ? '' : ` ${phase}`}`;
+  // Hiding the button mid-hold (or after it) must not leave a timer running.
+  useEffect(() => {
+    if (!hidden) return;
+    clearTimeout(holdTimer.current);
+    clearTimeout(doneTimer.current);
+    setPhaseBoth('idle');
+    setHintShown(false);
+  }, [hidden, setPhaseBoth]);
+
+  const cls = `${className} hold-btn${phase === 'idle' ? '' : ` ${phase}`}`;
 
   return (
-    <span className="hold-wrap">
+    <span className="hold-wrap" hidden={hidden}>
       <button
         type="button"
         className={cls}
         id={id}
         style={{ '--hold-ms': `${HOLD_MS}ms` }}
-        aria-label="Back to home. Press and hold to go."
-        title="Press and hold to go home"
+        aria-label={ariaLabel}
+        title={hint}
         onPointerDown={(e) => {
           if (e.button !== undefined && e.button !== 0) return;
           start();
@@ -187,11 +206,11 @@ export function HoldHomeButton({ id, onComplete }) {
           if (e.detail === 0 && phaseRef.current === 'idle') finish();
         }}
       >
-        <HomeNavIcon size={18} />
-        <span>Home</span>
+        {icon}
+        <span>{label}</span>
       </button>
-      <span className={`hold-hint${hint ? ' show' : ''}`} role="status">
-        {hint ? 'Press and hold to go home' : ''}
+      <span className={`hold-hint${hintAlign === 'left' ? ' left' : ''}${hintShown ? ' show' : ''}`} role="status">
+        {hintShown ? hint : ''}
       </span>
     </span>
   );
@@ -204,6 +223,7 @@ export function AppHeader({
   subId,
   onMenu,
   menuBtnId,
+  hideMenu,
   optBtnId,
   optPanelId,
   optOpen,
@@ -227,18 +247,22 @@ export function AppHeader({
       </div>
       <div className="hbtns">
         {showFinish !== undefined && (
-          <button
-            className="opt-btn"
+          <HoldButton
             id={finishBtnId}
             hidden={!showFinish}
-            aria-label="Finish and see my score"
-            onClick={onFinish}
-          >
-            <FinishFlagIcon />
-            <span>Finish</span>
+            onComplete={onFinish}
+            icon={<FinishFlagIcon />}
+            label="Finish"
+            ariaLabel="Finish and see my score. Press and hold to confirm."
+            hint="Press and hold to finish"
+          />
+        )}
+        {onMenu && !hideMenu && !showFinish && (
+          <button className="opt-btn" id={menuBtnId} aria-label="Back to home" onClick={onMenu}>
+            <HomeNavIcon size={18} />
+            <span>Home</span>
           </button>
         )}
-        {onMenu && <HoldHomeButton id={menuBtnId} onComplete={onMenu} />}
         {onToggleOpt && (
           <button
             className="opt-btn"
