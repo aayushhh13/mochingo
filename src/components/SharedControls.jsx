@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ThemeIcons,
-  MenuGridIcon,
+  HomeNavIcon,
   SettingsGearIcon,
   FinishFlagIcon,
   CheckIcon,
@@ -93,6 +93,110 @@ export function DeckTabs({ id, ariaLabel, counts, selected, onSelect }) {
   );
 }
 
+const HOLD_MS = 650;
+
+/* Press and hold to go home: a fill sweeps across the button while held and the
+   page only changes once it is full. A short tap just shows a hint. Keyboard
+   users hold Enter or Space; assistive tech that sends a plain click goes home
+   straight away. */
+export function HoldHomeButton({ id, onComplete }) {
+  const [phase, setPhase] = useState('idle'); // idle | holding | done
+  const [hint, setHint] = useState(false);
+  const holdTimer = useRef(null);
+  const doneTimer = useRef(null);
+  const hintTimer = useRef(null);
+  const phaseRef = useRef('idle');
+
+  const setPhaseBoth = useCallback((next) => {
+    phaseRef.current = next;
+    setPhase(next);
+  }, []);
+
+  useEffect(
+    () => () => {
+      clearTimeout(holdTimer.current);
+      clearTimeout(doneTimer.current);
+      clearTimeout(hintTimer.current);
+    },
+    []
+  );
+
+  const showHint = useCallback(() => {
+    setHint(true);
+    clearTimeout(hintTimer.current);
+    hintTimer.current = setTimeout(() => setHint(false), 1800);
+  }, []);
+
+  const finish = useCallback(() => {
+    setPhaseBoth('done');
+    doneTimer.current = setTimeout(() => {
+      onComplete();
+      setPhaseBoth('idle');
+    }, 380);
+  }, [onComplete, setPhaseBoth]);
+
+  const start = useCallback(() => {
+    if (phaseRef.current !== 'idle') return;
+    setHint(false);
+    setPhaseBoth('holding');
+    holdTimer.current = setTimeout(finish, HOLD_MS);
+  }, [finish, setPhaseBoth]);
+
+  const cancel = useCallback(() => {
+    if (phaseRef.current !== 'holding') return;
+    clearTimeout(holdTimer.current);
+    setPhaseBoth('idle');
+    showHint();
+  }, [setPhaseBoth, showHint]);
+
+  const cls = `opt-btn hold-home${phase === 'idle' ? '' : ` ${phase}`}`;
+
+  return (
+    <span className="hold-wrap">
+      <button
+        type="button"
+        className={cls}
+        id={id}
+        style={{ '--hold-ms': `${HOLD_MS}ms` }}
+        aria-label="Back to home. Press and hold to go."
+        title="Press and hold to go home"
+        onPointerDown={(e) => {
+          if (e.button !== undefined && e.button !== 0) return;
+          start();
+        }}
+        onPointerUp={cancel}
+        onPointerLeave={cancel}
+        onPointerCancel={cancel}
+        onContextMenu={(e) => e.preventDefault()}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            if (!e.repeat) start();
+          }
+        }}
+        onKeyUp={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            cancel();
+          }
+        }}
+        onBlur={cancel}
+        onClick={(e) => {
+          // Mouse and touch have detail >= 1 and must hold. A click with detail 0 that
+          // did not come from a held key is a screen reader or switch activation.
+          if (e.detail === 0 && phaseRef.current === 'idle') finish();
+        }}
+      >
+        <HomeNavIcon size={18} />
+        <span>Home</span>
+      </button>
+      <span className={`hold-hint${hint ? ' show' : ''}`} role="status">
+        {hint ? 'Press and hold to go home' : ''}
+      </span>
+    </span>
+  );
+}
+
 export function AppHeader({
   logo,
   logoClassName = 'logo jp',
@@ -134,17 +238,7 @@ export function AppHeader({
             <span>Finish</span>
           </button>
         )}
-        {onMenu && (
-          <button
-            className="opt-btn"
-            id={menuBtnId}
-            aria-label="Back to the mode menu"
-            onClick={onMenu}
-          >
-            <MenuGridIcon />
-            <span>Menu</span>
-          </button>
-        )}
+        {onMenu && <HoldHomeButton id={menuBtnId} onComplete={onMenu} />}
         {onToggleOpt && (
           <button
             className="opt-btn"

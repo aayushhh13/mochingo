@@ -292,11 +292,11 @@ export function ArrowRightIcon() {
   );
 }
 
-export function HomeNavIcon() {
+export function HomeNavIcon({ size = 26 }) {
   return (
     <svg
-      width="26"
-      height="26"
+      width={size}
+      height={size}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
