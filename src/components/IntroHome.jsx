@@ -3,6 +3,12 @@ import { DECK_STATS } from '../data/deckStats.js';
 import { progressTracker } from '../utils/storage.js';
 import { quoteOfTheDay } from '../data/quotes.js';
 import { Petals } from './Petals.jsx';
+import iconProfile from '../assets/icons/mochi-profile.webp';
+import iconVocab from '../assets/icons/mochi-vocab.webp';
+import iconKanji from '../assets/icons/mochi-kanji.webp';
+import iconVocabBash from '../assets/icons/mochi-vocab-bash.webp';
+import iconKanjiBash from '../assets/icons/mochi-kanji-bash.webp';
+import iconBumpoBash from '../assets/icons/mochi-bumpo-bash.webp';
 import { ArrowRightIcon, ChevronRightIcon, MochiUse } from './Icons.jsx';
 import { ProfileSections, ThemeButton } from './SharedControls.jsx';
 
@@ -114,8 +120,6 @@ function isKeyboardFocus(el) {
       hidden={introHidden}
     >
       <Petals id="introPetals" className="intro-petals" count={12} />
-      <ThemeButton onToggle={onToggleTheme} />
-
       <div className="desk" id="desk">
         <aside className="d-side">
           <div className="d-logo">
@@ -524,6 +528,26 @@ function isKeyboardFocus(el) {
       </div>
 
       <div className="intro-inner">
+        <div className="m-topbar">
+          <span className="m-streak" role="img" aria-label={`${activity.streak} day streak`}>
+            <span aria-hidden="true">🔥</span>
+            <b aria-hidden="true">{activity.streak}</b>
+            <span className="m-streak-l" aria-hidden="true">
+              day streak
+            </span>
+          </span>
+          <button
+            className="m-profile"
+            aria-label="Profile and settings"
+            {...prefetchHandlers('about')}
+            onClick={(e) => {
+              e.stopPropagation();
+              onStart('about');
+            }}
+          >
+            <img src={iconProfile} alt="" width="60" height="60" decoding="async" />
+          </button>
+        </div>
         <div className="intro-main">
           <div className="hero">
             <span className="sun" aria-hidden="true"></span>
@@ -605,49 +629,63 @@ function isKeyboardFocus(el) {
           </button>
 
           <div className="modes" id="modes" hidden={!pickerOn}>
-            <p className="modes-title">Pick a mode</p>
+            <section className="m-sec" aria-labelledby="mFlashTitle">
+              <div className="m-sec-h">
+                <h2 id="mFlashTitle">Flashcards</h2>
+                <span className="m-badge soft">Practice only · unranked</span>
+              </div>
+              <div className="m-tiles">
+              <button
+                className="m-tile"
+                data-mode="vocab"
+                {...prefetchHandlers('vocab')}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onStart('vocab');
+                }}
+              >
+                <img src={iconVocab} alt="" width="84" height="84" decoding="async" />
+                <span className="mt">
+                  <b>Vocab</b>
+                  <small><span id="modeV">{fmt(DECK_STATS.vocab)}</span> words</small>
+                </span>
+              </button>
+              <button
+                className="m-tile"
+                data-mode="kanji"
+                {...prefetchHandlers('kanji')}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onStart('kanji');
+                }}
+              >
+                <img src={iconKanji} alt="" width="84" height="84" decoding="async" />
+                <span className="mt">
+                  <b>Kanji</b>
+                  <small><span id="modeK">{fmt(DECK_STATS.kanji)}</span> kanji</small>
+                </span>
+              </button>
+              </div>
+            </section>
+            <section className="m-sec m-ranked" aria-labelledby="mBashTitle">
+              <div className="m-sec-h">
+                <h2 id="mBashTitle">Mochi Bash</h2>
+                <span className="m-badge rank">
+                  <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  Ranked
+                </span>
+              </div>
             <button
-              className="mode m-vocab"
-              data-mode="vocab"
-              {...prefetchHandlers('vocab')}
-              onClick={(e) => {
-                e.stopPropagation();
-                onStart('vocab');
-              }}
-            >
-              <span className="mi" aria-hidden="true">
-                <MochiUse />
-              </span>
-              <span className="mt">
-                <b>Vocab practice</b>
-                <small>
-                  <span id="modeV">{fmt(DECK_STATS.vocab)}</span> words · N5 to N2
-                </small>
-              </span>
-              <ChevronRightIcon className="go" size={22} strokeWidth={3} />
-            </button>
-            <button
-              className="mode m-kanji"
-              data-mode="kanji"
-              {...prefetchHandlers('kanji')}
-              onClick={(e) => {
-                e.stopPropagation();
-                onStart('kanji');
-              }}
-            >
-              <span className="mi jp" aria-hidden="true">
-                字
-              </span>
-              <span className="mt">
-                <b>Kanji practice</b>
-                <small>
-                  <span id="modeK">{fmt(DECK_STATS.kanji)}</span> kanji · meaning, readings, words
-                </small>
-              </span>
-              <ChevronRightIcon className="go" size={22} strokeWidth={3} />
-            </button>
-            <button
-              className="mode m-bash"
+              className="m-row"
               data-mode="vbash"
               {...prefetchHandlers('vbash')}
               onClick={(e) => {
@@ -655,41 +693,15 @@ function isKeyboardFocus(el) {
                 onStart('vbash');
               }}
             >
-              <span className="mi jp" aria-hidden="true">
-                語
-              </span>
+              <img src={iconVocabBash} alt="" width="64" height="64" decoding="async" />
               <span className="mt">
-                <b>Vocab bash</b>
-                <small>
-                  <span id="modeVB">{fmt(DECK_STATS.vocab)}</span> words · type the reading or the
-                  word
-                </small>
+                <b>Vocab Bash</b>
+                <small><span id="modeVB">{fmt(DECK_STATS.vocab)}</span> words · type the reading or word</small>
               </span>
               <ChevronRightIcon className="go" size={22} strokeWidth={3} />
             </button>
             <button
-              className="mode m-bash"
-              data-mode="bumpo"
-              {...prefetchHandlers('bumpo')}
-              onClick={(e) => {
-                e.stopPropagation();
-                onStart('bumpo');
-              }}
-            >
-              <span className="mi jp" aria-hidden="true">
-                文
-              </span>
-              <span className="mt">
-                <b>Bumpo bash</b>
-                <small>
-                  <span id="modeP">{fmt(DECK_STATS.bumpo)}</span> words · type the verb or adjective
-                  form
-                </small>
-              </span>
-              <ChevronRightIcon className="go" size={22} strokeWidth={3} />
-            </button>
-            <button
-              className="mode m-bash"
+              className="m-row"
               data-mode="bash"
               {...prefetchHandlers('bash')}
               onClick={(e) => {
@@ -697,17 +709,30 @@ function isKeyboardFocus(el) {
                 onStart('bash');
               }}
             >
-              <span className="mi jp" aria-hidden="true">
-                打
-              </span>
+              <img src={iconKanjiBash} alt="" width="64" height="64" decoding="async" />
               <span className="mt">
-                <b>Kanji bash</b>
-                <small>
-                  <span id="modeB">{fmt(DECK_STATS.bash)}</span> words · type the reading, quick-fire
-                </small>
+                <b>Kanji Bash</b>
+                <small><span id="modeB">{fmt(DECK_STATS.bash)}</span> words · type the reading</small>
               </span>
               <ChevronRightIcon className="go" size={22} strokeWidth={3} />
             </button>
+            <button
+              className="m-row"
+              data-mode="bumpo"
+              {...prefetchHandlers('bumpo')}
+              onClick={(e) => {
+                e.stopPropagation();
+                onStart('bumpo');
+              }}
+            >
+              <img src={iconBumpoBash} alt="" width="64" height="64" decoding="async" />
+              <span className="mt">
+                <b>Bumpo Bash</b>
+                <small><span id="modeP">{fmt(DECK_STATS.bumpo)}</span> words · verb and adjective forms</small>
+              </span>
+              <ChevronRightIcon className="go" size={22} strokeWidth={3} />
+            </button>
+            </section>
           </div>
         </div>
       </div>

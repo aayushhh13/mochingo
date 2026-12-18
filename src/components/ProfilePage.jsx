@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { useInert } from '../hooks/useInert.js';
 import { AppHeader, ProfileSections } from './SharedControls.jsx';
-import { MochiUse } from './Icons.jsx';
+import iconProfile from '../assets/icons/mochi-profile.webp';
 
 export function ProfilePage({ active, theme, onToggleTheme }) {
   const ref = useRef(null);
@@ -12,7 +12,7 @@ export function ProfilePage({ active, theme, onToggleTheme }) {
       <AppHeader logo="私" sub="Profile and about" />
       <section className="panel ab-card ab-me">
         <div className="ab-av" aria-hidden="true">
-          <MochiUse />
+          <img src={iconProfile} alt="" width="64" height="64" decoding="async" />
         </div>
         <div>
           <h2 className="jp">Guest learner</h2>

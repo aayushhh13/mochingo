@@ -42,7 +42,7 @@ const ComingSoonPage = lazy(() =>
   modeLoaders.quiz().then((m) => ({ default: m.ComingSoonPage }))
 );
 
-const TABPAGES = new Set(['progress', 'kana', 'about']);
+const TABPAGES = new Set(['progress', 'kana', 'about', 'quiz', 'mock']);
 const VALID_MODES = new Set(Object.keys(modeLoaders));
 
 function parseHashMode() {

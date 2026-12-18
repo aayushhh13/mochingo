@@ -1,5 +1,5 @@
 import React from 'react';
-import { HomeNavIcon, ProfileNavIcon, ProgressNavIcon } from './Icons.jsx';
+import { HomeNavIcon, MockNavIcon, ProgressNavIcon, QuizNavIcon } from './Icons.jsx';
 
 function isKeyboardFocus(el) {
   try {
@@ -49,6 +49,30 @@ export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
         <span>Kana Bash</span>
       </button>
       <button
+        data-tab="quiz"
+        aria-label="Mochi Quiz, coming soon"
+        aria-current={currentTab === 'quiz' ? 'page' : undefined}
+        onClick={(e) => {
+          e.stopPropagation();
+          onSelectTab('quiz');
+        }}
+      >
+        <QuizNavIcon />
+        <span>Mochi Quiz</span>
+      </button>
+      <button
+        data-tab="mock"
+        aria-label="JLPT mock tests, coming soon"
+        aria-current={currentTab === 'mock' ? 'page' : undefined}
+        onClick={(e) => {
+          e.stopPropagation();
+          onSelectTab('mock');
+        }}
+      >
+        <MockNavIcon />
+        <span>Mock Tests</span>
+      </button>
+      <button
         data-tab="progress"
         aria-label="My progress"
         aria-current={currentTab === 'progress' ? 'page' : undefined}
@@ -60,19 +84,6 @@ export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
       >
         <ProgressNavIcon />
         <span>Progress</span>
-      </button>
-      <button
-        data-tab="about"
-        aria-label="Profile and about"
-        aria-current={currentTab === 'about' ? 'page' : undefined}
-        {...prefetchHandlers('about')}
-        onClick={(e) => {
-          e.stopPropagation();
-          onSelectTab('about');
-        }}
-      >
-        <ProfileNavIcon />
-        <span>Profile</span>
       </button>
     </nav>
   );
