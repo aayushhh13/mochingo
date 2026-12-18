@@ -1,0 +1,262 @@
+From 990337c33b31f33ac8b996beff9b67d84874aca9 Mon Sep 17 00:00:00 2001
+From: Aayush Sensei <aayushhsharma13@gmail.com>
+Date: Fri, 18 Dec 2026 14:41:12 +0000
+Subject: [PATCH] Home back to one click; Bash Finish/End becomes
+ hold-to-confirm
+
+- Home button is a normal one-click button again (house icon kept) on every page
+- In Vocab, Kanji, Bumpo and Kana Bash sessions the Home button is hidden
+- The Finish (and Kana End) button is now press-and-hold to confirm, with a hint on short tap
+- HoldHomeButton generalised into HoldButton
+---
+ src/components/KanaPage.jsx       |  8 +++-
+ src/components/KanaSession.jsx    | 15 ++++---
+ src/components/SharedControls.jsx | 72 ++++++++++++++++++++-----------
+ src/styles/index.css              | 18 ++++----
+ 4 files changed, 74 insertions(+), 39 deletions(-)
+
+diff --git a/src/components/KanaPage.jsx b/src/components/KanaPage.jsx
+index 18fee28..f18aa26 100644
+--- a/src/components/KanaPage.jsx
++++ b/src/components/KanaPage.jsx
+@@ -701,7 +701,13 @@ export function KanaPage({ active, onGoMenu }) {
+ 
+   return (
+     <main className="app ka-app" id="kaapp" ref={ref} hidden={!active}>
+-      <AppHeader logo="あ" sub={subText} onMenu={onGoMenu} menuBtnId="kaMenuBtn" />
++      <AppHeader
++        logo="あ"
++        sub={subText}
++        onMenu={onGoMenu}
++        menuBtnId="kaMenuBtn"
++        hideMenu={view === 'session'}
++      />
+       {view === 'path' && pathScreen()}
+       {view === 'chart' && chartScreen()}
+       {view === 'lesson' && lessonScreen()}
+diff --git a/src/components/KanaSession.jsx b/src/components/KanaSession.jsx
+index 650efe9..8df1420 100644
+--- a/src/components/KanaSession.jsx
++++ b/src/components/KanaSession.jsx
+@@ -16,6 +16,7 @@ import {
+   xpFor,
+ } from '../utils/kanaEngine.js';
+ import { ArrowRightIcon, CheckIcon, CloseIcon, SpeakerIcon } from './Icons.jsx';
++import { HoldButton } from './SharedControls.jsx';
+ 
+ const CHEERS = ['Nice!', 'Yes!', 'Correct!', 'Spot on!', 'Sugoi!'];
+ 
+@@ -383,16 +384,18 @@ export function KanaSession({ active, cfg, onDone, onCancel }) {
+   return (
+     <section className="b-screen ka-session" aria-label="Kana practice session">
+       <div className="ka-top">
+-        <button
++        <HoldButton
+           className="b-btn ka-end"
+-          onClick={() => {
++          onComplete={() => {
+             stopSpeech();
+             finish(stats);
+           }}
+-        >
+-          <CloseIcon size={16} strokeWidth={3} />
+-          End
+-        </button>
++          icon={<CloseIcon size={16} strokeWidth={3} />}
++          label="End"
++          ariaLabel="End session and see my score. Press and hold to confirm."
++          hint="Press and hold to end"
++          hintAlign="left"
++        />
+         <div className="ka-prog" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+           <i style={{ width: `${pct}%` }} />
+         </div>
+diff --git a/src/components/SharedControls.jsx b/src/components/SharedControls.jsx
+index 4209b43..1725094 100644
+--- a/src/components/SharedControls.jsx
++++ b/src/components/SharedControls.jsx
+@@ -95,13 +95,23 @@ export function DeckTabs({ id, ariaLabel, counts, selected, onSelect }) {
+ 
+ const HOLD_MS = 650;
+ 
+-/* Press and hold to go home: a fill sweeps across the button while held and the
+-   page only changes once it is full. A short tap just shows a hint. Keyboard
+-   users hold Enter or Space; assistive tech that sends a plain click goes home
++/* Press-and-hold-to-confirm button: a fill sweeps across it while held and the
++   action only runs once it is full. A short tap just shows a hint. Keyboard
++   users hold Enter or Space; assistive tech that sends a plain click confirms
+    straight away. */
+-export function HoldHomeButton({ id, onComplete }) {
++export function HoldButton({
++  id,
++  onComplete,
++  icon,
++  label,
++  ariaLabel,
++  hint = 'Press and hold to confirm',
++  hintAlign = 'right',
++  className = 'opt-btn',
++  hidden = false,
++}) {
+   const [phase, setPhase] = useState('idle'); // idle | holding | done
+-  const [hint, setHint] = useState(false);
++  const [hintShown, setHintShown] = useState(false);
+   const holdTimer = useRef(null);
+   const doneTimer = useRef(null);
+   const hintTimer = useRef(null);
+@@ -122,9 +132,9 @@ export function HoldHomeButton({ id, onComplete }) {
+   );
+ 
+   const showHint = useCallback(() => {
+-    setHint(true);
++    setHintShown(true);
+     clearTimeout(hintTimer.current);
+-    hintTimer.current = setTimeout(() => setHint(false), 1800);
++    hintTimer.current = setTimeout(() => setHintShown(false), 1800);
+   }, []);
+ 
+   const finish = useCallback(() => {
+@@ -137,7 +147,7 @@ export function HoldHomeButton({ id, onComplete }) {
+ 
+   const start = useCallback(() => {
+     if (phaseRef.current !== 'idle') return;
+-    setHint(false);
++    setHintShown(false);
+     setPhaseBoth('holding');
+     holdTimer.current = setTimeout(finish, HOLD_MS);
+   }, [finish, setPhaseBoth]);
+@@ -149,17 +159,26 @@ export function HoldHomeButton({ id, onComplete }) {
+     showHint();
+   }, [setPhaseBoth, showHint]);
+ 
+-  const cls = `opt-btn hold-home${phase === 'idle' ? '' : ` ${phase}`}`;
++  // Hiding the button mid-hold (or after it) must not leave a timer running.
++  useEffect(() => {
++    if (!hidden) return;
++    clearTimeout(holdTimer.current);
++    clearTimeout(doneTimer.current);
++    setPhaseBoth('idle');
++    setHintShown(false);
++  }, [hidden, setPhaseBoth]);
++
++  const cls = `${className} hold-btn${phase === 'idle' ? '' : ` ${phase}`}`;
+ 
+   return (
+-    <span className="hold-wrap">
++    <span className="hold-wrap" hidden={hidden}>
+       <button
+         type="button"
+         className={cls}
+         id={id}
+         style={{ '--hold-ms': `${HOLD_MS}ms` }}
+-        aria-label="Back to home. Press and hold to go."
+-        title="Press and hold to go home"
++        aria-label={ariaLabel}
++        title={hint}
+         onPointerDown={(e) => {
+           if (e.button !== undefined && e.button !== 0) return;
+           start();
+@@ -187,11 +206,11 @@ export function HoldHomeButton({ id, onComplete }) {
+           if (e.detail === 0 && phaseRef.current === 'idle') finish();
+         }}
+       >
+-        <HomeNavIcon size={18} />
+-        <span>Home</span>
++        {icon}
++        <span>{label}</span>
+       </button>
+-      <span className={`hold-hint${hint ? ' show' : ''}`} role="status">
+-        {hint ? 'Press and hold to go home' : ''}
++      <span className={`hold-hint${hintAlign === 'left' ? ' left' : ''}${hintShown ? ' show' : ''}`} role="status">
++        {hintShown ? hint : ''}
+       </span>
+     </span>
+   );
+@@ -204,6 +223,7 @@ export function AppHeader({
+   subId,
+   onMenu,
+   menuBtnId,
++  hideMenu,
+   optBtnId,
+   optPanelId,
+   optOpen,
+@@ -227,18 +247,22 @@ export function AppHeader({
+       </div>
+       <div className="hbtns">
+         {showFinish !== undefined && (
+-          <button
+-            className="opt-btn"
++          <HoldButton
+             id={finishBtnId}
+             hidden={!showFinish}
+-            aria-label="Finish and see my score"
+-            onClick={onFinish}
+-          >
+-            <FinishFlagIcon />
+-            <span>Finish</span>
++            onComplete={onFinish}
++            icon={<FinishFlagIcon />}
++            label="Finish"
++            ariaLabel="Finish and see my score. Press and hold to confirm."
++            hint="Press and hold to finish"
++          />
++        )}
++        {onMenu && !hideMenu && !showFinish && (
++          <button className="opt-btn" id={menuBtnId} aria-label="Back to home" onClick={onMenu}>
++            <HomeNavIcon size={18} />
++            <span>Home</span>
+           </button>
+         )}
+-        {onMenu && <HoldHomeButton id={menuBtnId} onComplete={onMenu} />}
+         {onToggleOpt && (
+           <button
+             className="opt-btn"
+diff --git a/src/styles/index.css b/src/styles/index.css
+index 9782b4e..14b5bf2 100644
+--- a/src/styles/index.css
++++ b/src/styles/index.css
+@@ -1410,31 +1410,33 @@
+ 
+   /* ---------- hold-to-go-home button ---------- */
+   .hold-wrap { position: relative; display: inline-flex; }
+-  .hold-home {
++  .hold-wrap[hidden] { display: none; }
++  .hold-btn {
+     position: relative; overflow: hidden; isolation: isolate; cursor: pointer;
+     user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
+   }
+-  .hold-home::before {
++  .hold-btn::before {
+     content: ""; position: absolute; inset: 0; z-index: -1;
+     background: var(--primary); opacity: .26;
+     transform: scaleX(0); transform-origin: left center;
+     transition: transform .22s ease-out;
+   }
+-  .hold-home.holding::before { transform: scaleX(1); transition: transform var(--hold-ms, 650ms) linear; }
+-  .hold-home.done::before { transform: scaleX(1); opacity: .5; transition: opacity .25s; }
+-  .hold-home.holding { border-color: var(--primary); }
++  .hold-btn.holding::before { transform: scaleX(1); transition: transform var(--hold-ms, 650ms) linear; }
++  .hold-btn.done::before { transform: scaleX(1); opacity: .5; transition: opacity .25s; }
++  .hold-btn.holding { border-color: var(--primary); }
+   .hold-hint {
+     position: absolute; top: calc(100% + 8px); right: 0; z-index: 30;
+     padding: 7px 12px; border-radius: 12px; white-space: nowrap; pointer-events: none;
+     background: var(--ink); color: var(--panel-solid); font-size: .78rem; font-weight: 800;
+     opacity: 0; transform: translateY(-4px); transition: opacity .18s, transform .18s;
+   }
++  .hold-hint.left { left: 0; right: auto; }
+   .hold-hint.show { opacity: 1; transform: none; }
+   .hold-hint:empty { padding: 0; }
+   @media (prefers-reduced-motion: no-preference) {
+-    .hold-home.holding svg { animation: holdHop .45s ease-in-out infinite alternate; }
+-    .hold-home.done { animation: holdBurst .42s ease-out; }
+-    .hold-home.done svg { animation: holdPop .38s ease-out both; }
++    .hold-btn.holding svg { animation: holdHop .45s ease-in-out infinite alternate; }
++    .hold-btn.done { animation: holdBurst .42s ease-out; }
++    .hold-btn.done svg { animation: holdPop .38s ease-out both; }
+     @keyframes holdHop { to { transform: translateY(-2px) scale(1.15); } }
+     @keyframes holdPop { 0% { transform: scale(1.15); } 45% { transform: scale(1.6) rotate(-8deg); } 100% { transform: scale(1.2); } }
+     @keyframes holdBurst { 0% { box-shadow: 0 0 0 0 var(--primary); } 100% { box-shadow: 0 0 0 16px rgba(0, 0, 0, 0); } }
+-- 
+2.43.0
+
