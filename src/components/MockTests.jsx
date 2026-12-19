@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useInert } from '../hooks/useInert.js';
+import classroomArt from '../assets/mock/classroom.webp';
 import { AppHeader, HoldButton } from './SharedControls.jsx';
 import {
   ArrowRightIcon,
@@ -172,6 +173,9 @@ function LevelPicker({ onPick }) {
           </button>
         ))}
       </div>
+      <figure className="mk-scene" aria-hidden="true">
+        <img src={classroomArt} alt="" width="1600" height="1125" decoding="async" draggable="false" />
+      </figure>
     </section>
   );
 }
