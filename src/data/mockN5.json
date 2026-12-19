@@ -1,0 +1,6692 @@
+[
+ {
+  "id": "n5_mock_01",
+  "title": "N5 Mock Test 1",
+  "level": "N5",
+  "total_points": 120,
+  "time_limit_minutes": 60,
+  "sections": [
+   {
+    "key": "m1",
+    "part": "vocab",
+    "mondai": "1",
+    "type": "kanji_reading",
+    "weight_per_question": 1,
+    "instruction_ja": "＿＿の ことばは ひらがなで どう かきますか。",
+    "instruction_en": "Choose the hiragana reading of the underlined word.",
+    "questions": [
+     {
+      "id": "n5_mock_01-m1-01",
+      "number": 1,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "医者",
+      "stem": "わたしの ちちは 医者です。",
+      "options": [
+       "いっしゃ",
+       "いじゃ",
+       "いしゅ",
+       "いしゃ"
+      ],
+      "answer": 4,
+      "explanation": "医=い, 者=しゃ."
+     },
+     {
+      "id": "n5_mock_01-m1-02",
+      "number": 2,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "今朝",
+      "stem": "今朝 ろくじに おきました。",
+      "options": [
+       "けっさ",
+       "こんちょう",
+       "けさ",
+       "きょうあさ"
+      ],
+      "answer": 3,
+      "explanation": "今朝 is an irregular reading: けさ."
+     },
+     {
+      "id": "n5_mock_01-m1-03",
+      "number": 3,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "近く",
+      "stem": "あの みせは えきの 近くに あります。",
+      "options": [
+       "ちかく",
+       "ちがく",
+       "ちかい",
+       "きんく"
+      ],
+      "answer": 1,
+      "explanation": "近く = ちかく."
+     },
+     {
+      "id": "n5_mock_01-m1-04",
+      "number": 4,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "白い",
+      "stem": "この 白い シャツは わたしのです。",
+      "options": [
+       "あおい",
+       "しろい",
+       "くろい",
+       "あかい"
+      ],
+      "answer": 2,
+      "explanation": "白い = しろい (white)."
+     },
+     {
+      "id": "n5_mock_01-m1-05",
+      "number": 5,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "八つ",
+      "stem": "たまごを 八つ かいました。",
+      "options": [
+       "ようつ",
+       "はっつ",
+       "やつつ",
+       "やっつ"
+      ],
+      "answer": 4,
+      "explanation": "八つ = やっつ (small っ)."
+     },
+     {
+      "id": "n5_mock_01-m1-06",
+      "number": 6,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "三人",
+      "stem": "うちに ともだちが 三人 きました。",
+      "options": [
+       "さんひと",
+       "さんにん",
+       "みにん",
+       "さんじん"
+      ],
+      "answer": 2,
+      "explanation": "三人 = さんにん."
+     },
+     {
+      "id": "n5_mock_01-m1-07",
+      "number": 7,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "病院",
+      "stem": "ははは 病院で はたらいて います。",
+      "options": [
+       "びよういん",
+       "びょうえん",
+       "ひょういん",
+       "びょういん"
+      ],
+      "answer": 4,
+      "explanation": "病院 = びょういん (long ょう)."
+     },
+     {
+      "id": "n5_mock_01-m1-08",
+      "number": 8,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "外国",
+      "stem": "わたしは 外国に すんで います。",
+      "options": [
+       "かいこく",
+       "がいこく",
+       "がいごく",
+       "がいくに"
+      ],
+      "answer": 2,
+      "explanation": "外国 = がいこく."
+     },
+     {
+      "id": "n5_mock_01-m1-09",
+      "number": 9,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "肉",
+      "stem": "ゆうべは 肉を たべました。",
+      "options": [
+       "しく",
+       "にこ",
+       "にっく",
+       "にく"
+      ],
+      "answer": 4,
+      "explanation": "肉 = にく."
+     },
+     {
+      "id": "n5_mock_01-m1-10",
+      "number": 10,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "時間",
+      "stem": "きょうは 時間が ありません。",
+      "options": [
+       "じかい",
+       "しかん",
+       "じがん",
+       "じかん"
+      ],
+      "answer": 4,
+      "explanation": "時間 = じかん."
+     },
+     {
+      "id": "n5_mock_01-m1-11",
+      "number": 11,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "九百円",
+      "stem": "この ぼうしは 九百円です。",
+      "options": [
+       "きゅうぴゃくえん",
+       "きゅうびゃくえん",
+       "くひゃくえん",
+       "きゅうひゃくえん"
+      ],
+      "answer": 4,
+      "explanation": "900 = きゅうひゃく (no sound change; 300/600/800 do change)."
+     },
+     {
+      "id": "n5_mock_01-m1-12",
+      "number": 12,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "六日",
+      "stem": "テストは 六日です。",
+      "options": [
+       "むゆか",
+       "むいか",
+       "ろくか",
+       "ろくにち"
+      ],
+      "answer": 2,
+      "explanation": "六日 = むいか (day of month)."
+     }
+    ]
+   },
+   {
+    "key": "m2",
+    "part": "vocab",
+    "mondai": "2",
+    "type": "orthography",
+    "weight_per_question": 1,
+    "instruction_ja": "＿＿の ことばは どう かきますか。",
+    "instruction_en": "Choose the correct kanji/katakana for the underlined word.",
+    "questions": [
+     {
+      "id": "n5_mock_01-m2-01",
+      "number": 13,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "ほてる",
+      "stem": "あした ほてるに とまります。",
+      "options": [
+       "ボテル",
+       "ホテレ",
+       "ホテル",
+       "ホデル"
+      ],
+      "answer": 3,
+      "explanation": "ほてる → ホテル."
+     },
+     {
+      "id": "n5_mock_01-m2-02",
+      "number": 14,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "しゃしん",
+      "stem": "りょこうで しゃしんを とりました。",
+      "options": [
+       "写直",
+       "写具",
+       "与真",
+       "写真"
+      ],
+      "answer": 4,
+      "explanation": "写真 = しゃしん."
+     },
+     {
+      "id": "n5_mock_01-m2-03",
+      "number": 15,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "あいます",
+      "stem": "あした ともだちに あいます。",
+      "options": [
+       "全います",
+       "令います",
+       "会います",
+       "今います"
+      ],
+      "answer": 3,
+      "explanation": "会う = to meet."
+     },
+     {
+      "id": "n5_mock_01-m2-04",
+      "number": 16,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "みぎ",
+      "stem": "つぎの かどを みぎに まがって ください。",
+      "options": [
+       "左",
+       "右",
+       "古",
+       "石"
+      ],
+      "answer": 2,
+      "explanation": "右 = みぎ; 石 is a lookalike."
+     },
+     {
+      "id": "n5_mock_01-m2-05",
+      "number": 17,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "でんわ",
+      "stem": "ははに でんわを かけます。",
+      "options": [
+       "雷語",
+       "電語",
+       "雷話",
+       "電話"
+      ],
+      "answer": 4,
+      "explanation": "電話 = でんわ."
+     },
+     {
+      "id": "n5_mock_01-m2-06",
+      "number": 18,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "しごと",
+      "stem": "ちちは しごとで いそがしいです。",
+      "options": [
+       "仕争",
+       "任事",
+       "仕事",
+       "士事"
+      ],
+      "answer": 3,
+      "explanation": "仕事 = しごと."
+     },
+     {
+      "id": "n5_mock_01-m2-07",
+      "number": 19,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "あさ",
+      "stem": "けさ あさ はやく おきました。",
+      "options": [
+       "朔",
+       "期",
+       "朝",
+       "胡"
+      ],
+      "answer": 3,
+      "explanation": "朝 = あさ."
+     },
+     {
+      "id": "n5_mock_01-m2-08",
+      "number": 20,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "にほんじん",
+      "stem": "あの 人は にほんじんです。",
+      "options": [
+       "日本人",
+       "日本入",
+       "日木人",
+       "目本人"
+      ],
+      "answer": 1,
+      "explanation": "日本人 = にほんじん."
+     }
+    ]
+   },
+   {
+    "key": "m3",
+    "part": "vocab",
+    "mondai": "3",
+    "type": "vocab_in_context",
+    "weight_per_question": 1,
+    "instruction_ja": "（　）に なにが はいりますか。",
+    "instruction_en": "Choose the best word to fill the blank.",
+    "questions": [
+     {
+      "id": "n5_mock_01-m3-01",
+      "number": 21,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "うちに ねこが 二（　） います。",
+      "options": [
+       "まい",
+       "ほん",
+       "ひき",
+       "だい"
+      ],
+      "answer": 3,
+      "explanation": "Small animals: ひき."
+     },
+     {
+      "id": "n5_mock_01-m3-02",
+      "number": 22,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "さむいですから、まどを（　）ください。",
+      "options": [
+       "あけて",
+       "つけて",
+       "けして",
+       "しめて"
+      ],
+      "answer": 4,
+      "explanation": "Cold → close the window."
+     },
+     {
+      "id": "n5_mock_01-m3-03",
+      "number": 23,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "あした テストが ありますから、きょうは（　）を します。",
+      "options": [
+       "さんぽ",
+       "りょこう",
+       "べんきょう",
+       "せんたく"
+      ],
+      "answer": 3,
+      "explanation": "Test → study."
+     },
+     {
+      "id": "n5_mock_01-m3-04",
+      "number": 24,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "この スープは しおが おおいですから、（　）です。",
+      "options": [
+       "ひろい",
+       "からい",
+       "あまい",
+       "かるい"
+      ],
+      "answer": 2,
+      "explanation": "Salty/spicy → からい."
+     },
+     {
+      "id": "n5_mock_01-m3-05",
+      "number": 25,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "あの（　）で ごはんを たべましょう。",
+      "options": [
+       "プール",
+       "エレベーター",
+       "ストーブ",
+       "レストラン"
+      ],
+      "answer": 4,
+      "explanation": "Place to eat."
+     },
+     {
+      "id": "n5_mock_01-m3-06",
+      "number": 26,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "あかい シャツを（　）います。",
+      "options": [
+       "かけて",
+       "はいて",
+       "きて",
+       "かぶって"
+      ],
+      "answer": 3,
+      "explanation": "Shirt → きる."
+     },
+     {
+      "id": "n5_mock_01-m3-07",
+      "number": 27,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "（　）が ふって いますから、かさを もって いきます。",
+      "options": [
+       "くもり",
+       "かぜ",
+       "はれ",
+       "あめ"
+      ],
+      "answer": 4,
+      "explanation": "Rain falls (ふる)."
+     },
+     {
+      "id": "n5_mock_01-m3-08",
+      "number": 28,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "えきから がっこうまで あるいて 一じかん かかりますから、（　）です。",
+      "options": [
+       "ほそい",
+       "とおい",
+       "ちかい",
+       "ひくい"
+      ],
+      "answer": 2,
+      "explanation": "1 hour on foot → far."
+     },
+     {
+      "id": "n5_mock_01-m3-09",
+      "number": 29,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "（　）で ほんを かります。",
+      "options": [
+       "としょかん",
+       "デパート",
+       "ぎんこう",
+       "えいがかん"
+      ],
+      "answer": 1,
+      "explanation": "Borrow books at a library."
+     },
+     {
+      "id": "n5_mock_01-m3-10",
+      "number": 30,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ごはんを たべる まえに、てを（　）ください。",
+      "options": [
+       "あらって",
+       "はいて",
+       "ぬいで",
+       "きって"
+      ],
+      "answer": 1,
+      "explanation": "Wash hands."
+     }
+    ]
+   },
+   {
+    "key": "m4",
+    "part": "vocab",
+    "mondai": "4",
+    "type": "paraphrase",
+    "weight_per_question": 1,
+    "instruction_ja": "＿＿の ぶんと だいたい おなじ いみの ぶんが あります。",
+    "instruction_en": "Choose the sentence closest in meaning to the underlined one.",
+    "questions": [
+     {
+      "id": "n5_mock_01-m4-01",
+      "number": 31,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "この へやは せまいです。",
+      "options": [
+       "この へやは ひろいです。",
+       "この へやは ひろくないです。",
+       "この へやは きれいです。",
+       "この へやは あかるいです。"
+      ],
+      "answer": 2,
+      "explanation": "せまい ≈ ひろくない."
+     },
+     {
+      "id": "n5_mock_01-m4-02",
+      "number": 32,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "あの 人は わたしの ははの ははです。",
+      "options": [
+       "あの 人は わたしの おばです。",
+       "あの 人は わたしの いもうとです。",
+       "あの 人は わたしの そふです。",
+       "あの 人は わたしの そぼです。"
+      ],
+      "answer": 4,
+      "explanation": "Mother's mother = そぼ."
+     },
+     {
+      "id": "n5_mock_01-m4-03",
+      "number": 33,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "あしたは にちようびです。",
+      "options": [
+       "おとといは どようびです。",
+       "きょうは げつようびです。",
+       "きょうは どようびです。",
+       "きのうは どようびです。"
+      ],
+      "answer": 3,
+      "explanation": "Tomorrow Sunday → today Saturday."
+     },
+     {
+      "id": "n5_mock_01-m4-04",
+      "number": 34,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ともだちが わたしに はなを くれました。",
+      "options": [
+       "わたしは ともだちに はなを もらいました。",
+       "わたしは ともだちに はなを あげました。",
+       "ともだちは わたしに はなを かりました。",
+       "ともだちは わたしに はなを もらいました。"
+      ],
+      "answer": 1,
+      "explanation": "くれる ↔ もらう."
+     },
+     {
+      "id": "n5_mock_01-m4-05",
+      "number": 35,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "デパートは あさ 十じから よる 八じまでです。",
+      "options": [
+       "デパートは あさ 八じに あいて、よる 十じに しまります。",
+       "デパートは あさ 十じに しまって、よる 八じに あきます。",
+       "デパートは あさ 十じに あいて、よる 八じに あきます。",
+       "デパートは あさ 十じに あいて、よる 八じに しまります。"
+      ],
+      "answer": 4,
+      "explanation": "Open 10, close 8."
+     }
+    ]
+   },
+   {
+    "key": "g1",
+    "part": "grammar",
+    "mondai": "1",
+    "type": "grammar_fill",
+    "weight_per_question": 2,
+    "instruction_ja": "（　）に 何を 入れますか。",
+    "instruction_en": "Choose the best word/form for the blank.",
+    "questions": [
+     {
+      "id": "n5_mock_01-g1-01",
+      "number": 1,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "あしたは ともだち（　）えいがを みに いきます。",
+      "options": [
+       "を",
+       "で",
+       "へ",
+       "と"
+      ],
+      "answer": 4,
+      "explanation": "と = together with."
+     },
+     {
+      "id": "n5_mock_01-g1-02",
+      "number": 2,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "つくえの うえに ほん（　）ノートなどが あります。",
+      "options": [
+       "を",
+       "が",
+       "に",
+       "や"
+      ],
+      "answer": 4,
+      "explanation": "Nや Nなど = listing."
+     },
+     {
+      "id": "n5_mock_01-g1-03",
+      "number": 3,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "これは わたし（　）かさです。",
+      "options": [
+       "を",
+       "の",
+       "で",
+       "に"
+      ],
+      "answer": 2,
+      "explanation": "の = possession."
+     },
+     {
+      "id": "n5_mock_01-g1-04",
+      "number": 4,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "わたしの いもうとは うた（　）じょうずです。",
+      "options": [
+       "を",
+       "に",
+       "が",
+       "で"
+      ],
+      "answer": 3,
+      "explanation": "Skill: Nが じょうず."
+     },
+     {
+      "id": "n5_mock_01-g1-05",
+      "number": 5,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "ごご 六じ（　）うちへ かえります。",
+      "options": [
+       "を",
+       "に",
+       "で",
+       "が"
+      ],
+      "answer": 2,
+      "explanation": "Time point: に."
+     },
+     {
+      "id": "n5_mock_01-g1-06",
+      "number": 6,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "きのう ともだち（　）でんわを しました。",
+      "options": [
+       "を",
+       "が",
+       "の",
+       "に"
+      ],
+      "answer": 4,
+      "explanation": "Target of phone call: に."
+     },
+     {
+      "id": "n5_mock_01-g1-07",
+      "number": 7,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "この みち（　）まっすぐ いって ください。",
+      "options": [
+       "で",
+       "が",
+       "を",
+       "に"
+      ],
+      "answer": 3,
+      "explanation": "Path of movement: を."
+     },
+     {
+      "id": "n5_mock_01-g1-08",
+      "number": 8,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "この ケーキは（　）おいしくないです。",
+      "options": [
+       "もう",
+       "よく",
+       "あまり",
+       "とても"
+      ],
+      "answer": 3,
+      "explanation": "あまり + negative."
+     },
+     {
+      "id": "n5_mock_01-g1-09",
+      "number": 9,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「きょうしつに かばんが みっつ あります。（　）が あなたのですか。」B「あかいのです。」",
+      "options": [
+       "どれ",
+       "だれ",
+       "どの",
+       "どこ"
+      ],
+      "answer": 1,
+      "explanation": "どれ = which one (3+)."
+     },
+     {
+      "id": "n5_mock_01-g1-10",
+      "number": 10,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「（　）に すんで いますか。」B「おおさかです。」",
+      "options": [
+       "いつ",
+       "どこ",
+       "だれ",
+       "なに"
+      ],
+      "answer": 2,
+      "explanation": "Place question."
+     },
+     {
+      "id": "n5_mock_01-g1-11",
+      "number": 11,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "ごはんを たべた（　）、はを みがきます。",
+      "options": [
+       "ながら",
+       "まえに",
+       "あとで",
+       "ために"
+      ],
+      "answer": 3,
+      "explanation": "V-た + あとで."
+     },
+     {
+      "id": "n5_mock_01-g1-12",
+      "number": 12,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "いま ごはんを つくって（　）。",
+      "options": [
+       "います",
+       "いきます",
+       "あります",
+       "きます"
+      ],
+      "answer": 1,
+      "explanation": "Progressive ている."
+     },
+     {
+      "id": "n5_mock_01-g1-13",
+      "number": 13,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "きのうは あめでは（　）。",
+      "options": [
+       "ないでした",
+       "ありません",
+       "じゃないでした",
+       "ありませんでした"
+      ],
+      "answer": 4,
+      "explanation": "Past negative."
+     },
+     {
+      "id": "n5_mock_01-g1-14",
+      "number": 14,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "この へやは（　）、きれいです。",
+      "options": [
+       "ひろくて",
+       "ひろくで",
+       "ひろいて",
+       "ひろいで"
+      ],
+      "answer": 1,
+      "explanation": "い-adj て-form."
+     },
+     {
+      "id": "n5_mock_01-g1-15",
+      "number": 15,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「いっしょに ひるごはんを（　）。」B「いいですね。」",
+      "options": [
+       "たべて います",
+       "たべません",
+       "たべませんか",
+       "たべましたか"
+      ],
+      "answer": 3,
+      "explanation": "Invitation ませんか."
+     },
+     {
+      "id": "n5_mock_01-g1-16",
+      "number": 16,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "（みせで）A「すみません、この くつを みたいです。」B「はい、（　）。」",
+      "options": [
+       "ごめんなさい",
+       "どうぞ",
+       "ごちそうさま",
+       "おやすみなさい"
+      ],
+      "answer": 2,
+      "explanation": "Offering: どうぞ."
+     }
+    ]
+   },
+   {
+    "key": "g2",
+    "part": "grammar",
+    "mondai": "2",
+    "type": "sentence_order",
+    "weight_per_question": 2,
+    "instruction_ja": "★に 入る ものは どれですか。",
+    "instruction_en": "Arrange the pieces; choose the piece that goes in the ★ slot.",
+    "questions": [
+     {
+      "id": "n5_mock_01-g2-01",
+      "number": 17,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "わたしは ＿＿ ＿＿ ★ ＿＿ よみます。",
+      "options": [
+       "ほんを",
+       "日本語の",
+       "ともだちに",
+       "もらった"
+      ],
+      "correct_order": [
+       3,
+       4,
+       2,
+       1
+      ],
+      "answer": 2,
+      "correct_sentence": "わたしは ともだちに もらった 日本語の ほんを よみます。",
+      "explanation": "N modifies N: もらった + N."
+     },
+     {
+      "id": "n5_mock_01-g2-02",
+      "number": 18,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "わたしは ＿＿ ＿＿ ★ ＿＿ すきです。",
+      "options": [
+       "ほうが",
+       "より",
+       "ねこ",
+       "いぬの"
+      ],
+      "correct_order": [
+       3,
+       2,
+       4,
+       1
+      ],
+      "answer": 4,
+      "correct_sentence": "わたしは ねこ より いぬの ほうが すきです。",
+      "explanation": "AよりBのほうが."
+     },
+     {
+      "id": "n5_mock_01-g2-03",
+      "number": 19,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "＿＿ ＿＿ ★ ＿＿ たべて ください。",
+      "options": [
+       "あらって",
+       "てを",
+       "から",
+       "ごはんを"
+      ],
+      "correct_order": [
+       2,
+       1,
+       3,
+       4
+      ],
+      "answer": 3,
+      "correct_sentence": "てを あらって から ごはんを たべて ください。",
+      "explanation": "V-て + から."
+     },
+     {
+      "id": "n5_mock_01-g2-04",
+      "number": 20,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "あの ＿＿ ＿＿ ★ ＿＿ わたしの がっこうです。",
+      "options": [
+       "たてものが",
+       "ある",
+       "大きい",
+       "やまの うえに"
+      ],
+      "correct_order": [
+       4,
+       2,
+       3,
+       1
+      ],
+      "answer": 3,
+      "correct_sentence": "あの やまの うえに ある 大きい たてものが わたしの がっこうです。",
+      "explanation": "Relative clause + adj."
+     },
+     {
+      "id": "n5_mock_01-g2-05",
+      "number": 21,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "きょうは ＿＿ ＿＿ ★ ＿＿ です。",
+      "options": [
+       "きのう",
+       "より",
+       "さむい",
+       "ずっと"
+      ],
+      "correct_order": [
+       1,
+       2,
+       4,
+       3
+      ],
+      "answer": 4,
+      "correct_sentence": "きょうは きのう より ずっと さむい です。",
+      "explanation": "Comparison with より."
+     }
+    ]
+   },
+   {
+    "key": "g3",
+    "part": "grammar",
+    "mondai": "3",
+    "type": "passage_cloze",
+    "weight_per_question": 2,
+    "instruction_ja": "文章の いみを かんがえて、[ ]に 何を 入れますか。",
+    "instruction_en": "Read the passage and fill each [ ].",
+    "questions": [
+     {
+      "id": "n5_mock_01-g3-01",
+      "number": 22,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_01-p1",
+      "target": null,
+      "stem": "[22]",
+      "options": [
+       "おしえて ください",
+       "おしえませんでした",
+       "おしえて います",
+       "おしえて いません"
+      ],
+      "answer": 3,
+      "explanation": "Habitual ている."
+     },
+     {
+      "id": "n5_mock_01-g3-02",
+      "number": 23,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_01-p1",
+      "target": null,
+      "stem": "[23]",
+      "options": [
+       "あります",
+       "います",
+       "いきます",
+       "なります"
+      ],
+      "answer": 1,
+      "explanation": "ことも あります = sometimes."
+     },
+     {
+      "id": "n5_mock_01-g3-03",
+      "number": 24,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_01-p2",
+      "target": null,
+      "stem": "[24]",
+      "options": [
+       "いきました",
+       "いって",
+       "いかない",
+       "いきます"
+      ],
+      "answer": 1,
+      "explanation": "Past, polite."
+     },
+     {
+      "id": "n5_mock_01-g3-04",
+      "number": 25,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_01-p2",
+      "target": null,
+      "stem": "[25]",
+      "options": [
+       "よく",
+       "もっと",
+       "でも",
+       "だから"
+      ],
+      "answer": 3,
+      "explanation": "Contrast."
+     },
+     {
+      "id": "n5_mock_01-g3-05",
+      "number": 26,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_01-p2",
+      "target": null,
+      "stem": "[26]",
+      "options": [
+       "いきません",
+       "いきました",
+       "いって います",
+       "いきたいです"
+      ],
+      "answer": 1,
+      "explanation": "どこへも + negative."
+     }
+    ]
+   },
+   {
+    "key": "r4",
+    "part": "reading",
+    "mondai": "4",
+    "type": "reading_short",
+    "weight_per_question": 5,
+    "instruction_ja": "つぎの ぶんしょうを 読んで、しつもんに こたえて ください。",
+    "instruction_en": "Read the short texts and answer.",
+    "questions": [
+     {
+      "id": "n5_mock_01-r4-01",
+      "number": 27,
+      "type": "reading_short",
+      "weight": 5,
+      "passage_id": "n5_mock_01-p3",
+      "target": null,
+      "stem": "きのう、「わたし」は 何を しましたか。",
+      "options": [
+       "テニスを しましたが、ジュースは のみませんでした。",
+       "テニスを して、ジュースを のみました。",
+       "ジュースを のんで、テニスを しました。",
+       "テニスを みて、ジュースを のみました。"
+      ],
+      "answer": 2,
+      "explanation": "Order: tennis → juice."
+     },
+     {
+      "id": "n5_mock_01-r4-02",
+      "number": 28,
+      "type": "reading_short",
+      "weight": 5,
+      "passage_id": "n5_mock_01-p4",
+      "target": null,
+      "stem": "あした、みなさんは どうしますか。",
+      "options": [
+       "うちで ひるごはんを 食べます。",
+       "ひるごはんの おかねを もって きます。",
+       "しょくどうで ひるごはんを 食べます。",
+       "かいぎしつで ひるごはんを 食べます。"
+      ],
+      "answer": 4,
+      "explanation": "Lunch in the meeting room, free."
+     },
+     {
+      "id": "n5_mock_01-r4-03",
+      "number": 29,
+      "type": "reading_short",
+      "weight": 5,
+      "passage_id": "n5_mock_01-p5",
+      "target": null,
+      "stem": "アンさんは はじめに 何を しますか。",
+      "options": [
+       "かぎを 山田さんに かえします。",
+       "きょうしつの ドアを あけます。",
+       "じむしつへ いって 山田さんに あいます。",
+       "つくえを ならべます。"
+      ],
+      "answer": 2,
+      "explanation": "Open door → arrange desks → return key."
+     }
+    ]
+   },
+   {
+    "key": "r5",
+    "part": "reading",
+    "mondai": "5",
+    "type": "reading_medium",
+    "weight_per_question": 6,
+    "instruction_ja": "つぎの ぶんしょうを 読んで、しつもんに こたえて ください。",
+    "instruction_en": "Read the passage and answer.",
+    "questions": [
+     {
+      "id": "n5_mock_01-r5-01",
+      "number": 30,
+      "type": "reading_medium",
+      "weight": 6,
+      "passage_id": "n5_mock_01-p6",
+      "target": null,
+      "stem": "「あれ、ない！」と いいました。何が ありませんでしたか。",
+      "options": [
+       "さいふ",
+       "かばん",
+       "プレゼント",
+       "ほん"
+      ],
+      "answer": 1,
+      "explanation": "さいふ ga arimasen deshita."
+     },
+     {
+      "id": "n5_mock_01-r5-02",
+      "number": 31,
+      "type": "reading_medium",
+      "weight": 6,
+      "passage_id": "n5_mock_01-p6",
+      "target": null,
+      "stem": "さいふは どこに ありましたか。",
+      "options": [
+       "バッグの 中",
+       "デパートの 外",
+       "ポケットの 中",
+       "ほんやの レジの 上"
+      ],
+      "answer": 4,
+      "explanation": "Shop clerk: on the register."
+     }
+    ]
+   },
+   {
+    "key": "r6",
+    "part": "reading",
+    "mondai": "6",
+    "type": "info_retrieval",
+    "weight_per_question": 6,
+    "instruction_ja": "下の ひょうを 見て、しつもんに こたえて ください。",
+    "instruction_en": "Read the information and answer.",
+    "questions": [
+     {
+      "id": "n5_mock_01-r6-01",
+      "number": 32,
+      "type": "info_retrieval",
+      "weight": 6,
+      "passage_id": "n5_mock_01-p7",
+      "target": null,
+      "stem": "ミンさんは 日よう日の ごごに りょうりを ならいたいです。おかねは 2,000円までです。どの クラスに いきますか。",
+      "options": [
+       "①",
+       "②",
+       "③",
+       "④"
+      ],
+      "answer": 4,
+      "explanation": "Sunday afternoon + ≤2,000円 → ④."
+     }
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "id": "n5_mock_01-p1",
+    "kind": "cloze",
+    "title": "わたしの 先生",
+    "text": "わたしの 日本語の 先生は 山田先生です。先生は とても しんせつです。まいにち わたしたちに 日本語を [22]。じゅぎょうの あとで、先生と いっしょに ひるごはんを 食べる ことも [23]。"
+   },
+   {
+    "id": "n5_mock_01-p2",
+    "kind": "cloze",
+    "title": "きのうの 日曜日",
+    "text": "きのう、わたしは ともだちと 山へ のぼりました。あさ 六時に うちを 出て、でんしゃで 山の えきまで [24]。山の 上は とても さむかったです。[25]、おいしい おべんとうを 食べて、げんきに なりました。かえりは バスでした。とても つかれましたから、きょうは どこへも [26]。"
+   },
+   {
+    "id": "n5_mock_01-p3",
+    "kind": "short",
+    "title": "",
+    "text": "きのう、わたしは ともだちと テニスを しました。そのあと、うちで つめたい ジュースを のみました。"
+   },
+   {
+    "id": "n5_mock_01-p4",
+    "kind": "short",
+    "title": "おしらせ",
+    "text": "みなさんへ\nあしたの ひるごはんは、十二時から かいぎしつで みんなで 食べます。ひるごはんは 会社が 買います。おかねは いりません。\n　　　　　　　　じんじぶ 田中"
+   },
+   {
+    "id": "n5_mock_01-p5",
+    "kind": "short",
+    "title": "メモ",
+    "text": "アンさんの つくえの 上に 先生の メモが あります。\n\nアンさん\nこの かぎで 二かいの きょうしつの ドアを あけて ください。つくえを 十二、ならべて ください。ならべた あとで、かぎを じむしつの 山田さんに かえして ください。\n　　　　　　　　先生"
+   },
+   {
+    "id": "n5_mock_01-p6",
+    "kind": "medium",
+    "title": "",
+    "text": "きのう、わたしは えきの まえの デパートで ともだちの たんじょうびの プレゼントを さがしました。ともだちは ほんが すきですから、ほんやで 小さい 本を 一さつ 買いました。でも、そのあと、「あれ、ない！」と いいました。さいふが ありませんでした。バッグの 中も ポケットも 見ましたが、ありませんでした。わたしは とても こまりました。それから ほんやの 人に ききました。ほんやの 人は 「さいふは ここに ありますよ。さっき レジの 上に ありました」と いいました。わたしは とても うれしかったです。ほんやの 人に 「ありがとうございます」と いって、さいふを もらって、うちへ かえりました。"
+   },
+   {
+    "id": "n5_mock_01-p7",
+    "kind": "info",
+    "title": "さくら りょうりきょうしつ",
+    "text": "① すしクラス　月・水　よる 7:00〜8:30　3,000円\n② カレークラス　土　ごご 2:00〜4:00　1,500円\n③ パンクラス　日　ごぜん 10:00〜12:00　1,000円\n④ ケーキクラス　日　ごご 1:00〜3:00　2,000円"
+   }
+  ],
+  "license": "Original content created for this app; not copied from any official exam."
+ },
+ {
+  "id": "n5_mock_02",
+  "title": "N5 Mock Test 2",
+  "level": "N5",
+  "total_points": 120,
+  "time_limit_minutes": 60,
+  "sections": [
+   {
+    "key": "m1",
+    "part": "vocab",
+    "mondai": "1",
+    "type": "kanji_reading",
+    "weight_per_question": 1,
+    "instruction_ja": "＿＿の ことばは ひらがなで どう かきますか。",
+    "instruction_en": "Choose the hiragana reading of the underlined word.",
+    "questions": [
+     {
+      "id": "n5_mock_02-m1-01",
+      "number": 1,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "四百円",
+      "stem": "この ざっしは 四百円です。",
+      "options": [
+       "よんびゃくえん",
+       "しひゃくえん",
+       "よんひゃくえん",
+       "よんぴゃくえん"
+      ],
+      "answer": 3,
+      "explanation": "400 = よんひゃく."
+     },
+     {
+      "id": "n5_mock_02-m1-02",
+      "number": 2,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "水よう日",
+      "stem": "きょうは 水よう日です。",
+      "options": [
+       "すいようび",
+       "すいよび",
+       "すいようじつ",
+       "みずようび"
+      ],
+      "answer": 1,
+      "explanation": "水 = すい in weekday."
+     },
+     {
+      "id": "n5_mock_02-m1-03",
+      "number": 3,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "木",
+      "stem": "木の 下で やすみましょう。",
+      "options": [
+       "こ",
+       "き",
+       "もく",
+       "ぎ"
+      ],
+      "answer": 2,
+      "explanation": "木 alone = き."
+     },
+     {
+      "id": "n5_mock_02-m1-04",
+      "number": 4,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "人",
+      "stem": "あの 人は だれですか。",
+      "options": [
+       "じん",
+       "ひと",
+       "にん",
+       "ぴと"
+      ],
+      "answer": 2,
+      "explanation": "人 alone = ひと."
+     },
+     {
+      "id": "n5_mock_02-m1-05",
+      "number": 5,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "少し",
+      "stem": "ここで 少し やすみましょう。",
+      "options": [
+       "しょうし",
+       "すごし",
+       "すこし",
+       "すくし"
+      ],
+      "answer": 3,
+      "explanation": "少し = すこし."
+     },
+     {
+      "id": "n5_mock_02-m1-06",
+      "number": 6,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "牛乳",
+      "stem": "まいあさ 牛乳を のみます。",
+      "options": [
+       "ぎゅにゅう",
+       "ぎゅうにゅ",
+       "ぎゅうにゅう",
+       "きゅうにゅう"
+      ],
+      "answer": 3,
+      "explanation": "Long vowels."
+     },
+     {
+      "id": "n5_mock_02-m1-07",
+      "number": 7,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "千円",
+      "stem": "この かばんは 千円です。",
+      "options": [
+       "せんえん",
+       "せんねん",
+       "ちえん",
+       "ぜんえん"
+      ],
+      "answer": 1,
+      "explanation": "千円 = せんえん."
+     },
+     {
+      "id": "n5_mock_02-m1-08",
+      "number": 8,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "女",
+      "stem": "あの 女の 人は わたしの 先生です。",
+      "options": [
+       "おとこ",
+       "おんにゃ",
+       "おんな",
+       "おなん"
+      ],
+      "answer": 3,
+      "explanation": "女 = おんな."
+     },
+     {
+      "id": "n5_mock_02-m1-09",
+      "number": 9,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "六月",
+      "stem": "六月に 日本へ いきます。",
+      "options": [
+       "ろくげつ",
+       "ろくがつ",
+       "むつき",
+       "ろっがつ"
+      ],
+      "answer": 2,
+      "explanation": "月 = がつ for months."
+     },
+     {
+      "id": "n5_mock_02-m1-10",
+      "number": 10,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "前",
+      "stem": "うちの 前に 大きい 木が あります。",
+      "options": [
+       "さき",
+       "まい",
+       "ぜん",
+       "まえ"
+      ],
+      "answer": 4,
+      "explanation": "前 = まえ."
+     },
+     {
+      "id": "n5_mock_02-m1-11",
+      "number": 11,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "お茶",
+      "stem": "すみません、お茶を ください。",
+      "options": [
+       "おじゃ",
+       "おちゃあ",
+       "おぢゃ",
+       "おちゃ"
+      ],
+      "answer": 4,
+      "explanation": "お茶 = おちゃ."
+     },
+     {
+      "id": "n5_mock_02-m1-12",
+      "number": 12,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "五時",
+      "stem": "ゆうがた 五時に かえります。",
+      "options": [
+       "ごじ",
+       "ごじん",
+       "いつじ",
+       "ごし"
+      ],
+      "answer": 1,
+      "explanation": "五時 = ごじ."
+     }
+    ]
+   },
+   {
+    "key": "m2",
+    "part": "vocab",
+    "mondai": "2",
+    "type": "orthography",
+    "weight_per_question": 1,
+    "instruction_ja": "＿＿の ことばは どう かきますか。",
+    "instruction_en": "Choose the correct kanji/katakana for the underlined word.",
+    "questions": [
+     {
+      "id": "n5_mock_02-m2-01",
+      "number": 13,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "けーき",
+      "stem": "きのう おいしい けーきを たべました。",
+      "options": [
+       "ゲーキ",
+       "ケキー",
+       "ケーギ",
+       "ケーキ"
+      ],
+      "answer": 4,
+      "explanation": "けーき → ケーキ."
+     },
+     {
+      "id": "n5_mock_02-m2-02",
+      "number": 14,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "はやく",
+      "stem": "あさ はやく おきます。",
+      "options": [
+       "昼く",
+       "旱く",
+       "早く",
+       "草く"
+      ],
+      "answer": 3,
+      "explanation": "早い = early."
+     },
+     {
+      "id": "n5_mock_02-m2-03",
+      "number": 15,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "まいにち",
+      "stem": "まいにち がっこうへ いきます。",
+      "options": [
+       "海日",
+       "梅日",
+       "母日",
+       "毎日"
+      ],
+      "answer": 4,
+      "explanation": "毎日 = まいにち."
+     },
+     {
+      "id": "n5_mock_02-m2-04",
+      "number": 16,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "はなします",
+      "stem": "ともだちと はなします。",
+      "options": [
+       "語します",
+       "詰します",
+       "話します",
+       "活します"
+      ],
+      "answer": 3,
+      "explanation": "話す = to talk."
+     },
+     {
+      "id": "n5_mock_02-m2-05",
+      "number": 17,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "せんせい",
+      "stem": "にほんごの せんせいです。",
+      "options": [
+       "生先",
+       "失生",
+       "先生",
+       "先主"
+      ],
+      "answer": 3,
+      "explanation": "先生 = せんせい."
+     },
+     {
+      "id": "n5_mock_02-m2-06",
+      "number": 18,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "くるま",
+      "stem": "ちちは あたらしい くるまを かいました。",
+      "options": [
+       "重",
+       "軍",
+       "車",
+       "東"
+      ],
+      "answer": 3,
+      "explanation": "車 = くるま."
+     },
+     {
+      "id": "n5_mock_02-m2-07",
+      "number": 19,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "きた",
+      "stem": "きたの ほうへ いきます。",
+      "options": [
+       "比",
+       "化",
+       "兆",
+       "北"
+      ],
+      "answer": 4,
+      "explanation": "北 = きた."
+     },
+     {
+      "id": "n5_mock_02-m2-08",
+      "number": 20,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "ごご",
+      "stem": "ごごは がっこうへ いきます。",
+      "options": [
+       "牛後",
+       "午侯",
+       "午復",
+       "午後"
+      ],
+      "answer": 4,
+      "explanation": "午後 = ごご."
+     }
+    ]
+   },
+   {
+    "key": "m3",
+    "part": "vocab",
+    "mondai": "3",
+    "type": "vocab_in_context",
+    "weight_per_question": 1,
+    "instruction_ja": "（　）に なにが はいりますか。",
+    "instruction_en": "Choose the best word to fill the blank.",
+    "questions": [
+     {
+      "id": "n5_mock_02-m3-01",
+      "number": 21,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "テーブルの 上に おさらが 五（　） あります。",
+      "options": [
+       "まい",
+       "だい",
+       "ひき",
+       "ほん"
+      ],
+      "answer": 1,
+      "explanation": "Flat things: まい."
+     },
+     {
+      "id": "n5_mock_02-m3-02",
+      "number": 22,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ごはんの あと、（　）を みがきます。",
+      "options": [
+       "あし",
+       "は",
+       "め",
+       "て"
+      ],
+      "answer": 2,
+      "explanation": "Brush teeth."
+     },
+     {
+      "id": "n5_mock_02-m3-03",
+      "number": 23,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "きのうは あめでしたから、（　）を さして いきました。",
+      "options": [
+       "かばん",
+       "くつ",
+       "かさ",
+       "ぼうし"
+      ],
+      "answer": 3,
+      "explanation": "かさを さす."
+     },
+     {
+      "id": "n5_mock_02-m3-04",
+      "number": 24,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "へやが くらいですから、（　）を つけましょう。",
+      "options": [
+       "くつ",
+       "ドア",
+       "まど",
+       "でんき"
+      ],
+      "answer": 4,
+      "explanation": "Turn on the light."
+     },
+     {
+      "id": "n5_mock_02-m3-05",
+      "number": 25,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ゆうびんきょくで きってを（　）。",
+      "options": [
+       "とります",
+       "ききます",
+       "かいます",
+       "うります"
+      ],
+      "answer": 3,
+      "explanation": "Buy stamps."
+     },
+     {
+      "id": "n5_mock_02-m3-06",
+      "number": 26,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "きょうは（　）なので、がっこうは 休みです。",
+      "options": [
+       "にちようび",
+       "げつようび",
+       "すいようび",
+       "かようび"
+      ],
+      "answer": 1,
+      "explanation": "School is closed on Sunday."
+     },
+     {
+      "id": "n5_mock_02-m3-07",
+      "number": 27,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "この ケーキは あまくて、とても（　）です。",
+      "options": [
+       "あかるい",
+       "ひろい",
+       "おいしい",
+       "せまい"
+      ],
+      "answer": 3,
+      "explanation": "Sweet cake → delicious."
+     },
+     {
+      "id": "n5_mock_02-m3-08",
+      "number": 28,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "かれは えいごが（　）です。",
+      "options": [
+       "しずか",
+       "じょうず",
+       "にぎやか",
+       "げんき"
+      ],
+      "answer": 2,
+      "explanation": "えいごが じょうず."
+     },
+     {
+      "id": "n5_mock_02-m3-09",
+      "number": 29,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "なつやすみに ともだちと（　）で あそびました。",
+      "options": [
+       "ちかてつ",
+       "ぎんこう",
+       "ほんだな",
+       "うみ"
+      ],
+      "answer": 4,
+      "explanation": "Play at the sea."
+     },
+     {
+      "id": "n5_mock_02-m3-10",
+      "number": 30,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ともだちに でんわを（　）。",
+      "options": [
+       "あけました",
+       "しめました",
+       "つけました",
+       "かけました"
+      ],
+      "answer": 4,
+      "explanation": "でんわを かける."
+     }
+    ]
+   },
+   {
+    "key": "m4",
+    "part": "vocab",
+    "mondai": "4",
+    "type": "paraphrase",
+    "weight_per_question": 1,
+    "instruction_ja": "＿＿の ぶんと だいたい おなじ いみの ぶんが あります。",
+    "instruction_en": "Choose the sentence closest in meaning to the underlined one.",
+    "questions": [
+     {
+      "id": "n5_mock_02-m4-01",
+      "number": 31,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ははは きょう いそがしいです。",
+      "options": [
+       "ははは きょう うちに いません。",
+       "ははは きょう やすみです。",
+       "ははは きょう げんきじゃ ありません。",
+       "ははは きょう ひまじゃ ありません。"
+      ],
+      "answer": 4,
+      "explanation": "いそがしい ≈ ひまじゃない."
+     },
+     {
+      "id": "n5_mock_02-m4-02",
+      "number": 32,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "あの 人は せが ひくいです。",
+      "options": [
+       "あの 人は せが たかいです。",
+       "あの 人は かみが みじかいです。",
+       "あの 人は あたまが いいです。",
+       "あの 人は せが たかくないです。"
+      ],
+      "answer": 4,
+      "explanation": "ひくい ≈ たかくない."
+     },
+     {
+      "id": "n5_mock_02-m4-03",
+      "number": 33,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "おととい えいがを みました。",
+      "options": [
+       "ふつか まえに えいがを みました。",
+       "ふつか あとに えいがを みます。",
+       "いちにち まえに えいがを みました。",
+       "ひとつき まえに えいがを みました。"
+      ],
+      "answer": 1,
+      "explanation": "おととい = 2 days ago."
+     },
+     {
+      "id": "n5_mock_02-m4-04",
+      "number": 34,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "かれは わたしの ちちの おとうとです。",
+      "options": [
+       "かれは わたしの おじです。",
+       "かれは わたしの おばです。",
+       "かれは わたしの おにいさんです。",
+       "かれは わたしの そふです。"
+      ],
+      "answer": 1,
+      "explanation": "Father's younger brother = おじ."
+     },
+     {
+      "id": "n5_mock_02-m4-05",
+      "number": 35,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "この はこは かるいです。",
+      "options": [
+       "この はこは おもいです。",
+       "この はこは おもくないです。",
+       "この はこは おおきくないです。",
+       "この はこは ちいさいです。"
+      ],
+      "answer": 2,
+      "explanation": "かるい ≈ おもくない."
+     }
+    ]
+   },
+   {
+    "key": "g1",
+    "part": "grammar",
+    "mondai": "1",
+    "type": "grammar_fill",
+    "weight_per_question": 2,
+    "instruction_ja": "（　）に 何を 入れますか。",
+    "instruction_en": "Choose the best word/form for the blank.",
+    "questions": [
+     {
+      "id": "n5_mock_02-g1-01",
+      "number": 1,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "ともだち（　）にほんごを おしえて います。",
+      "options": [
+       "で",
+       "に",
+       "と",
+       "を"
+      ],
+      "answer": 2,
+      "explanation": "Recipient: に."
+     },
+     {
+      "id": "n5_mock_02-g1-02",
+      "number": 2,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "あの ひとは にほんじん（　）ありません。",
+      "options": [
+       "に",
+       "を",
+       "が",
+       "じゃ"
+      ],
+      "answer": 4,
+      "explanation": "じゃ ありません."
+     },
+     {
+      "id": "n5_mock_02-g1-03",
+      "number": 3,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "あした（　）あさって、テストが あります。",
+      "options": [
+       "を",
+       "で",
+       "に",
+       "と"
+      ],
+      "answer": 4,
+      "explanation": "A と B."
+     },
+     {
+      "id": "n5_mock_02-g1-04",
+      "number": 4,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "あの はこの なかに ケーキ（　）あります。",
+      "options": [
+       "が",
+       "と",
+       "を",
+       "で"
+      ],
+      "answer": 1,
+      "explanation": "Existence: Nが あります."
+     },
+     {
+      "id": "n5_mock_02-g1-05",
+      "number": 5,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "ごご 二じ（　）まって ください。",
+      "options": [
+       "を",
+       "から",
+       "より",
+       "まで"
+      ],
+      "answer": 4,
+      "explanation": "Until."
+     },
+     {
+      "id": "n5_mock_02-g1-06",
+      "number": 6,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "この ペン（　）かいて ください。",
+      "options": [
+       "が",
+       "を",
+       "で",
+       "に"
+      ],
+      "answer": 3,
+      "explanation": "Means: で."
+     },
+     {
+      "id": "n5_mock_02-g1-07",
+      "number": 7,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "（　）まって ください。すぐ いきます。",
+      "options": [
+       "ぜんぜん",
+       "よく",
+       "あまり",
+       "ちょっと"
+      ],
+      "answer": 4,
+      "explanation": "ちょっと = a moment."
+     },
+     {
+      "id": "n5_mock_02-g1-08",
+      "number": 8,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "きのうは（　）あめが ふりました。",
+      "options": [
+       "もう",
+       "あまり",
+       "ずっと",
+       "ぜんぜん"
+      ],
+      "answer": 3,
+      "explanation": "ずっと = all the time."
+     },
+     {
+      "id": "n5_mock_02-g1-09",
+      "number": 9,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「この ケーキは（　）ですか。」B「300円です。」",
+      "options": [
+       "いくら",
+       "どれ",
+       "どこ",
+       "いくつ"
+      ],
+      "answer": 1,
+      "explanation": "Price."
+     },
+     {
+      "id": "n5_mock_02-g1-10",
+      "number": 10,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「しゅみは（　）ですか。」B「えいがです。」",
+      "options": [
+       "だれ",
+       "なん",
+       "どこ",
+       "いつ"
+      ],
+      "answer": 2,
+      "explanation": "なんですか."
+     },
+     {
+      "id": "n5_mock_02-g1-11",
+      "number": 11,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "あしたは テストが ありますから、きょうは おそくまで べんきょう（　）。",
+      "options": [
+       "しない",
+       "しません",
+       "しました",
+       "します"
+      ],
+      "answer": 4,
+      "explanation": "Future/plan."
+     },
+     {
+      "id": "n5_mock_02-g1-12",
+      "number": 12,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "ごはんを たべ（　）、テレビを みます。",
+      "options": [
+       "あとで",
+       "ために",
+       "まえに",
+       "ながら"
+      ],
+      "answer": 4,
+      "explanation": "V-ます stem + ながら."
+     },
+     {
+      "id": "n5_mock_02-g1-13",
+      "number": 13,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「きのう どこへ いきましたか。」B「どこ（　）いきませんでした。」",
+      "options": [
+       "が",
+       "に",
+       "も",
+       "へ"
+      ],
+      "answer": 3,
+      "explanation": "どこも + negative."
+     },
+     {
+      "id": "n5_mock_02-g1-14",
+      "number": 14,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "この カメラは あの カメラ（　）たかいです。",
+      "options": [
+       "まで",
+       "から",
+       "と",
+       "より"
+      ],
+      "answer": 4,
+      "explanation": "Comparison."
+     },
+     {
+      "id": "n5_mock_02-g1-15",
+      "number": 15,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「ありがとうございました。」B「（　）。」",
+      "options": [
+       "どういたしまして",
+       "いってきます",
+       "いただきます",
+       "おげんきで"
+      ],
+      "answer": 1,
+      "explanation": "Reply to thanks."
+     },
+     {
+      "id": "n5_mock_02-g1-16",
+      "number": 16,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "あしたは やすみですから、がっこうへ（　）。",
+      "options": [
+       "いきました",
+       "いきませんでした",
+       "いきません",
+       "いって いません"
+      ],
+      "answer": 3,
+      "explanation": "Future negative."
+     }
+    ]
+   },
+   {
+    "key": "g2",
+    "part": "grammar",
+    "mondai": "2",
+    "type": "sentence_order",
+    "weight_per_question": 2,
+    "instruction_ja": "★に 入る ものは どれですか。",
+    "instruction_en": "Arrange the pieces; choose the piece that goes in the ★ slot.",
+    "questions": [
+     {
+      "id": "n5_mock_02-g2-01",
+      "number": 17,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "あの ＿＿ ＿＿ ★ ＿＿ わたしの おじです。",
+      "options": [
+       "セーターを",
+       "あかい",
+       "きて いる",
+       "ひとは"
+      ],
+      "correct_order": [
+       2,
+       1,
+       3,
+       4
+      ],
+      "answer": 3,
+      "correct_sentence": "あの あかい セーターを きて いる ひとは わたしの おじです。",
+      "explanation": "Relative clause."
+     },
+     {
+      "id": "n5_mock_02-g2-02",
+      "number": 18,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "ここから ＿＿ ＿＿ ★ ＿＿ かかります。",
+      "options": [
+       "えきまで",
+       "あるいて",
+       "ぐらい",
+       "十分"
+      ],
+      "correct_order": [
+       1,
+       2,
+       4,
+       3
+      ],
+      "answer": 4,
+      "correct_sentence": "ここから えきまで あるいて 十分 ぐらい かかります。",
+      "explanation": "Time with ぐらい."
+     },
+     {
+      "id": "n5_mock_02-g2-03",
+      "number": 19,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "これは ＿＿ ＿＿ ★ ＿＿ です。",
+      "options": [
+       "かばん",
+       "ははが",
+       "くれた",
+       "わたしに"
+      ],
+      "correct_order": [
+       2,
+       4,
+       3,
+       1
+      ],
+      "answer": 3,
+      "correct_sentence": "これは ははが わたしに くれた かばん です。",
+      "explanation": "Relative clause."
+     },
+     {
+      "id": "n5_mock_02-g2-04",
+      "number": 20,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "わたしの かばんは ＿＿ ＿＿ ★ ＿＿ です。",
+      "options": [
+       "おなじ",
+       "いもうとの",
+       "かばんと",
+       "いろ"
+      ],
+      "correct_order": [
+       2,
+       3,
+       1,
+       4
+      ],
+      "answer": 1,
+      "correct_sentence": "わたしの かばんは いもうとの かばんと おなじ いろ です。",
+      "explanation": "AとおなじN."
+     },
+     {
+      "id": "n5_mock_02-g2-05",
+      "number": 21,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "ここで ＿＿ ＿＿ ★ ＿＿ 。",
+      "options": [
+       "いい",
+       "しゃしんを",
+       "ですか",
+       "とっても"
+      ],
+      "correct_order": [
+       2,
+       4,
+       1,
+       3
+      ],
+      "answer": 1,
+      "correct_sentence": "ここで しゃしんを とっても いい ですか 。",
+      "explanation": "てもいい."
+     }
+    ]
+   },
+   {
+    "key": "g3",
+    "part": "grammar",
+    "mondai": "3",
+    "type": "passage_cloze",
+    "weight_per_question": 2,
+    "instruction_ja": "文章の いみを かんがえて、[ ]に 何を 入れますか。",
+    "instruction_en": "Read the passage and fill each [ ].",
+    "questions": [
+     {
+      "id": "n5_mock_02-g3-01",
+      "number": 22,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_02-p1",
+      "target": null,
+      "stem": "[22]",
+      "options": [
+       "します",
+       "あります",
+       "います",
+       "ないです"
+      ],
+      "answer": 2,
+      "explanation": "Thing exists: あります."
+     },
+     {
+      "id": "n5_mock_02-g3-02",
+      "number": 23,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_02-p1",
+      "target": null,
+      "stem": "[23]",
+      "options": [
+       "さんぽします",
+       "さんぽしません",
+       "さんぽしたい",
+       "さんぽして"
+      ],
+      "answer": 1,
+      "explanation": "Habit."
+     },
+     {
+      "id": "n5_mock_02-g3-03",
+      "number": 24,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_02-p1",
+      "target": null,
+      "stem": "[24]",
+      "options": [
+       "たべます",
+       "いきます",
+       "きます",
+       "います"
+      ],
+      "answer": 2,
+      "explanation": "Movement away: いく."
+     },
+     {
+      "id": "n5_mock_02-g3-04",
+      "number": 25,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_02-p2",
+      "target": null,
+      "stem": "[25]",
+      "options": [
+       "でも",
+       "だから",
+       "それとも",
+       "それから"
+      ],
+      "answer": 1,
+      "explanation": "Contrast/reason."
+     },
+     {
+      "id": "n5_mock_02-g3-05",
+      "number": 26,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_02-p2",
+      "target": null,
+      "stem": "[26]",
+      "options": [
+       "はきます",
+       "かけます",
+       "かぶります",
+       "きます"
+      ],
+      "answer": 1,
+      "explanation": "Shoes: はく."
+     }
+    ]
+   },
+   {
+    "key": "r4",
+    "part": "reading",
+    "mondai": "4",
+    "type": "reading_short",
+    "weight_per_question": 5,
+    "instruction_ja": "つぎの ぶんしょうを 読んで、しつもんに こたえて ください。",
+    "instruction_en": "Read the short texts and answer.",
+    "questions": [
+     {
+      "id": "n5_mock_02-r4-01",
+      "number": 27,
+      "type": "reading_short",
+      "weight": 5,
+      "passage_id": "n5_mock_02-p3",
+      "target": null,
+      "stem": "リンさんは あした 何を もって いきますか。",
+      "options": [
+       "ノートと ペン",
+       "ペンだけ",
+       "テキストと ペン",
+       "テキストだけ"
+      ],
+      "answer": 3,
+      "explanation": "Textbook and pen."
+     },
+     {
+      "id": "n5_mock_02-r4-02",
+      "number": 28,
+      "type": "reading_short",
+      "weight": 5,
+      "passage_id": "n5_mock_02-p4",
+      "target": null,
+      "stem": "日ようびに 何を もって いきますか。",
+      "options": [
+       "てぶくろ",
+       "かさ",
+       "ひるごはん",
+       "ゴミぶくろ"
+      ],
+      "answer": 1,
+      "explanation": "Only gloves."
+     },
+     {
+      "id": "n5_mock_02-r4-03",
+      "number": 29,
+      "type": "reading_short",
+      "weight": 5,
+      "passage_id": "n5_mock_02-p5",
+      "target": null,
+      "stem": "ゆうたさんは 六時までに 何を しますか。",
+      "options": [
+       "うちに かえります。",
+       "おばあちゃんに あいに いきます。",
+       "カレーを つくります。",
+       "五時に かえります。"
+      ],
+      "answer": 1,
+      "explanation": "Be home by 6."
+     }
+    ]
+   },
+   {
+    "key": "r5",
+    "part": "reading",
+    "mondai": "5",
+    "type": "reading_medium",
+    "weight_per_question": 6,
+    "instruction_ja": "つぎの ぶんしょうを 読んで、しつもんに こたえて ください。",
+    "instruction_en": "Read the passage and answer.",
+    "questions": [
+     {
+      "id": "n5_mock_02-r5-01",
+      "number": 30,
+      "type": "reading_medium",
+      "weight": 6,
+      "passage_id": "n5_mock_02-p6",
+      "target": null,
+      "stem": "どうして 「わたし」は さびしかったですか。",
+      "options": [
+       "おばあさんが こわかったから",
+       "りんごが きらいだったから",
+       "しごとが いそがしかったから",
+       "あたらしい まちに ともだちが いなかったから"
+      ],
+      "answer": 4,
+      "explanation": "No friends."
+     },
+     {
+      "id": "n5_mock_02-r5-02",
+      "number": 31,
+      "type": "reading_medium",
+      "weight": 6,
+      "passage_id": "n5_mock_02-p6",
+      "target": null,
+      "stem": "「わたし」は 何を したいですか。",
+      "options": [
+       "りんごを たくさん 買いたいです。",
+       "おばあさんの うちに すみたいです。",
+       "日本の おかしを つくりたいです。",
+       "おばあさんに 国の おかしを あげたいです。"
+      ],
+      "answer": 4,
+      "explanation": "Last sentence."
+     }
+    ]
+   },
+   {
+    "key": "r6",
+    "part": "reading",
+    "mondai": "6",
+    "type": "info_retrieval",
+    "weight_per_question": 6,
+    "instruction_ja": "下の ひょうを 見て、しつもんに こたえて ください。",
+    "instruction_en": "Read the information and answer.",
+    "questions": [
+     {
+      "id": "n5_mock_02-r6-01",
+      "number": 32,
+      "type": "info_retrieval",
+      "weight": 6,
+      "passage_id": "n5_mock_02-p7",
+      "target": null,
+      "stem": "リーさんは 土よう日の ごぜんは 子どもと プールへ いきます。日よう日の ごごに 日本語を べんきょうしたいです。おかねは 3,000円までです。どれに しますか。",
+      "options": [
+       "①",
+       "②",
+       "③",
+       "④"
+      ],
+      "answer": 3,
+      "explanation": "Sunday afternoon, ≤3,000円 → ③."
+     }
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "id": "n5_mock_02-p1",
+    "kind": "cloze",
+    "title": "わたしの うち",
+    "text": "わたしの うちは えきから ちかい マンションに [22]。うちの ちかくに スーパーと こうえんが あります。まいあさ、いぬと こうえんを [23]。ゆうがたも こうえんへ [24]。"
+   },
+   {
+    "id": "n5_mock_02-p2",
+    "kind": "cloze",
+    "title": "あたらしい くつ",
+    "text": "ほんとうは くろい くつが ほしかったです。[25]、くろい くつは たかかったですから、あかい くつを かいました。あかい くつは やすくて、とても かわいいです。あしたの パーティーで [26]。"
+   },
+   {
+    "id": "n5_mock_02-p3",
+    "kind": "short",
+    "title": "メール",
+    "text": "リンさん\nあしたの テストは 九時からです。はやく きて ください。かんじの テキストを もって きて ください。ペンも わすれないで ください。\n　　　　　　　　先生"
+   },
+   {
+    "id": "n5_mock_02-p4",
+    "kind": "short",
+    "title": "こうえんの おしらせ",
+    "text": "らいしゅうの 日ようびは こうえんで ゴミを ひろいます。あさ 八時に こうえんの ドアの まえに あつまって ください。ゴミぶくろは こうえんが ようい します。てぶくろは もって きて ください。ひるごはんは ありません。"
+   },
+   {
+    "id": "n5_mock_02-p5",
+    "kind": "short",
+    "title": "メモ",
+    "text": "ゆうたへ\nごはんは れいぞうこの 中に あります。ひるは カレーを 食べて ください。夜は おばあちゃんが きますから、六時に かえって きて ください。ははは 五時に かえります。\n　　　　　　　　はは"
+   },
+   {
+    "id": "n5_mock_02-p6",
+    "kind": "medium",
+    "title": "",
+    "text": "先月、わたしは あたらしい まちに きました。ここには ともだちが 一人も いません。さびしかったです。ある 日、となりの おばあさんが 「これを どうぞ」と いって、おいしい りんごを くれました。おばあさんは とても やさしい 人です。それから、わたしは まいしゅう 日よう日に おばあさんの うちで お茶を のみます。きのう、おばあさんは 日本の おかしを くれました。わたしも おばあさんに 国の おかしを あげたいです。"
+   },
+   {
+    "id": "n5_mock_02-p7",
+    "kind": "info",
+    "title": "日本語がっこう しゅうまつコース",
+    "text": "① 月・水　よる 7:00〜9:00　5,000円\n② 土　ごぜん 10:00〜12:00　3,000円\n③ 日　ごご 2:00〜4:00　3,000円\n④ 土・日　ごご 2:00〜4:00　5,000円"
+   }
+  ],
+  "license": "Original content created for this app; not copied from any official exam."
+ },
+ {
+  "id": "n5_mock_03",
+  "title": "N5 Mock Test 3",
+  "level": "N5",
+  "total_points": 120,
+  "time_limit_minutes": 60,
+  "sections": [
+   {
+    "key": "m1",
+    "part": "vocab",
+    "mondai": "1",
+    "type": "kanji_reading",
+    "weight_per_question": 1,
+    "instruction_ja": "＿＿の ことばは ひらがなで どう かきますか。",
+    "instruction_en": "Choose the hiragana reading of the underlined word.",
+    "questions": [
+     {
+      "id": "n5_mock_03-m1-01",
+      "number": 1,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "今月",
+      "stem": "今月は いそがしいです。",
+      "options": [
+       "こんげつ",
+       "こんがつ",
+       "いまつき",
+       "こんつき"
+      ],
+      "answer": 1,
+      "explanation": "今月 = こんげつ."
+     },
+     {
+      "id": "n5_mock_03-m1-02",
+      "number": 2,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "左",
+      "stem": "ぎんこうは えきの 左に あります。",
+      "options": [
+       "ひだ",
+       "ひたり",
+       "ひだり",
+       "みぎ"
+      ],
+      "answer": 3,
+      "explanation": "左 = ひだり."
+     },
+     {
+      "id": "n5_mock_03-m1-03",
+      "number": 3,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "英語",
+      "stem": "あの 人は 英語が わかります。",
+      "options": [
+       "えいぎょ",
+       "えいごう",
+       "えいこ",
+       "えいご"
+      ],
+      "answer": 4,
+      "explanation": "英語 = えいご."
+     },
+     {
+      "id": "n5_mock_03-m1-04",
+      "number": 4,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "二日",
+      "stem": "テストは 二日です。",
+      "options": [
+       "ににち",
+       "にじつ",
+       "ふたか",
+       "ふつか"
+      ],
+      "answer": 4,
+      "explanation": "二日 = ふつか."
+     },
+     {
+      "id": "n5_mock_03-m1-05",
+      "number": 5,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "休み",
+      "stem": "あしたは 休みです。",
+      "options": [
+       "やすめ",
+       "やずみ",
+       "ゆうみ",
+       "やすみ"
+      ],
+      "answer": 4,
+      "explanation": "休み = やすみ."
+     },
+     {
+      "id": "n5_mock_03-m1-06",
+      "number": 6,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "木曜日",
+      "stem": "木曜日に テストが あります。",
+      "options": [
+       "ぼくようび",
+       "もくよび",
+       "きようび",
+       "もくようび"
+      ],
+      "answer": 4,
+      "explanation": "木曜日 = もくようび."
+     },
+     {
+      "id": "n5_mock_03-m1-07",
+      "number": 7,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "大学",
+      "stem": "兄は 大学の 先生です。",
+      "options": [
+       "だいかく",
+       "たいがく",
+       "たいかく",
+       "だいがく"
+      ],
+      "answer": 4,
+      "explanation": "大学 = だいがく."
+     },
+     {
+      "id": "n5_mock_03-m1-08",
+      "number": 8,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "食べます",
+      "stem": "まいあさ パンを 食べます。",
+      "options": [
+       "たびます",
+       "のみます",
+       "たべます",
+       "しょくべます"
+      ],
+      "answer": 3,
+      "explanation": "食べる = たべる."
+     },
+     {
+      "id": "n5_mock_03-m1-09",
+      "number": 9,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "二万円",
+      "stem": "この ふくは 二万円です。",
+      "options": [
+       "にまんねん",
+       "にばんえん",
+       "にまんえん",
+       "ふたまんえん"
+      ],
+      "answer": 3,
+      "explanation": "万 = まん."
+     },
+     {
+      "id": "n5_mock_03-m1-10",
+      "number": 10,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "午前",
+      "stem": "午前 九時に あいましょう。",
+      "options": [
+       "ごせん",
+       "ごご",
+       "ごぜん",
+       "こぜん"
+      ],
+      "answer": 3,
+      "explanation": "午前 = ごぜん."
+     },
+     {
+      "id": "n5_mock_03-m1-11",
+      "number": 11,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "新しい",
+      "stem": "あの 新しい ビルは えきの 前です。",
+      "options": [
+       "あたしらい",
+       "あたらしい",
+       "あらたしい",
+       "あらしたい"
+      ],
+      "answer": 2,
+      "explanation": "新しい = あたらしい."
+     },
+     {
+      "id": "n5_mock_03-m1-12",
+      "number": 12,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "六つ",
+      "stem": "りんごを 六つ ください。",
+      "options": [
+       "むっつ",
+       "むつつ",
+       "ろっつ",
+       "ろくつ"
+      ],
+      "answer": 1,
+      "explanation": "六つ = むっつ."
+     }
+    ]
+   },
+   {
+    "key": "m2",
+    "part": "vocab",
+    "mondai": "2",
+    "type": "orthography",
+    "weight_per_question": 1,
+    "instruction_ja": "＿＿の ことばは どう かきますか。",
+    "instruction_en": "Choose the correct kanji/katakana for the underlined word.",
+    "questions": [
+     {
+      "id": "n5_mock_03-m2-01",
+      "number": 13,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "ぷーる",
+      "stem": "あした ぷーるで およぎます。",
+      "options": [
+       "フール",
+       "プール",
+       "プルー",
+       "ブール"
+      ],
+      "answer": 2,
+      "explanation": "ぷーる → プール."
+     },
+     {
+      "id": "n5_mock_03-m2-02",
+      "number": 14,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "がくせい",
+      "stem": "きょうしつに がくせいが 二十人 います。",
+      "options": [
+       "学生",
+       "子生",
+       "学主",
+       "字生"
+      ],
+      "answer": 1,
+      "explanation": "学生 = がくせい."
+     },
+     {
+      "id": "n5_mock_03-m2-03",
+      "number": 15,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "たかい",
+      "stem": "この かばんは たかいです。",
+      "options": [
+       "商い",
+       "亮い",
+       "高い",
+       "髙い"
+      ],
+      "answer": 3,
+      "explanation": "高い = tall/expensive."
+     },
+     {
+      "id": "n5_mock_03-m2-04",
+      "number": 16,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "おとこ",
+      "stem": "あの おとこの ひとは だれですか。",
+      "options": [
+       "男",
+       "甲",
+       "界",
+       "勇"
+      ],
+      "answer": 1,
+      "explanation": "男 = おとこ."
+     },
+     {
+      "id": "n5_mock_03-m2-05",
+      "number": 17,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "ちいさい",
+      "stem": "ちいさい いぬが います。",
+      "options": [
+       "小さい",
+       "小さし",
+       "水さい",
+       "少さい"
+      ],
+      "answer": 1,
+      "explanation": "小さい."
+     },
+     {
+      "id": "n5_mock_03-m2-06",
+      "number": 18,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "かき",
+      "stem": "ひらがなを かきます。",
+      "options": [
+       "晝き",
+       "昼き",
+       "書き",
+       "画き"
+      ],
+      "answer": 3,
+      "explanation": "書く = to write."
+     },
+     {
+      "id": "n5_mock_03-m2-07",
+      "number": 19,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "でんしゃ",
+      "stem": "でんしゃは はやいです。",
+      "options": [
+       "雷軍",
+       "雷車",
+       "電軍",
+       "電車"
+      ],
+      "answer": 4,
+      "explanation": "電車 = でんしゃ."
+     },
+     {
+      "id": "n5_mock_03-m2-08",
+      "number": 20,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "らいしゅう",
+      "stem": "らいしゅうの かようびに テストが あります。",
+      "options": [
+       "来週",
+       "末週",
+       "来過",
+       "未週"
+      ],
+      "answer": 1,
+      "explanation": "来週 = らいしゅう."
+     }
+    ]
+   },
+   {
+    "key": "m3",
+    "part": "vocab",
+    "mondai": "3",
+    "type": "vocab_in_context",
+    "weight_per_question": 1,
+    "instruction_ja": "（　）に なにが はいりますか。",
+    "instruction_en": "Choose the best word to fill the blank.",
+    "questions": [
+     {
+      "id": "n5_mock_03-m3-01",
+      "number": 21,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ガレージに くるまが 二（　）あります。",
+      "options": [
+       "さつ",
+       "まい",
+       "だい",
+       "ひき"
+      ],
+      "answer": 3,
+      "explanation": "Vehicles: だい."
+     },
+     {
+      "id": "n5_mock_03-m3-02",
+      "number": 22,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "この こうえんは とても（　）ですから、たくさんの 人が あそべます。",
+      "options": [
+       "ひろい",
+       "くらい",
+       "せまい",
+       "ほそい"
+      ],
+      "answer": 1,
+      "explanation": "Wide park."
+     },
+     {
+      "id": "n5_mock_03-m3-03",
+      "number": 23,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "あついですから、（　）を つけましょう。",
+      "options": [
+       "ノート",
+       "エアコン",
+       "ペン",
+       "ベッド"
+      ],
+      "answer": 2,
+      "explanation": "Hot → air conditioner."
+     },
+     {
+      "id": "n5_mock_03-m3-04",
+      "number": 24,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "えきまで 十分 ぐらい（　）いきます。",
+      "options": [
+       "たって",
+       "ねて",
+       "すわって",
+       "あるいて"
+      ],
+      "answer": 4,
+      "explanation": "Go on foot."
+     },
+     {
+      "id": "n5_mock_03-m3-05",
+      "number": 25,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "（　）に みずを あげます。",
+      "options": [
+       "ほん",
+       "くつ",
+       "いす",
+       "はな"
+      ],
+      "answer": 4,
+      "explanation": "Water flowers."
+     },
+     {
+      "id": "n5_mock_03-m3-06",
+      "number": 26,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "つくえの 上に ノートと（　）が あります。",
+      "options": [
+       "ネクタイ",
+       "ぎんこう",
+       "えんぴつ",
+       "ゆうびん"
+      ],
+      "answer": 3,
+      "explanation": "Stationery."
+     },
+     {
+      "id": "n5_mock_03-m3-07",
+      "number": 27,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "この バスは（　）ですから、でんしゃで いきましょう。",
+      "options": [
+       "ひろい",
+       "はやい",
+       "たかい",
+       "おそい"
+      ],
+      "answer": 4,
+      "explanation": "Slow bus → train."
+     },
+     {
+      "id": "n5_mock_03-m3-08",
+      "number": 28,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ここで くつを（　）ください。",
+      "options": [
+       "ぬいで",
+       "はいて",
+       "きて",
+       "かぶって"
+      ],
+      "answer": 1,
+      "explanation": "Take off shoes."
+     },
+     {
+      "id": "n5_mock_03-m3-09",
+      "number": 29,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ごごから あめが ふりますから、はやく うちへ（　）ましょう。",
+      "options": [
+       "あそび",
+       "かえり",
+       "いり",
+       "おぼえ"
+      ],
+      "answer": 2,
+      "explanation": "Go home."
+     },
+     {
+      "id": "n5_mock_03-m3-10",
+      "number": 30,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ゆきが ふって いますから、そとは（　）です。",
+      "options": [
+       "うれしい",
+       "あつい",
+       "さむい",
+       "あかるい"
+      ],
+      "answer": 3,
+      "explanation": "Snow → cold."
+     }
+    ]
+   },
+   {
+    "key": "m4",
+    "part": "vocab",
+    "mondai": "4",
+    "type": "paraphrase",
+    "weight_per_question": 1,
+    "instruction_ja": "＿＿の ぶんと だいたい おなじ いみの ぶんが あります。",
+    "instruction_en": "Choose the sentence closest in meaning to the underlined one.",
+    "questions": [
+     {
+      "id": "n5_mock_03-m4-01",
+      "number": 31,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "この へやは うるさいです。",
+      "options": [
+       "この へやは せまくないです。",
+       "この へやは きたなくないです。",
+       "この へやは しずかじゃ ないです。",
+       "この へやは くらくないです。"
+      ],
+      "answer": 3,
+      "explanation": "うるさい ≈ しずかじゃない."
+     },
+     {
+      "id": "n5_mock_03-m4-02",
+      "number": 32,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "あの 人は えいごの 先生です。",
+      "options": [
+       "あの 人は えいごを かって います。",
+       "あの 人は えいごを ならって います。",
+       "あの 人は えいごを おしえて います。",
+       "あの 人は えいごを かりて います。"
+      ],
+      "answer": 3,
+      "explanation": "先生 → おしえる."
+     },
+     {
+      "id": "n5_mock_03-m4-03",
+      "number": 33,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ゆうべ おそくまで しごとを しました。",
+      "options": [
+       "きのうの あさ おそくまで はたらきました。",
+       "きょうの ひる おそくまで はたらきました。",
+       "あしたの よる おそくまで はたらきます。",
+       "きのうの よる おそくまで はたらきました。"
+      ],
+      "answer": 4,
+      "explanation": "ゆうべ = last night."
+     },
+     {
+      "id": "n5_mock_03-m4-04",
+      "number": 34,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "この カメラは やすかったです。",
+      "options": [
+       "この カメラは やすくなかったです。",
+       "この カメラは たかくなかったです。",
+       "この カメラは ふるくなかったです。",
+       "この カメラは たかかったです。"
+      ],
+      "answer": 2,
+      "explanation": "やすい ≈ たかくない."
+     },
+     {
+      "id": "n5_mock_03-m4-05",
+      "number": 35,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "せんしゅう ともだちと ここに きました。",
+      "options": [
+       "ふつか まえに ともだちと ここに きました。",
+       "いっしゅうかん まえに ともだちと ここに きました。",
+       "きょねん ともだちと ここに きました。",
+       "いっしゅうかん あとに ともだちと ここに きます。"
+      ],
+      "answer": 2,
+      "explanation": "先週 ≈ 1 week ago."
+     }
+    ]
+   },
+   {
+    "key": "g1",
+    "part": "grammar",
+    "mondai": "1",
+    "type": "grammar_fill",
+    "weight_per_question": 2,
+    "instruction_ja": "（　）に 何を 入れますか。",
+    "instruction_en": "Choose the best word/form for the blank.",
+    "questions": [
+     {
+      "id": "n5_mock_03-g1-01",
+      "number": 1,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "わたしは ともだち（　）プレゼントを もらいました。",
+      "options": [
+       "に",
+       "で",
+       "を",
+       "と"
+      ],
+      "answer": 1,
+      "explanation": "Source: に."
+     },
+     {
+      "id": "n5_mock_03-g1-02",
+      "number": 2,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "かばんの なかに ほん（　）ペンが あります。",
+      "options": [
+       "を",
+       "に",
+       "と",
+       "へ"
+      ],
+      "answer": 3,
+      "explanation": "A と B."
+     },
+     {
+      "id": "n5_mock_03-g1-03",
+      "number": 3,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「だれ（　）きましたか。」B「いいえ、だれも きませんでした。」",
+      "options": [
+       "か",
+       "に",
+       "を",
+       "が"
+      ],
+      "answer": 1,
+      "explanation": "だれか = someone."
+     },
+     {
+      "id": "n5_mock_03-g1-04",
+      "number": 4,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "ひとり（　）りょこうします。",
+      "options": [
+       "が",
+       "で",
+       "を",
+       "に"
+      ],
+      "answer": 2,
+      "explanation": "Number of people + で."
+     },
+     {
+      "id": "n5_mock_03-g1-05",
+      "number": 5,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "この はなは 山田さん（　）くれました。",
+      "options": [
+       "で",
+       "が",
+       "を",
+       "と"
+      ],
+      "answer": 2,
+      "explanation": "Giver as subject."
+     },
+     {
+      "id": "n5_mock_03-g1-06",
+      "number": 6,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "とうきょう（　）おおさかまで しんかんせんで 三じかんです。",
+      "options": [
+       "を",
+       "から",
+       "に",
+       "で"
+      ],
+      "answer": 2,
+      "explanation": "から〜まで."
+     },
+     {
+      "id": "n5_mock_03-g1-07",
+      "number": 7,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "わたしは なっとうが（　）すきじゃ ありません。",
+      "options": [
+       "もう",
+       "よく",
+       "あまり",
+       "ぜんぶ"
+      ],
+      "answer": 3,
+      "explanation": "あまり + negative."
+     },
+     {
+      "id": "n5_mock_03-g1-08",
+      "number": 8,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「もう ひるごはんを たべましたか。」B「いいえ、（　）です。」",
+      "options": [
+       "よく",
+       "もう",
+       "まだ",
+       "また"
+      ],
+      "answer": 3,
+      "explanation": "まだ = not yet."
+     },
+     {
+      "id": "n5_mock_03-g1-09",
+      "number": 9,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "あの かばんは（　）のですか。",
+      "options": [
+       "なに",
+       "いくつ",
+       "いつ",
+       "だれ"
+      ],
+      "answer": 4,
+      "explanation": "Whose."
+     },
+     {
+      "id": "n5_mock_03-g1-10",
+      "number": 10,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "かいぎは（　）からですか。",
+      "options": [
+       "いくら",
+       "なんじ",
+       "だれ",
+       "どこ"
+      ],
+      "answer": 2,
+      "explanation": "Time question."
+     },
+     {
+      "id": "n5_mock_03-g1-11",
+      "number": 11,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "きのうは テレビを みないで、ほんを（　）。",
+      "options": [
+       "よんで",
+       "よみました",
+       "よんだ",
+       "よみます"
+      ],
+      "answer": 2,
+      "explanation": "Past polite."
+     },
+     {
+      "id": "n5_mock_03-g1-12",
+      "number": 12,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "この へやは あつい（　）、まどを あけましょう。",
+      "options": [
+       "あとで",
+       "まえに",
+       "から",
+       "ながら"
+      ],
+      "answer": 3,
+      "explanation": "Reason から."
+     },
+     {
+      "id": "n5_mock_03-g1-13",
+      "number": 13,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "きのうの テストは あまり むずかし（　）です。",
+      "options": [
+       "いなかった",
+       "じゃなかった",
+       "くない",
+       "くなかった"
+      ],
+      "answer": 4,
+      "explanation": "Past negative い-adj."
+     },
+     {
+      "id": "n5_mock_03-g1-14",
+      "number": 14,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "ごはんを たべる（　）、てを あらいます。",
+      "options": [
+       "あとで",
+       "ながら",
+       "から",
+       "まえに"
+      ],
+      "answer": 4,
+      "explanation": "V-dict + まえに."
+     },
+     {
+      "id": "n5_mock_03-g1-15",
+      "number": 15,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「ここで しゃしんを とっても いいですか。」B「はい、（　）。」",
+      "options": [
+       "ごちそうさま",
+       "おねがいします",
+       "いけません",
+       "いいですよ"
+      ],
+      "answer": 4,
+      "explanation": "Giving permission."
+     },
+     {
+      "id": "n5_mock_03-g1-16",
+      "number": 16,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "きれいな はなが さいて（　）。",
+      "options": [
+       "あります",
+       "きます",
+       "いきます",
+       "います"
+      ],
+      "answer": 4,
+      "explanation": "Resulting state ている."
+     }
+    ]
+   },
+   {
+    "key": "g2",
+    "part": "grammar",
+    "mondai": "2",
+    "type": "sentence_order",
+    "weight_per_question": 2,
+    "instruction_ja": "★に 入る ものは どれですか。",
+    "instruction_en": "Arrange the pieces; choose the piece that goes in the ★ slot.",
+    "questions": [
+     {
+      "id": "n5_mock_03-g2-01",
+      "number": 17,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "きのう ＿＿ ＿＿ ★ ＿＿ かいました。",
+      "options": [
+       "ちかくの",
+       "みせで",
+       "えきの",
+       "くつを"
+      ],
+      "correct_order": [
+       3,
+       1,
+       2,
+       4
+      ],
+      "answer": 2,
+      "correct_sentence": "きのう えきの ちかくの みせで くつを かいました。",
+      "explanation": "Chain of の."
+     },
+     {
+      "id": "n5_mock_03-g2-02",
+      "number": 18,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "わたしは らいねん ＿＿ ＿＿ ★ ＿＿ です。",
+      "options": [
+       "にほんへ",
+       "たい",
+       "いき",
+       "りょこうに"
+      ],
+      "correct_order": [
+       1,
+       4,
+       3,
+       2
+      ],
+      "answer": 3,
+      "correct_sentence": "わたしは らいねん にほんへ りょこうに いき たい です。",
+      "explanation": "Purpose に + たい."
+     },
+     {
+      "id": "n5_mock_03-g2-03",
+      "number": 19,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "あめが ＿＿ ＿＿ ★ ＿＿ ありません。",
+      "options": [
+       "ふって",
+       "どこへも",
+       "いますから",
+       "いきたく"
+      ],
+      "correct_order": [
+       1,
+       3,
+       2,
+       4
+      ],
+      "answer": 2,
+      "correct_sentence": "あめが ふって いますから どこへも いきたく ありません。",
+      "explanation": "どこへも + negative."
+     },
+     {
+      "id": "n5_mock_03-g2-04",
+      "number": 20,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "うちから ＿＿ ＿＿ ★ ＿＿ 三十分です。",
+      "options": [
+       "かかる",
+       "じかんは",
+       "えきまで",
+       "あるいて"
+      ],
+      "correct_order": [
+       3,
+       4,
+       1,
+       2
+      ],
+      "answer": 1,
+      "correct_sentence": "うちから えきまで あるいて かかる じかんは 三十分です。",
+      "explanation": "Relative clause."
+     },
+     {
+      "id": "n5_mock_03-g2-05",
+      "number": 21,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "わたしの ＿＿ ＿＿ ★ ＿＿ です。",
+      "options": [
+       "えきから",
+       "ちかくて",
+       "べんり",
+       "いえは"
+      ],
+      "correct_order": [
+       4,
+       1,
+       2,
+       3
+      ],
+      "answer": 2,
+      "correct_sentence": "わたしの いえは えきから ちかくて べんり です。",
+      "explanation": "い-adj て-form."
+     }
+    ]
+   },
+   {
+    "key": "g3",
+    "part": "grammar",
+    "mondai": "3",
+    "type": "passage_cloze",
+    "weight_per_question": 2,
+    "instruction_ja": "文章の いみを かんがえて、[ ]に 何を 入れますか。",
+    "instruction_en": "Read the passage and fill each [ ].",
+    "questions": [
+     {
+      "id": "n5_mock_03-g3-01",
+      "number": 22,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_03-p1",
+      "target": null,
+      "stem": "[22]",
+      "options": [
+       "それから",
+       "だから",
+       "それに",
+       "でも"
+      ],
+      "answer": 4,
+      "explanation": "Contrast."
+     },
+     {
+      "id": "n5_mock_03-g3-02",
+      "number": 23,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_03-p1",
+      "target": null,
+      "stem": "[23]",
+      "options": [
+       "あげます",
+       "います",
+       "あります",
+       "ありません"
+      ],
+      "answer": 3,
+      "explanation": "Objects: あります."
+     },
+     {
+      "id": "n5_mock_03-g3-03",
+      "number": 24,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_03-p1",
+      "target": null,
+      "stem": "[24]",
+      "options": [
+       "あります",
+       "なります",
+       "きます",
+       "います"
+      ],
+      "answer": 4,
+      "explanation": "Progressive ている."
+     },
+     {
+      "id": "n5_mock_03-g3-04",
+      "number": 25,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_03-p2",
+      "target": null,
+      "stem": "[25]",
+      "options": [
+       "もう",
+       "ぜんぜん",
+       "とても",
+       "あまり"
+      ],
+      "answer": 3,
+      "explanation": "Intensifier."
+     },
+     {
+      "id": "n5_mock_03-g3-05",
+      "number": 26,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_03-p2",
+      "target": null,
+      "stem": "[26]",
+      "options": [
+       "食べます",
+       "食べたく ありません",
+       "食べませんでした",
+       "食べました"
+      ],
+      "answer": 3,
+      "explanation": "Past negative."
+     }
+    ]
+   },
+   {
+    "key": "r4",
+    "part": "reading",
+    "mondai": "4",
+    "type": "reading_short",
+    "weight_per_question": 5,
+    "instruction_ja": "つぎの ぶんしょうを 読んで、しつもんに こたえて ください。",
+    "instruction_en": "Read the short texts and answer.",
+    "questions": [
+     {
+      "id": "n5_mock_03-r4-01",
+      "number": 27,
+      "type": "reading_short",
+      "weight": 5,
+      "passage_id": "n5_mock_03-p3",
+      "target": null,
+      "stem": "アンさんは 何を もって いきますか。",
+      "options": [
+       "のみもの",
+       "なにも もって いきません",
+       "ケーキ",
+       "ケーキと のみもの"
+      ],
+      "answer": 1,
+      "explanation": "Drinks."
+     },
+     {
+      "id": "n5_mock_03-r4-02",
+      "number": 28,
+      "type": "reading_short",
+      "weight": 5,
+      "passage_id": "n5_mock_03-p4",
+      "target": null,
+      "stem": "十二月に 本を かりました。いつまでに かえしますか。",
+      "options": [
+       "一月 四日",
+       "一月 五日",
+       "一月 三日",
+       "十二月 二十五日"
+      ],
+      "answer": 1,
+      "explanation": "Return by Jan 4."
+     },
+     {
+      "id": "n5_mock_03-r4-03",
+      "number": 29,
+      "type": "reading_short",
+      "weight": 5,
+      "passage_id": "n5_mock_03-p5",
+      "target": null,
+      "stem": "田中さんは かいぎの まえに 何を しますか。",
+      "options": [
+       "ざいりょうを コピーして、会議室に おきます。",
+       "会議室を そうじします。",
+       "ざいりょうを コピーして、さとうさんに わたします。",
+       "ざいりょうを さとうさんから もらいます。"
+      ],
+      "answer": 1,
+      "explanation": "Copy then place."
+     }
+    ]
+   },
+   {
+    "key": "r5",
+    "part": "reading",
+    "mondai": "5",
+    "type": "reading_medium",
+    "weight_per_question": 6,
+    "instruction_ja": "つぎの ぶんしょうを 読んで、しつもんに こたえて ください。",
+    "instruction_en": "Read the passage and answer.",
+    "questions": [
+     {
+      "id": "n5_mock_03-r5-01",
+      "number": 30,
+      "type": "reading_medium",
+      "weight": 6,
+      "passage_id": "n5_mock_03-p6",
+      "target": null,
+      "stem": "先週から ポチは どうでしたか。",
+      "options": [
+       "元気が ありませんでした。",
+       "ごはんを たくさん 食べました。",
+       "まいあさ こうえんを 走りました。",
+       "びょういんへ いきたく ありませんでした。"
+      ],
+      "answer": 1,
+      "explanation": "Lacked energy."
+     },
+     {
+      "id": "n5_mock_03-r5-02",
+      "number": 31,
+      "type": "reading_medium",
+      "weight": 6,
+      "passage_id": "n5_mock_03-p6",
+      "target": null,
+      "stem": "いしゃは 何と いいましたか。",
+      "options": [
+       "すぐ また びょういんへ きて ください。",
+       "ごはんを たくさん あげて ください。",
+       "まいにち こうえんを 走って ください。",
+       "三日ぐらい ゆっくり 休んで ください。"
+      ],
+      "answer": 4,
+      "explanation": "Rest for 3 days."
+     }
+    ]
+   },
+   {
+    "key": "r6",
+    "part": "reading",
+    "mondai": "6",
+    "type": "info_retrieval",
+    "weight_per_question": 6,
+    "instruction_ja": "下の ひょうを 見て、しつもんに こたえて ください。",
+    "instruction_en": "Read the information and answer.",
+    "questions": [
+     {
+      "id": "n5_mock_03-r6-01",
+      "number": 32,
+      "type": "info_retrieval",
+      "weight": 6,
+      "passage_id": "n5_mock_03-p7",
+      "target": null,
+      "stem": "ヤンさんは 公園へ いきます。あるく じかんは 5分までで、おかねは 1,000円までです。いちばん はやく いける のは どれですか。",
+      "options": [
+       "①",
+       "②",
+       "③",
+       "④"
+      ],
+      "answer": 3,
+      "explanation": "Walk ≤5, ≤1,000円: ①,③; fastest ③."
+     }
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "id": "n5_mock_03-p1",
+    "kind": "cloze",
+    "title": "わたしの へや",
+    "text": "わたしの へやは ちいさいです。[22]、とても きれいです。へやの 中に ベッドと つくえが あります。つくえの 上に ノートと ざっしが [23]。まどの そとに 木が 見えます。あさ、とりが ないて [24]。"
+   },
+   {
+    "id": "n5_mock_03-p2",
+    "kind": "cloze",
+    "title": "ラーメンの みせ",
+    "text": "きのう、ともだちと ラーメンの みせへ いきました。その みせは 小さいですが、とても ゆうめいです。ラーメンは [25] おいしかったです。ともだちは ぎょうざも 食べました。でも、わたしは おなかが いっぱいでしたから、ぎょうざは [26]。"
+   },
+   {
+    "id": "n5_mock_03-p3",
+    "kind": "short",
+    "title": "メール",
+    "text": "アンさん\nきょうの よるは いえで パーティーを します。ごご 六じに きて ください。ケーキは わたしが つくります。アンさんは のみものを 買って きて ください。\n　　　　　　　　山田"
+   },
+   {
+    "id": "n5_mock_03-p4",
+    "kind": "short",
+    "title": "としょかんの おしらせ",
+    "text": "十二月 二十五日から 一月 三日まで としょかんは 休みです。本を かりた 人は 一月 四日までに かえして ください。"
+   },
+   {
+    "id": "n5_mock_03-p5",
+    "kind": "short",
+    "title": "メモ",
+    "text": "田中さんの つくえの 上に メモが あります。\n\n田中さん\nあしたの かいぎは 十じから 三かいの 会議室です。ざいりょうを 二十まい コピーして ください。コピーは かいぎの まえに 会議室の つくえの 上に おいて ください。\n　　　　　　　　さとう"
+   },
+   {
+    "id": "n5_mock_03-p6",
+    "kind": "medium",
+    "title": "",
+    "text": "わたしは 三年まえから 犬を かって います。名前は 「ポチ」です。ポチは 元気で、まいあさ いっしょに こうえんを 走ります。でも、先週から ポチは 元気が ありませんでした。ごはんも あまり 食べませんでした。わたしは ポチと いっしょに どうぶつの びょういんへ いきました。いしゃは 「すこし つかれて いますね。三日ぐらい ゆっくり 休んで ください」と いいました。きのうから、ポチは また 元気に なりました。わたしは とても うれしいです。"
+   },
+   {
+    "id": "n5_mock_03-p7",
+    "kind": "info",
+    "title": "はなやま公園への いきかた",
+    "text": "① バス：35分　300円　バスていから あるいて 1分\n② でんしゃ：40分　450円　えきから あるいて 15分\n③ ちかてつ：20分　600円　えきから あるいて 5分\n④ タクシー：15分　2,500円"
+   }
+  ],
+  "license": "Original content created for this app; not copied from any official exam."
+ },
+ {
+  "id": "n5_mock_04",
+  "title": "N5 Mock Test 4",
+  "level": "N5",
+  "total_points": 120,
+  "time_limit_minutes": 60,
+  "sections": [
+   {
+    "key": "m1",
+    "part": "vocab",
+    "mondai": "1",
+    "type": "kanji_reading",
+    "weight_per_question": 1,
+    "instruction_ja": "＿＿の ことばは ひらがなで どう かきますか。",
+    "instruction_en": "Choose the hiragana reading of the underlined word.",
+    "questions": [
+     {
+      "id": "n5_mock_04-m1-01",
+      "number": 1,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "四月",
+      "stem": "四月に がっこうが はじまります。",
+      "options": [
+       "よんがつ",
+       "しげつ",
+       "しがつ",
+       "よつき"
+      ],
+      "answer": 3,
+      "explanation": "四月 = しがつ."
+     },
+     {
+      "id": "n5_mock_04-m1-02",
+      "number": 2,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "花",
+      "stem": "この 花は きれいですね。",
+      "options": [
+       "はこ",
+       "はな",
+       "ばな",
+       "はし"
+      ],
+      "answer": 2,
+      "explanation": "花 = はな."
+     },
+     {
+      "id": "n5_mock_04-m1-03",
+      "number": 3,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "足",
+      "stem": "足が いたいです。",
+      "options": [
+       "あし",
+       "そく",
+       "あっし",
+       "あじ"
+      ],
+      "answer": 1,
+      "explanation": "足 = あし."
+     },
+     {
+      "id": "n5_mock_04-m1-04",
+      "number": 4,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "食堂",
+      "stem": "ひるごはんは 食堂で 食べます。",
+      "options": [
+       "しょくとう",
+       "じょくどう",
+       "しょくどお",
+       "しょくどう"
+      ],
+      "answer": 4,
+      "explanation": "食堂 = しょくどう."
+     },
+     {
+      "id": "n5_mock_04-m1-05",
+      "number": 5,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "九時半",
+      "stem": "九時半に おきました。",
+      "options": [
+       "きゅうじはん",
+       "くじばん",
+       "くじぱん",
+       "くじはん"
+      ],
+      "answer": 4,
+      "explanation": "九時 = くじ."
+     },
+     {
+      "id": "n5_mock_04-m1-06",
+      "number": 6,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "毎晩",
+      "stem": "毎晩 ほんを よみます。",
+      "options": [
+       "まいよる",
+       "まいはん",
+       "まいばん",
+       "まいぱん"
+      ],
+      "answer": 3,
+      "explanation": "毎晩 = まいばん."
+     },
+     {
+      "id": "n5_mock_04-m1-07",
+      "number": 7,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "学生",
+      "stem": "かれは 日本語学校の 学生です。",
+      "options": [
+       "がくせい",
+       "がっせい",
+       "がくしょう",
+       "かくせい"
+      ],
+      "answer": 1,
+      "explanation": "学生 = がくせい."
+     },
+     {
+      "id": "n5_mock_04-m1-08",
+      "number": 8,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "言いました",
+      "stem": "先生は 何と 言いましたか。",
+      "options": [
+       "いいませた",
+       "ゆいました",
+       "げんしました",
+       "いいました"
+      ],
+      "answer": 4,
+      "explanation": "言う = いう."
+     },
+     {
+      "id": "n5_mock_04-m1-09",
+      "number": 9,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "日本語",
+      "stem": "日本語は むずかしいです。",
+      "options": [
+       "にっぽんご",
+       "にほんぎょ",
+       "にほんこ",
+       "にほんご"
+      ],
+      "answer": 4,
+      "explanation": "日本語 = にほんご."
+     },
+     {
+      "id": "n5_mock_04-m1-10",
+      "number": 10,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "出口",
+      "stem": "出口は あちらです。",
+      "options": [
+       "でくち",
+       "でぐち",
+       "でぐじ",
+       "しゅっこう"
+      ],
+      "answer": 2,
+      "explanation": "出口 = でぐち (voiced)."
+     },
+     {
+      "id": "n5_mock_04-m1-11",
+      "number": 11,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "古い",
+      "stem": "この とけいは 古いです。",
+      "options": [
+       "ふるし",
+       "ふりい",
+       "ふるい",
+       "こるい"
+      ],
+      "answer": 3,
+      "explanation": "古い = ふるい."
+     },
+     {
+      "id": "n5_mock_04-m1-12",
+      "number": 12,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "水",
+      "stem": "つめたい 水を ください。",
+      "options": [
+       "みす",
+       "みず",
+       "すい",
+       "みづ"
+      ],
+      "answer": 2,
+      "explanation": "水 alone = みず."
+     }
+    ]
+   },
+   {
+    "key": "m2",
+    "part": "vocab",
+    "mondai": "2",
+    "type": "orthography",
+    "weight_per_question": 1,
+    "instruction_ja": "＿＿の ことばは どう かきますか。",
+    "instruction_en": "Choose the correct kanji/katakana for the underlined word.",
+    "questions": [
+     {
+      "id": "n5_mock_04-m2-01",
+      "number": 13,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "てすと",
+      "stem": "あした てすとが あります。",
+      "options": [
+       "テスト",
+       "テスタ",
+       "テスド",
+       "デスト"
+      ],
+      "answer": 1,
+      "explanation": "てすと → テスト."
+     },
+     {
+      "id": "n5_mock_04-m2-02",
+      "number": 14,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "いぬ",
+      "stem": "おおきい いぬが います。",
+      "options": [
+       "犬",
+       "太",
+       "大",
+       "天"
+      ],
+      "answer": 1,
+      "explanation": "犬 = いぬ."
+     },
+     {
+      "id": "n5_mock_04-m2-03",
+      "number": 15,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "ほん",
+      "stem": "あたらしい ほんを かいました。",
+      "options": [
+       "木",
+       "末",
+       "本",
+       "未"
+      ],
+      "answer": 3,
+      "explanation": "本 = ほん."
+     },
+     {
+      "id": "n5_mock_04-m2-04",
+      "number": 16,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "やすみ",
+      "stem": "あしたは やすみです。",
+      "options": [
+       "体み",
+       "伐み",
+       "休み",
+       "件み"
+      ],
+      "answer": 3,
+      "explanation": "休む = to rest."
+     },
+     {
+      "id": "n5_mock_04-m2-05",
+      "number": 17,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "ひる",
+      "stem": "いま ひるです。",
+      "options": [
+       "尽",
+       "書",
+       "昼",
+       "画"
+      ],
+      "answer": 3,
+      "explanation": "昼 = ひる."
+     },
+     {
+      "id": "n5_mock_04-m2-06",
+      "number": 18,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "なか",
+      "stem": "ここは がっこうの なかです。",
+      "options": [
+       "由",
+       "甲",
+       "申",
+       "中"
+      ],
+      "answer": 4,
+      "explanation": "中 = なか."
+     },
+     {
+      "id": "n5_mock_04-m2-07",
+      "number": 19,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "じかん",
+      "stem": "じかんが ありません。",
+      "options": [
+       "待間",
+       "時間",
+       "持間",
+       "時問"
+      ],
+      "answer": 2,
+      "explanation": "時間 = じかん."
+     },
+     {
+      "id": "n5_mock_04-m2-08",
+      "number": 20,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "にし",
+      "stem": "にしの ほうへ いきます。",
+      "options": [
+       "面",
+       "酉",
+       "西",
+       "四"
+      ],
+      "answer": 3,
+      "explanation": "西 = にし."
+     }
+    ]
+   },
+   {
+    "key": "m3",
+    "part": "vocab",
+    "mondai": "3",
+    "type": "vocab_in_context",
+    "weight_per_question": 1,
+    "instruction_ja": "（　）に なにが はいりますか。",
+    "instruction_en": "Choose the best word to fill the blank.",
+    "questions": [
+     {
+      "id": "n5_mock_04-m3-01",
+      "number": 21,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ともだちに はがきを 五（　）かきました。",
+      "options": [
+       "ひき",
+       "まい",
+       "ほん",
+       "だい"
+      ],
+      "answer": 2,
+      "explanation": "Postcards: まい."
+     },
+     {
+      "id": "n5_mock_04-m3-02",
+      "number": 22,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "あついですから、まどを（　）ましょう。",
+      "options": [
+       "つけ",
+       "あけ",
+       "しめ",
+       "けし"
+      ],
+      "answer": 2,
+      "explanation": "Open window."
+     },
+     {
+      "id": "n5_mock_04-m3-03",
+      "number": 23,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "わからない ことばは（　）で しらべます。",
+      "options": [
+       "じしょ",
+       "きって",
+       "はがき",
+       "ふうとう"
+      ],
+      "answer": 1,
+      "explanation": "Dictionary."
+     },
+     {
+      "id": "n5_mock_04-m3-04",
+      "number": 24,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "みちが わかりませんから、（　）を みましょう。",
+      "options": [
+       "しゃしん",
+       "ちず",
+       "パン",
+       "てがみ"
+      ],
+      "answer": 2,
+      "explanation": "Map."
+     },
+     {
+      "id": "n5_mock_04-m3-05",
+      "number": 25,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "（　）を ひいたので、がっこうを 休みました。",
+      "options": [
+       "かぜ",
+       "かさ",
+       "くすり",
+       "ゆき"
+      ],
+      "answer": 1,
+      "explanation": "かぜを ひく."
+     },
+     {
+      "id": "n5_mock_04-m3-06",
+      "number": 26,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ごはんを たくさん たべましたから、（　）が いっぱいです。",
+      "options": [
+       "あたま",
+       "おなか",
+       "はな",
+       "みみ"
+      ],
+      "answer": 2,
+      "explanation": "Full stomach."
+     },
+     {
+      "id": "n5_mock_04-m3-07",
+      "number": 27,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "あの おじいさんは 八十さいですが、とても（　）です。",
+      "options": [
+       "ひま",
+       "じょうず",
+       "にぎやか",
+       "げんき"
+      ],
+      "answer": 4,
+      "explanation": "Healthy."
+     },
+     {
+      "id": "n5_mock_04-m3-08",
+      "number": 28,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "たんじょうびに ともだちに はなを（　）。",
+      "options": [
+       "もらいました",
+       "かりました",
+       "つかいました",
+       "あげました"
+      ],
+      "answer": 4,
+      "explanation": "Gave."
+     },
+     {
+      "id": "n5_mock_04-m3-09",
+      "number": 29,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ことしの ふゆは とても さむいですから、（　）が ほしいです。",
+      "options": [
+       "ストーブ",
+       "プール",
+       "アイス",
+       "テスト"
+      ],
+      "answer": 1,
+      "explanation": "Heater."
+     },
+     {
+      "id": "n5_mock_04-m3-10",
+      "number": 30,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "この かばんは かるくて、（　）です。",
+      "options": [
+       "おもい",
+       "べんり",
+       "ふるい",
+       "くらい"
+      ],
+      "answer": 2,
+      "explanation": "Convenient."
+     }
+    ]
+   },
+   {
+    "key": "m4",
+    "part": "vocab",
+    "mondai": "4",
+    "type": "paraphrase",
+    "weight_per_question": 1,
+    "instruction_ja": "＿＿の ぶんと だいたい おなじ いみの ぶんが あります。",
+    "instruction_en": "Choose the sentence closest in meaning to the underlined one.",
+    "questions": [
+     {
+      "id": "n5_mock_04-m4-01",
+      "number": 31,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "わたしの うちは えきに ちかいです。",
+      "options": [
+       "わたしの うちには えきが ありません。",
+       "わたしの うちは えきから とおいです。",
+       "わたしの うちは えきから ひろいです。",
+       "わたしの うちは えきから とおくないです。"
+      ],
+      "answer": 4,
+      "explanation": "ちかい ≈ とおくない."
+     },
+     {
+      "id": "n5_mock_04-m4-02",
+      "number": 32,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "この おちゃは あついです。",
+      "options": [
+       "この おちゃは おいしくないです。",
+       "この おちゃは つめたくないです。",
+       "この おちゃは やすいです。",
+       "この おちゃは つめたいです。"
+      ],
+      "answer": 2,
+      "explanation": "あつい ≈ つめたくない."
+     },
+     {
+      "id": "n5_mock_04-m4-03",
+      "number": 33,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "かれは きのう がっこうを 休みました。",
+      "options": [
+       "かれは きのう がっこうへ いきませんでした。",
+       "かれは あした がっこうへ いきます。",
+       "かれは きょう がっこうへ いきません。",
+       "かれは きのう がっこうへ いきました。"
+      ],
+      "answer": 1,
+      "explanation": "休む ≈ いかなかった."
+     },
+     {
+      "id": "n5_mock_04-m4-04",
+      "number": 34,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "あの 人は わたしの ははの いもうとです。",
+      "options": [
+       "あの 人は わたしの おじです。",
+       "あの 人は わたしの おばです。",
+       "あの 人は わたしの そぼです。",
+       "あの 人は わたしの いもうとです。"
+      ],
+      "answer": 2,
+      "explanation": "Mother's sister = おば."
+     },
+     {
+      "id": "n5_mock_04-m4-05",
+      "number": 35,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "テストは 十じに はじまります。",
+      "options": [
+       "テストは 十じまでです。",
+       "テストは 十じに ありません。",
+       "テストは 十じに おわります。",
+       "テストは 十じからです。"
+      ],
+      "answer": 4,
+      "explanation": "はじまる ≈ から."
+     }
+    ]
+   },
+   {
+    "key": "g1",
+    "part": "grammar",
+    "mondai": "1",
+    "type": "grammar_fill",
+    "weight_per_question": 2,
+    "instruction_ja": "（　）に 何を 入れますか。",
+    "instruction_en": "Choose the best word/form for the blank.",
+    "questions": [
+     {
+      "id": "n5_mock_04-g1-01",
+      "number": 1,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "いえの まえ（　）くるまが とまって います。",
+      "options": [
+       "と",
+       "に",
+       "を",
+       "へ"
+      ],
+      "answer": 2,
+      "explanation": "Location: に."
+     },
+     {
+      "id": "n5_mock_04-g1-02",
+      "number": 2,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "あの 人は どこ（　）人ですか。",
+      "options": [
+       "を",
+       "に",
+       "で",
+       "の"
+      ],
+      "answer": 4,
+      "explanation": "どこの 人."
+     },
+     {
+      "id": "n5_mock_04-g1-03",
+      "number": 3,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "ケーキ（　）コーヒーを ください。",
+      "options": [
+       "に",
+       "と",
+       "を",
+       "が"
+      ],
+      "answer": 2,
+      "explanation": "A と B."
+     },
+     {
+      "id": "n5_mock_04-g1-04",
+      "number": 4,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "いえ（　）えきまで あるいて 十分です。",
+      "options": [
+       "から",
+       "で",
+       "に",
+       "を"
+      ],
+      "answer": 1,
+      "explanation": "から〜まで."
+     },
+     {
+      "id": "n5_mock_04-g1-05",
+      "number": 5,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "ともだちから てがみ（　）もらいました。",
+      "options": [
+       "に",
+       "が",
+       "を",
+       "で"
+      ],
+      "answer": 3,
+      "explanation": "Object を."
+     },
+     {
+      "id": "n5_mock_04-g1-06",
+      "number": 6,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "ここ（　）ぼうしを ぬいで ください。",
+      "options": [
+       "に",
+       "で",
+       "が",
+       "を"
+      ],
+      "answer": 2,
+      "explanation": "Place of action."
+     },
+     {
+      "id": "n5_mock_04-g1-07",
+      "number": 7,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "かのじょは うた（　）うたいながら あるいて います。",
+      "options": [
+       "に",
+       "を",
+       "で",
+       "が"
+      ],
+      "answer": 2,
+      "explanation": "うたを うたう."
+     },
+     {
+      "id": "n5_mock_04-g1-08",
+      "number": 8,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「テストは どうでしたか。」B「（　）むずかしくなかったです。」",
+      "options": [
+       "もう",
+       "とても",
+       "よく",
+       "あまり"
+      ],
+      "answer": 4,
+      "explanation": "あまり + negative."
+     },
+     {
+      "id": "n5_mock_04-g1-09",
+      "number": 9,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "（　）うちへ かえりましょう。",
+      "options": [
+       "よく",
+       "だんだん",
+       "もう",
+       "まだ"
+      ],
+      "answer": 3,
+      "explanation": "もう = now/already."
+     },
+     {
+      "id": "n5_mock_04-g1-10",
+      "number": 10,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「あした（　）に あいますか。」B「十じです。」",
+      "options": [
+       "どこ",
+       "だれ",
+       "なんじ",
+       "なに"
+      ],
+      "answer": 3,
+      "explanation": "Time."
+     },
+     {
+      "id": "n5_mock_04-g1-11",
+      "number": 11,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「どこで ひるごはんを たべますか。」B「しょくどうで（　）。」",
+      "options": [
+       "たべない",
+       "たべて",
+       "たべます",
+       "たべました"
+      ],
+      "answer": 3,
+      "explanation": "Polite present."
+     },
+     {
+      "id": "n5_mock_04-g1-12",
+      "number": 12,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "かみが（　）、きれいな 人です。",
+      "options": [
+       "ながくで",
+       "ながくて",
+       "ながいて",
+       "ながいで"
+      ],
+      "answer": 2,
+      "explanation": "い-adj て-form."
+     },
+     {
+      "id": "n5_mock_04-g1-13",
+      "number": 13,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "ここで たばこを すわ（　）で ください。",
+      "options": [
+       "ず",
+       "なく",
+       "ない",
+       "ません"
+      ],
+      "answer": 3,
+      "explanation": "V-ない + で ください."
+     },
+     {
+      "id": "n5_mock_04-g1-14",
+      "number": 14,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "いま 山田さんは でんわを（　）います。",
+      "options": [
+       "して",
+       "します",
+       "する",
+       "した"
+      ],
+      "answer": 1,
+      "explanation": "V-て います."
+     },
+     {
+      "id": "n5_mock_04-g1-15",
+      "number": 15,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "おなかが すきました。なにか たべ（　）です。",
+      "options": [
+       "ませ",
+       "ない",
+       "ます",
+       "たい"
+      ],
+      "answer": 4,
+      "explanation": "V-stem + たい."
+     },
+     {
+      "id": "n5_mock_04-g1-16",
+      "number": 16,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「ごめんなさい。」B「いいえ、（　）。」",
+      "options": [
+       "おげんきで",
+       "だいじょうぶです",
+       "おやすみなさい",
+       "いただきます"
+      ],
+      "answer": 2,
+      "explanation": "Reply to apology."
+     }
+    ]
+   },
+   {
+    "key": "g2",
+    "part": "grammar",
+    "mondai": "2",
+    "type": "sentence_order",
+    "weight_per_question": 2,
+    "instruction_ja": "★に 入る ものは どれですか。",
+    "instruction_en": "Arrange the pieces; choose the piece that goes in the ★ slot.",
+    "questions": [
+     {
+      "id": "n5_mock_04-g2-01",
+      "number": 17,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "あの ＿＿ ＿＿ ★ ＿＿ だれですか。",
+      "options": [
+       "ひとは",
+       "うたを",
+       "うたって",
+       "いる"
+      ],
+      "correct_order": [
+       2,
+       3,
+       4,
+       1
+      ],
+      "answer": 4,
+      "correct_sentence": "あの うたを うたって いる ひとは だれですか。",
+      "explanation": "Relative clause."
+     },
+     {
+      "id": "n5_mock_04-g2-02",
+      "number": 18,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "ゆうべは ＿＿ ＿＿ ★ ＿＿ みました。",
+      "options": [
+       "あとで",
+       "テレビを",
+       "おふろに",
+       "はいった"
+      ],
+      "correct_order": [
+       3,
+       4,
+       1,
+       2
+      ],
+      "answer": 1,
+      "correct_sentence": "ゆうべは おふろに はいった あとで テレビを みました。",
+      "explanation": "V-た + あとで."
+     },
+     {
+      "id": "n5_mock_04-g2-03",
+      "number": 19,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "あの ＿＿ ＿＿ ★ ＿＿ ぎんこうです。",
+      "options": [
+       "ある",
+       "ビルの",
+       "となりに",
+       "たてものが"
+      ],
+      "correct_order": [
+       2,
+       3,
+       1,
+       4
+      ],
+      "answer": 1,
+      "correct_sentence": "あの ビルの となりに ある たてものが ぎんこうです。",
+      "explanation": "Relative clause."
+     },
+     {
+      "id": "n5_mock_04-g2-04",
+      "number": 20,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "すみません、 ＿＿ ＿＿ ★ ＿＿ ください。",
+      "options": [
+       "しろい",
+       "その",
+       "シャツを",
+       "ふたつ"
+      ],
+      "correct_order": [
+       2,
+       1,
+       3,
+       4
+      ],
+      "answer": 3,
+      "correct_sentence": "すみません、 その しろい シャツを ふたつ ください。",
+      "explanation": "Ordering by N を ください."
+     },
+     {
+      "id": "n5_mock_04-g2-05",
+      "number": 21,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "これは ＿＿ ＿＿ ★ ＿＿ です。",
+      "options": [
+       "おかし",
+       "くれた",
+       "ともだちが",
+       "ははの"
+      ],
+      "correct_order": [
+       4,
+       3,
+       2,
+       1
+      ],
+      "answer": 2,
+      "correct_sentence": "これは ははの ともだちが くれた おかし です。",
+      "explanation": "Relative clause."
+     }
+    ]
+   },
+   {
+    "key": "g3",
+    "part": "grammar",
+    "mondai": "3",
+    "type": "passage_cloze",
+    "weight_per_question": 2,
+    "instruction_ja": "文章の いみを かんがえて、[ ]に 何を 入れますか。",
+    "instruction_en": "Read the passage and fill each [ ].",
+    "questions": [
+     {
+      "id": "n5_mock_04-g3-01",
+      "number": 22,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_04-p1",
+      "target": null,
+      "stem": "[22]",
+      "options": [
+       "あります",
+       "きます",
+       "です",
+       "います"
+      ],
+      "answer": 4,
+      "explanation": "People: います."
+     },
+     {
+      "id": "n5_mock_04-g3-02",
+      "number": 23,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_04-p1",
+      "target": null,
+      "stem": "[23]",
+      "options": [
+       "それに",
+       "それから",
+       "だから",
+       "でも"
+      ],
+      "answer": 4,
+      "explanation": "Contrast."
+     },
+     {
+      "id": "n5_mock_04-g3-03",
+      "number": 24,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_04-p1",
+      "target": null,
+      "stem": "[24]",
+      "options": [
+       "食べません",
+       "食べたいです",
+       "食べました",
+       "食べます"
+      ],
+      "answer": 4,
+      "explanation": "Habit."
+     },
+     {
+      "id": "n5_mock_04-g3-04",
+      "number": 25,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_04-p2",
+      "target": null,
+      "stem": "[25]",
+      "options": [
+       "でも",
+       "それに",
+       "それから",
+       "だから"
+      ],
+      "answer": 1,
+      "explanation": "Contrast."
+     },
+     {
+      "id": "n5_mock_04-g3-05",
+      "number": 26,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_04-p2",
+      "target": null,
+      "stem": "[26]",
+      "options": [
+       "まって",
+       "まちながら",
+       "まつ",
+       "まつと"
+      ],
+      "answer": 2,
+      "explanation": "V-stem + ながら."
+     }
+    ]
+   },
+   {
+    "key": "r4",
+    "part": "reading",
+    "mondai": "4",
+    "type": "reading_short",
+    "weight_per_question": 5,
+    "instruction_ja": "つぎの ぶんしょうを 読んで、しつもんに こたえて ください。",
+    "instruction_en": "Read the short texts and answer.",
+    "questions": [
+     {
+      "id": "n5_mock_04-r4-01",
+      "number": 27,
+      "type": "reading_short",
+      "weight": 5,
+      "passage_id": "n5_mock_04-p3",
+      "target": null,
+      "stem": "「わたし」は きょう どうやって 学校へ いきましたか。",
+      "options": [
+       "じてんしゃで いきました。",
+       "バスで いきました。",
+       "あるいて いきました。",
+       "でんしゃで いきました。"
+      ],
+      "answer": 3,
+      "explanation": "Walked."
+     },
+     {
+      "id": "n5_mock_04-r4-02",
+      "number": 28,
+      "type": "reading_short",
+      "weight": 5,
+      "passage_id": "n5_mock_04-p4",
+      "target": null,
+      "stem": "あした、クラスの がくせいは どこで べんきょうしますか。",
+      "options": [
+       "五〇一の きょうしつ",
+       "二〇一の きょうしつ",
+       "二〇五の きょうしつ",
+       "三〇五の きょうしつ"
+      ],
+      "answer": 3,
+      "explanation": "Room 205."
+     },
+     {
+      "id": "n5_mock_04-r4-03",
+      "number": 29,
+      "type": "reading_short",
+      "weight": 5,
+      "passage_id": "n5_mock_04-p5",
+      "target": null,
+      "stem": "パクさんは 何を もって いきますか。",
+      "options": [
+       "のみものだけ",
+       "おべんとうと のみもの",
+       "おべんとうと かさ",
+       "のみものと かさ"
+      ],
+      "answer": 4,
+      "explanation": "Drinks and umbrella."
+     }
+    ]
+   },
+   {
+    "key": "r5",
+    "part": "reading",
+    "mondai": "5",
+    "type": "reading_medium",
+    "weight_per_question": 6,
+    "instruction_ja": "つぎの ぶんしょうを 読んで、しつもんに こたえて ください。",
+    "instruction_en": "Read the passage and answer.",
+    "questions": [
+     {
+      "id": "n5_mock_04-r5-01",
+      "number": 30,
+      "type": "reading_medium",
+      "weight": 6,
+      "passage_id": "n5_mock_04-p6",
+      "target": null,
+      "stem": "「ええ！」と いいました。どうしてですか。",
+      "options": [
+       "兄が いなかったから",
+       "はこが なかったから",
+       "セーターが 青く なかったから",
+       "セーターが 小さかったから"
+      ],
+      "answer": 3,
+      "explanation": "Wrong colour."
+     },
+     {
+      "id": "n5_mock_04-r5-02",
+      "number": 31,
+      "type": "reading_medium",
+      "weight": 6,
+      "passage_id": "n5_mock_04-p6",
+      "target": null,
+      "stem": "青い セーターは いつ きますか。",
+      "options": [
+       "あした",
+       "あさって",
+       "らいしゅう",
+       "きのう"
+      ],
+      "answer": 1,
+      "explanation": "Tomorrow."
+     }
+    ]
+   },
+   {
+    "key": "r6",
+    "part": "reading",
+    "mondai": "6",
+    "type": "info_retrieval",
+    "weight_per_question": 6,
+    "instruction_ja": "下の ひょうを 見て、しつもんに こたえて ください。",
+    "instruction_en": "Read the information and answer.",
+    "questions": [
+     {
+      "id": "n5_mock_04-r6-01",
+      "number": 32,
+      "type": "info_retrieval",
+      "weight": 6,
+      "passage_id": "n5_mock_04-p7",
+      "target": null,
+      "stem": "田中さんは 土よう日と 日よう日は 仕事です。さかなと やさいを おなじ 日に 買いたいです。いつが やすいですか。",
+      "options": [
+       "月よう日",
+       "火よう日",
+       "水よう日",
+       "金よう日"
+      ],
+      "answer": 4,
+      "explanation": "Only Friday has both."
+     }
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "id": "n5_mock_04-p1",
+    "kind": "cloze",
+    "title": "わたしの クラス",
+    "text": "わたしの クラスは 二十人です。日本人の がくせいが 五人、外国の がくせいが 十五人 [22]。みんな ちがう くにの 人です。[23]、なかが いいです。じゅぎょうの あとで、ともだちと いっしょに ひるごはんを [24]。"
+   },
+   {
+    "id": "n5_mock_04-p2",
+    "kind": "cloze",
+    "title": "ともだちの うち",
+    "text": "きのう、ともだちの いえへ あそびに いきました。[25]、ともだちは いえに いませんでした。かぞくの 人が 「いま、かいものに いって います。もうすぐ かえりますよ」と いいました。わたしは ともだちを [26]、テレビを 見ました。"
+   },
+   {
+    "id": "n5_mock_04-p3",
+    "kind": "short",
+    "title": "",
+    "text": "わたしは まいにち バスで 学校へ いきます。でも、きょうは バスが きませんでしたから、あるいて いきました。四十分 かかりました。"
+   },
+   {
+    "id": "n5_mock_04-p4",
+    "kind": "short",
+    "title": "おしらせ",
+    "text": "田中先生の クラスの みなさんへ\nあしたの 日本語の じゅぎょうは 二じかんめです。きょうしつは 二〇五です。いつもは 二〇一ですから、ちゅういして ください。じしょを もって きて ください。"
+   },
+   {
+    "id": "n5_mock_04-p5",
+    "kind": "short",
+    "title": "メール",
+    "text": "パクさんへ\nあした 山へ いきます。ごぜん 七じに えきで あいましょう。おべんとうは わたしが つくります。パクさんは のみものを もって きて ください。かさも もって きて ください。\n　　　　　　　　ゆき"
+   },
+   {
+    "id": "n5_mock_04-p6",
+    "kind": "medium",
+    "title": "",
+    "text": "きのう、わたしは デパートで 兄の たんじょうびの プレゼントを 買いました。青い セーターです。兄は 青が すきです。うちへ かえって、はこを あけました。ええ！ セーターが 赤でした。わたしは すぐ 店に でんわを しました。店の 人は 「すみません。あした 青い セーターを もって いきます」と いいました。兄の たんじょうびは あさってです。わたしは うれしかったです。"
+   },
+   {
+    "id": "n5_mock_04-p7",
+    "kind": "info",
+    "title": "スーパー ひまわり 今週の やすい 日",
+    "text": "月・火：くだもの、やさい\n水・木：にく、たまご\n金：さかな、やさい、パン\n土・日：ぎゅうにゅう、くだもの"
+   }
+  ],
+  "license": "Original content created for this app; not copied from any official exam."
+ },
+ {
+  "id": "n5_mock_05",
+  "title": "N5 Mock Test 5",
+  "level": "N5",
+  "total_points": 120,
+  "time_limit_minutes": 60,
+  "sections": [
+   {
+    "key": "m1",
+    "part": "vocab",
+    "mondai": "1",
+    "type": "kanji_reading",
+    "weight_per_question": 1,
+    "instruction_ja": "＿＿の ことばは ひらがなで どう かきますか。",
+    "instruction_en": "Choose the hiragana reading of the underlined word.",
+    "questions": [
+     {
+      "id": "n5_mock_05-m1-01",
+      "number": 1,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "去年",
+      "stem": "去年 日本へ きました。",
+      "options": [
+       "きょねん",
+       "きょうねん",
+       "さくねん",
+       "こねん"
+      ],
+      "answer": 1,
+      "explanation": "去年 = きょねん."
+     },
+     {
+      "id": "n5_mock_05-m1-02",
+      "number": 2,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "午後",
+      "stem": "午後 二時に あいましょう。",
+      "options": [
+       "ごうご",
+       "ごご",
+       "ごこ",
+       "うまご"
+      ],
+      "answer": 2,
+      "explanation": "午後 = ごご."
+     },
+     {
+      "id": "n5_mock_05-m1-03",
+      "number": 3,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "長い",
+      "stem": "この かわは 長いです。",
+      "options": [
+       "ちょうい",
+       "なかい",
+       "ながい",
+       "ながし"
+      ],
+      "answer": 3,
+      "explanation": "長い = ながい."
+     },
+     {
+      "id": "n5_mock_05-m1-04",
+      "number": 4,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "妹",
+      "stem": "妹は 十さいです。",
+      "options": [
+       "いもと",
+       "まい",
+       "いもうと",
+       "いもうど"
+      ],
+      "answer": 3,
+      "explanation": "妹 = いもうと."
+     },
+     {
+      "id": "n5_mock_05-m1-05",
+      "number": 5,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "今年",
+      "stem": "今年は 雪が おおいです。",
+      "options": [
+       "きょうとし",
+       "こんとし",
+       "こんねん",
+       "ことし"
+      ],
+      "answer": 4,
+      "explanation": "今年 = ことし."
+     },
+     {
+      "id": "n5_mock_05-m1-06",
+      "number": 6,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "立って",
+      "stem": "ここに 立って ください。",
+      "options": [
+       "かって",
+       "たって",
+       "だって",
+       "たちて"
+      ],
+      "answer": 2,
+      "explanation": "立つ → 立って."
+     },
+     {
+      "id": "n5_mock_05-m1-07",
+      "number": 7,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "三万円",
+      "stem": "この ふくは 三万円です。",
+      "options": [
+       "さんばんえん",
+       "みまんえん",
+       "さんまんえん",
+       "さんまいえん"
+      ],
+      "answer": 3,
+      "explanation": "三万円."
+     },
+     {
+      "id": "n5_mock_05-m1-08",
+      "number": 8,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "手紙",
+      "stem": "友だちに 手紙を かきました。",
+      "options": [
+       "てかみ",
+       "てがみ",
+       "てがめ",
+       "しゅがみ"
+      ],
+      "answer": 2,
+      "explanation": "手紙 = てがみ."
+     },
+     {
+      "id": "n5_mock_05-m1-09",
+      "number": 9,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "二十日",
+      "stem": "わたしの たんじょうびは 十月 二十日です。",
+      "options": [
+       "ふたか",
+       "にじゅうにち",
+       "はつか",
+       "にじゅうか"
+      ],
+      "answer": 3,
+      "explanation": "二十日 = はつか."
+     },
+     {
+      "id": "n5_mock_05-m1-10",
+      "number": 10,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "駅",
+      "stem": "駅の 前で まちましょう。",
+      "options": [
+       "えぎ",
+       "えき",
+       "えけ",
+       "いき"
+      ],
+      "answer": 2,
+      "explanation": "駅 = えき."
+     },
+     {
+      "id": "n5_mock_05-m1-11",
+      "number": 11,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "本屋",
+      "stem": "本屋で ざっしを かいました。",
+      "options": [
+       "ほんや",
+       "ほんおく",
+       "ほんぬ",
+       "もとや"
+      ],
+      "answer": 1,
+      "explanation": "本屋 = ほんや."
+     },
+     {
+      "id": "n5_mock_05-m1-12",
+      "number": 12,
+      "type": "kanji_reading",
+      "weight": 1,
+      "passage_id": null,
+      "target": "上手",
+      "stem": "あの 人は うたが 上手です。",
+      "options": [
+       "じょうず",
+       "かみて",
+       "じょうしゅ",
+       "うえて"
+      ],
+      "answer": 1,
+      "explanation": "上手 = じょうず."
+     }
+    ]
+   },
+   {
+    "key": "m2",
+    "part": "vocab",
+    "mondai": "2",
+    "type": "orthography",
+    "weight_per_question": 1,
+    "instruction_ja": "＿＿の ことばは どう かきますか。",
+    "instruction_en": "Choose the correct kanji/katakana for the underlined word.",
+    "questions": [
+     {
+      "id": "n5_mock_05-m2-01",
+      "number": 13,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "すかーと",
+      "stem": "あの みせで すかーとを かいます。",
+      "options": [
+       "スカート",
+       "ズカート",
+       "スカード",
+       "スガート"
+      ],
+      "answer": 1,
+      "explanation": "すかーと → スカート."
+     },
+     {
+      "id": "n5_mock_05-m2-02",
+      "number": 14,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "きょう",
+      "stem": "きょうは あついです。",
+      "options": [
+       "令日",
+       "今日",
+       "全日",
+       "今目"
+      ],
+      "answer": 2,
+      "explanation": "今日 = きょう."
+     },
+     {
+      "id": "n5_mock_05-m2-03",
+      "number": 15,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "くち",
+      "stem": "くちが いたいです。",
+      "options": [
+       "回",
+       "田",
+       "日",
+       "口"
+      ],
+      "answer": 4,
+      "explanation": "口 = くち."
+     },
+     {
+      "id": "n5_mock_05-m2-04",
+      "number": 16,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "うみ",
+      "stem": "うみで およぎます。",
+      "options": [
+       "海",
+       "梅",
+       "侮",
+       "悔"
+      ],
+      "answer": 1,
+      "explanation": "海 = うみ."
+     },
+     {
+      "id": "n5_mock_05-m2-05",
+      "number": 17,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "げんき",
+      "stem": "ちちは げんきです。",
+      "options": [
+       "元気",
+       "兀気",
+       "无気",
+       "九気"
+      ],
+      "answer": 1,
+      "explanation": "元気 = げんき."
+     },
+     {
+      "id": "n5_mock_05-m2-06",
+      "number": 18,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "はいり",
+      "stem": "こうえんの なかに はいります。",
+      "options": [
+       "久り",
+       "八り",
+       "入り",
+       "人り"
+      ],
+      "answer": 3,
+      "explanation": "入る."
+     },
+     {
+      "id": "n5_mock_05-m2-07",
+      "number": 19,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "じてんしゃ",
+      "stem": "じてんしゃで いきます。",
+      "options": [
+       "目転車",
+       "自転軍",
+       "自転車",
+       "白転車"
+      ],
+      "answer": 3,
+      "explanation": "自転車."
+     },
+     {
+      "id": "n5_mock_05-m2-08",
+      "number": 20,
+      "type": "orthography",
+      "weight": 1,
+      "passage_id": null,
+      "target": "こども",
+      "stem": "あの こどもは 三さいです。",
+      "options": [
+       "孑ども",
+       "孔ども",
+       "子ども",
+       "字ども"
+      ],
+      "answer": 3,
+      "explanation": "子ども."
+     }
+    ]
+   },
+   {
+    "key": "m3",
+    "part": "vocab",
+    "mondai": "3",
+    "type": "vocab_in_context",
+    "weight_per_question": 1,
+    "instruction_ja": "（　）に なにが はいりますか。",
+    "instruction_en": "Choose the best word to fill the blank.",
+    "questions": [
+     {
+      "id": "n5_mock_05-m3-01",
+      "number": 21,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "としょかんで 本を 三（　）かりました。",
+      "options": [
+       "ほん",
+       "まい",
+       "だい",
+       "さつ"
+      ],
+      "answer": 4,
+      "explanation": "Books: さつ."
+     },
+     {
+      "id": "n5_mock_05-m3-02",
+      "number": 22,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "あさと よる、はを（　）。",
+      "options": [
+       "ふきます",
+       "いれます",
+       "みがきます",
+       "とります"
+      ],
+      "answer": 3,
+      "explanation": "Brush teeth."
+     },
+     {
+      "id": "n5_mock_05-m3-03",
+      "number": 23,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "この かばんは 本が たくさん はいって いますから、（　）です。",
+      "options": [
+       "あかるい",
+       "ひろい",
+       "おもい",
+       "かるい"
+      ],
+      "answer": 3,
+      "explanation": "Heavy."
+     },
+     {
+      "id": "n5_mock_05-m3-04",
+      "number": 24,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "きょうは しごとが はやく おわりましたから、（　）です。",
+      "options": [
+       "ひま",
+       "ゆうめい",
+       "じょうぶ",
+       "にぎやか"
+      ],
+      "answer": 1,
+      "explanation": "Free."
+     },
+     {
+      "id": "n5_mock_05-m3-05",
+      "number": 25,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "えきで（　）を まって います。",
+      "options": [
+       "でんしゃ",
+       "くつ",
+       "いす",
+       "はこ"
+      ],
+      "answer": 1,
+      "explanation": "Waiting for a train."
+     },
+     {
+      "id": "n5_mock_05-m3-06",
+      "number": 26,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ともだちの うちへ いきますから、（　）を かいます。",
+      "options": [
+       "ドア",
+       "バス",
+       "かぎ",
+       "おかし"
+      ],
+      "answer": 4,
+      "explanation": "Gift."
+     },
+     {
+      "id": "n5_mock_05-m3-07",
+      "number": 27,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ここで くつを ぬいで、うちの（　）に はいって ください。",
+      "options": [
+       "うしろ",
+       "そと",
+       "なか",
+       "よこ"
+      ],
+      "answer": 3,
+      "explanation": "Inside."
+     },
+     {
+      "id": "n5_mock_05-m3-08",
+      "number": 28,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "よるは ねる まえに おふろに（　）。",
+      "options": [
+       "とります",
+       "はいります",
+       "つけます",
+       "かけます"
+      ],
+      "answer": 2,
+      "explanation": "Take a bath."
+     },
+     {
+      "id": "n5_mock_05-m3-09",
+      "number": 29,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "つかれましたから、あの いすに（　）ください。",
+      "options": [
+       "おりて",
+       "すわって",
+       "ならんで",
+       "まって"
+      ],
+      "answer": 2,
+      "explanation": "Sit."
+     },
+     {
+      "id": "n5_mock_05-m3-10",
+      "number": 30,
+      "type": "vocab_in_context",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "きょうは しごとが たくさん ありますから、とても（　）です。",
+      "options": [
+       "わかい",
+       "ひまな",
+       "いそがしい",
+       "ふるい"
+      ],
+      "answer": 3,
+      "explanation": "Busy."
+     }
+    ]
+   },
+   {
+    "key": "m4",
+    "part": "vocab",
+    "mondai": "4",
+    "type": "paraphrase",
+    "weight_per_question": 1,
+    "instruction_ja": "＿＿の ぶんと だいたい おなじ いみの ぶんが あります。",
+    "instruction_en": "Choose the sentence closest in meaning to the underlined one.",
+    "questions": [
+     {
+      "id": "n5_mock_05-m4-01",
+      "number": 31,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "この まちは にぎやかです。",
+      "options": [
+       "この まちは ふるいです。",
+       "この まちは 人が すくないです。",
+       "この まちは しずかです。",
+       "この まちは 人が たくさん います。"
+      ],
+      "answer": 4,
+      "explanation": "にぎやか = lively."
+     },
+     {
+      "id": "n5_mock_05-m4-02",
+      "number": 32,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "テレビを けして ください。",
+      "options": [
+       "テレビを みて ください。",
+       "テレビを つけて ください。",
+       "テレビを みないで ください。",
+       "テレビを かって ください。"
+      ],
+      "answer": 3,
+      "explanation": "けす ≈ みない."
+     },
+     {
+      "id": "n5_mock_05-m4-03",
+      "number": 33,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "ははは きょう はやく おきました。",
+      "options": [
+       "ははは きょう おそく おきました。",
+       "ははは きょう はやく ねました。",
+       "ははは きのう はやく おきました。",
+       "ははは きょう おそく おきませんでした。"
+      ],
+      "answer": 4,
+      "explanation": "Early ≈ not late."
+     },
+     {
+      "id": "n5_mock_05-m4-04",
+      "number": 34,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "この かばんは やすくないです。",
+      "options": [
+       "この かばんは たかいです。",
+       "この かばんは おもいです。",
+       "この かばんは ふるいです。",
+       "この かばんは やすいです。"
+      ],
+      "answer": 1,
+      "explanation": "Not cheap = expensive."
+     },
+     {
+      "id": "n5_mock_05-m4-05",
+      "number": 35,
+      "type": "paraphrase",
+      "weight": 1,
+      "passage_id": null,
+      "target": null,
+      "stem": "かいしゃは えきから ちかいです。",
+      "options": [
+       "かいしゃは えきから とおいです。",
+       "かいしゃは えきが ありません。",
+       "かいしゃは えきの なかに あります。",
+       "かいしゃは えきの そばに あります。"
+      ],
+      "answer": 4,
+      "explanation": "ちかい ≈ そば."
+     }
+    ]
+   },
+   {
+    "key": "g1",
+    "part": "grammar",
+    "mondai": "1",
+    "type": "grammar_fill",
+    "weight_per_question": 2,
+    "instruction_ja": "（　）に 何を 入れますか。",
+    "instruction_en": "Choose the best word/form for the blank.",
+    "questions": [
+     {
+      "id": "n5_mock_05-g1-01",
+      "number": 1,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "この ほんは ともだち（　）かりました。",
+      "options": [
+       "に",
+       "が",
+       "を",
+       "で"
+      ],
+      "answer": 1,
+      "explanation": "Source: に."
+     },
+     {
+      "id": "n5_mock_05-g1-02",
+      "number": 2,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "さとうさんは 日本語（　）英語が じょうずです。",
+      "options": [
+       "と",
+       "を",
+       "で",
+       "に"
+      ],
+      "answer": 1,
+      "explanation": "A と B."
+     },
+     {
+      "id": "n5_mock_05-g1-03",
+      "number": 3,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "ははは スーパー（　）はたらいて います。",
+      "options": [
+       "で",
+       "が",
+       "を",
+       "に"
+      ],
+      "answer": 1,
+      "explanation": "Place of work."
+     },
+     {
+      "id": "n5_mock_05-g1-04",
+      "number": 4,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "つくえの うえ（　）ほんが あります。",
+      "options": [
+       "と",
+       "を",
+       "に",
+       "で"
+      ],
+      "answer": 3,
+      "explanation": "Location."
+     },
+     {
+      "id": "n5_mock_05-g1-05",
+      "number": 5,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "あした 十じ（　）さんじまで しゅくだいを します。",
+      "options": [
+       "を",
+       "から",
+       "より",
+       "まで"
+      ],
+      "answer": 2,
+      "explanation": "から〜まで."
+     },
+     {
+      "id": "n5_mock_05-g1-06",
+      "number": 6,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "これは だれ（　）くつですか。",
+      "options": [
+       "に",
+       "の",
+       "が",
+       "を"
+      ],
+      "answer": 2,
+      "explanation": "Whose."
+     },
+     {
+      "id": "n5_mock_05-g1-07",
+      "number": 7,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "この ラーメンは やすくて、（　）おいしいです。",
+      "options": [
+       "もう",
+       "まだ",
+       "いつも",
+       "とても"
+      ],
+      "answer": 4,
+      "explanation": "Intensifier."
+     },
+     {
+      "id": "n5_mock_05-g1-08",
+      "number": 8,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「あした どこか いきますか。」B「いいえ、（　）いきません。」",
+      "options": [
+       "どこが",
+       "どこでも",
+       "どこへも",
+       "どこかへ"
+      ],
+      "answer": 3,
+      "explanation": "どこへも + negative."
+     },
+     {
+      "id": "n5_mock_05-g1-09",
+      "number": 9,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "（　）てを あらって ください。それから、ごはんを たべましょう。",
+      "options": [
+       "はじめに",
+       "また",
+       "もっと",
+       "もう"
+      ],
+      "answer": 1,
+      "explanation": "First."
+     },
+     {
+      "id": "n5_mock_05-g1-10",
+      "number": 10,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「なにを のみますか。」B「コーヒー（　）おねがいします。」",
+      "options": [
+       "に",
+       "を",
+       "が",
+       "の"
+      ],
+      "answer": 2,
+      "explanation": "Object を."
+     },
+     {
+      "id": "n5_mock_05-g1-11",
+      "number": 11,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「いま なにを して いますか。」B「ごはんを たべて（　）。」",
+      "options": [
+       "います",
+       "いきます",
+       "あります",
+       "きます"
+      ],
+      "answer": 1,
+      "explanation": "Progressive."
+     },
+     {
+      "id": "n5_mock_05-g1-12",
+      "number": 12,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "おなかが いたい（　）、びょういんへ いきました。",
+      "options": [
+       "ながら",
+       "まえに",
+       "あとで",
+       "から"
+      ],
+      "answer": 4,
+      "explanation": "Reason から."
+     },
+     {
+      "id": "n5_mock_05-g1-13",
+      "number": 13,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "わたしの へやは せまい（　）、きれいです。",
+      "options": [
+       "ですから",
+       "ですと",
+       "ですを",
+       "ですが"
+      ],
+      "answer": 4,
+      "explanation": "But."
+     },
+     {
+      "id": "n5_mock_05-g1-14",
+      "number": 14,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "うちへ かえって（　）、シャワーを あびます。",
+      "options": [
+       "まえに",
+       "から",
+       "ながら",
+       "ので"
+      ],
+      "answer": 2,
+      "explanation": "V-て + から."
+     },
+     {
+      "id": "n5_mock_05-g1-15",
+      "number": 15,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「これは なんですか。」B「（　）は かさです。」",
+      "options": [
+       "どこ",
+       "どれ",
+       "それ",
+       "どの"
+      ],
+      "answer": 3,
+      "explanation": "Demonstrative."
+     },
+     {
+      "id": "n5_mock_05-g1-16",
+      "number": 16,
+      "type": "grammar_fill",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "A「ただいま。」B「（　）。」",
+      "options": [
+       "おかえりなさい",
+       "いただきます",
+       "いってきます",
+       "はじめまして"
+      ],
+      "answer": 1,
+      "explanation": "Greeting."
+     }
+    ]
+   },
+   {
+    "key": "g2",
+    "part": "grammar",
+    "mondai": "2",
+    "type": "sentence_order",
+    "weight_per_question": 2,
+    "instruction_ja": "★に 入る ものは どれですか。",
+    "instruction_en": "Arrange the pieces; choose the piece that goes in the ★ slot.",
+    "questions": [
+     {
+      "id": "n5_mock_05-g2-01",
+      "number": 17,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "きのう ＿＿ ＿＿ ★ ＿＿ です。",
+      "options": [
+       "ともだちと",
+       "見た",
+       "おもしろかった",
+       "えいがは"
+      ],
+      "correct_order": [
+       1,
+       2,
+       4,
+       3
+      ],
+      "answer": 4,
+      "correct_sentence": "きのう ともだちと 見た えいがは おもしろかった です。",
+      "explanation": "Relative clause."
+     },
+     {
+      "id": "n5_mock_05-g2-02",
+      "number": 18,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "つくえの ＿＿ ＿＿ ★ ＿＿ あります。",
+      "options": [
+       "本が",
+       "三さつ",
+       "ペンと",
+       "上には"
+      ],
+      "correct_order": [
+       4,
+       3,
+       1,
+       2
+      ],
+      "answer": 1,
+      "correct_sentence": "つくえの 上には ペンと 本が 三さつ あります。",
+      "explanation": "Listing."
+     },
+     {
+      "id": "n5_mock_05-g2-03",
+      "number": 19,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "これは ＿＿ ＿＿ ★ ＿＿ 。",
+      "options": [
+       "とけい",
+       "です",
+       "ちちの",
+       "わたしの"
+      ],
+      "correct_order": [
+       4,
+       3,
+       1,
+       2
+      ],
+      "answer": 1,
+      "correct_sentence": "これは わたしの ちちの とけい です 。",
+      "explanation": "Chain of の."
+     },
+     {
+      "id": "n5_mock_05-g2-04",
+      "number": 20,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "そこに ＿＿ ＿＿ ★ ＿＿ わたしの ははです。",
+      "options": [
+       "おんなの",
+       "すわって",
+       "いる",
+       "ひとは"
+      ],
+      "correct_order": [
+       2,
+       3,
+       1,
+       4
+      ],
+      "answer": 1,
+      "correct_sentence": "そこに すわって いる おんなの ひとは わたしの ははです。",
+      "explanation": "Relative clause."
+     },
+     {
+      "id": "n5_mock_05-g2-05",
+      "number": 21,
+      "type": "sentence_order",
+      "weight": 2,
+      "passage_id": null,
+      "target": null,
+      "stem": "この くるまより ＿＿ ＿＿ ★ ＿＿ やすいです。",
+      "options": [
+       "あの",
+       "しろい",
+       "ほうが",
+       "くるまの"
+      ],
+      "correct_order": [
+       1,
+       2,
+       4,
+       3
+      ],
+      "answer": 4,
+      "correct_sentence": "この くるまより あの しろい くるまの ほうが やすいです。",
+      "explanation": "AよりBのほうが."
+     }
+    ]
+   },
+   {
+    "key": "g3",
+    "part": "grammar",
+    "mondai": "3",
+    "type": "passage_cloze",
+    "weight_per_question": 2,
+    "instruction_ja": "文章の いみを かんがえて、[ ]に 何を 入れますか。",
+    "instruction_en": "Read the passage and fill each [ ].",
+    "questions": [
+     {
+      "id": "n5_mock_05-g3-01",
+      "number": 22,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_05-p1",
+      "target": null,
+      "stem": "[22]",
+      "options": [
+       "いって",
+       "いきます",
+       "いきたい",
+       "いかない"
+      ],
+      "answer": 2,
+      "explanation": "Habit."
+     },
+     {
+      "id": "n5_mock_05-g3-02",
+      "number": 23,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_05-p1",
+      "target": null,
+      "stem": "[23]",
+      "options": [
+       "して いる",
+       "します",
+       "しません",
+       "しました"
+      ],
+      "answer": 2,
+      "explanation": "たり〜たり します."
+     },
+     {
+      "id": "n5_mock_05-g3-03",
+      "number": 24,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_05-p2",
+      "target": null,
+      "stem": "[24]",
+      "options": [
+       "もちましょう",
+       "もちたい",
+       "もちます",
+       "もちません"
+      ],
+      "answer": 1,
+      "explanation": "Offer: ましょうか."
+     },
+     {
+      "id": "n5_mock_05-g3-04",
+      "number": 25,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_05-p2",
+      "target": null,
+      "stem": "[25]",
+      "options": [
+       "だから",
+       "では",
+       "でも",
+       "それから"
+      ],
+      "answer": 3,
+      "explanation": "Polite refusal."
+     },
+     {
+      "id": "n5_mock_05-g3-05",
+      "number": 26,
+      "type": "passage_cloze",
+      "weight": 2,
+      "passage_id": "n5_mock_05-p2",
+      "target": null,
+      "stem": "[26]",
+      "options": [
+       "のります",
+       "のりました",
+       "のりません",
+       "のって いました"
+      ],
+      "answer": 2,
+      "explanation": "Past."
+     }
+    ]
+   },
+   {
+    "key": "r4",
+    "part": "reading",
+    "mondai": "4",
+    "type": "reading_short",
+    "weight_per_question": 5,
+    "instruction_ja": "つぎの ぶんしょうを 読んで、しつもんに こたえて ください。",
+    "instruction_en": "Read the short texts and answer.",
+    "questions": [
+     {
+      "id": "n5_mock_05-r4-01",
+      "number": 27,
+      "type": "reading_short",
+      "weight": 5,
+      "passage_id": "n5_mock_05-p3",
+      "target": null,
+      "stem": "「わたし」は あした、はじめに 何を しますか。",
+      "options": [
+       "しゅくだいを します。",
+       "えいがを みます。",
+       "ともだちに あいません。",
+       "ひるごはんを 食べます。"
+      ],
+      "answer": 4,
+      "explanation": "Lunch before movie."
+     },
+     {
+      "id": "n5_mock_05-r4-02",
+      "number": 28,
+      "type": "reading_short",
+      "weight": 5,
+      "passage_id": "n5_mock_05-p4",
+      "target": null,
+      "stem": "山本さんは にもつを どこで もらいますか。",
+      "options": [
+       "田中さんの うち",
+       "山本さんの うち",
+       "ゆうびんきょく",
+       "かんりにんの へや"
+      ],
+      "answer": 1,
+      "explanation": "At Tanaka's."
+     },
+     {
+      "id": "n5_mock_05-r4-03",
+      "number": 29,
+      "type": "reading_short",
+      "weight": 5,
+      "passage_id": "n5_mock_05-p5",
+      "target": null,
+      "stem": "三じまでに ヤンさんは 何を しますか。",
+      "options": [
+       "のみものを 買いに いきます。",
+       "会議室の つくえを きれいに して、いすを ならべます。",
+       "会議に 出ます。",
+       "山口さんに あいます。"
+      ],
+      "answer": 2,
+      "explanation": "Clean desks, arrange chairs."
+     }
+    ]
+   },
+   {
+    "key": "r5",
+    "part": "reading",
+    "mondai": "5",
+    "type": "reading_medium",
+    "weight_per_question": 6,
+    "instruction_ja": "つぎの ぶんしょうを 読んで、しつもんに こたえて ください。",
+    "instruction_en": "Read the passage and answer.",
+    "questions": [
+     {
+      "id": "n5_mock_05-r5-01",
+      "number": 30,
+      "type": "reading_medium",
+      "weight": 6,
+      "passage_id": "n5_mock_05-p6",
+      "target": null,
+      "stem": "ケーキを だれが つくりましたか。",
+      "options": [
+       "マイクさんの ともだち",
+       "わたし",
+       "マイクさんの お母さん",
+       "マイクさん"
+      ],
+      "answer": 3,
+      "explanation": "Mike's mother."
+     },
+     {
+      "id": "n5_mock_05-r5-02",
+      "number": 31,
+      "type": "reading_medium",
+      "weight": 6,
+      "passage_id": "n5_mock_05-p6",
+      "target": null,
+      "stem": "「わたし」は マイクさんの うちで 何を しましたか。",
+      "options": [
+       "ケーキを 食べて、ゲームを しました。",
+       "バスで 花を 見ました。",
+       "山に のぼって、ケーキを 食べました。",
+       "ケーキを つくって、ゲームを しました。"
+      ],
+      "answer": 1,
+      "explanation": "Ate cake, played games."
+     }
+    ]
+   },
+   {
+    "key": "r6",
+    "part": "reading",
+    "mondai": "6",
+    "type": "info_retrieval",
+    "weight_per_question": 6,
+    "instruction_ja": "下の ひょうを 見て、しつもんに こたえて ください。",
+    "instruction_en": "Read the information and answer.",
+    "questions": [
+     {
+      "id": "n5_mock_05-r6-01",
+      "number": 32,
+      "type": "info_retrieval",
+      "weight": 6,
+      "passage_id": "n5_mock_05-p7",
+      "target": null,
+      "stem": "ミンさんは 土よう日は 仕事です。日よう日に いきたいです。おかねは 600円までで、ごご 5じには うちに かえりたいです。どれに いきますか。",
+      "options": [
+       "①",
+       "②",
+       "③",
+       "④"
+      ],
+      "answer": 3,
+      "explanation": "Sunday, ≤600円, home by 5 → ③."
+     }
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "id": "n5_mock_05-p1",
+    "kind": "cloze",
+    "title": "わたしの しゅうまつ",
+    "text": "わたしは しゅうまつ、よく じてんしゃで こうえんへ [22]。こうえんは うちから 十分ぐらいです。こうえんで ほんを よんだり、おんがくを きいたり [23]。"
+   },
+   {
+    "id": "n5_mock_05-p2",
+    "kind": "cloze",
+    "title": "えきで",
+    "text": "きのう、えきで 先生に あいました。先生は おもそうな にもつを もって いました。わたしは 「[24]か」と いいました。でも、先生は 「ありがとう。[25]、だいじょうぶですよ。かるいですから」と いいました。わたしは そのあと、先生と いっしょに バスに [26]。"
+   },
+   {
+    "id": "n5_mock_05-p3",
+    "kind": "short",
+    "title": "",
+    "text": "わたしは あした ともだちと えいがを みに いきます。えいがは 二じからです。その まえに、ひるごはんを 食べます。"
+   },
+   {
+    "id": "n5_mock_05-p4",
+    "kind": "short",
+    "title": "おしらせ",
+    "text": "山本さんへ\nにもつが きました。となりの 田中さんの うちに あります。五時ごろ、田中さんの うちへ とりに いって ください。\n　　　　　　　　かんりにん"
+   },
+   {
+    "id": "n5_mock_05-p5",
+    "kind": "short",
+    "title": "メモ",
+    "text": "ヤンさん\nかいぎは 三じから 四じまでです。三じまでに 会議室の つくえを きれいに して ください。いすも ならべて ください。のみものは 山口さんが 買って きます。\n　　　　　　　　ぶちょう"
+   },
+   {
+    "id": "n5_mock_05-p6",
+    "kind": "medium",
+    "title": "",
+    "text": "先週の 日曜日、わたしは 友だちの マイクさんの うちへ いきました。マイクさんの うちは 山の 近くに あります。えきから バスで 二十分でした。うちの まわりは とても しずかで、きれいな 花が たくさん さいて いました。マイクさんの お母さんは おいしい ケーキを つくって くれました。わたしは ケーキを 二つ 食べました。それから、マイクさんと いっしょに ゲームを しました。かえる とき、お母さんは 「また 来て くださいね」と いいました。わたしは 「ありがとうございます。また 来たいです」と いいました。"
+   },
+   {
+    "id": "n5_mock_05-p7",
+    "kind": "info",
+    "title": "さくらまつり",
+    "text": "① 12日(土)　ごぜん 10:00〜12:00　おどり　0円\n② 12日(土)　ごご 1:00〜4:00　おかしづくり　500円\n③ 13日(日)　ごぜん 10:00〜12:00　フリーマーケット　0円\n④ 13日(日)　ごご 4:00〜6:00　コンサート　1,000円"
+   }
+  ],
+  "license": "Original content created for this app; not copied from any official exam."
+ }
+]

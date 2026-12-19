@@ -166,7 +166,7 @@ function isKeyboardFocus(el) {
                 onStart('mock');
               }}
             >
-              JLPT Mock tests <span className="d-pill">Soon</span>
+              Mock tests
             </button>
             <button
               className="dn"

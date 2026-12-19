@@ -62,7 +62,7 @@ export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
       </button>
       <button
         data-tab="mock"
-        aria-label="JLPT mock tests, coming soon"
+        aria-label="Mock tests, available on desktop"
         aria-current={currentTab === 'mock' ? 'page' : undefined}
         onClick={(e) => {
           e.stopPropagation();
