@@ -7,7 +7,9 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { flushSync } from 'react-dom';
 import { store } from './utils/storage.js';
+import { runThemeReveal } from './utils/themeReveal.js';
 import { MochiSymbol } from './components/Icons.jsx';
 import { Petals } from './components/Petals.jsx';
 import { IntroHome } from './components/IntroHome.jsx';
@@ -99,16 +101,24 @@ export default function App() {
     if (load) load().catch(() => {});
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    const next = theme !== 'dark' ? 'dark' : 'light';
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem('mc:theme', next);
-    } catch {
-      // ignore
-    }
-  }, [theme]);
+  // `origin` ({ x, y }) is only passed by the desktop sidebar button. When it is
+  // present (and the browser can do it) the change is revealed with a liquid
+  // animation starting at the button; otherwise the theme switches instantly.
+  const toggleTheme = useCallback(
+    (origin) => {
+      const next = theme !== 'dark' ? 'dark' : 'light';
+      runThemeReveal(() => {
+        flushSync(() => setTheme(next));
+        document.documentElement.dataset.theme = next;
+      }, origin);
+      try {
+        localStorage.setItem('mc:theme', next);
+      } catch {
+        // ignore
+      }
+    },
+    [theme]
+  );
 
   // Sync body classes and dataset.tab with active state
   useEffect(() => {
