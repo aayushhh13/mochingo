@@ -1,0 +1,821 @@
+From 1eba88125fed108d51c0cefcaf24552cd00d4372 Mon Sep 17 00:00:00 2001
+From: Aayush Sensei <aayushhsharma13@gmail.com>
+Date: Sun, 20 Dec 2026 00:30:00 +0530
+Subject: [PATCH] Mobile home v3: More menu, Ranked Progress, steadier top bar
+
+- Bottom bar is now Home, Kana Bash, Mochi Quiz (raised centre), More.
+  More opens an animated popup with Ranked Progress and Mock Tests
+  (scrim, Esc/outside close, arrow keys, reduced-motion aware).
+- "My progress" renamed to Ranked Progress; the flashcard "known"
+  panel is removed from that page so it only reflects ranked practice.
+- New mobile home: profile / streak / bell top bar, greeting, Daily
+  Goal, Continue Learning, Words/Kanji you know, then the existing
+  Flashcards and Mochi Bash sections.
+- Top bar is position:fixed on its own compositor layer with a spacer,
+  and the ambient petals layer is paused while home is open.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01U7TPimkJHmhnYTCzBXWgwE
+---
+ src/App.jsx                     |   4 -
+ src/components/IntroHome.jsx    | 176 +++++++++++++----------
+ src/components/MobileTabBar.jsx | 247 +++++++++++++++++++++++---------
+ src/components/ProgressPage.jsx |  75 +---------
+ src/styles/index.css            | 109 +++++++++++++-
+ 5 files changed, 385 insertions(+), 226 deletions(-)
+
+diff --git a/src/App.jsx b/src/App.jsx
+index 8e1d74b..f98d99a 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -292,8 +292,6 @@ export default function App() {
+         introLeaving={introLeaving}
+         introHidden={introHidden}
+         introRef={introRef}
+-        pickerOn={pickerOn}
+-        onIntroAdvance={introAdvance}
+         onStart={start}
+         onPrefetch={prefetchMode}
+         theme={theme}
+@@ -337,8 +335,6 @@ export default function App() {
+           <ProgressPage
+             active={started && activeMode === 'progress'}
+             onGoMenu={goMenu}
+-            vocabKnown={vocabKnown}
+-            kanjiKnown={kanjiKnown}
+           />
+         )}
+ 
+diff --git a/src/components/IntroHome.jsx b/src/components/IntroHome.jsx
+index 499d1d0..b50cc47 100644
+--- a/src/components/IntroHome.jsx
++++ b/src/components/IntroHome.jsx
+@@ -12,6 +12,8 @@ import iconBumpoBash from '../assets/icons/mochi-bumpo-bash.webp';
+ import { ArrowRightIcon, ChevronRightIcon, MochiUse } from './Icons.jsx';
+ import { ProfileSections, ThemeButton } from './SharedControls.jsx';
+ 
++const DAILY_GOAL = 20;
++
+ const WEEKDAYS = [
+   { short: 'S', full: 'Sunday' },
+   { short: 'M', full: 'Monday' },
+@@ -50,8 +52,6 @@ export function IntroHome({
+   introLeaving,
+   introHidden,
+   introRef,
+-  pickerOn,
+-  onIntroAdvance,
+   onStart,
+   onPrefetch,
+   theme,
+@@ -177,7 +177,7 @@ function isKeyboardFocus(el) {
+                 onStart('progress');
+               }}
+             >
+-              My progress
++              Ranked Progress
+             </button>
+             <button
+               className={`dn${deskView === 'profile' ? ' on' : ''}`}
+@@ -466,7 +466,7 @@ function isKeyboardFocus(el) {
+                     onStart('progress');
+                   }}
+                 >
+-                  Open my progress <kbd className="kbd-cap">6</kbd>
++                  Open Ranked Progress <kbd className="kbd-cap">6</kbd>
+                 </button>
+               </div>
+             </section>
+@@ -528,14 +528,7 @@ function isKeyboardFocus(el) {
+       </div>
+ 
+       <div className="intro-inner">
+-        <div className="m-topbar">
+-          <span className="m-streak" role="img" aria-label={`${activity.streak} day streak`}>
+-            <span aria-hidden="true">🔥</span>
+-            <b aria-hidden="true">{activity.streak}</b>
+-            <span className="m-streak-l" aria-hidden="true">
+-              day streak
+-            </span>
+-          </span>
++        <header className="m-topbar">
+           <button
+             className="m-profile"
+             aria-label="Profile and settings"
+@@ -545,90 +538,123 @@ function isKeyboardFocus(el) {
+               onStart('about');
+             }}
+           >
+-            <img src={iconProfile} alt="" width="60" height="60" decoding="async" />
++            <img src={iconProfile} alt="" width="56" height="56" decoding="async" />
+           </button>
+-        </div>
+-        <div className="intro-main">
+-          <div className="hero">
+-            <span className="sun" aria-hidden="true"></span>
+-            <div className="hero-mochi" aria-hidden="true">
+-              <span className="bubble jp">{greeting.jp}</span>
++          <span className="m-streak" role="img" aria-label={`${activity.streak} day streak`}>
++            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
++              <path
++                d="M12 2C13 6 18 8 18 14a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 2 1 0-3 0-5 1-7Z"
++                fill="#E8742A"
++              />
++              <path d="M12 12c.5 2 3 3 3 5a3 3 0 0 1-6 0c0-1.5 2-2 3-5Z" fill="#F7C873" />
++            </svg>
++            <b aria-hidden="true">{activity.streak}</b>
++            <span className="m-streak-l" aria-hidden="true">
++              day streak
++            </span>
++          </span>
++          <button className="m-bell" aria-label="Notifications">
++            <svg
++              width="24"
++              height="24"
++              viewBox="0 0 24 24"
++              fill="none"
++              stroke="currentColor"
++              strokeWidth="2.2"
++              strokeLinecap="round"
++              strokeLinejoin="round"
++              aria-hidden="true"
++            >
++              <path d="M6 9a6 6 0 0 1 12 0c0 6 2 7.5 2 7.5H4S6 15 6 9Z" />
++              <path d="M10 20a2 2 0 0 0 4 0" />
++            </svg>
++          </button>
++        </header>
++        <div className="m-body">
++          <section className="m-greet" aria-label="Greeting">
++            <div className="m-hill" aria-hidden="true"></div>
++            <div className="m-greet-txt">
++              <p className="jp" lang="ja">
++                {greeting.jp}
++              </p>
++              <h1>
++                Let’s learn
++                <br />
++                Japanese today!
++              </h1>
++            </div>
++            <div className="m-greet-face" aria-hidden="true">
+               <MochiUse />
+             </div>
+-            <h1 className="intro-title jp">Mochingo</h1>
+-            <p className="intro-desc">JLPT N5 to N2 flashcards. Soft, sweet and easy to remember.</p>
+-          </div>
++          </section>
+ 
+-          <div className="facts">
+-            <span className="fact">
+-              <b className="jp">N5</b>
+-              <span id="introN5">{fmt(DECK_STATS.n5)}</span> words
+-            </span>
+-            <span className="fact n4">
+-              <b className="jp">N4</b>
+-              <span id="introN4">{fmt(DECK_STATS.n4)}</span> words
+-            </span>
+-            <span className="fact n3">
+-              <b className="jp">N3</b>
+-              <span id="introN3">{fmt(DECK_STATS.n3)}</span> words
+-            </span>
+-            <span className="fact n2">
+-              <b className="jp">N2</b>
+-              <span id="introN2">{fmt(DECK_STATS.n2)}</span> words
+-            </span>
+-            <span className="fact k">
+-              <b className="jp">字</b>
+-              <span id="introK">{fmt(DECK_STATS.kanji)}</span> kanji
+-            </span>
+-          </div>
++          <section className="m-card m-goal" aria-label="Daily goal">
++            <h2>Daily Goal</h2>
++            <div className="m-goal-num">
++              {fmt(Math.min(activity.today, DAILY_GOAL))} / {DAILY_GOAL}
++              <small>answers today</small>
++            </div>
++            <p className="m-sub">{activity.streak > 0 ? 'Keep the streak going!' : 'Answer a few to start a streak!'}</p>
++            <div
++              className="m-track"
++              role="progressbar"
++              aria-label="Answers today"
++              aria-valuemin="0"
++              aria-valuemax={DAILY_GOAL}
++              aria-valuenow={Math.min(activity.today, DAILY_GOAL)}
++            >
++              <i style={{ width: `${Math.min(100, (activity.today / DAILY_GOAL) * 100)}%` }}></i>
++            </div>
++          </section>
+ 
+-          <section className="progress-card" aria-label="Your progress">
+-            {(activity.streak > 0 || activity.today > 0) && (
+-              <div className="pg-chips">
+-                {activity.streak > 0 && (
+-                  <span className="pg-chip">
+-                    🔥 {activity.streak} day{activity.streak === 1 ? '' : 's'} streak
+-                  </span>
+-                )}
+-                {activity.today > 0 && (
+-                  <span className="pg-chip">{fmt(activity.today)} answers today</span>
+-                )}
+-              </div>
+-            )}
+-            <div className="pg-row">
++          <section className="m-cont" aria-label="Continue learning">
++            <h2>Continue Learning</h2>
++            <p className="m-cont-sub">Vocab flashcards</p>
++            <p className="m-cont-big">
++              {fmt(vk)} <small>/ {fmt(DECK_STATS.vocab)}</small>
++            </p>
++            <p className="m-cont-lbl">words known</p>
++            <div className="m-stack" aria-hidden="true">
++              <i className="c1"></i>
++              <i className="c2">
++                <MochiUse />
++              </i>
++            </div>
++            <button
++              className="m-go"
++              {...prefetchHandlers('vocab')}
++              onClick={(e) => {
++                e.stopPropagation();
++                onStart('vocab');
++              }}
++            >
++              Continue
++              <ChevronRightIcon size={18} strokeWidth={3} />
++            </button>
++          </section>
++
++          <section className="m-card m-know" aria-label="Your progress">
++            <div className="m-know-row">
+               <span>Words you know</span>
+               <b>
+                 <span id="pgV">{fmt(vk)}</span> / <span id="pgVT">{fmt(DECK_STATS.vocab)}</span>
+               </b>
+             </div>
+-            <div className="pg-bar">
++            <div className="m-track">
+               <i id="pgVBar" style={{ width: `${vPct}%` }}></i>
+             </div>
+-            <div className="pg-row">
++            <div className="m-know-row">
+               <span>Kanji you know</span>
+               <b>
+                 <span id="pgK">{fmt(kk)}</span> / <span id="pgKT">{fmt(DECK_STATS.kanji)}</span>
+               </b>
+             </div>
+-            <div className="pg-bar k">
++            <div className="m-track k">
+               <i id="pgKBar" style={{ width: `${kPct}%` }}></i>
+             </div>
+           </section>
+ 
+-          <button
+-            className="start"
+-            id="startBtn"
+-            hidden={pickerOn}
+-            onClick={(e) => {
+-              e.stopPropagation();
+-              onIntroAdvance();
+-            }}
+-          >
+-            Tap to start
+-            <ArrowRightIcon />
+-          </button>
+-
+-          <div className="modes" id="modes" hidden={!pickerOn}>
++          <div className="modes" id="modes">
+             <section className="m-sec" aria-labelledby="mFlashTitle">
+               <div className="m-sec-h">
+                 <h2 id="mFlashTitle">Flashcards</h2>
+diff --git a/src/components/MobileTabBar.jsx b/src/components/MobileTabBar.jsx
+index 6689691..c6a2a72 100644
+--- a/src/components/MobileTabBar.jsx
++++ b/src/components/MobileTabBar.jsx
+@@ -1,5 +1,5 @@
+-import React from 'react';
+-import { HomeNavIcon, MockNavIcon, ProgressNavIcon, QuizNavIcon } from './Icons.jsx';
++import React, { useCallback, useEffect, useRef, useState } from 'react';
++import { HomeNavIcon, MochiUse } from './Icons.jsx';
+ 
+ function isKeyboardFocus(el) {
+   try {
+@@ -9,7 +9,40 @@ function isKeyboardFocus(el) {
+   }
+ }
+ 
++const MORE_ITEMS = [
++  {
++    tab: 'progress',
++    title: 'Ranked Progress',
++    sub: 'Scores from Mochi Bash and Mock Tests',
++    bg: '#F7D9D9',
++    fg: '#B03A3A',
++    icon: (
++      <>
++        <path d="M7 4h10v5a5 5 0 0 1-10 0z" />
++        <path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v3M8 20h8M10 17h4" />
++      </>
++    ),
++  },
++  {
++    tab: 'mock',
++    title: 'Mock Tests',
++    sub: 'Timed JLPT practice papers',
++    bg: '#E4DCF7',
++    fg: '#5B3FB5',
++    icon: (
++      <>
++        <rect x="5" y="3.5" width="14" height="17" rx="2.5" />
++        <path d="M8.5 9h7M8.5 13h7M8.5 17h4" />
++      </>
++    ),
++  },
++];
++
+ export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
++  const [open, setOpen] = useState(false);
++  const moreRef = useRef(null);
++  const menuRef = useRef(null);
++
+   const prefetchHandlers = (tab) => ({
+     onPointerEnter: (e) => {
+       if (e.pointerType === 'mouse') onPrefetch?.(tab);
+@@ -19,72 +52,150 @@ export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
+     },
+   });
+ 
++  const close = useCallback((refocus) => {
++    setOpen(false);
++    if (refocus) moreRef.current?.focus({ preventScroll: true });
++  }, []);
++
++  // Close whenever the page changes
++  useEffect(() => {
++    setOpen(false);
++  }, [currentTab]);
++
++  useEffect(() => {
++    if (!open) return undefined;
++    const t = setTimeout(() => {
++      menuRef.current?.querySelector('[role="menuitem"]')?.focus({ preventScroll: true });
++    }, 180);
++    const onKey = (e) => {
++      if (e.key === 'Escape') close(true);
++    };
++    document.addEventListener('keydown', onKey);
++    return () => {
++      clearTimeout(t);
++      document.removeEventListener('keydown', onKey);
++    };
++  }, [open, close]);
++
++  const onMenuKey = (e) => {
++    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
++    const items = [...menuRef.current.querySelectorAll('[role="menuitem"]')];
++    const i = items.indexOf(document.activeElement);
++    e.preventDefault();
++    const next = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
++    items[next].focus();
++  };
++
++  const moreActive = MORE_ITEMS.some((m) => m.tab === currentTab);
++
+   return (
+-    <nav className="tabbar" id="tabbar" aria-label="Main">
+-      <button
+-        data-tab="home"
+-        aria-label="Home"
+-        aria-current={currentTab === 'home' ? 'page' : undefined}
+-        onClick={(e) => {
+-          e.stopPropagation();
+-          onSelectTab('home');
+-        }}
+-      >
+-        <HomeNavIcon />
+-        <span>Home</span>
+-      </button>
+-      <button
+-        data-tab="kana"
+-        aria-label="Kana Bash, hiragana and katakana practice"
+-        aria-current={currentTab === 'kana' ? 'page' : undefined}
+-        {...prefetchHandlers('kana')}
+-        onClick={(e) => {
+-          e.stopPropagation();
+-          onSelectTab('kana');
+-        }}
+-      >
+-        <b className="jp" aria-hidden="true">
+-          あ
+-        </b>
+-        <span>Kana Bash</span>
+-      </button>
+-      <button
+-        data-tab="quiz"
+-        aria-label="Mochi Quiz, coming soon"
+-        aria-current={currentTab === 'quiz' ? 'page' : undefined}
+-        onClick={(e) => {
+-          e.stopPropagation();
+-          onSelectTab('quiz');
+-        }}
+-      >
+-        <QuizNavIcon />
+-        <span>Mochi Quiz</span>
+-      </button>
+-      <button
+-        data-tab="mock"
+-        aria-label="Mock tests, available on desktop"
+-        aria-current={currentTab === 'mock' ? 'page' : undefined}
+-        onClick={(e) => {
+-          e.stopPropagation();
+-          onSelectTab('mock');
+-        }}
+-      >
+-        <MockNavIcon />
+-        <span>Mock Tests</span>
+-      </button>
+-      <button
+-        data-tab="progress"
+-        aria-label="My progress"
+-        aria-current={currentTab === 'progress' ? 'page' : undefined}
+-        {...prefetchHandlers('progress')}
+-        onClick={(e) => {
+-          e.stopPropagation();
+-          onSelectTab('progress');
+-        }}
+-      >
+-        <ProgressNavIcon />
+-        <span>Progress</span>
+-      </button>
+-    </nav>
++    <>
++      <div className={`tb-scrim${open ? ' on' : ''}`} onClick={() => close(false)} aria-hidden="true" />
++      <nav className={`tabbar${open ? ' more-open' : ''}`} id="tabbar" aria-label="Main">
++        <button
++          data-tab="home"
++          aria-label="Home"
++          aria-current={currentTab === 'home' ? 'page' : undefined}
++          onClick={(e) => {
++            e.stopPropagation();
++            onSelectTab('home');
++          }}
++        >
++          <HomeNavIcon />
++          <span>Home</span>
++        </button>
++        <button
++          data-tab="kana"
++          aria-label="Kana Bash, hiragana and katakana practice"
++          aria-current={currentTab === 'kana' ? 'page' : undefined}
++          {...prefetchHandlers('kana')}
++          onClick={(e) => {
++            e.stopPropagation();
++            onSelectTab('kana');
++          }}
++        >
++          <b className="jp" aria-hidden="true">
++            あ
++          </b>
++          <span>Kana Bash</span>
++        </button>
++        <button
++          className="tb-quiz"
++          data-tab="quiz"
++          aria-label="Mochi Quiz, coming soon"
++          aria-current={currentTab === 'quiz' ? 'page' : undefined}
++          onClick={(e) => {
++            e.stopPropagation();
++            onSelectTab('quiz');
++          }}
++        >
++          <span className="tb-face" aria-hidden="true">
++            <MochiUse />
++            <i>?</i>
++          </span>
++          <span>Mochi Quiz</span>
++        </button>
++        <button
++          ref={moreRef}
++          className="tb-more"
++          data-tab="more"
++          aria-label="More"
++          aria-haspopup="menu"
++          aria-expanded={open}
++          aria-controls="tbMenu"
++          aria-current={moreActive ? 'page' : undefined}
++          onClick={(e) => {
++            e.stopPropagation();
++            setOpen((o) => !o);
++          }}
++        >
++          <span className="tb-dots" aria-hidden="true">
++            <i></i>
++            <i></i>
++            <i></i>
++          </span>
++          <span>More</span>
++        </button>
++
++        <div className="tb-menu" id="tbMenu" role="menu" aria-label="More" ref={menuRef} onKeyDown={onMenuKey}>
++          {MORE_ITEMS.map((m, i) => (
++            <button
++              key={m.tab}
++              className="tb-mi"
++              role="menuitem"
++              tabIndex={open ? 0 : -1}
++              style={{ '--i': i }}
++              aria-current={currentTab === m.tab ? 'page' : undefined}
++              {...prefetchHandlers(m.tab)}
++              onClick={(e) => {
++                e.stopPropagation();
++                setOpen(false);
++                onSelectTab(m.tab);
++              }}
++            >
++              <span className="ic" style={{ background: m.bg }}>
++                <svg
++                  width="24"
++                  height="24"
++                  viewBox="0 0 24 24"
++                  fill="none"
++                  stroke={m.fg}
++                  strokeWidth="2.2"
++                  strokeLinecap="round"
++                  strokeLinejoin="round"
++                  aria-hidden="true"
++                >
++                  {m.icon}
++                </svg>
++              </span>
++              <span>
++                <b>{m.title}</b>
++                <small>{m.sub}</small>
++              </span>
++            </button>
++          ))}
++        </div>
++      </nav>
++    </>
+   );
+ }
+diff --git a/src/components/ProgressPage.jsx b/src/components/ProgressPage.jsx
+index 8f4d6d3..44af202 100644
+--- a/src/components/ProgressPage.jsx
++++ b/src/components/ProgressPage.jsx
+@@ -1,7 +1,6 @@
+ import React, { useEffect, useRef, useState } from 'react';
+ import { useInert } from '../hooks/useInert.js';
+ import { CARDS } from '../data/vocabData.js';
+-import { KCARDS } from '../data/kanjiData.js';
+ import { BUMPO_WORDS, FORMS_MAP } from '../data/bumpoData.js';
+ import { findKanjiBashWord, countKanjiBashByLevel } from '../utils/kanjiBank.js';
+ import { downloadProgressJson, progressTracker } from '../utils/storage.js';
+@@ -21,7 +20,7 @@ const bumpoPairCount = (l) =>
+ const bumpoFormName = (k) => (FORMS_MAP.get(k) || { name: k }).name;
+ const findBumpo = (id) => BUMPO_WORDS.find((e) => e.id === id);
+ 
+-export function ProgressPage({ active, onGoMenu, vocabKnown, kanjiKnown }) {
++export function ProgressPage({ active, onGoMenu }) {
+   const ref = useRef(null);
+   useInert(ref, !active);
+   const [, setResetTick] = useState(0);
+@@ -38,25 +37,6 @@ export function ProgressPage({ active, onGoMenu, vocabKnown, kanjiKnown }) {
+   const maxDay = Math.max(5, ...days.map((d) => d.a));
+   const total14 = days.reduce((n, d) => n + d.a, 0);
+ 
+-  let vt = 0;
+-  let vn = 0;
+-  let kt = 0;
+-  let kn = 0;
+-  const flashVocabRows = [];
+-  const flashKanjiRows = [];
+-  for (const n of [5, 4, 3, 2]) {
+-    const vc = CARDS.filter((c) => c.lvl === n);
+-    const kc = KCARDS.filter((c) => c.lvl === n);
+-    const a = vc.filter((c) => vocabKnown.has(c.id)).length;
+-    const b = kc.filter((c) => kanjiKnown.has(c.id)).length;
+-    vt += vc.length;
+-    vn += a;
+-    kt += kc.length;
+-    kn += b;
+-    flashVocabRows.push({ n, a, t: vc.length });
+-    flashKanjiRows.push({ n, a: b, t: kc.length });
+-  }
+-
+   const bashModes = [
+     { mode: 'v', title: 'Vocab Bash', jp: 'あ', pool: vocabPoolCount },
+     { mode: 'k', title: 'Kanji Bash', jp: '打', pool: countKanjiBashByLevel },
+@@ -130,7 +110,7 @@ export function ProgressPage({ active, onGoMenu, vocabKnown, kanjiKnown }) {
+   const handleReset = () => {
+     if (
+       window.confirm(
+-        'Clear all bash progress on this device? Your flashcard "known" marks stay.'
++        'Clear all ranked progress on this device? Your flashcard "known" marks stay.'
+       )
+     ) {
+       progressTracker.reset();
+@@ -142,7 +122,7 @@ export function ProgressPage({ active, onGoMenu, vocabKnown, kanjiKnown }) {
+     <main className="app gp" id="prapp" ref={ref} hidden={!active}>
+       <AppHeader
+         logo="進"
+-        sub="My progress"
++        sub="Ranked Progress"
+         onMenu={onGoMenu}
+         menuBtnId="gpMenuBtn"
+       />
+@@ -166,55 +146,6 @@ export function ProgressPage({ active, onGoMenu, vocabKnown, kanjiKnown }) {
+         </div>
+       </section>
+ 
+-      <section className="panel gp-card" aria-label="Flashcards">
+-        <div id="gpFlash">
+-          <div className="gp-two">
+-            <div>
+-              <div className="gp-h">
+-                <h3>Vocab flashcards</h3>
+-                <span>
+-                  {fmt(vn)} of {fmt(vt)} known
+-                </span>
+-              </div>
+-              {flashVocabRows.map((row) => (
+-                <div className="gp-lv" key={`fv-${row.n}`}>
+-                  <div className="l">
+-                    <span>N{row.n}</span>
+-                    <span>
+-                      {fmt(row.a)} of {fmt(row.t)}
+-                    </span>
+-                  </div>
+-                  <div className="gp-track">
+-                    <i className={`n${row.n}`} style={{ width: `${pct(row.a, row.t)}%` }}></i>
+-                  </div>
+-                </div>
+-              ))}
+-            </div>
+-            <div>
+-              <div className="gp-h">
+-                <h3>Kanji flashcards</h3>
+-                <span>
+-                  {fmt(kn)} of {fmt(kt)} known
+-                </span>
+-              </div>
+-              {flashKanjiRows.map((row) => (
+-                <div className="gp-lv" key={`fk-${row.n}`}>
+-                  <div className="l">
+-                    <span>N{row.n}</span>
+-                    <span>
+-                      {fmt(row.a)} of {fmt(row.t)}
+-                    </span>
+-                  </div>
+-                  <div className="gp-track">
+-                    <i className={`n${row.n}`} style={{ width: `${pct(row.a, row.t)}%` }}></i>
+-                  </div>
+-                </div>
+-              ))}
+-            </div>
+-          </div>
+-        </div>
+-      </section>
+-
+       <p className="gp-key">
+         <span>
+           <i className="m"></i>Mastered
+diff --git a/src/styles/index.css b/src/styles/index.css
+index da3de18..bbbd8bf 100644
+--- a/src/styles/index.css
++++ b/src/styles/index.css
+@@ -1445,22 +1445,25 @@
+      Mobile home v2: top bar, scrolling level chips, Flashcards (unranked)
+      and Mochi Bash (ranked) sections with Mochi icons
+      ===================================================================== */
++  /* Top bar is position:fixed on its own compositor layer (with a spacer on .intro-inner), so
++     scrolling never re-rasterises it; sticky inside the clipped .intro caused visible lag. */
++  .intro-inner { --m-topbar-h: calc(max(18px, env(safe-area-inset-top)) + 76px); padding-top: var(--m-topbar-h); }
+   .m-topbar {
+-    position: sticky; top: 0; z-index: 6; box-sizing: border-box; width: calc(100% + 44px);
+-    margin-top: calc(-1 * max(24px, env(safe-area-inset-top)));
+-    padding: max(24px, env(safe-area-inset-top)) 22px 14px;
+-    display: flex; align-items: center; justify-content: space-between;
+-    background: linear-gradient(var(--bg-a) 72%, transparent);
++    position: fixed; top: 0; left: 0; right: 0; z-index: 6; box-sizing: border-box;
++    padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
++    display: flex; align-items: center; justify-content: space-between; gap: 10px;
++    background: linear-gradient(var(--bg-a) 78%, transparent);
++    transform: translateZ(0); will-change: transform; backface-visibility: hidden; contain: layout style;
+   }
+   .m-streak {
+-    height: 52px; padding: 0 18px 0 14px; display: inline-flex; align-items: center; gap: 8px;
++    height: 50px; padding: 0 20px 0 14px; display: inline-flex; align-items: center; gap: 8px;
+     border-radius: 26px; background: var(--panel-solid); border: 2px solid var(--line);
+     box-shadow: 0 3px 0 var(--line); font-size: 1.3rem; line-height: 1;
+   }
+   .m-streak b { font-size: 1.3rem; font-weight: 900; color: var(--ink); }
+   .m-streak-l { font-size: .92rem; font-weight: 800; color: var(--muted); }
+   .m-profile {
+-    width: 60px; height: 60px; padding: 0; border-radius: 50%; overflow: hidden; cursor: pointer;
++    flex: none; width: 56px; height: 56px; padding: 0; border-radius: 50%; overflow: hidden; cursor: pointer;
+     display: grid; place-items: center; background: var(--panel-solid);
+     border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line);
+     -webkit-tap-highlight-color: transparent; transition: transform .12s, box-shadow .12s;
+@@ -1513,6 +1516,98 @@
+   @media (hover: hover) { .m-tile:hover, .m-row:hover { border-color: var(--primary); } }
+   @media (max-width: 340px) { .m-sec-h { flex-wrap: wrap; } .m-streak-l { display: none; } }
+ 
++  /* ---- mobile home v3: greeting, daily goal, continue learning, progress ---- */
++  .m-bell {
++    flex: none; width: 48px; height: 48px; padding: 0; border-radius: 50%; display: grid; place-items: center;
++    background: var(--panel-solid); color: var(--ink); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line);
++    cursor: pointer; -webkit-tap-highlight-color: transparent;
++  }
++  .m-bell:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
++  .m-bell:focus-visible, .m-go:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
++  .m-body {
++    width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 16px; text-align: left;
++    padding: 0 0 20px;
++  }
++  .m-greet { position: relative; height: 196px; margin-bottom: -26px; }
++  .m-hill { position: absolute; right: -76px; bottom: -170px; width: 330px; height: 330px; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #F8B25C, #F09A3E 70%); }
++  .m-greet-txt { position: absolute; left: 2px; top: 14px; max-width: 200px; }
++  .m-greet-txt p { margin: 0; font-size: 1.05rem; font-weight: 900; color: var(--ink); }
++  .m-greet-txt h1 { margin: 6px 0 0; font-size: 1.65rem; line-height: 1.18; font-weight: 900; letter-spacing: -.01em; color: var(--ink); }
++  .m-greet-face { position: absolute; right: 0; top: 10px; width: 178px; }
++  .m-greet-face svg { display: block; width: 100%; height: auto; overflow: visible; }
++
++  .m-card { position: relative; box-sizing: border-box; background: var(--panel-solid); border: 2px solid var(--line); border-radius: 26px; box-shadow: 0 6px 16px -8px rgba(120, 70, 30, .3); }
++  .m-goal { padding: 16px 16px 18px; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
++  .m-goal h2 { font-size: 1.05rem; font-weight: 900; color: var(--ink); }
++  .m-goal-num { grid-column: 2; grid-row: 1; text-align: right; font-weight: 900; font-size: 1.02rem; color: var(--ink); }
++  .m-goal-num small { display: block; color: var(--muted); font-size: .78rem; font-weight: 800; }
++  .m-sub { color: var(--muted); font-size: .85rem; font-weight: 700; }
++  .m-track { grid-column: 1 / -1; height: 12px; border-radius: 999px; background: var(--primary-soft); overflow: hidden; }
++  .m-goal .m-track { margin-top: 10px; }
++  .m-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #FFB340, #E26912); transition: width .4s ease; }
++  .m-track.k i { background: linear-gradient(90deg, #DE5A62, #C44350); }
++
++  .m-cont { position: relative; overflow: hidden; box-sizing: border-box; border-radius: 28px; padding: 18px 18px 16px; color: #fff; background: linear-gradient(155deg, #E26912, #B44F12); box-shadow: 0 12px 24px -12px rgba(180, 79, 18, .7); }
++  .m-cont::after { content: ""; position: absolute; left: -12%; right: -12%; bottom: -64px; height: 110px; border-radius: 50%; background: rgba(90, 30, 0, .18); }
++  .m-cont > * { position: relative; z-index: 1; }
++  .m-cont h2 { font-size: 1.2rem; font-weight: 900; }
++  .m-cont-sub, .m-cont-lbl { font-size: .88rem; font-weight: 800; color: #FFF3E6; }
++  .m-cont-big { margin-top: 14px; font-size: 1.9rem; font-weight: 900; line-height: 1; }
++  .m-cont-big small { font-size: 1.05rem; font-weight: 800; color: #FFF3E6; }
++  .m-stack { position: absolute; right: 16px; top: 46px; width: 128px; height: 104px; }
++  .m-stack i { position: absolute; border-radius: 16px; background: #FFE9CC; border: 2px solid #F3C48E; }
++  .m-stack .c1 { right: 0; top: 0; width: 84px; height: 92px; transform: rotate(11deg); }
++  .m-stack .c2 { left: 0; top: 10px; width: 92px; height: 92px; background: #FFF8EE; transform: rotate(-7deg); display: grid; place-items: center; padding: 8px; box-sizing: border-box; box-shadow: 0 6px 12px -6px rgba(90, 30, 0, .5); }
++  .m-stack svg { width: 100%; height: auto; display: block; }
++  .m-go { margin-top: 14px; width: 100%; height: 52px; border: 0; border-radius: 26px; background: #FFFCF8; color: #9C4616; font: inherit; font-weight: 900; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 0 rgba(90, 30, 0, .22); cursor: pointer; -webkit-tap-highlight-color: transparent; }
++  .m-go:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(90, 30, 0, .22); }
++
++  .m-know { padding: 14px 16px 16px; display: grid; gap: 6px; }
++  .m-know-row { display: flex; justify-content: space-between; gap: 10px; font-size: .94rem; font-weight: 800; color: var(--muted); }
++  .m-know-row b { color: var(--ink); font-weight: 900; }
++  .m-know .m-track { margin-bottom: 6px; }
++  .m-know .m-track:last-child { margin-bottom: 0; }
++  .m-body .modes { display: flex; flex-direction: column; gap: 16px; width: 100%; }
++
++  /* ---- bottom bar: raised Mochi Quiz + More menu ---- */
++  .tabbar { align-items: flex-end; }
++  .tabbar .tb-quiz { min-height: 64px; color: var(--ink); justify-content: flex-end; }
++  .tabbar .tb-quiz[aria-current="page"] { background: none; border-color: transparent; color: var(--primary); }
++  .tb-face { position: relative; display: grid; place-items: center; width: 58px; height: 58px; margin-top: -34px; margin-bottom: 2px; border-radius: 50%; background: var(--panel-solid); border: 2px solid var(--line); box-shadow: 0 6px 0 var(--line), 0 10px 18px -8px rgba(180, 79, 18, .55); }
++  .tb-face svg { width: 42px; height: auto; display: block; }
++  .tb-face i { position: absolute; right: -4px; top: -6px; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff; font-style: normal; font-weight: 900; font-size: .9rem; line-height: 22px; text-align: center; border: 2px solid var(--panel-solid); }
++  .tb-dots { display: flex; gap: 4px; align-items: center; justify-content: center; height: 26px; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
++  .tb-dots i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
++  .tabbar.more-open .tb-more { color: var(--primary); background: var(--primary-soft); border-color: var(--line); }
++  .tabbar.more-open .tb-dots { transform: rotate(90deg); }
++  .tabbar.more-open .tb-dots i:nth-child(2) { transform: scale(1.35); }
++  .tb-scrim { position: fixed; inset: 0; z-index: 54; background: rgba(74, 42, 26, .34); opacity: 0; pointer-events: none; transition: opacity .28s ease; }
++  .tb-scrim.on { opacity: 1; pointer-events: auto; }
++  .tb-menu {
++    position: absolute; right: 10px; bottom: calc(100% + 14px); width: min(272px, calc(100vw - 20px)); box-sizing: border-box; padding: 8px;
++    border-radius: 24px; background: var(--panel-solid); border: 2px solid var(--line); box-shadow: 0 18px 36px -12px rgba(74, 42, 26, .55);
++    transform-origin: calc(100% - 38px) 100%; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(16px) scale(.5);
++    transition: transform .22s cubic-bezier(.4, 0, 1, 1), opacity .16s ease, visibility 0s .22s;
++  }
++  .tb-menu::after { content: ""; position: absolute; right: 30px; bottom: -9px; width: 16px; height: 16px; background: var(--panel-solid); border-right: 2px solid var(--line); border-bottom: 2px solid var(--line); transform: rotate(45deg); border-bottom-right-radius: 4px; }
++  .more-open .tb-menu { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), opacity .2s ease, visibility 0s; }
++  .tabbar .tb-mi { flex: none; max-width: none; width: 100%; min-height: 0; flex-direction: row; justify-content: flex-start; gap: 12px; padding: 10px; border: 0; border-radius: 18px; background: none; color: var(--ink); text-align: left; font-size: 1rem; opacity: 0; transform: translateY(12px); transition: opacity .12s ease; }
++  .tb-mi + .tb-mi { margin-top: 2px; }
++  .more-open .tb-mi { opacity: 1; transform: none; transition: opacity .26s ease calc(var(--i) * 60ms + 110ms), transform .5s cubic-bezier(.34, 1.56, .64, 1) calc(var(--i) * 60ms + 110ms); }
++  .tabbar .tb-mi:hover, .tabbar .tb-mi:focus-visible { background: var(--primary-soft); }
++  .tabbar .tb-mi[aria-current="page"] { background: var(--primary-soft); }
++  .tabbar .tb-mi:active { transform: scale(.97); }
++  .tb-mi .ic { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; }
++  .tabbar .tb-mi b { display: block; height: auto; font-size: 1.02rem; font-weight: 900; line-height: 1.2; }
++  .tb-mi small { display: block; color: var(--muted); font-size: .78rem; font-weight: 700; line-height: 1.25; }
++  @media (min-width: 1000px) { .tb-scrim { display: none; } }
++  @media (prefers-reduced-motion: reduce) {
++    .tb-menu, .tb-mi, .tb-dots, .tb-dots i, .tb-scrim { transition-duration: .01ms !important; transition-delay: 0s !important; }
++  }
++  /* Ambient petals are a fixed full-screen layer of 9 animated nodes; they sit under the home screen on phones
++     and only cost paint time while scrolling, so pause them while the home screen is open. */
++  body.intro-open .petals { display: none; }
++
+   /* ---------- mock tests (desktop only) ---------- */
+   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+   .mock-app { max-width: 1240px; }
+-- 
+2.43.0
+
