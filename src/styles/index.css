@@ -1721,3 +1721,17 @@
     mask-composite: intersect; }
   :root[data-theme="dark"] .mk-scene img { filter: brightness(.62) saturate(.85) contrast(1.05); }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mk-scene img { filter: brightness(.62) saturate(.85) contrast(1.05); } }
+
+  /* =====================================================================
+     Desktop dark mode button: liquid reveal (see src/utils/themeReveal.js)
+     ===================================================================== */
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-old(root) { z-index: 1; }
+  ::view-transition-new(root) { z-index: 2; }
+  /* Stop the app's own colour transitions while the two layers are captured. */
+  html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+  @media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+    html.theme-switching .d-side .theme-btn svg { animation: themeIconIn .8s cubic-bezier(.34, 1.56, .64, 1) both; }
+    @keyframes themeIconIn { from { transform: rotate(-140deg) scale(.2); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+  }

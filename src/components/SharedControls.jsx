@@ -19,7 +19,9 @@ export function ThemeButton({ onToggle, showLabels = false }) {
       aria-label="Switch between light and dark mode"
       onClick={(e) => {
         e.stopPropagation();
-        onToggle();
+        // Tell the app where the button is, so the desktop liquid reveal can start there.
+        const r = e.currentTarget.getBoundingClientRect();
+        onToggle({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
       }}
     >
       <ThemeIcons />
