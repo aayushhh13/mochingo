@@ -292,8 +292,6 @@ export default function App() {
         introLeaving={introLeaving}
         introHidden={introHidden}
         introRef={introRef}
-        pickerOn={pickerOn}
-        onIntroAdvance={introAdvance}
         onStart={start}
         onPrefetch={prefetchMode}
         theme={theme}
@@ -337,8 +335,6 @@ export default function App() {
           <ProgressPage
             active={started && activeMode === 'progress'}
             onGoMenu={goMenu}
-            vocabKnown={vocabKnown}
-            kanjiKnown={kanjiKnown}
           />
         )}
 

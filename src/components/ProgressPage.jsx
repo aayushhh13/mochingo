@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useInert } from '../hooks/useInert.js';
 import { CARDS } from '../data/vocabData.js';
-import { KCARDS } from '../data/kanjiData.js';
 import { BUMPO_WORDS, FORMS_MAP } from '../data/bumpoData.js';
 import { findKanjiBashWord, countKanjiBashByLevel } from '../utils/kanjiBank.js';
 import { downloadProgressJson, progressTracker } from '../utils/storage.js';
@@ -21,7 +20,7 @@ const bumpoPairCount = (l) =>
 const bumpoFormName = (k) => (FORMS_MAP.get(k) || { name: k }).name;
 const findBumpo = (id) => BUMPO_WORDS.find((e) => e.id === id);
 
-export function ProgressPage({ active, onGoMenu, vocabKnown, kanjiKnown }) {
+export function ProgressPage({ active, onGoMenu }) {
   const ref = useRef(null);
   useInert(ref, !active);
   const [, setResetTick] = useState(0);
@@ -37,25 +36,6 @@ export function ProgressPage({ active, onGoMenu, vocabKnown, kanjiKnown }) {
   const days = progressTracker.days(14);
   const maxDay = Math.max(5, ...days.map((d) => d.a));
   const total14 = days.reduce((n, d) => n + d.a, 0);
-
-  let vt = 0;
-  let vn = 0;
-  let kt = 0;
-  let kn = 0;
-  const flashVocabRows = [];
-  const flashKanjiRows = [];
-  for (const n of [5, 4, 3, 2]) {
-    const vc = CARDS.filter((c) => c.lvl === n);
-    const kc = KCARDS.filter((c) => c.lvl === n);
-    const a = vc.filter((c) => vocabKnown.has(c.id)).length;
-    const b = kc.filter((c) => kanjiKnown.has(c.id)).length;
-    vt += vc.length;
-    vn += a;
-    kt += kc.length;
-    kn += b;
-    flashVocabRows.push({ n, a, t: vc.length });
-    flashKanjiRows.push({ n, a: b, t: kc.length });
-  }
 
   const bashModes = [
     { mode: 'v', title: 'Vocab Bash', jp: 'あ', pool: vocabPoolCount },
@@ -130,7 +110,7 @@ export function ProgressPage({ active, onGoMenu, vocabKnown, kanjiKnown }) {
   const handleReset = () => {
     if (
       window.confirm(
-        'Clear all bash progress on this device? Your flashcard "known" marks stay.'
+        'Clear all ranked progress on this device? Your flashcard "known" marks stay.'
       )
     ) {
       progressTracker.reset();
@@ -142,7 +122,7 @@ export function ProgressPage({ active, onGoMenu, vocabKnown, kanjiKnown }) {
     <main className="app gp" id="prapp" ref={ref} hidden={!active}>
       <AppHeader
         logo="進"
-        sub="My progress"
+        sub="Ranked Progress"
         onMenu={onGoMenu}
         menuBtnId="gpMenuBtn"
       />
@@ -163,55 +143,6 @@ export function ProgressPage({ active, onGoMenu, vocabKnown, kanjiKnown }) {
         <div className="gp-stat">
           <b id="gpAcc">{total.a ? Math.round((total.c / total.a) * 100) + '%' : '–'}</b>
           <span>Accuracy</span>
-        </div>
-      </section>
-
-      <section className="panel gp-card" aria-label="Flashcards">
-        <div id="gpFlash">
-          <div className="gp-two">
-            <div>
-              <div className="gp-h">
-                <h3>Vocab flashcards</h3>
-                <span>
-                  {fmt(vn)} of {fmt(vt)} known
-                </span>
-              </div>
-              {flashVocabRows.map((row) => (
-                <div className="gp-lv" key={`fv-${row.n}`}>
-                  <div className="l">
-                    <span>N{row.n}</span>
-                    <span>
-                      {fmt(row.a)} of {fmt(row.t)}
-                    </span>
-                  </div>
-                  <div className="gp-track">
-                    <i className={`n${row.n}`} style={{ width: `${pct(row.a, row.t)}%` }}></i>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div>
-              <div className="gp-h">
-                <h3>Kanji flashcards</h3>
-                <span>
-                  {fmt(kn)} of {fmt(kt)} known
-                </span>
-              </div>
-              {flashKanjiRows.map((row) => (
-                <div className="gp-lv" key={`fk-${row.n}`}>
-                  <div className="l">
-                    <span>N{row.n}</span>
-                    <span>
-                      {fmt(row.a)} of {fmt(row.t)}
-                    </span>
-                  </div>
-                  <div className="gp-track">
-                    <i className={`n${row.n}`} style={{ width: `${pct(row.a, row.t)}%` }}></i>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 

@@ -12,6 +12,8 @@ import iconBumpoBash from '../assets/icons/mochi-bumpo-bash.webp';
 import { ArrowRightIcon, ChevronRightIcon, MochiUse } from './Icons.jsx';
 import { ProfileSections, ThemeButton } from './SharedControls.jsx';
 
+const DAILY_GOAL = 20;
+
 const WEEKDAYS = [
   { short: 'S', full: 'Sunday' },
   { short: 'M', full: 'Monday' },
@@ -50,8 +52,6 @@ export function IntroHome({
   introLeaving,
   introHidden,
   introRef,
-  pickerOn,
-  onIntroAdvance,
   onStart,
   onPrefetch,
   theme,
@@ -177,7 +177,7 @@ function isKeyboardFocus(el) {
                 onStart('progress');
               }}
             >
-              My progress
+              Ranked Progress
             </button>
             <button
               className={`dn${deskView === 'profile' ? ' on' : ''}`}
@@ -466,7 +466,7 @@ function isKeyboardFocus(el) {
                     onStart('progress');
                   }}
                 >
-                  Open my progress <kbd className="kbd-cap">6</kbd>
+                  Open Ranked Progress <kbd className="kbd-cap">6</kbd>
                 </button>
               </div>
             </section>
@@ -528,14 +528,7 @@ function isKeyboardFocus(el) {
       </div>
 
       <div className="intro-inner">
-        <div className="m-topbar">
-          <span className="m-streak" role="img" aria-label={`${activity.streak} day streak`}>
-            <span aria-hidden="true">🔥</span>
-            <b aria-hidden="true">{activity.streak}</b>
-            <span className="m-streak-l" aria-hidden="true">
-              day streak
-            </span>
-          </span>
+        <header className="m-topbar">
           <button
             className="m-profile"
             aria-label="Profile and settings"
@@ -545,90 +538,123 @@ function isKeyboardFocus(el) {
               onStart('about');
             }}
           >
-            <img src={iconProfile} alt="" width="60" height="60" decoding="async" />
+            <img src={iconProfile} alt="" width="56" height="56" decoding="async" />
           </button>
-        </div>
-        <div className="intro-main">
-          <div className="hero">
-            <span className="sun" aria-hidden="true"></span>
-            <div className="hero-mochi" aria-hidden="true">
-              <span className="bubble jp">{greeting.jp}</span>
+          <span className="m-streak" role="img" aria-label={`${activity.streak} day streak`}>
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2C13 6 18 8 18 14a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 2 1 0-3 0-5 1-7Z"
+                fill="#E8742A"
+              />
+              <path d="M12 12c.5 2 3 3 3 5a3 3 0 0 1-6 0c0-1.5 2-2 3-5Z" fill="#F7C873" />
+            </svg>
+            <b aria-hidden="true">{activity.streak}</b>
+            <span className="m-streak-l" aria-hidden="true">
+              day streak
+            </span>
+          </span>
+          <button className="m-bell" aria-label="Notifications">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 9a6 6 0 0 1 12 0c0 6 2 7.5 2 7.5H4S6 15 6 9Z" />
+              <path d="M10 20a2 2 0 0 0 4 0" />
+            </svg>
+          </button>
+        </header>
+        <div className="m-body">
+          <section className="m-greet" aria-label="Greeting">
+            <div className="m-hill" aria-hidden="true"></div>
+            <div className="m-greet-txt">
+              <p className="jp" lang="ja">
+                {greeting.jp}
+              </p>
+              <h1>
+                Let’s learn
+                <br />
+                Japanese today!
+              </h1>
+            </div>
+            <div className="m-greet-face" aria-hidden="true">
               <MochiUse />
             </div>
-            <h1 className="intro-title jp">Mochingo</h1>
-            <p className="intro-desc">JLPT N5 to N2 flashcards. Soft, sweet and easy to remember.</p>
-          </div>
+          </section>
 
-          <div className="facts">
-            <span className="fact">
-              <b className="jp">N5</b>
-              <span id="introN5">{fmt(DECK_STATS.n5)}</span> words
-            </span>
-            <span className="fact n4">
-              <b className="jp">N4</b>
-              <span id="introN4">{fmt(DECK_STATS.n4)}</span> words
-            </span>
-            <span className="fact n3">
-              <b className="jp">N3</b>
-              <span id="introN3">{fmt(DECK_STATS.n3)}</span> words
-            </span>
-            <span className="fact n2">
-              <b className="jp">N2</b>
-              <span id="introN2">{fmt(DECK_STATS.n2)}</span> words
-            </span>
-            <span className="fact k">
-              <b className="jp">字</b>
-              <span id="introK">{fmt(DECK_STATS.kanji)}</span> kanji
-            </span>
-          </div>
+          <section className="m-card m-goal" aria-label="Daily goal">
+            <h2>Daily Goal</h2>
+            <div className="m-goal-num">
+              {fmt(Math.min(activity.today, DAILY_GOAL))} / {DAILY_GOAL}
+              <small>answers today</small>
+            </div>
+            <p className="m-sub">{activity.streak > 0 ? 'Keep the streak going!' : 'Answer a few to start a streak!'}</p>
+            <div
+              className="m-track"
+              role="progressbar"
+              aria-label="Answers today"
+              aria-valuemin="0"
+              aria-valuemax={DAILY_GOAL}
+              aria-valuenow={Math.min(activity.today, DAILY_GOAL)}
+            >
+              <i style={{ width: `${Math.min(100, (activity.today / DAILY_GOAL) * 100)}%` }}></i>
+            </div>
+          </section>
 
-          <section className="progress-card" aria-label="Your progress">
-            {(activity.streak > 0 || activity.today > 0) && (
-              <div className="pg-chips">
-                {activity.streak > 0 && (
-                  <span className="pg-chip">
-                    🔥 {activity.streak} day{activity.streak === 1 ? '' : 's'} streak
-                  </span>
-                )}
-                {activity.today > 0 && (
-                  <span className="pg-chip">{fmt(activity.today)} answers today</span>
-                )}
-              </div>
-            )}
-            <div className="pg-row">
+          <section className="m-cont" aria-label="Continue learning">
+            <h2>Continue Learning</h2>
+            <p className="m-cont-sub">Vocab flashcards</p>
+            <p className="m-cont-big">
+              {fmt(vk)} <small>/ {fmt(DECK_STATS.vocab)}</small>
+            </p>
+            <p className="m-cont-lbl">words known</p>
+            <div className="m-stack" aria-hidden="true">
+              <i className="c1"></i>
+              <i className="c2">
+                <MochiUse />
+              </i>
+            </div>
+            <button
+              className="m-go"
+              {...prefetchHandlers('vocab')}
+              onClick={(e) => {
+                e.stopPropagation();
+                onStart('vocab');
+              }}
+            >
+              Continue
+              <ChevronRightIcon size={18} strokeWidth={3} />
+            </button>
+          </section>
+
+          <section className="m-card m-know" aria-label="Your progress">
+            <div className="m-know-row">
               <span>Words you know</span>
               <b>
                 <span id="pgV">{fmt(vk)}</span> / <span id="pgVT">{fmt(DECK_STATS.vocab)}</span>
               </b>
             </div>
-            <div className="pg-bar">
+            <div className="m-track">
               <i id="pgVBar" style={{ width: `${vPct}%` }}></i>
             </div>
-            <div className="pg-row">
+            <div className="m-know-row">
               <span>Kanji you know</span>
               <b>
                 <span id="pgK">{fmt(kk)}</span> / <span id="pgKT">{fmt(DECK_STATS.kanji)}</span>
               </b>
             </div>
-            <div className="pg-bar k">
+            <div className="m-track k">
               <i id="pgKBar" style={{ width: `${kPct}%` }}></i>
             </div>
           </section>
 
-          <button
-            className="start"
-            id="startBtn"
-            hidden={pickerOn}
-            onClick={(e) => {
-              e.stopPropagation();
-              onIntroAdvance();
-            }}
-          >
-            Tap to start
-            <ArrowRightIcon />
-          </button>
-
-          <div className="modes" id="modes" hidden={!pickerOn}>
+          <div className="modes" id="modes">
             <section className="m-sec" aria-labelledby="mFlashTitle">
               <div className="m-sec-h">
                 <h2 id="mFlashTitle">Flashcards</h2>
