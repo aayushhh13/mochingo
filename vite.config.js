@@ -38,17 +38,20 @@ export default defineConfig(({ command }) => ({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,webmanifest}'],
+        globPatterns: [
+          '**/*.{js,css,html,ico,png,svg,webp,webmanifest}',
+          'assets/*-latin-*.woff2', // Latin fonts are small, so keep them offline from the first visit
+        ],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallbackDenylist: [/^\/(?:mochingo\/)?api\//],
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\/.*/i,
-            handler: 'StaleWhileRevalidate',
+            urlPattern: /\.woff2$/i, // Japanese font pieces download only when needed, then stay cached
+            handler: 'CacheFirst',
             options: {
-              cacheName: 'google-fonts',
+              cacheName: 'app-fonts',
               expiration: {
-                maxEntries: 16,
+                maxEntries: 400,
                 maxAgeSeconds: 60 * 60 * 24 * 365,
               },
             },
