@@ -3,7 +3,7 @@ import { useInert } from '../hooks/useInert.js';
 import { CARDS } from '../data/vocabData.js';
 import { BUMPO_WORDS, FORMS_MAP } from '../data/bumpoData.js';
 import { findKanjiBashWord, countKanjiBashByLevel } from '../utils/kanjiBank.js';
-import { downloadProgressJson, progressTracker } from '../utils/storage.js';
+import { DAY_MS, downloadProgressJson, progressTracker } from '../utils/storage.js';
 import { AppHeader } from './SharedControls.jsx';
 
 const byVocabId = new Map(CARDS.map((c) => [c.id, c]));
@@ -97,6 +97,39 @@ export function ProgressPage({ active, onGoMenu }) {
       };
     })
     .filter(Boolean);
+
+  /* Review due: words whose saved review time has arrived (spaced repetition) */
+  const dueLabel = (x, now) =>
+    !x.ivl ? 'missed' : now - x.due >= DAY_MS ? `${Math.floor((now - x.due) / DAY_MS)}d late` : 'due';
+  const dueGroup = (mode, title, toRow) => {
+    const now = Date.now();
+    const all = progressTracker.due(mode, now);
+    const week = progressTracker.dueCount(mode, now + 7 * DAY_MS) - all.length;
+    const rows = all
+      .slice(0, 6)
+      .map((x) => {
+        const row = toRow(x);
+        return row && { ...row, key: `d-${mode}-${x.id}`, r: dueLabel(x, now), bad: !x.ivl };
+      })
+      .filter(Boolean);
+    return { title, count: all.length, week, rows };
+  };
+  const dueGroups = [
+    dueGroup('v', 'Vocab Bash', (x) => {
+      const c = byVocabId.get(x.id);
+      return c && { w: c.kanji || c.kana, sub: (c.kanji ? c.kana.split('/')[0] + ' · ' : '') + c.en };
+    }),
+    dueGroup('k', 'Kanji Bash', (x) => {
+      const e = findKanjiBashWord(x.id);
+      return { w: x.id, sub: e ? `${e.defs[0].r.split('/')[0]} · ${e.defs[0].m}` : '' };
+    }),
+    dueGroup('p', 'Bumpo Bash', (x) => {
+      const [id, f] = x.id.split('|');
+      const e = findBumpo(id);
+      return e && { w: e.w, sub: bumpoFormName(f) };
+    }),
+  ];
+  const dueTotal = dueGroups.reduce((n, g) => n + g.count, 0);
 
   const weakGroups = [
     { title: 'Vocab to review', rows: weakVocab },
@@ -243,6 +276,42 @@ export function ProgressPage({ active, onGoMenu }) {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      <section className="panel gp-card" aria-label="Review due">
+        <div className="gp-h">
+          <h3>Review due</h3>
+          <span>{dueTotal ? `${fmt(dueTotal)} due now` : 'Nothing due'}</span>
+        </div>
+        <div id="gpDue">
+          {dueTotal ? (
+            dueGroups
+              .filter((g) => g.count > 0)
+              .map((g) => (
+                <div className="gp-wk" key={g.title}>
+                  <h4>
+                    {g.title} · {fmt(g.count)} due
+                    {g.week > 0 ? ` · ${fmt(g.week)} more this week` : ''}
+                  </h4>
+                  {g.rows.map((it) => (
+                    <div className="gp-it" key={it.key}>
+                      <span className="w jp">{it.w}</span>
+                      <span className="s">{it.sub}</span>
+                      <span className={`r${it.bad ? ' bad' : ''}`}>{it.r}</span>
+                    </div>
+                  ))}
+                </div>
+              ))
+          ) : (
+            <p className="gp-empty">
+              Nothing is due. Right answers come back after a growing gap and missed words come
+              back soon.
+            </p>
+          )}
+          <p className="gp-empty" style={{ marginTop: 8 }}>
+            Start an Endless Bash run and due words are shown first.
+          </p>
         </div>
       </section>
 

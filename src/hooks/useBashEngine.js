@@ -1,6 +1,7 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { store, progressTracker } from '../utils/storage.js';
 import { shuffle, toKana, norm } from '../utils/japanese.js';
+import { reinsertSoon, spreadSameId, srsCounts, srsOrder } from '../utils/srsQueue.js';
 
 export function useBashEngine({
   active,
@@ -41,6 +42,21 @@ export function useBashEngine({
   const shakeTimerRef = useRef(null);
 
   cfgRef.current = cfg;
+  const getRecordInfoRef = useRef(getRecordInfo);
+  getRecordInfoRef.current = getRecordInfo;
+
+  /* Endless runs use spaced repetition: due words first, missed words back soon.
+     Runs with a set length (10, 25) stay random. */
+  const orderQueue = useCallback(
+    (list) => {
+      const info = (it) => getRecordInfoRef.current(it);
+      return spreadSameId(
+        srsOrder(list, (it) => progressTracker.get(modeCode, info(it).id)),
+        (it) => info(it).id
+      );
+    },
+    [modeCode]
+  );
   onSessionLogMetaRef.current = onSessionLogMeta;
 
   const updateCfg = useCallback(
@@ -112,7 +128,13 @@ export function useBashEngine({
         return;
       }
       if (st.i >= st.queue.length) {
-        shuffle(st.queue);
+        if (st.srs) {
+          // new lap: look at the saved due times again, so missed words come first
+          const fresh = getPool(cfgRef.current);
+          st.queue = orderQueue(fresh.length ? fresh : st.queue);
+        } else {
+          shuffle(st.queue);
+        }
         if (st.queue.length > 1 && st.queue[0] === st.cur) {
           st.queue.push(st.queue.shift());
         }
@@ -133,7 +155,7 @@ export function useBashEngine({
         inputRef.current?.focus({ preventScroll: true });
       });
     },
-    [cfg.rounds, finish]
+    [cfg.rounds, finish, getPool, orderQueue]
   );
 
   const start = useCallback(() => {
@@ -142,7 +164,8 @@ export function useBashEngine({
     const st = {
       t0: Date.now(),
       logged: false,
-      queue: shuffle(list.slice()),
+      srs: !cfg.rounds,
+      queue: cfg.rounds ? shuffle(list.slice()) : orderQueue(list.slice()),
       i: 0,
       ok: 0,
       no: 0,
@@ -162,7 +185,7 @@ export function useBashEngine({
     setScreen('game');
     window.scrollTo(0, 0);
     advanceQuestion(st);
-  }, [cfg, getPool, advanceQuestion]);
+  }, [cfg, getPool, advanceQuestion, orderQueue]);
 
   const judge = useCallback(
     (kind, typed, skipped = false, recordInfo) => {
@@ -189,6 +212,7 @@ export function useBashEngine({
         kind === 'good',
         recordInfo.sub
       );
+      if (st.srs && kind !== 'good') reinsertSoon(st.queue, st.i, st.cur);
       setInputTone(kind === 'good' ? 'ok' : 'no');
       inputRef.current?.blur();
       setGameState({ ...st });
@@ -372,9 +396,17 @@ export function useBashEngine({
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [active, feedback, screen, next, submit]);
 
+  /* shown on the setup screen of an endless run */
+  const srsInfo = useMemo(() => {
+    if (!active || screen !== 'setup' || cfg.rounds) return null;
+    const info = (it) => getRecordInfo(it);
+    return srsCounts(getPool(cfg), (it) => progressTracker.get(modeCode, info(it).id), (it) => info(it).id);
+  }, [active, screen, cfg, getPool, getRecordInfo, modeCode]);
+
   return {
     cfg,
     updateCfg,
+    srsInfo,
     best,
     screen,
     setScreen,

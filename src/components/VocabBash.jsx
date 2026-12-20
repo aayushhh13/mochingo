@@ -11,6 +11,7 @@ import {
   BashHud,
   BashResultScreen,
   SegmentedControl,
+  SrsNote,
 } from './SharedControls.jsx';
 
 const DEFAULTS = { level: 'all', ask: 'mix', focus: 'all', rounds: 0 };
@@ -58,6 +59,7 @@ export function VocabBash({ active, onGoMenu }) {
   const {
     cfg,
     updateCfg,
+    srsInfo,
     best,
     screen,
     gameState,
@@ -218,6 +220,7 @@ export function VocabBash({ active, onGoMenu }) {
                 ]}
               />
             </div>
+            <SrsNote info={srsInfo} />
             <p className="b-pool" id="vbPool">
               {poolCount
                 ? `${poolCount.toLocaleString('en-US')}${

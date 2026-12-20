@@ -665,3 +665,14 @@ export function ProfileSections({
     cards
   );
 }
+
+export function SrsNote({ info }) {
+  if (!info) return null;
+  return (
+    <p className="b-pool srs-note" style={{ fontSize: '.78rem' }}>
+      {info.due
+        ? `Spaced repetition: ${info.due.toLocaleString('en-US')} due for review now, so they come first. Missed words return after a few cards.`
+        : 'Spaced repetition: nothing due right now. Missed words return after a few cards, and correct ones come back after a growing gap.'}
+    </p>
+  );
+}

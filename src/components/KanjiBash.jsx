@@ -9,6 +9,7 @@ import {
   BashHud,
   BashResultScreen,
   SegmentedControl,
+  SrsNote,
 } from './SharedControls.jsx';
 
 const DEFAULTS = { level: 'all', type: 'all', rounds: 0 };
@@ -44,6 +45,7 @@ export function KanjiBash({ active, onGoMenu }) {
   const {
     cfg,
     updateCfg,
+    srsInfo,
     best,
     screen,
     gameState,
@@ -214,6 +216,7 @@ export function KanjiBash({ active, onGoMenu }) {
                 ]}
               />
             </div>
+            <SrsNote info={srsInfo} />
             <p className="b-pool" id="bPool">
               {poolCount}
               {poolCount === 1 ? ' word' : ' words'} in this set

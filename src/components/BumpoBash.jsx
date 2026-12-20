@@ -9,6 +9,7 @@ import {
   BashHud,
   BashResultScreen,
   SegmentedControl,
+  SrsNote,
 } from './SharedControls.jsx';
 
 const DEFAULTS = { level: 'all', type: 'all', flv: 'all', form: 'any', rounds: 0 };
@@ -58,6 +59,7 @@ export function BumpoBash({ active, onGoMenu }) {
   const {
     cfg,
     updateCfg,
+    srsInfo,
     best,
     screen,
     gameState,
@@ -236,6 +238,7 @@ export function BumpoBash({ active, onGoMenu }) {
                 ]}
               />
             </div>
+            <SrsNote info={srsInfo} />
             <p className="b-pool" id="pPool">
               {poolCount
                 ? `${poolCount.toLocaleString('en-US')}${
