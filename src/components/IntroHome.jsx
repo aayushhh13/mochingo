@@ -1,3 +1,4 @@
+import { useDailyGoal } from '../utils/dailyGoal.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { DECK_STATS } from '../data/deckStats.js';
 import { progressTracker } from '../utils/storage.js';
@@ -12,7 +13,6 @@ import iconBumpoBash from '../assets/icons/mochi-bumpo-bash.webp';
 import { ArrowRightIcon, ChevronRightIcon, MochiUse } from './Icons.jsx';
 import { ProfileSections, ThemeButton } from './SharedControls.jsx';
 
-const DAILY_GOAL = 20;
 
 const WEEKDAYS = [
   { short: 'S', full: 'Sunday' },
@@ -62,6 +62,8 @@ export function IntroHome({
   const [deskView, setDeskView] = useState('home');
   const deskMainRef = useRef(null);
 
+  const { target: DAILY_GOAL } = useDailyGoal();
+  const goalDone = (n) => n >= DAILY_GOAL;
   const greeting = useMemo(() => getGreeting(), []);
   const quote = useMemo(() => quoteOfTheDay(), []);
 
@@ -264,6 +266,25 @@ function isKeyboardFocus(el) {
                       );
                     })}
                   </ol>
+                  <div className="d-goal">
+                    <span>
+                      🎯 {fmt(Math.min(activity.today, DAILY_GOAL))} / {DAILY_GOAL} answers today
+                      {goalDone(activity.today) ? ' ✓' : ''}
+                    </span>
+                    <div
+                      className="d-goal-track"
+                      role="progressbar"
+                      aria-label="Daily goal"
+                      aria-valuemin="0"
+                      aria-valuemax={DAILY_GOAL}
+                      aria-valuenow={Math.min(activity.today, DAILY_GOAL)}
+                    >
+                      <i style={{ width: `${Math.min(100, (activity.today / DAILY_GOAL) * 100)}%` }}></i>
+                    </div>
+                    <button className="d-goal-edit" onClick={() => onStart('about')}>
+                      Change goal
+                    </button>
+                  </div>
                   <p className="d-wk-note">
                     {activity.today > 0
                       ? `${fmt(activity.today)} answers today. Keep it going!`
@@ -594,7 +615,16 @@ function isKeyboardFocus(el) {
               {fmt(Math.min(activity.today, DAILY_GOAL))} / {DAILY_GOAL}
               <small>answers today</small>
             </div>
-            <p className="m-sub">{activity.streak > 0 ? 'Keep the streak going!' : 'Answer a few to start a streak!'}</p>
+            <p className="m-sub">
+              {goalDone(activity.today)
+                ? 'Goal reached today. Nice work!'
+                : activity.streak > 0
+                ? 'Keep the streak going!'
+                : 'Answer a few to start a streak!'}{' '}
+              <button className="d-goal-edit" onClick={() => onStart('about')}>
+                Change goal
+              </button>
+            </p>
             <div
               className="m-track"
               role="progressbar"

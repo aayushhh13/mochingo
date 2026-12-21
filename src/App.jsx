@@ -1,3 +1,4 @@
+import { GoalReminder } from './components/GoalReminder.jsx';
 import React, {
   Suspense,
   lazy,
@@ -358,6 +359,8 @@ export default function App() {
           />
         )}
       </Suspense>
+
+      <GoalReminder activeMode={started ? activeMode : null} onPractise={() => start('vbash')} />
 
       <MobileTabBar
         currentTab={currentTab}

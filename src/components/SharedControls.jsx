@@ -1,3 +1,4 @@
+import { GOAL_CHOICES, setGoal, useDailyGoal } from '../utils/dailyGoal.js';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ThemeIcons,
@@ -537,6 +538,7 @@ export function ProfileSections({
           <span className="d-pill">Soon</span>
         </div>
       </section>
+      <DailyGoalCard />
       <section className="panel ab-card" aria-label="Appearance and data">
         <h3>App and data</h3>
         <div className="ab-row">
@@ -674,5 +676,47 @@ export function SrsNote({ info }) {
         ? `Spaced repetition: ${info.due.toLocaleString('en-US')} due for review now, so they come first. Missed words return after a few cards.`
         : 'Spaced repetition: nothing due right now. Missed words return after a few cards, and correct ones come back after a growing gap.'}
     </p>
+  );
+}
+
+export function DailyGoalCard() {
+  const goal = useDailyGoal();
+  return (
+    <section className="panel ab-card" aria-label="Daily goal">
+      <h3>Daily goal</h3>
+      <div className="ab-row goal-pick">
+        <span>Answers per day</span>
+        <SegmentedControl
+          dataKey="goal"
+          value={goal.target}
+          onChange={(v) => setGoal({ target: Number(v) })}
+          options={GOAL_CHOICES.map((n) => ({ v: String(n), label: String(n) }))}
+        />
+      </div>
+      <div className="ab-row">
+        <span id="goalRemindL">Remind me in the app</span>
+        <ToggleSwitch
+          labelId="goalRemindL"
+          dataKey="goalRemind"
+          checked={goal.remind}
+          onToggle={() => setGoal({ remind: !goal.remind })}
+        />
+      </div>
+      <div className="ab-row">
+        <label htmlFor="goalTime">Remind me after</label>
+        <input
+          id="goalTime"
+          type="time"
+          className="goal-time"
+          value={goal.time}
+          disabled={!goal.remind}
+          onChange={(e) => e.target.value && setGoal({ time: e.target.value })}
+        />
+      </div>
+      <p className="goal-note">
+        Counts your Bash answers, the same ones that keep your streak. The reminder appears while
+        Mochingo is open. Reminders when the app is closed will come with the Android app.
+      </p>
+    </section>
   );
 }

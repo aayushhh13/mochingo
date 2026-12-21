@@ -1,0 +1,347 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index f98d99a..240f3c5 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -1,3 +1,4 @@
++import { GoalReminder } from './components/GoalReminder.jsx';
+ import React, {
+   Suspense,
+   lazy,
+@@ -359,6 +360,8 @@ export default function App() {
+         )}
+       </Suspense>
+ 
++      <GoalReminder activeMode={started ? activeMode : null} onPractise={() => start('vbash')} />
++
+       <MobileTabBar
+         currentTab={currentTab}
+         onSelectTab={handleSelectTab}
+diff --git a/src/components/GoalReminder.jsx b/src/components/GoalReminder.jsx
+new file mode 100644
+index 0000000..a23ee2c
+--- /dev/null
++++ b/src/components/GoalReminder.jsx
+@@ -0,0 +1,48 @@
++import React, { useEffect, useState } from 'react';
++import { progressTracker } from '../utils/storage.js';
++import { reminderDue, snoozeToday, useDailyGoal } from '../utils/dailyGoal.js';
++
++const BUSY = new Set(['bash', 'bumpo', 'vbash', 'mock']);
++
++/* In-app reminder: shows while Mochingo is open, never in the middle of a Bash run or a test. */
++export function GoalReminder({ activeMode, onPractise }) {
++  const goal = useDailyGoal();
++  const [, setTick] = useState(0);
++
++  useEffect(() => {
++    const bump = () => setTick((n) => n + 1);
++    const id = setInterval(bump, 30000);
++    const onVis = () => !document.hidden && bump();
++    document.addEventListener('visibilitychange', onVis);
++    window.addEventListener('focus', bump);
++    return () => {
++      clearInterval(id);
++      document.removeEventListener('visibilitychange', onVis);
++      window.removeEventListener('focus', bump);
++    };
++  }, []);
++
++  const today = progressTracker.total().today;
++  if (BUSY.has(activeMode) || !reminderDue(goal, today)) return null;
++
++  const left = goal.target - today;
++  const streak = progressTracker.streak();
++  return (
++    <aside className="goal-remind" role="status" aria-live="polite">
++      <div>
++        <b>{today ? `${left} more to reach today's goal` : `Time to practise: ${goal.target} answers today`}</b>
++        <span>
++          {streak > 0 && today === 0
++            ? `Your ${streak}-day streak needs an answer today.`
++            : `${today} of ${goal.target} answers done.`}
++        </span>
++      </div>
++      <button className="b-btn" onClick={onPractise}>
++        Practise
++      </button>
++      <button className="b-btn goal-skip" onClick={snoozeToday}>
++        Not today
++      </button>
++    </aside>
++  );
++}
+diff --git a/src/components/IntroHome.jsx b/src/components/IntroHome.jsx
+index b50cc47..f387710 100644
+--- a/src/components/IntroHome.jsx
++++ b/src/components/IntroHome.jsx
+@@ -1,3 +1,4 @@
++import { useDailyGoal } from '../utils/dailyGoal.js';
+ import React, { useEffect, useMemo, useRef, useState } from 'react';
+ import { DECK_STATS } from '../data/deckStats.js';
+ import { progressTracker } from '../utils/storage.js';
+@@ -12,7 +13,6 @@ import iconBumpoBash from '../assets/icons/mochi-bumpo-bash.webp';
+ import { ArrowRightIcon, ChevronRightIcon, MochiUse } from './Icons.jsx';
+ import { ProfileSections, ThemeButton } from './SharedControls.jsx';
+ 
+-const DAILY_GOAL = 20;
+ 
+ const WEEKDAYS = [
+   { short: 'S', full: 'Sunday' },
+@@ -62,6 +62,8 @@ export function IntroHome({
+   const [deskView, setDeskView] = useState('home');
+   const deskMainRef = useRef(null);
+ 
++  const { target: DAILY_GOAL } = useDailyGoal();
++  const goalDone = (n) => n >= DAILY_GOAL;
+   const greeting = useMemo(() => getGreeting(), []);
+   const quote = useMemo(() => quoteOfTheDay(), []);
+ 
+@@ -264,6 +266,25 @@ function isKeyboardFocus(el) {
+                       );
+                     })}
+                   </ol>
++                  <div className="d-goal">
++                    <span>
++                      🎯 {fmt(Math.min(activity.today, DAILY_GOAL))} / {DAILY_GOAL} answers today
++                      {goalDone(activity.today) ? ' ✓' : ''}
++                    </span>
++                    <div
++                      className="d-goal-track"
++                      role="progressbar"
++                      aria-label="Daily goal"
++                      aria-valuemin="0"
++                      aria-valuemax={DAILY_GOAL}
++                      aria-valuenow={Math.min(activity.today, DAILY_GOAL)}
++                    >
++                      <i style={{ width: `${Math.min(100, (activity.today / DAILY_GOAL) * 100)}%` }}></i>
++                    </div>
++                    <button className="d-goal-edit" onClick={() => onStart('about')}>
++                      Change goal
++                    </button>
++                  </div>
+                   <p className="d-wk-note">
+                     {activity.today > 0
+                       ? `${fmt(activity.today)} answers today. Keep it going!`
+@@ -594,7 +615,16 @@ function isKeyboardFocus(el) {
+               {fmt(Math.min(activity.today, DAILY_GOAL))} / {DAILY_GOAL}
+               <small>answers today</small>
+             </div>
+-            <p className="m-sub">{activity.streak > 0 ? 'Keep the streak going!' : 'Answer a few to start a streak!'}</p>
++            <p className="m-sub">
++              {goalDone(activity.today)
++                ? 'Goal reached today. Nice work!'
++                : activity.streak > 0
++                ? 'Keep the streak going!'
++                : 'Answer a few to start a streak!'}{' '}
++              <button className="d-goal-edit" onClick={() => onStart('about')}>
++                Change goal
++              </button>
++            </p>
+             <div
+               className="m-track"
+               role="progressbar"
+diff --git a/src/components/ProgressPage.jsx b/src/components/ProgressPage.jsx
+index e6a1be6..dfa4668 100644
+--- a/src/components/ProgressPage.jsx
++++ b/src/components/ProgressPage.jsx
+@@ -1,3 +1,4 @@
++import { useDailyGoal } from '../utils/dailyGoal.js';
+ import React, { useEffect, useRef, useState } from 'react';
+ import { useInert } from '../hooks/useInert.js';
+ import { CARDS } from '../data/vocabData.js';
+@@ -31,6 +32,7 @@ export function ProgressPage({ active, onGoMenu }) {
+     }
+   }, [active]);
+ 
++  const goal = useDailyGoal();
+   const total = progressTracker.total();
+   const streak = progressTracker.streak();
+   const days = progressTracker.days(14);
+@@ -166,8 +168,10 @@ export function ProgressPage({ active, onGoMenu }) {
+           <span>Day streak</span>
+         </div>
+         <div className="gp-stat">
+-          <b id="gpToday">{fmt(total.today)}</b>
+-          <span>Answers today</span>
++          <b id="gpToday">
++            {fmt(total.today)} / {goal.target}
++          </b>
++          <span>{total.today >= goal.target ? 'Daily goal reached ✓' : 'Daily goal: answers today'}</span>
+         </div>
+         <div className="gp-stat">
+           <b id="gpAns">{fmt(total.a)}</b>
+diff --git a/src/components/SharedControls.jsx b/src/components/SharedControls.jsx
+index 2f5ee1f..5be83f8 100644
+--- a/src/components/SharedControls.jsx
++++ b/src/components/SharedControls.jsx
+@@ -1,3 +1,4 @@
++import { GOAL_CHOICES, setGoal, useDailyGoal } from '../utils/dailyGoal.js';
+ import React, { useCallback, useEffect, useRef, useState } from 'react';
+ import {
+   ThemeIcons,
+@@ -537,6 +538,7 @@ export function ProfileSections({
+           <span className="d-pill">Soon</span>
+         </div>
+       </section>
++      <DailyGoalCard />
+       <section className="panel ab-card" aria-label="Appearance and data">
+         <h3>App and data</h3>
+         <div className="ab-row">
+@@ -676,3 +678,45 @@ export function SrsNote({ info }) {
+     </p>
+   );
+ }
++
++export function DailyGoalCard() {
++  const goal = useDailyGoal();
++  return (
++    <section className="panel ab-card" aria-label="Daily goal">
++      <h3>Daily goal</h3>
++      <div className="ab-row goal-pick">
++        <span>Answers per day</span>
++        <SegmentedControl
++          dataKey="goal"
++          value={goal.target}
++          onChange={(v) => setGoal({ target: Number(v) })}
++          options={GOAL_CHOICES.map((n) => ({ v: String(n), label: String(n) }))}
++        />
++      </div>
++      <div className="ab-row">
++        <span id="goalRemindL">Remind me in the app</span>
++        <ToggleSwitch
++          labelId="goalRemindL"
++          dataKey="goalRemind"
++          checked={goal.remind}
++          onToggle={() => setGoal({ remind: !goal.remind })}
++        />
++      </div>
++      <div className="ab-row">
++        <label htmlFor="goalTime">Remind me after</label>
++        <input
++          id="goalTime"
++          type="time"
++          className="goal-time"
++          value={goal.time}
++          disabled={!goal.remind}
++          onChange={(e) => e.target.value && setGoal({ time: e.target.value })}
++        />
++      </div>
++      <p className="goal-note">
++        Counts your Bash answers, the same ones that keep your streak. The reminder appears while
++        Mochingo is open. Reminders when the app is closed will come with the Android app.
++      </p>
++    </section>
++  );
++}
+diff --git a/src/styles/index.css b/src/styles/index.css
+index bbbd8bf..8e9acee 100644
+--- a/src/styles/index.css
++++ b/src/styles/index.css
+@@ -1830,3 +1830,19 @@
+     html.theme-switching .d-side .theme-btn svg { animation: themeIconIn .8s cubic-bezier(.34, 1.56, .64, 1) both; }
+     @keyframes themeIconIn { from { transform: rotate(-140deg) scale(.2); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+   }
++
++/* daily goal + in-app reminder */
++.goal-remind { position: fixed; left: 12px; right: 12px; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 520px; margin-inline: auto; padding: 12px 14px; border-radius: 18px; background: var(--card, #fff); color: var(--ink, inherit); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(120, 60, 10, .22); }
++.goal-remind > div { flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px; font-weight: 700; }
++.goal-remind > div span { font-size: .82rem; opacity: .8; font-weight: 600; }
++.goal-remind .b-btn { min-height: 40px; padding: 0 14px; }
++.goal-skip { background: transparent; }
++@media (min-width: 1000px) { .goal-remind { left: auto; right: 24px; bottom: 24px; margin: 0; } }
++.d-goal { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0 4px; font-weight: 800; font-size: .88rem; }
++.d-goal-track { flex: 1 1 100%; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
++.d-goal-track i { display: block; height: 100%; border-radius: inherit; background: var(--primary); transition: width .3s; }
++.d-goal-edit { background: none; border: 0; padding: 4px 2px; font: inherit; font-size: .8rem; font-weight: 800; color: var(--primary); text-decoration: underline; cursor: pointer; }
++.goal-pick { flex-wrap: wrap; }
++.goal-time { min-height: 40px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card, #fff); color: inherit; font: inherit; font-weight: 700; }
++.goal-time:disabled { opacity: .5; }
++.goal-note { font-size: .78rem; opacity: .8; margin: 6px 2px 0; }
+diff --git a/src/test/dailyGoal.test.js b/src/test/dailyGoal.test.js
+new file mode 100644
+index 0000000..c573d83
+--- /dev/null
++++ b/src/test/dailyGoal.test.js
+@@ -0,0 +1,26 @@
++import { describe, expect, it } from 'vitest';
++import { normalizeGoal, reminderDue } from '../utils/dailyGoal.js';
++
++const at = (h, m = 0) => new Date(2026, 11, 21, h, m);
++const on = { target: 20, remind: true, time: '19:00', snoozed: '' };
++
++describe('daily goal', () => {
++  it('falls back to safe defaults for bad saved data', () => {
++    expect(normalizeGoal(null)).toEqual({ target: 20, remind: false, time: '19:00', snoozed: '' });
++    expect(normalizeGoal({ target: -5, time: '25:99', remind: 'yes' })).toMatchObject({ target: 20, time: '19:00', remind: false });
++    expect(normalizeGoal({ target: 50, remind: true, time: '08:30' })).toMatchObject({ target: 50, remind: true, time: '08:30' });
++  });
++
++  it('reminds only after the chosen time while the goal is not reached', () => {
++    expect(reminderDue(on, 5, at(18, 59))).toBe(false);
++    expect(reminderDue(on, 5, at(19, 0))).toBe(true);
++    expect(reminderDue(on, 20, at(20))).toBe(false);
++    expect(reminderDue({ ...on, remind: false }, 0, at(20))).toBe(false);
++  });
++
++  it('stays quiet for the rest of the day after "Not today", then returns tomorrow', () => {
++    const snoozed = { ...on, snoozed: '2026-12-21' };
++    expect(reminderDue(snoozed, 0, at(21))).toBe(false);
++    expect(reminderDue(snoozed, 0, new Date(2026, 11, 22, 19, 5))).toBe(true);
++  });
++});
+diff --git a/src/utils/dailyGoal.js b/src/utils/dailyGoal.js
+new file mode 100644
+index 0000000..b7cd25c
+--- /dev/null
++++ b/src/utils/dailyGoal.js
+@@ -0,0 +1,50 @@
++import { useSyncExternalStore } from 'react';
++import { store } from './storage.js';
++
++/* Daily goal and in-app reminder settings, saved on this device under mc:goal.
++   The goal counts Bash answers, the same answers that keep the day streak going. */
++export const GOAL_KEY = 'mc:goal';
++export const GOAL_CHOICES = [10, 20, 30, 50, 100];
++const DEFAULTS = { target: 20, remind: false, time: '19:00', snoozed: '' };
++
++const dateKey = (d = new Date()) =>
++  d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
++
++export function normalizeGoal(raw) {
++  const o = raw && typeof raw === 'object' ? raw : {};
++  const target = Number(o.target);
++  return {
++    target: Number.isInteger(target) && target >= 1 && target <= 1000 ? target : DEFAULTS.target,
++    remind: o.remind === true,
++    time: /^([01]\d|2[0-3]):[0-5]\d$/.test(o.time) ? o.time : DEFAULTS.time,
++    snoozed: typeof o.snoozed === 'string' ? o.snoozed : '',
++  };
++}
++
++let cache = normalizeGoal(store.get(GOAL_KEY, {}));
++const subs = new Set();
++
++export const getGoal = () => cache;
++
++export function setGoal(patch) {
++  cache = normalizeGoal({ ...cache, ...patch });
++  store.set(GOAL_KEY, cache);
++  subs.forEach((f) => f());
++}
++
++const subscribe = (f) => {
++  subs.add(f);
++  return () => subs.delete(f);
++};
++
++export const useDailyGoal = () => useSyncExternalStore(subscribe, getGoal, getGoal);
++
++/* the reminder shows when it is switched on, the chosen time has passed, the goal is not
++   reached yet and the learner has not pressed "Not today" */
++export function reminderDue(goal, todayCount, now = new Date()) {
++  if (!goal.remind || todayCount >= goal.target || goal.snoozed === dateKey(now)) return false;
++  const [h, m] = goal.time.split(':').map(Number);
++  return now.getHours() * 60 + now.getMinutes() >= h * 60 + m;
++}
++
++export const snoozeToday = () => setGoal({ snoozed: dateKey() });

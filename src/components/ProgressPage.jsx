@@ -1,3 +1,4 @@
+import { useDailyGoal } from '../utils/dailyGoal.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { useInert } from '../hooks/useInert.js';
 import { CARDS } from '../data/vocabData.js';
@@ -31,6 +32,7 @@ export function ProgressPage({ active, onGoMenu }) {
     }
   }, [active]);
 
+  const goal = useDailyGoal();
   const total = progressTracker.total();
   const streak = progressTracker.streak();
   const days = progressTracker.days(14);
@@ -166,8 +168,10 @@ export function ProgressPage({ active, onGoMenu }) {
           <span>Day streak</span>
         </div>
         <div className="gp-stat">
-          <b id="gpToday">{fmt(total.today)}</b>
-          <span>Answers today</span>
+          <b id="gpToday">
+            {fmt(total.today)} / {goal.target}
+          </b>
+          <span>{total.today >= goal.target ? 'Daily goal reached ✓' : 'Daily goal: answers today'}</span>
         </div>
         <div className="gp-stat">
           <b id="gpAns">{fmt(total.a)}</b>

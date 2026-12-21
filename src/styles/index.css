@@ -1830,3 +1830,19 @@
     html.theme-switching .d-side .theme-btn svg { animation: themeIconIn .8s cubic-bezier(.34, 1.56, .64, 1) both; }
     @keyframes themeIconIn { from { transform: rotate(-140deg) scale(.2); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
   }
+
+/* daily goal + in-app reminder */
+.goal-remind { position: fixed; left: 12px; right: 12px; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 520px; margin-inline: auto; padding: 12px 14px; border-radius: 18px; background: var(--card, #fff); color: var(--ink, inherit); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(120, 60, 10, .22); }
+.goal-remind > div { flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px; font-weight: 700; }
+.goal-remind > div span { font-size: .82rem; opacity: .8; font-weight: 600; }
+.goal-remind .b-btn { min-height: 40px; padding: 0 14px; }
+.goal-skip { background: transparent; }
+@media (min-width: 1000px) { .goal-remind { left: auto; right: 24px; bottom: 24px; margin: 0; } }
+.d-goal { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0 4px; font-weight: 800; font-size: .88rem; }
+.d-goal-track { flex: 1 1 100%; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.d-goal-track i { display: block; height: 100%; border-radius: inherit; background: var(--primary); transition: width .3s; }
+.d-goal-edit { background: none; border: 0; padding: 4px 2px; font: inherit; font-size: .8rem; font-weight: 800; color: var(--primary); text-decoration: underline; cursor: pointer; }
+.goal-pick { flex-wrap: wrap; }
+.goal-time { min-height: 40px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card, #fff); color: inherit; font: inherit; font-weight: 700; }
+.goal-time:disabled { opacity: .5; }
+.goal-note { font-size: .78rem; opacity: .8; margin: 6px 2px 0; }
