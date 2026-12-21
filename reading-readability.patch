@@ -1,0 +1,37 @@
+diff --git a/src/styles/index.css b/src/styles/index.css
+index 01893f3..1d148ad 100644
+--- a/src/styles/index.css
++++ b/src/styles/index.css
+@@ -1611,6 +1611,7 @@
+   /* ---------- mock tests (desktop only) ---------- */
+   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+   .mock-app { max-width: 1240px; }
++  #mockapp.in-exam { max-width: 1400px; }
+   .mk-pill { font-size: .72rem; font-weight: 900; padding: 3px 10px; border-radius: 99px; background: var(--primary-soft); color: var(--primary); white-space: nowrap; }
+   .mk-pill.ok { background: var(--good-soft); color: var(--good); }
+   .mk-lead h2 { font-size: 1.7rem; font-weight: 900; line-height: 1.15; }
+@@ -1718,17 +1719,17 @@
+   .mk-opt:active { transform: scale(.985); }
+   @media (hover: hover) { .mk-opt:not(.on):hover { border-color: var(--primary); } }
+   .mk-passage { margin: 0; padding: 16px 20px; border: 2px solid var(--ink); border-radius: 6px; background: var(--front-b); }
+-  .mk-ptext { margin: 0; white-space: pre-wrap; font-size: 1.18rem; line-height: 2; font-weight: 600; }
+-  .mk-info { border-collapse: collapse; width: 100%; font-size: 1.1rem; }
++  .mk-ptext { margin: 0; white-space: pre-wrap; font-size: 1.38rem; line-height: 2.15; font-weight: 600; }
++  .mk-info { border-collapse: collapse; width: 100%; font-size: 1.25rem; }
+   .mk-info td { padding: 8px 12px; border: 2px solid var(--ink); font-weight: 700; }
+   .mk-info td:first-child { font-weight: 900; white-space: nowrap; }
+-  .mk-passage ruby rt, .mk-q ruby rt, .mk-qwrap ruby rt, .mk-rv-opts ruby rt { font-size: .55em; font-weight: 600; }
+-  .mk-ptitle { margin: 0 0 8px; font-size: 1.2rem; font-weight: 900; color: var(--primary); }
+-  .mk-plead, .mk-pauthor { margin: 0 0 8px; font-size: 1rem; line-height: 2; color: var(--muted); }
+-  .mk-ot { font-size: 1.12rem; line-height: 1.9; }
++  .mk-passage ruby rt, .mk-q ruby rt, .mk-qwrap ruby rt, .mk-rv-opts ruby rt { font-size: .6em; font-weight: 600; }
++  .mk-ptitle { margin: 0 0 8px; font-size: 1.35rem; font-weight: 900; color: var(--primary); }
++  .mk-plead, .mk-pauthor { margin: 0 0 8px; font-size: 1.15rem; line-height: 2; color: var(--muted); }
++  .mk-ot { font-size: 1.22rem; line-height: 1.9; }
+   .mk-scroll { overflow-x: auto; margin-top: 10px; }
+   .mk-info th { padding: 8px 12px; border: 2px solid var(--ink); font-weight: 900; line-height: 2; }
+-  .mk-pnotes { margin: 10px 0; padding-left: 1.3em; font-size: 1.05rem; line-height: 2.1; }
++  .mk-pnotes { margin: 10px 0; padding-left: 1.3em; font-size: 1.22rem; line-height: 2.15; }
+   .mk-pager { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 22px 20px; }
+   .mk-pager .d-btn[disabled] { opacity: .4; cursor: default; pointer-events: none; }
+   .mk-kbd { color: var(--muted); font-size: .78rem; font-weight: 800; }
