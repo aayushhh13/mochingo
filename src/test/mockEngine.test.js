@@ -73,6 +73,33 @@ describe('N4 mock dataset', () => {
       }
     }
   });
+
+  it('matches cloze passage markers to question numbers across N5 and N4', () => {
+    for (const t of [...tests, ...n4Tests]) {
+      const qs = allQuestions(buildParts(t));
+      for (const p of t.passages || []) {
+        if (p.kind !== 'cloze') continue;
+        const markers = splitCloze(p.text).filter((x) => x.n).map((x) => x.n);
+        const linked = qs.filter((q) => q.passage_id === p.id).map((q) => q.number);
+        expect(markers).toEqual(linked);
+      }
+    }
+  });
+
+  it('keeps illustrated notice structures valid for N4 tests 2 and 3', () => {
+    const t2 = n4Tests.find((t) => t.id === 'n4_mock_02');
+    const p2 = t2.passages.find((p) => p.id === 'n4_mock_02-p5r');
+    expect(p2.art).toBe('flower');
+    expect(p2.table.headers).toHaveLength(4);
+    expect(p2.table.rows).toHaveLength(4);
+    for (const row of p2.table.rows) expect(row).toHaveLength(4);
+
+    const t3 = n4Tests.find((t) => t.id === 'n4_mock_03');
+    const p3 = t3.passages.find((p) => p.id === 'n4_mock_03-p5r');
+    expect(p3.art).toBe('cat');
+    expect(p3.grid.items).toHaveLength(4);
+    expect(p3.grid.items[2].body).toContain('4月29日（水）');
+  });
 });
 
 describe('scoreTest', () => {
