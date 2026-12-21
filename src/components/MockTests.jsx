@@ -34,7 +34,7 @@ import {
 
 const LEVELS = [
   { id: 'N5', blurb: 'Beginner', ready: true, count: '5 tests' },
-  { id: 'N4', blurb: 'Upper beginner', ready: true, count: '1 test' },
+  { id: 'N4', blurb: 'Upper beginner', ready: true, count: '3 tests' },
   { id: 'N3', blurb: 'Intermediate', ready: false },
   { id: 'N2', blurb: 'Upper intermediate', ready: false },
 ];

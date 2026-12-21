@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import tests from '../data/mockN5.json';
+import n4Tests from '../data/mockN4.json';
 import {
   PARTS,
   allQuestions,
@@ -41,6 +42,36 @@ describe('N5 mock dataset', () => {
     expect(parts[1].mondai.map((m) => m.label)).toEqual([
       '問題1', '問題2', '問題3', '問題4', '問題5', '問題6',
     ]);
+  });
+});
+
+describe('N4 mock dataset', () => {
+  it('has 3 tests worth 120 marks with 57 questions each', () => {
+    expect(n4Tests).toHaveLength(3);
+    for (const t of n4Tests) {
+      const s = summarizeTest(t);
+      expect(s.marks).toBe(120);
+      expect(s.total).toBe(57);
+    }
+  });
+
+  it('has valid options, passages and sentence-order slots', () => {
+    for (const t of n4Tests) {
+      const qs = allQuestions(buildParts(t));
+      expect(qs.map((q) => q.number)).toEqual(qs.map((_, i) => i + 1));
+      for (const q of qs) {
+        expect(new Set(q.options).size).toBe(4);
+        expect([1, 2, 3, 4]).toContain(q.answer);
+        if (q.passage_id) expect(q.passage).not.toBeNull();
+        if (q.target) expect(q.stem).toContain(q.target);
+        if (q.type === 'sentence_order') {
+          const slots = splitOrderStem(q.stem).filter((x) => x.slot);
+          expect(slots).toHaveLength(4);
+          const star = slots.findIndex((x) => x.slot === 'star');
+          expect(q.correct_order[star]).toBe(q.answer);
+        }
+      }
+    }
   });
 });
 
