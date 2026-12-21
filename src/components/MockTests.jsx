@@ -14,8 +14,6 @@ import {
 } from './Icons.jsx';
 import {
   CATEGORY_LABEL,
-  PARTS,
-  TOTAL_MINUTES,
   allQuestions,
   bestByTest,
   buildParts,
@@ -35,8 +33,8 @@ import {
 const LEVELS = [
   { id: 'N5', blurb: 'Beginner', ready: true, count: '5 tests' },
   { id: 'N4', blurb: 'Upper beginner', ready: true, count: '3 tests' },
-  { id: 'N3', blurb: 'Intermediate', ready: false },
-  { id: 'N2', blurb: 'Upper intermediate', ready: false },
+  { id: 'N3', blurb: 'Intermediate', ready: true, count: '1 test' },
+  { id: 'N2', blurb: 'Upper intermediate', ready: true, count: '1 test' },
 ];
 
 const DESKTOP_QUERY = '(min-width: 1000px)';
@@ -292,8 +290,12 @@ function PassageView({ p }) {
     );
   }
   const hasArt = Boolean(p.art);
+  const isTemplate = p.kind === 'template' || hasArt;
+  const isCompactTable = Boolean(
+    hasArt || p.table?.rows?.some((row) => row.some((c) => c && typeof c === 'object'))
+  );
   return (
-    <div className={`mk-passage ${p.kind}${hasArt ? ' has-art' : ''}`}>
+    <div className={`mk-passage ${p.kind}${hasArt ? ' has-art' : ''}${isTemplate && !hasArt ? ' is-template' : ''}`}>
       {p.lead && <p className="mk-plead jp" lang="ja"><Rich text={p.lead} /></p>}
       {hasArt ? (
         <div className="mk-phead">
@@ -311,6 +313,20 @@ function PassageView({ p }) {
           {body}
         </>
       )}
+      {p.table && (
+        <div className="mk-scroll">
+          <table className={`mk-info jp${isCompactTable ? ' compact' : ''}`} lang="ja">
+            <thead>
+              <tr>{p.table.headers.map((h, i) => <th key={i}><Rich text={h} /></th>)}</tr>
+            </thead>
+            <tbody>
+              {p.table.rows.map((row, i) => (
+                <tr key={i}>{row.map((c, j) => <td key={j}><TableCell cell={c} /></td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       {p.grid && (
         <div className="mk-pgrid-box jp" lang="ja">
           {p.grid.title && <p className="mk-pgrid-title"><Rich text={p.grid.title} /></p>}
@@ -325,26 +341,16 @@ function PassageView({ p }) {
           </div>
         </div>
       )}
-      {p.table && (
-        <div className="mk-scroll">
-          <table className={`mk-info jp${hasArt ? ' compact' : ''}`} lang="ja">
-            <thead>
-              <tr>{p.table.headers.map((h, i) => <th key={i}><Rich text={h} /></th>)}</tr>
-            </thead>
-            <tbody>
-              {p.table.rows.map((row, i) => (
-                <tr key={i}>{row.map((c, j) => <td key={j}><TableCell cell={c} /></td>)}</tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
       {p.notes && (
         <ul className="mk-pnotes jp" lang="ja">
-          {p.notes.map((note, i) => <li key={i}><Rich text={note} /></li>)}
+          {p.notes.map((note, i) => (
+            <li key={i} className={note.startsWith('※') ? 'mk-note-raw' : undefined}>
+              <Rich text={note} />
+            </li>
+          ))}
         </ul>
       )}
-      {p.footer && <p className={`${hasArt ? 'mk-pfooter' : 'mk-pauthor'} jp`} lang="ja"><Rich text={p.footer} /></p>}
+      {p.footer && <p className={`${isTemplate ? 'mk-pfooter' : 'mk-pauthor'} jp`} lang="ja"><Rich text={p.footer} /></p>}
     </div>
   );
 }
@@ -367,7 +373,8 @@ function LevelPicker({ onPick, tests }) {
       </div>
       <div className="mk-level-grid">
         {LEVELS.map((lv) => {
-          const count = tests ? `${tests.filter((t) => t.level === lv.id).length} tests` : lv.count;
+          const n = tests ? tests.filter((t) => t.level === lv.id).length : null;
+          const count = n === null ? lv.count : `${n} test${n === 1 ? '' : 's'}`;
           return (
             <button key={lv.id} className={`mk-level${lv.ready ? ' ready' : ''}`} onClick={() => onPick(lv)} aria-label={`${lv.id} mock tests${lv.ready ? '' : ', coming soon'}`}>
               <span className="mk-level-id jp">{lv.id}</span>
@@ -405,13 +412,15 @@ function LevelSoon({ level, onBack }) {
 
 function TestCard({ test, summary, best, open, onToggle, onStart }) {
   const c = summary.counts;
+  const parts = summary.parts;
+  const isSingle = parts.length === 1;
   return (
     <article className={`mk-test${open ? ' open' : ''}`}>
       <button className="mk-test-h" aria-expanded={open} aria-controls={`${test.id}-detail`} onClick={onToggle}>
         <span className="mk-test-n jp">{test.title.replace(/^N\d Mock Test /, '')}</span>
         <span className="mk-test-t">
           <strong>{test.title}</strong>
-          <small>{summary.marks} marks, {TOTAL_MINUTES} minutes</small>
+          <small>{summary.marks} marks, {summary.minutes} minutes</small>
         </span>
         <span className={`mk-best${best ? ' has' : ''}`}>{best ? `Best ${best.score}/${best.max}` : 'Not tried yet'}</span>
         <span className="mk-chev" aria-hidden="true">
@@ -424,8 +433,8 @@ function TestCard({ test, summary, best, open, onToggle, onStart }) {
             <dl className="mk-facts">
               <div>
                 <dt>Time</dt>
-                <dd>25 min + 55 min</dd>
-                <small>Two timed parts</small>
+                <dd>{parts.map((p) => `${p.minutes} min`).join(' + ')}</dd>
+                <small>{isSingle ? 'One timed paper' : `${parts.length} timed parts`}</small>
               </div>
               <div>
                 <dt>Marks</dt>
@@ -438,17 +447,20 @@ function TestCard({ test, summary, best, open, onToggle, onStart }) {
                 <small>Not part of this test yet</small>
               </div>
             </dl>
-            <div className="mk-parts">
-              <div className="mk-part">
-                <b>Part 1, 25 min</b>
-                <span className="mk-chip">Kanji <i>{c.kanji}</i></span>
-                <span className="mk-chip">Vocabulary <i>{c.vocab}</i></span>
-              </div>
-              <div className="mk-part">
-                <b>Part 2, 55 min</b>
-                <span className="mk-chip">Grammar <i>{c.grammar}</i></span>
-                <span className="mk-chip">Reading <i>{c.reading}</i></span>
-              </div>
+            <div className={`mk-parts${isSingle ? ' single' : ''}`}>
+              {parts.map((p, i) => (
+                <div className="mk-part" key={p.key}>
+                  <b>{isSingle ? `All sections, ${p.minutes} min` : `Part ${i + 1}, ${p.minutes} min`}</b>
+                  {p.groups.includes('vocab') && (
+                    <>
+                      <span className="mk-chip">Kanji <i>{c.kanji}</i></span>
+                      <span className="mk-chip">Vocabulary <i>{c.vocab}</i></span>
+                    </>
+                  )}
+                  {p.groups.includes('grammar') && <span className="mk-chip">Grammar <i>{c.grammar}</i></span>}
+                  {p.groups.includes('reading') && <span className="mk-chip">Reading <i>{c.reading}</i></span>}
+                </div>
+              ))}
             </div>
             <div className="mk-go">
               <HoldButton
@@ -461,7 +473,11 @@ function TestCard({ test, summary, best, open, onToggle, onStart }) {
                 icon={<ArrowRightIcon />}
                 onComplete={() => onStart(test)}
               />
-              <p>The timer starts at once and cannot be paused. Each part locks when you hand it in.</p>
+              <p>
+                {isSingle
+                  ? 'The timer starts at once and cannot be paused.'
+                  : 'The timer starts at once and cannot be paused. Each part locks when you hand it in.'}
+              </p>
             </div>
           </div>
         </div>
@@ -573,12 +589,14 @@ function ExamScreen({ exam, now, onAnswer, onFlag, onFocusQ, onMondai, onJump, o
   const flagged = qs.filter((q) => exam.flags[q.id]).length;
   const unanswered = qs.length - answered;
   const last = exam.mIdx === part.mondai.length - 1;
+  const isSinglePart = exam.parts.length === 1;
+  const isLastPart = exam.partIdx === exam.parts.length - 1;
   const [liveMsg, setLiveMsg] = useState('');
 
   useEffect(() => {
-    if (remaining <= 60000 && remaining > 0) setLiveMsg('One minute left in this part.');
-    else if (remaining <= 5 * 60000 && remaining > 4.9 * 60000) setLiveMsg('Five minutes left in this part.');
-  }, [remaining]);
+    if (remaining <= 60000 && remaining > 0) setLiveMsg(isSinglePart ? 'One minute left.' : 'One minute left in this part.');
+    else if (remaining <= 5 * 60000 && remaining > 4.9 * 60000) setLiveMsg(isSinglePart ? 'Five minutes left.' : 'Five minutes left in this part.');
+  }, [remaining, isSinglePart]);
 
   return (
     <div className="mk-exam">
@@ -586,7 +604,7 @@ function ExamScreen({ exam, now, onAnswer, onFlag, onFocusQ, onMondai, onJump, o
         <div className="mk-bar-t">
           <span className="mk-bar-test">{exam.test.title}</span>
           <h2 className="jp">
-            <span className="mk-bar-part">Part {exam.partIdx + 1}</span> {part.ja}
+            {!isSinglePart && <span className="mk-bar-part">Part {exam.partIdx + 1}</span>} {part.ja}
           </h2>
         </div>
         <div className="mk-bar-r">
@@ -660,7 +678,7 @@ function ExamScreen({ exam, now, onAnswer, onFlag, onFocusQ, onMondai, onJump, o
 
         <aside className="mk-side" aria-label="Timer and answer sheet">
           <div className={`mk-clock${warn ? ' warn' : ''}${urgent ? ' urgent' : ''}`}>
-            <span className="mk-clock-l">Time left in Part {exam.partIdx + 1}</span>
+            <span className="mk-clock-l">{isSinglePart ? 'Time left' : `Time left in Part ${exam.partIdx + 1}`}</span>
             <b className="mk-time" role="timer" aria-live="off">{formatClock(remaining)}</b>
             <span className="mk-meter" aria-hidden="true">
               <i style={{ width: `${Math.max(0, Math.min(100, (remaining / total) * 100))}%` }} />
@@ -699,12 +717,12 @@ function ExamScreen({ exam, now, onAnswer, onFlag, onFocusQ, onMondai, onJump, o
               className="d-btn dark"
               hintAlign="left"
               hint={unanswered ? `${unanswered} unanswered. Keep holding to hand in` : 'Keep holding to hand in'}
-              label={exam.partIdx === 0 ? 'Hold to hand in Part 1' : 'Hold to hand in and see score'}
+              label={!isLastPart ? `Hold to hand in Part ${exam.partIdx + 1}` : 'Hold to hand in and see score'}
               ariaLabel="Hand in this part. Press and hold to confirm."
               icon={<FinishFlagIcon />}
               onComplete={onFinishPart}
             />
-            <p>{exam.partIdx === 0 ? 'Part 1 locks when handed in.' : 'This ends the test.'}</p>
+            <p>{!isLastPart ? `Part ${exam.partIdx + 1} locks when handed in.` : 'This ends the test.'}</p>
           </div>
         </aside>
       </div>
@@ -852,8 +870,14 @@ export function MockTests({ active, onGoMenu }) {
   useEffect(() => {
     if (!active || tests) return;
     let alive = true;
-    Promise.all([import('../data/mockN5.json'), import('../data/mockN4.json')]).then(
-      ([n5, n4]) => alive && setTests([...n5.default, ...n4.default])
+    Promise.all([
+      import('../data/mockN5.json'),
+      import('../data/mockN4.json'),
+      import('../data/mockN3.json'),
+      import('../data/mockN2.json'),
+    ]).then(
+      ([n5, n4, n3, n2]) =>
+        alive && setTests([...n5.default, ...n4.default, ...n3.default, ...n2.default])
     );
     return () => {
       alive = false;
@@ -874,7 +898,7 @@ export function MockTests({ active, onGoMenu }) {
     (auto = false) => {
       const e = examRef.current;
       if (!e || e.phase !== 'part') return;
-      if (e.partIdx === 0) {
+      if (e.partIdx < e.parts.length - 1) {
         setTimeUp(auto);
         setExam({ ...e, phase: 'break' });
         window.scrollTo(0, 0);

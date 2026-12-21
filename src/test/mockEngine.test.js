@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import tests from '../data/mockN5.json';
 import n4Tests from '../data/mockN4.json';
+import n3Tests from '../data/mockN3.json';
+import n2Tests from '../data/mockN2.json';
 import {
   PARTS,
   allQuestions,
@@ -99,6 +101,70 @@ describe('N4 mock dataset', () => {
     expect(p3.art).toBe('cat');
     expect(p3.grid.items).toHaveLength(4);
     expect(p3.grid.items[2].body).toContain('4月29日（水）');
+  });
+});
+
+describe('N3 and N2 mock datasets', () => {
+  it('has 1 N3 test worth 120 marks with 74 questions in two timed parts (30 + 70 min)', () => {
+    expect(n3Tests).toHaveLength(1);
+    const s = summarizeTest(n3Tests[0]);
+    expect(s.marks).toBe(120);
+    expect(s.total).toBe(74);
+    expect(s.minutes).toBe(100);
+    const parts = buildParts(n3Tests[0]);
+    expect(parts.map((p) => p.minutes)).toEqual([30, 70]);
+    expect(parts[0].mondai.map((m) => m.label)).toEqual(['問題1', '問題2', '問題3', '問題4', '問題5']);
+    expect(parts[1].mondai.map((m) => m.label)).toEqual([
+      '問題1', '問題2', '問題3', '問題4', '問題5', '問題6', '問題7',
+    ]);
+  });
+
+  it('has 1 N2 test worth 120 marks with 74 questions in one timed paper (105 min)', () => {
+    expect(n2Tests).toHaveLength(1);
+    const s = summarizeTest(n2Tests[0]);
+    expect(s.marks).toBe(120);
+    expect(s.total).toBe(74);
+    expect(s.minutes).toBe(105);
+    const parts = buildParts(n2Tests[0]);
+    expect(parts).toHaveLength(1);
+    expect(parts[0].minutes).toBe(105);
+    expect(parts[0].mondai).toHaveLength(14);
+  });
+
+  it('has valid options, cloze markers, passages and sentence-order slots for N3 and N2', () => {
+    for (const t of [...n3Tests, ...n2Tests]) {
+      const qs = allQuestions(buildParts(t));
+      expect(qs.map((q) => q.number)).toEqual(qs.map((_, i) => i + 1));
+      for (const q of qs) {
+        expect(new Set(q.options).size).toBe(4);
+        expect([1, 2, 3, 4]).toContain(q.answer);
+        if (q.passage_id) expect(q.passage).not.toBeNull();
+        if (q.target) expect(q.stem).toContain(q.target);
+        if (q.type === 'sentence_order') {
+          const slots = splitOrderStem(q.stem).filter((x) => x.slot);
+          expect(slots).toHaveLength(4);
+          const star = slots.findIndex((x) => x.slot === 'star');
+          expect(q.correct_order[star]).toBe(q.answer);
+        }
+      }
+      for (const p of t.passages || []) {
+        if (p.kind !== 'cloze') continue;
+        const markers = splitCloze(p.text).filter((x) => x.n).map((x) => x.n);
+        const linked = qs.filter((q) => q.passage_id === p.id).map((q) => q.number);
+        expect(markers).toEqual(linked);
+      }
+    }
+  });
+
+  it('scores N3 and N2 full papers as 120/120', () => {
+    for (const t of [...n3Tests, ...n2Tests]) {
+      const parts = buildParts(t);
+      const all = {};
+      for (const q of allQuestions(parts)) all[q.id] = q.answer;
+      const full = scoreTest(parts, all);
+      expect(full.got).toBe(120);
+      expect(full.correct).toBe(74);
+    }
   });
 });
 

@@ -24,7 +24,41 @@ export const PARTS = [
 
 export const TOTAL_MINUTES = PARTS.reduce((n, p) => n + p.minutes, 0);
 
-/* Kanji = mondai 1-2 of the vocab part, Vocabulary = mondai 3-4. */
+export const PARTS_BY_LEVEL = {
+  N5: PARTS,
+  N4: PARTS,
+  N3: [
+    {
+      key: 'p1',
+      ja: '言語知識（文字・語彙）',
+      en: 'Kanji and Vocabulary',
+      minutes: 30,
+      groups: ['vocab'],
+    },
+    {
+      key: 'p2',
+      ja: '言語知識（文法）・読解',
+      en: 'Grammar and Reading',
+      minutes: 70,
+      groups: ['grammar', 'reading'],
+    },
+  ],
+  N2: [
+    {
+      key: 'p1',
+      ja: '言語知識（文字・語彙・文法）・読解',
+      en: 'Kanji, Vocabulary, Grammar and Reading',
+      minutes: 105,
+      groups: ['vocab', 'grammar', 'reading'],
+    },
+  ],
+};
+
+export function partsForTest(test) {
+  return PARTS_BY_LEVEL[test?.level] || PARTS;
+}
+
+/* Kanji = mondai 1-2 of the vocab part, Vocabulary = mondai 3+. */
 export function categoryOf(section) {
   if (section.part === 'vocab') return Number(section.mondai) <= 2 ? 'kanji' : 'vocab';
   return section.part;
@@ -40,7 +74,7 @@ export const CATEGORY_LABEL = {
 /* Split a test into its timed parts, each with its mondai (question groups). */
 export function buildParts(test) {
   const passages = new Map((test.passages || []).map((p) => [p.id, p]));
-  return PARTS.map((part) => ({
+  return partsForTest(test).map((part) => ({
     ...part,
     mondai: test.sections
       .filter((s) => part.groups.includes(s.part))
@@ -64,7 +98,7 @@ export function allQuestions(parts) {
   return parts.flatMap((p) => p.mondai.flatMap((m) => m.questions));
 }
 
-/* Counts used by the test card: questions per category and total marks. */
+/* Counts used by the test card: questions per category, total marks and timing. */
 export function summarizeTest(test) {
   const counts = { kanji: 0, vocab: 0, grammar: 0, reading: 0 };
   let marks = 0;
@@ -75,7 +109,9 @@ export function summarizeTest(test) {
     total += s.questions.length;
     for (const q of s.questions) marks += q.weight;
   }
-  return { counts, marks, total };
+  const parts = partsForTest(test);
+  const minutes = parts.reduce((n, p) => n + p.minutes, 0);
+  return { counts, marks, total, parts, minutes };
 }
 
 export function scoreTest(parts, answers) {

@@ -1,0 +1,1642 @@
+[
+  {
+    "id": "n2_mock_01",
+    "title": "N2 Mock Test 1",
+    "level": "N2",
+    "total_points": 120,
+    "time_limit_minutes": 105,
+    "license": "Original content created for Mochingo; not copied from any official exam.",
+    "sections": [
+      {
+        "part": "vocab",
+        "mondai": 1,
+        "key": "m1",
+        "type": "kanji_reading",
+        "instruction_ja": "＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the best reading for the underlined word.",
+        "questions": [
+          {
+            "id": "n2_mock_01-m1-01",
+            "number": 1,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "把握",
+            "stem": "新製品の 売れ行きを 正確に 把握する 必要が ある。",
+            "options": [
+              "ばあく",
+              "はよく",
+              "はっかく",
+              "はあく"
+            ],
+            "answer": 4,
+            "explanation": "把握（はあく）= grasp, comprehend fully."
+          },
+          {
+            "id": "n2_mock_01-m1-02",
+            "number": 2,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "妥協",
+            "stem": "品質に ついては、決して 妥協しない 方針で 進めて いる。",
+            "options": [
+              "だきょう",
+              "だごう",
+              "たぎょう",
+              "たきょう"
+            ],
+            "answer": 1,
+            "explanation": "妥協（だきょう）= compromise."
+          },
+          {
+            "id": "n2_mock_01-m1-03",
+            "number": 3,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "懸念",
+            "stem": "人手不足の 深刻化に 伴い、地域の サービスの 低下が 懸念されて いる。",
+            "options": [
+              "げねん",
+              "けねん",
+              "けんねん",
+              "けいねん"
+            ],
+            "answer": 2,
+            "explanation": "懸念（けねん）= concern, worry (no ん after け)."
+          },
+          {
+            "id": "n2_mock_01-m1-04",
+            "number": 4,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "促す",
+            "stem": "市民の 健康増進を 促す ため、新しい 運動施設が 整備された。",
+            "options": [
+              "うながす",
+              "そこなう",
+              "もたらす",
+              "はたす"
+            ],
+            "answer": 1,
+            "explanation": "促す（うながす）= to urge, prompt, encourage."
+          },
+          {
+            "id": "n2_mock_01-m1-05",
+            "number": 5,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "緻密",
+            "stem": "この 建築家は 緻密な 計算に 基づいた 設計で 知られて いる。",
+            "options": [
+              "ちびつ",
+              "せいみつ",
+              "しみつ",
+              "ちみつ"
+            ],
+            "answer": 4,
+            "explanation": "緻密（ちみつ）= meticulous, intricate, precise."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 2,
+        "key": "m2",
+        "type": "orthography",
+        "instruction_ja": "＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the correct kanji for the underlined word.",
+        "questions": [
+          {
+            "id": "n2_mock_01-m2-01",
+            "number": 6,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "さくてい",
+            "stem": "来年度に向けた 具体的な 計画を さくていして いる。",
+            "options": [
+              "作成",
+              "錯定",
+              "策廷",
+              "策定"
+            ],
+            "answer": 4,
+            "explanation": "策定（さくてい）= formulate/establish (a policy or plan)."
+          },
+          {
+            "id": "n2_mock_01-m2-02",
+            "number": 7,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "かんわ",
+            "stem": "交通じゅうたいを かんわする ための 新しい 道路が 開通した。",
+            "options": [
+              "観和",
+              "緩和",
+              "関和",
+              "換和"
+            ],
+            "answer": 2,
+            "explanation": "緩和（かんわ）= easing, alleviation (of congestion or restrictions)."
+          },
+          {
+            "id": "n2_mock_01-m2-03",
+            "number": 8,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "けんちょ",
+            "stem": "省エネを 進めた 結果、電気代の 減少が けんちょに 現れた。",
+            "options": [
+              "建著",
+              "検著",
+              "顕著",
+              "現著"
+            ],
+            "answer": 3,
+            "explanation": "顕著（けんちょ）= remarkable, conspicuous, notable."
+          },
+          {
+            "id": "n2_mock_01-m2-04",
+            "number": 9,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "ひろう",
+            "stem": "長時間の 作業に よる ひろうが たまらない よう、こまめに 休憩しよう。",
+            "options": [
+              "疲労",
+              "比労",
+              "非労",
+              "避労"
+            ],
+            "answer": 1,
+            "explanation": "疲労（ひろう）= fatigue, exhaustion."
+          },
+          {
+            "id": "n2_mock_01-m2-05",
+            "number": 10,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "たいしょ",
+            "stem": "トラブルが 発生した 際は、落ち着いた 判断で たいしょして ください。",
+            "options": [
+              "対所",
+              "待処",
+              "対処",
+              "帯処"
+            ],
+            "answer": 3,
+            "explanation": "対処（たいしょ）= cope with, handle, address (a problem)."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 3,
+        "key": "m3",
+        "type": "word_formation",
+        "instruction_ja": "（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the affix or element that best completes the compound word.",
+        "questions": [
+          {
+            "id": "n2_mock_01-m3-01",
+            "number": 11,
+            "type": "word_formation",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "今回の アンケート結果は、世代（　）の 傾向を よく 表して いる。",
+            "options": [
+              "制",
+              "製",
+              "ご",
+              "別"
+            ],
+            "answer": 4,
+            "explanation": "世代別（せだいべつ）= by generation / broken down by age group."
+          },
+          {
+            "id": "n2_mock_01-m3-02",
+            "number": 12,
+            "type": "word_formation",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この 地域では、毎年 住民の 手に よる 緑化（　）活動が 行われて いる。",
+            "options": [
+              "直前",
+              "未定",
+              "無断",
+              "推進"
+            ],
+            "answer": 4,
+            "explanation": "緑化推進活動 = greening promotion activity (推進 = promotion/driving forward)."
+          },
+          {
+            "id": "n2_mock_01-m3-03",
+            "number": 13,
+            "type": "word_formation",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "書類の 記入もれが 見つかったため、（　）提出を 求められた。",
+            "options": [
+              "再",
+              "未",
+              "不",
+              "非"
+            ],
+            "answer": 1,
+            "explanation": "再提出（さいていしゅつ）= resubmission."
+          },
+          {
+            "id": "n2_mock_01-m3-04",
+            "number": 14,
+            "type": "word_formation",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "あの 作家は、人間の 繊細な 心理を 描く ことに たけた 表現（　）の 持ち主だ。",
+            "options": [
+              "感",
+              "率",
+              "費",
+              "力"
+            ],
+            "answer": 4,
+            "explanation": "表現力（ひょうげんりょく）= expressive ability, power of expression."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 4,
+        "key": "m4",
+        "type": "vocab_in_context",
+        "instruction_ja": "（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the word that best fits the blank.",
+        "questions": [
+          {
+            "id": "n2_mock_01-m4-01",
+            "number": 15,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "新しい 法律の 導入を めぐって、専門家の 間でも 意見が （　） いる。",
+            "options": [
+              "わかれて",
+              "ずれて",
+              "はずれて",
+              "ほどけて"
+            ],
+            "answer": 1,
+            "explanation": "意見が分かれる（わかれる）= opinions are divided."
+          },
+          {
+            "id": "n2_mock_01-m4-02",
+            "number": 16,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "実験の 数値に わずかだが 無視できない （　）が 見つかった。",
+            "options": [
+              "大差",
+              "落差",
+              "誤差",
+              "格差"
+            ],
+            "answer": 3,
+            "explanation": "誤差（ごさ）= margin of error, discrepancy in measurement."
+          },
+          {
+            "id": "n2_mock_01-m4-03",
+            "number": 17,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "彼は 相手の 話を （　） 聞く のではなく、まず 最後まで 受け止める 姿勢を 大切に している。",
+            "options": [
+              "おぎなって",
+              "つらぬいて",
+              "あおって",
+              "さえぎって"
+            ],
+            "answer": 4,
+            "explanation": "話を遮る（さえぎる）= to interrupt someone's speech."
+          },
+          {
+            "id": "n2_mock_01-m4-04",
+            "number": 18,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "計画の 修正には 同意するが、予算の 削減に ついては （　）の 検討が 必要だ。",
+            "options": [
+              "せめて",
+              "さらなる",
+              "ろくに",
+              "ざっと"
+            ],
+            "answer": 2,
+            "explanation": "さらなる + noun = further (examination/effort)."
+          },
+          {
+            "id": "n2_mock_01-m4-05",
+            "number": 19,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "長年 続いた 取引先との 信頼関係を （　） しない よう、慎重に 対応しよう。",
+            "options": [
+              "かなわ",
+              "そこなわ",
+              "たまわ",
+              "うらやま"
+            ],
+            "answer": 2,
+            "explanation": "損なう（そこなう）= to damage/impair (trust, health, mood)."
+          },
+          {
+            "id": "n2_mock_01-m4-06",
+            "number": 20,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この 資料は 社内限定なので、外部への （　）は 厳禁と なって いる。",
+            "options": [
+              "浸透",
+              "推移",
+              "普及",
+              "流出"
+            ],
+            "answer": 4,
+            "explanation": "流出（りゅうしゅつ）= leak/outflow (of confidential information)."
+          },
+          {
+            "id": "n2_mock_01-m4-07",
+            "number": 21,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "プレゼンの 時間が 限られて いたので、要点を （　） 説明した。",
+            "options": [
+              "漠然と",
+              "簡潔に",
+              "粗雑に",
+              "軽快に"
+            ],
+            "answer": 2,
+            "explanation": "簡潔に（かんけつに）= concisely, succinctly."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 5,
+        "key": "m5",
+        "type": "paraphrase",
+        "instruction_ja": "＿＿の文に意味が最も近いものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the sentence closest in meaning.",
+        "questions": [
+          {
+            "id": "n2_mock_01-m5-01",
+            "number": 22,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "担当者の 不手際で、納品が 大幅に 遅れて しまった。",
+            "options": [
+              "担当者の 判断で、納品が 大幅に 遅れて しまった。",
+              "担当者の 希望で、納品が 大幅に 遅れて しまった。",
+              "担当者の ミスで、納品が 大幅に 遅れて しまった。",
+              "担当者の 転勤で、納品が 大幅に 遅れて しまった。"
+            ],
+            "answer": 3,
+            "explanation": "不手際（ふてぎわ）= mishandling, blunder, mistake."
+          },
+          {
+            "id": "n2_mock_01-m5-02",
+            "number": 23,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "その 提案は、現実的な 観点から 見て 実現が 難しい。",
+            "options": [
+              "その 提案は、現実的な 場所では 実現が 難しい。",
+              "その 提案は、現実的な 時間に 見て 実現が 難しい。",
+              "その 提案は、現実的な 費用を 払っても 実現が 難しい。",
+              "その 提案は、現実的な 立場で 考えると 実現が 難しい。"
+            ],
+            "answer": 4,
+            "explanation": "観点から見る = look at from the standpoint/perspective of."
+          },
+          {
+            "id": "n2_mock_01-m5-03",
+            "number": 24,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "新しい 制度は、社員の 間に 徐々に 浸透しつつ ある。",
+            "options": [
+              "新しい 制度は、社員の 間に 徐々に 広まり 定着しつつ ある。",
+              "新しい 制度は、社員の 間に 徐々に 忘れられつつ ある。",
+              "新しい 制度は、社員の 間に 徐々に 反発を 招きつつ ある。",
+              "新しい 制度は、社員の 間に 徐々に 廃止されつつ ある。"
+            ],
+            "answer": 1,
+            "explanation": "浸透する（しんとうする）= permeate, take root, become widespread."
+          },
+          {
+            "id": "n2_mock_01-m5-04",
+            "number": 25,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "彼女の 説明は いつも 的確で、疑問が すぐ 解消される。",
+            "options": [
+              "彼女の 説明は いつも ポイントを押さえていて、疑問が すぐ 解消される。",
+              "彼女の 説明は いつも 冗長で、疑問が すぐ 解消される。",
+              "彼女の 説明は いつも 曖昧で、疑問が すぐ 解消される。",
+              "彼女の 説明は いつも 大げさで、疑問が すぐ 解消される。"
+            ],
+            "answer": 1,
+            "explanation": "的確（てきかく）= accurate, right on target."
+          },
+          {
+            "id": "n2_mock_01-m5-05",
+            "number": 26,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "その 議論は、結局 うやむやに なって 終わって しまった。",
+            "options": [
+              "その 議論は、結局 白紙から やり直す ことに なった。",
+              "その 議論は、結局 はっきりしない まま 終わって しまった。",
+              "その 議論は、結局 全員一致で 結論が 出た。",
+              "その 議論は、結局 大変 もりあがって 終わって しまった。"
+            ],
+            "answer": 2,
+            "explanation": "うやむやになる = end ambiguously without a clear conclusion."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 6,
+        "key": "m6",
+        "type": "usage",
+        "instruction_ja": "つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the sentence that uses the word correctly.",
+        "questions": [
+          {
+            "id": "n2_mock_01-m6-01",
+            "number": 27,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "見直す",
+            "stem": "見直す",
+            "options": [
+              "落とし物の 財布を 警察署に 見直した。",
+              "風邪を ひいたので、病院で 先生に 喉を 見直して もらった。",
+              "昨年度の データを 踏まえて、販売戦略を 根本から 見直す ことに した。",
+              "駅前に できた 新しい ビルを、毎日 窓から 見直して いる。"
+            ],
+            "answer": 3,
+            "explanation": "見直す（みなおす）= review/re-examine (a plan, strategy, lifestyle)."
+          },
+          {
+            "id": "n2_mock_01-m6-02",
+            "number": 28,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "おのずと",
+            "stem": "おのずと",
+            "options": [
+              "彼は おのずと 大声で 怒鳴り、会議室を 出て 行った。",
+              "来週の 旅行に向けて、おのずと 新しい 靴を 買った。",
+              "毎日 コツコツ 練習を 続けて いれば、実力は おのずと 身に つく ものだ。",
+              "急な 来客が あったので、おのずと 部屋を 片づけた。"
+            ],
+            "answer": 3,
+            "explanation": "おのずと = naturally, of its own accord (without deliberate forcing)."
+          },
+          {
+            "id": "n2_mock_01-m6-03",
+            "number": 29,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "踏まえる",
+            "stem": "踏まえる",
+            "options": [
+              "新しい じゅうたんを 部屋に 踏まえて 敷いた。",
+              "市民からの 要望を 踏まえて、バスの 運行ルートが 変更された。",
+              "満員電車の中で 隣の 人の 靴を 踏まえて しまった。",
+              "階段を 踏み外して 足首を 踏まえて しまった。"
+            ],
+            "answer": 2,
+            "explanation": "踏まえる（ふまえる）= take into account, base (a decision) on."
+          },
+          {
+            "id": "n2_mock_01-m6-04",
+            "number": 30,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "もろい",
+            "stem": "もろい",
+            "options": [
+              "今日の 天気は もろくて、洗濯物が よく 乾く。",
+              "この 料理は 塩気が もろくて とても おいしい。",
+              "彼は いつも 時間に もろく、一度も 遅刻した ことが ない。",
+              "見た目は 頑丈そうだが、強い 衝撃には 意外と もろい 素材だ。"
+            ],
+            "answer": 4,
+            "explanation": "脆い（もろい）= fragile, brittle, easily broken or defeated."
+          },
+          {
+            "id": "n2_mock_01-m6-05",
+            "number": 31,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "いたって",
+            "stem": "いたって",
+            "options": [
+              "この レストランは 駅前で、いたって 階段を 下りた 所に ある。",
+              "台風が 近づき、風が いたって 吹き 始めた。",
+              "手術後の 経過は いたって 順調で、来週には 退院できる 見込みだ。",
+              "彼は 毎日 いたって 会社へ 出勤して いる。"
+            ],
+            "answer": 3,
+            "explanation": "至って（いたって）= extremely, exceedingly (paired with calm adjectives like 順調, 簡単, 健康)."
+          }
+        ]
+      },
+      {
+        "part": "grammar",
+        "mondai": 7,
+        "key": "g7",
+        "type": "grammar_fill",
+        "instruction_ja": "つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the grammar expression that best fits the blank.",
+        "questions": [
+          {
+            "id": "n2_mock_01-g7-01",
+            "number": 32,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "今回の 契約に （　）、いくつか 確認して おきたい 事項が あります。",
+            "options": [
+              "あたって",
+              "かけて",
+              "そって",
+              "つれて"
+            ],
+            "answer": 1,
+            "explanation": "〜にあたって = on the occasion of / prior to starting (a formal event or step)."
+          },
+          {
+            "id": "n2_mock_01-g7-02",
+            "number": 33,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "天候に （　）、明日の 説明会は 予定どおり 実施いたします。",
+            "options": [
+              "よらず",
+              "かかわらず",
+              "くらべず",
+              "かぎらず"
+            ],
+            "answer": 2,
+            "explanation": "〜にかかわらず = regardless of (weather, age, etc.)."
+          },
+          {
+            "id": "n2_mock_01-g7-03",
+            "number": 34,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "一度 引き受けた （　）、途中で 投げ出す わけには いかない。",
+            "options": [
+              "うえで",
+              "わりに",
+              "からには",
+              "あまり"
+            ],
+            "answer": 3,
+            "explanation": "〜からには = since / now that (strong sense of duty or determination)."
+          },
+          {
+            "id": "n2_mock_01-g7-04",
+            "number": 35,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "新システムは 便利に なった （　）、操作に 慣れる までは 時間が かかる。",
+            "options": [
+              "反面",
+              "あまり",
+              "どころか",
+              "ものなら"
+            ],
+            "answer": 1,
+            "explanation": "〜反面（はんめん）= on the other hand (presenting the opposite aspect of the same thing)."
+          },
+          {
+            "id": "n2_mock_01-g7-05",
+            "number": 36,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "急な 展開に おどろく（　）、しばらく 何とも 言い出せなかった。",
+            "options": [
+              "もとで",
+              "おかげで",
+              "うえで",
+              "あまり"
+            ],
+            "answer": 4,
+            "explanation": "V-るあまり = out of excessive (surprise/emotion), e.g. おどろくあまり."
+          },
+          {
+            "id": "n2_mock_01-g7-06",
+            "number": 37,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "契約書を よく 読んだ （　）、署名して いただく よう お願いいたします。",
+            "options": [
+              "ばかりに",
+              "せいで",
+              "うえで",
+              "ものの"
+            ],
+            "answer": 3,
+            "explanation": "V-たうえで = after doing V (and based on that)."
+          },
+          {
+            "id": "n2_mock_01-g7-07",
+            "number": 38,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "あの 店で 食事を する （　）、最低でも 1時間以上は 待つ 覚悟が いる。",
+            "options": [
+              "となれば",
+              "からには",
+              "くせに",
+              "ものの"
+            ],
+            "answer": 1,
+            "explanation": "〜となれば = if it comes to / when it comes to doing..."
+          },
+          {
+            "id": "n2_mock_01-g7-08",
+            "number": 39,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "最新の 調査結果から すると、消費者の 意識は 確実に 変わり（　） ある。",
+            "options": [
+              "つつ",
+              "ながら",
+              "かけ",
+              "がち"
+            ],
+            "answer": 1,
+            "explanation": "V-ます stem + つつある = is in the process of changing (formal written style)."
+          },
+          {
+            "id": "n2_mock_01-g7-09",
+            "number": 40,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "今回の 調査は、あくまで 問題点を 明らかに するための 第一歩（　）。",
+            "options": [
+              "といった",
+              "ときたら",
+              "にすぎない",
+              "にほかならない"
+            ],
+            "answer": 3,
+            "explanation": "〜にすぎない = is merely / is nothing more than."
+          },
+          {
+            "id": "n2_mock_01-g7-10",
+            "number": 41,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "こんな 単純な 計算ミスを 繰り返す （　）、プロとしての 自覚が 足りない と 言わざるを えない。",
+            "options": [
+              "ものなら",
+              "ようでは",
+              "おかげで",
+              "どころか"
+            ],
+            "answer": 2,
+            "explanation": "V-ようでは = if someone keeps doing something bad like this, then..."
+          },
+          {
+            "id": "n2_mock_01-g7-11",
+            "number": 42,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この プロジェクトが 成功できたのは、メンバー 全員の 努力の 結果（　）。",
+            "options": [
+              "どころではない",
+              "にほかならない",
+              "わけにはいかない",
+              "かねない"
+            ],
+            "answer": 2,
+            "explanation": "〜にほかならない = is nothing other than / is precisely."
+          },
+          {
+            "id": "n2_mock_01-g7-12",
+            "number": 43,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "今の ペースで 残業を 続けて いたら、いつか 体調を 崩し（　）。",
+            "options": [
+              "ざるをえない",
+              "ほかない",
+              "っこない",
+              "かねない"
+            ],
+            "answer": 4,
+            "explanation": "V-ます stem + かねない = might well / runs the risk of (negative outcome)."
+          }
+        ]
+      },
+      {
+        "part": "grammar",
+        "mondai": 8,
+        "key": "g8",
+        "type": "sentence_order",
+        "instruction_ja": "つぎの文の ★ に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the phrase that goes in the ★ position.",
+        "questions": [
+          {
+            "id": "n2_mock_01-g8-01",
+            "number": 44,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この 技術は ＿＿ ＿＿ ★ ＿＿ されて いる。",
+            "options": [
+              "工業分野",
+              "だけでなく",
+              "医療分野で",
+              "応用が 期待"
+            ],
+            "correct_order": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "answer": 3,
+            "correct_sentence": "この 技術は 工業分野 だけでなく 医療分野で 応用が 期待 されて いる。",
+            "explanation": "工業分野(1) だけでなく(2) 医療分野で(3) 応用が 期待(4)。★ = 3 (医療分野で)."
+          },
+          {
+            "id": "n2_mock_01-g8-02",
+            "number": 45,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "相手の 立場を ＿＿ ★ ＿＿ ＿＿ ならない。",
+            "options": [
+              "言葉の 選び方に",
+              "いつも",
+              "気をつけなければ",
+              "理解した うえで"
+            ],
+            "correct_order": [
+              4,
+              2,
+              1,
+              3
+            ],
+            "answer": 2,
+            "correct_sentence": "相手の 立場を 理解した うえで いつも 言葉の 選び方に 気をつけなければ ならない。",
+            "explanation": "理解した うえで(4) いつも(2) 言葉の 選び方に(1) 気をつけなければ(3)。★ = 2 (いつも)."
+          },
+          {
+            "id": "n2_mock_01-g8-03",
+            "number": 46,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "今回の 調査は ＿＿ ＿＿ ★ ＿＿ いた。",
+            "options": [
+              "行われて",
+              "全国の 会社員を",
+              "千人規模で",
+              "対象に"
+            ],
+            "correct_order": [
+              2,
+              4,
+              3,
+              1
+            ],
+            "answer": 3,
+            "correct_sentence": "今回の 調査は 全国の 会社員を 対象に 千人規模で 行われて いた。",
+            "explanation": "全国の 会社員を(2) 対象に(4) 千人規模で(3) 行われて(1)。★ = 3 (千人規模で)."
+          },
+          {
+            "id": "n2_mock_01-g8-04",
+            "number": 47,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "たとえ 時間が ＿＿ ★ ＿＿ ＿＿ 重要だ。",
+            "options": [
+              "丁寧に",
+              "進める ことが",
+              "かかるとしても",
+              "最初の 準備を"
+            ],
+            "correct_order": [
+              3,
+              4,
+              1,
+              2
+            ],
+            "answer": 4,
+            "correct_sentence": "たとえ 時間が かかるとしても 最初の 準備を 丁寧に 進める ことが 重要だ。",
+            "explanation": "かかるとしても(3) 最初の 準備を(4) 丁寧に(1) 進める ことが(2)。★ = 4 (最初の 準備を)."
+          },
+          {
+            "id": "n2_mock_01-g8-05",
+            "number": 48,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "新しい 政策が ＿＿ ＿＿ ★ ＿＿ ある。",
+            "options": [
+              "評価される",
+              "課題が",
+              "まだ 多くの",
+              "一方で"
+            ],
+            "correct_order": [
+              1,
+              4,
+              3,
+              2
+            ],
+            "answer": 3,
+            "correct_sentence": "新しい 政策が 評価される 一方で まだ 多くの 課題が ある。",
+            "explanation": "評価される(1) 一方で(4) まだ 多くの(3) 課題が(2)。★ = 3 (まだ 多くの)."
+          }
+        ]
+      },
+      {
+        "part": "grammar",
+        "mondai": 9,
+        "key": "g9",
+        "type": "passage_cloze",
+        "instruction_ja": "つぎの文章を読んで、文章全体の内容を考えて、[49]から[53]の中に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Read the passage and choose the best expression for each blank.",
+        "questions": [
+          {
+            "id": "n2_mock_01-g9-01",
+            "number": 49,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n2_mock_01-p1",
+            "target": null,
+            "stem": "[49]",
+            "options": [
+              "につれて",
+              "にあたって",
+              "にそって",
+              "にもかかわらず"
+            ],
+            "answer": 1,
+            "explanation": "〜につれて = as (working styles become more diverse, tools change)."
+          },
+          {
+            "id": "n2_mock_01-g9-02",
+            "number": 50,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n2_mock_01-p1",
+            "target": null,
+            "stem": "[50]",
+            "options": [
+              "しかしながら",
+              "なぜなら",
+              "たとえば",
+              "つまり"
+            ],
+            "answer": 1,
+            "explanation": "しかしながら contrasts the benefit of instant communication with the new problem of notification fatigue."
+          },
+          {
+            "id": "n2_mock_01-g9-03",
+            "number": 51,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n2_mock_01-p1",
+            "target": null,
+            "stem": "[51]",
+            "options": [
+              "からには",
+              "かぎり",
+              "ものの",
+              "というより"
+            ],
+            "answer": 3,
+            "explanation": "便利であるものの = although it is convenient, (it also hurts focus)."
+          },
+          {
+            "id": "n2_mock_01-g9-04",
+            "number": 52,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n2_mock_01-p1",
+            "target": null,
+            "stem": "[52]",
+            "options": [
+              "設けておいた",
+              "設けさせる",
+              "設けてみる",
+              "設けてしまう"
+            ],
+            "answer": 3,
+            "explanation": "ルールを設けてみる = try setting a rule (gentle proposal)."
+          },
+          {
+            "id": "n2_mock_01-g9-05",
+            "number": 53,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n2_mock_01-p1",
+            "target": null,
+            "stem": "[53]",
+            "options": [
+              "わけにはいかない",
+              "のではないだろうか",
+              "はずがない",
+              "にすぎない"
+            ],
+            "answer": 2,
+            "explanation": "〜のではないだろうか = isn't it the case that...? (softly concluding an argument)."
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 10,
+        "key": "r10",
+        "type": "reading_short",
+        "instruction_ja": "つぎの(1)から(5)の文章を読んで、後の質問に対する答えとして最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Read each short text and choose the best answer.",
+        "questions": [
+          {
+            "id": "n2_mock_01-r10-01",
+            "number": 54,
+            "type": "reading_short",
+            "weight": 2,
+            "passage_id": "n2_mock_01-p2r",
+            "target": null,
+            "stem": "この メールを 受け取った 社員が、すぐに行うべき ことは 何か。",
+            "options": [
+              "来週 火曜日の 朝までに、自分の パソコンの OSを 更新する。",
+              "問題が なければ、特に 返信せず 更新だけ 行う。",
+              "水曜日までに 新しい 社用スマートフォンへ 交換する。",
+              "情報システム部に 電話して、古い パスワードを 削除して もらう。"
+            ],
+            "answer": 1,
+            "explanation": "「火曜日朝9時までに更新を完了させてください」とある。水曜日はメンテナンス日ではない。電話は不具合があった場合のみ。"
+          },
+          {
+            "id": "n2_mock_01-r10-02",
+            "number": 55,
+            "type": "reading_short",
+            "weight": 2,
+            "passage_id": "n2_mock_01-p3r",
+            "target": null,
+            "stem": "筆者が 述べている 「選ぶ自由の 落とし穴」とは 何か。",
+            "options": [
+              "店員に すすめられた 物は、常に 品質が 悪い こと。",
+              "選択肢が 多すぎる と、比較に 疲れて 納得感や 満足感が かえって 下がる こと。",
+              "選択肢が 少ない と、人は すぐに 買い物を あきらめて しまう こと。",
+              "インターネットの 口コミは、すべて 信用できる こと。"
+            ],
+            "answer": 2,
+            "explanation": "選択肢が増えすぎると「もっと良いものがあったのでは」と迷い、満足度がかえって下がると指摘している。"
+          },
+          {
+            "id": "n2_mock_01-r10-03",
+            "number": 56,
+            "type": "reading_short",
+            "weight": 2,
+            "passage_id": "n2_mock_01-p4r",
+            "target": null,
+            "stem": "この 通知から 分かる こととして、正しい ものは どれか。",
+            "options": [
+              "経理部への 提出期限が、毎月25日から 月末に 変更される。",
+              "交通費精算の 手続きを オンライン化しても、領収書の 原本提出は まだ 必要だ。",
+              "5月1日以降、紙の 申請書は 一切 受け付けられなく なる。",
+              "オンライン申請は、出張した 人だけが 使う ことができる。"
+            ],
+            "answer": 2,
+            "explanation": "「システム入力後も、当面の間は領収書原本の提出が必要」と明記されている。紙の申請も当面例外的に可、提出期限は従来どおり25日。"
+          },
+          {
+            "id": "n2_mock_01-r10-04",
+            "number": 57,
+            "type": "reading_short",
+            "weight": 2,
+            "passage_id": "n2_mock_01-p5r",
+            "target": null,
+            "stem": "筆者は、子どもへの 「失敗を 責めない 声かけ」に ついて どう 考えて いるか。",
+            "options": [
+              "成功した ときだけ ほめる ことで、失敗が なくなる。",
+              "どんな 場合でも まったく 叱らなければ、子どもは 自然に 成長する。",
+              "結果だけを 責めず、なぜ そうなったかを 一緒に 考える 姿勢が 挑戦心を 育てる。",
+              "失敗の 原因を 隠させる ほうが、本人の 自信に つながる。"
+            ],
+            "answer": 3,
+            "explanation": "結果そのものを責めるのではなく、工夫した点や次の改善点を一緒に考えることで挑戦し続ける力が伸びると述べている。"
+          },
+          {
+            "id": "n2_mock_01-r10-05",
+            "number": 58,
+            "type": "reading_short",
+            "weight": 2,
+            "passage_id": "n2_mock_01-p6r",
+            "target": null,
+            "stem": "この 案内を 読んだ 顧客が、返品を 希望する 場合に 気を つけるべき 点は どれか。",
+            "options": [
+              "開封済みでも、到着後1か月以内なら 送料無料で 返品できる。",
+              "自己都合の 返品は、どんな 商品でも 常に 不可で ある。",
+              "返品連絡は 電話のみで、メールでは 受け付けて いない。",
+              "不良品であれば、到着後8日以内なら 返送料は 会社負担と なる。"
+            ],
+            "answer": 4,
+            "explanation": "不良品・誤配送は到着後8日以内の連絡で返送料を会社が負担する。自己都合は未開封・7日以内で送料は顧客負担。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 11,
+        "key": "r11",
+        "type": "reading_medium",
+        "instruction_ja": "つぎの(1)から(3)の文章を読んで、後の質問に対する答えとして最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Read the medium passages and choose the best answer for each question.",
+        "questions": [
+          {
+            "id": "n2_mock_01-r11-01",
+            "number": 59,
+            "type": "reading_medium",
+            "weight": 3,
+            "passage_id": "n2_mock_01-p7r",
+            "target": null,
+            "stem": "筆者が 「少しの 不便さ」に 価値を 見いだして いる 理由は 何か。",
+            "options": [
+              "便利な 技術は すべて 故障しやすく、維持費が 高いから。",
+              "手間や 待ち時間が ある ことで、物事の 過程を 味わい、自分の 感覚や 判断を 働かせる 機会が 生まれるから。",
+              "不便な 生活の ほうが、常に 仕事を 早く 終わらせられるから。",
+              "現代の 人は、だれも スマートフォンを 使いたく ない と 思って いるから。"
+            ],
+            "answer": 2,
+            "explanation": "道に迷って街を知る例や手紙を待つ時間の例から、摩擦や手間こそが記憶や気づきを生むと主張している。"
+          },
+          {
+            "id": "n2_mock_01-r11-02",
+            "number": 60,
+            "type": "reading_medium",
+            "weight": 3,
+            "passage_id": "n2_mock_01-p7r",
+            "target": null,
+            "stem": "本文の <u>「最短ルートを 歩いている うちは 見えない 景色」</u> とは 何を 指して いるか。",
+            "options": [
+              "効率を 最優先していると 気づきにくい、偶然の 発見や 人の 温かさに ふれる 体験。",
+              "会社の 業務マニュアルに 書かれて いる 手順。",
+              "高速道路から 見える 山や 川の 景色。",
+              "地図アプリの 広告や 宣伝画面。"
+            ],
+            "answer": 1,
+            "explanation": "比喩表現。最短距離・最効率だけを追うと、寄り道で出会う店や風景、ちょっとした会話などの偶然の発見を見逃すということ。"
+          },
+          {
+            "id": "n2_mock_01-r11-03",
+            "number": 61,
+            "type": "reading_medium",
+            "weight": 3,
+            "passage_id": "n2_mock_01-p7r",
+            "target": null,
+            "stem": "筆者は、便利な 技術と 今後 どう 付き合うべきだと 提案して いるか。",
+            "options": [
+              "便利さを 否定せず 活用しながらも、あえて 手間を 残す 場面を 意識的に 選ぶべきだ。",
+              "若い 世代だけ 便利な 技術を 使うべきだ。",
+              "より 多くの 自動化ツールを 導入して、余暇を なくすべきだ。",
+              "すべての 便利な 道具を 捨て、昔と 同じ 生活に 戻るべきだ。"
+            ],
+            "answer": 1,
+            "explanation": "「便利さを手放せと言いたいわけではない」と明言したうえで、目的を持って「あえて不便を選ぶ」余白を勧めている。"
+          },
+          {
+            "id": "n2_mock_01-r11-04",
+            "number": 62,
+            "type": "reading_medium",
+            "weight": 3,
+            "passage_id": "n2_mock_01-p8r",
+            "target": null,
+            "stem": "筆者が 指摘する、リモートワーク中心の 職場で 失われがちな ものは 何か。",
+            "options": [
+              "会議の 議事録を 素早く 共有する 仕組み。",
+              "オンラインツールの 基本操作の 知識。",
+              "業務の 目的が 決まって いない、何気ない 雑談や 偶然の 情報交換。",
+              "社員ごとの 明確な 業務マニュアル。"
+            ],
+            "answer": 3,
+            "explanation": "用件があるときだけ連絡を取り合う環境では、エレベーターや給湯室で起きていた「目的のない雑談」が消えがちだと述べている。"
+          },
+          {
+            "id": "n2_mock_01-r11-05",
+            "number": 63,
+            "type": "reading_medium",
+            "weight": 3,
+            "passage_id": "n2_mock_01-p8r",
+            "target": null,
+            "stem": "雑談が 仕事の 成果にも よい 影響を 与える と 言われる 理由は どれか。",
+            "options": [
+              "ちょっとした 相談の ハードルが 下がり、新しい 発想や トラブルの 早期発見に つながるから。",
+              "雑談すれば 必ず 残業時間が 法律で 免除されるから。",
+              "正式な 会議を 一切 開く 必要が なくなるから。",
+              "上司の 機嫌が 悪くならなく なるから。"
+            ],
+            "answer": 1,
+            "explanation": "心理的な距離が縮まり、「ちょっと聞いていいですか」と早期に相談できることや、部署を越えたアイデアのヒントが生まれることが利点として挙げられている。"
+          },
+          {
+            "id": "n2_mock_01-r11-06",
+            "number": 64,
+            "type": "reading_medium",
+            "weight": 3,
+            "passage_id": "n2_mock_01-p8r",
+            "target": null,
+            "stem": "筆者が オンラインの 雑談タイムに ついて 気を つけるべきだと 考えて いる ことは 何か。",
+            "options": [
+              "毎日 朝一番に 参加を 義務化し、欠席者を 減点すべきだ。",
+              "オンラインでの 雑談は まったく 意味が ない ので やめるべきだ。",
+              "雑談中も 議事録を 取り、評価の 対象に すべきだ。",
+              "強制的に 作ると 負担に 感じる 人も いるため、自由参加で 気軽な 設計に すべきだ。"
+            ],
+            "answer": 4,
+            "explanation": "「雑談の強制はかえって窮屈さを生む」とし、無理のない頻度や自由参加の場づくりが大切だと結んでいる。"
+          },
+          {
+            "id": "n2_mock_01-r11-07",
+            "number": 65,
+            "type": "reading_medium",
+            "weight": 3,
+            "passage_id": "n2_mock_01-p9r",
+            "target": null,
+            "stem": "最近の 地域図書館が 「静かな 書庫」から 変わって いる 例として、本文に 挙げられて いない ものは どれか。",
+            "options": [
+              "地域の 歴史や 課題を 学ぶ ワークショップの 開催。",
+              "紙の 本を すべて 廃止し、有料の 電子書籍のみに 切り替え。",
+              "子ども向けの 読み聞かせや 相談を 行う、会話できる エリアの 設置。",
+              "カフェコーナーや コワーキングスペースの 併設。"
+            ],
+            "answer": 2,
+            "explanation": "会話可能エリア、ワークショップ、カフェ・作業スペース併設は挙げられているが、紙の本の全廃・有料電子化は記述にない。"
+          },
+          {
+            "id": "n2_mock_01-r11-08",
+            "number": 66,
+            "type": "reading_medium",
+            "weight": 3,
+            "passage_id": "n2_mock_01-p9r",
+            "target": null,
+            "stem": "図書館の 役割変化に 対して、一部から 出ている 懸念とは 何か。",
+            "options": [
+              "話し声や イベントが 増える ことで、静かに 読書や 研究を したい 人の 居場所が 狭まる こと。",
+              "入館料が 高くなりすぎて、学生が 利用できなく なる こと。",
+              "司書の 人数が 多すぎて、管理が 難しく なる こと。",
+              "本の 貸出期間が 短くなり すぎる こと。"
+            ],
+            "answer": 1,
+            "explanation": "「にぎわい重視のあまり、本来静かに集中して読書や調べ物をしたい利用者の環境が損なわれるのではないか」という慎重論が紹介されている。"
+          },
+          {
+            "id": "n2_mock_01-r11-09",
+            "number": 67,
+            "type": "reading_medium",
+            "weight": 3,
+            "passage_id": "n2_mock_01-p9r",
+            "target": null,
+            "stem": "筆者は、これからの 地域図書館に どのような 工夫が 必要だと 考えて いるか。",
+            "options": [
+              "空間や 時間帯を 分け、静けさを 守る 機能と 人と 情報を つなぐ 機能の 両立を 目指す。",
+              "図書館を すべて 民間の 商業施設に 売却する。",
+              "イベント専門の 施設に 改築し、本の 貸し出しは 停止する。",
+              "会話禁止の ルールを 以前より さらに 厳しく する。"
+            ],
+            "answer": 1,
+            "explanation": "階層や時間帯でのゾーニングなど、どちらか一方を切り捨てるのではなく両立させる工夫が鍵だと論じている。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 12,
+        "key": "r12",
+        "type": "reading_comparison",
+        "instruction_ja": "つぎのAとBの文章を読んで、後の質問に対する答えとして最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Read both texts A and B and compare their viewpoints.",
+        "questions": [
+          {
+            "id": "n2_mock_01-r12-01",
+            "number": 68,
+            "type": "reading_comparison",
+            "weight": 4,
+            "passage_id": "n2_mock_01-p10r",
+            "target": null,
+            "stem": "オフィスへの 「出社回帰」に ついて、AとBの 立場として 最も 適切な ものは どれか。",
+            "options": [
+              "AもBも、出社か 在宅かは すべての 業種で 一律に 決めるべきだと 述べて いる。",
+              "Aは 対面での 協働や 新人育成を 重視して 一定の 出社に 意義を 見いだし、Bは 生産性と 採用・定着の 面から 在宅中心の 柔軟な 働き方を 守るべきだと 主張して いる。",
+              "Aは 原則出社を 強く 推進しており、Bは 全面リモートワークの 廃止を 訴えて いる。",
+              "AもBも、通勤時間の 長さは 社員の 満足度に 影響しない と 考えて いる。"
+            ],
+            "answer": 2,
+            "explanation": "Aは対面での議論や新人指導のしやすさを挙げて出社の価値を強調し、Bは集中しやすさや育児・介護との両立、優秀な人材の定着の面から柔軟な在宅勤務を擁護している。"
+          },
+          {
+            "id": "n2_mock_01-r12-02",
+            "number": 69,
+            "type": "reading_comparison",
+            "weight": 4,
+            "passage_id": "n2_mock_01-p10r",
+            "target": null,
+            "stem": "AとBの 両方に 共通して 認められる 考え方は どれか。",
+            "options": [
+              "新入社員でも、誰からの サポートも 受けずに 一人で 学ぶ べきだ。",
+              "業務の 内容や 目的を 考えずに、出社か 在宅か の 二択で 割り切るべきではない。",
+              "オフィスは まったく 維持費が かからないので 常に 拡張すべきだ。",
+              "オンライン会議の ほうが、対面より 常に 創造的な 議論が できる。"
+            ],
+            "answer": 2,
+            "explanation": "Aは「業務の性質に合わせて対面とオンラインを組み合わせるべき」と述べ、Bも「本当に必要な場面だけ集まる設計が現実的」と述べており、二択の硬直化を避け目的別に運用する点で共通する。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 13,
+        "key": "r13",
+        "type": "reading_long",
+        "instruction_ja": "つぎの文章を読んで、後の質問に対する答えとして最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Read the long essay and choose the best answer for each question.",
+        "questions": [
+          {
+            "id": "n2_mock_01-r13-01",
+            "number": 70,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n2_mock_01-p11r",
+            "target": null,
+            "stem": "筆者が、最近の 仕事や 学習で 「失敗を 回避する 傾向」が 強まって いる と 感じる 背景は 何か。",
+            "options": [
+              "失敗の 事例を 調べても、成功への ヒントは 一切 見つからないから。",
+              "企業や 学校が すべての 人に 長い 休暇を 義務づけて いるから。",
+              "昔に比べて、技術的な 問題を 解決する 道具が 減って しまったから。",
+              "最短手順や 正解が すぐに 手に 入る ように なり、遠回りや ミスが 「無駄」として 嫌われやすく なったから。"
+            ],
+            "answer": 4,
+            "explanation": "検索や自動化で「最初から正解だけを選ぶ」ことが容易になり、遠回りや試行錯誤がコスト・無駄と見なされがちだと分析している。"
+          },
+          {
+            "id": "n2_mock_01-r13-02",
+            "number": 71,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n2_mock_01-p11r",
+            "target": null,
+            "stem": "本文に <u>「借り物の 正解」</u> と あるが、どのような 状態を 指して いるか。",
+            "options": [
+              "図書館から 借りた 参考書に 載って いる 解答を 暗記した 状態。",
+              "自分で 試したり 悩んだり せずに、他人の 示した 結論だけを そのまま 当てはめた 状態。",
+              "友人と 協力して 作り上げた、オリジナルの 解決策。",
+              "失敗の 原因を 丁寧に 分析し、自分の 言葉で まとめた 記録。"
+            ],
+            "answer": 2,
+            "explanation": "試行錯誤の過程を飛ばして他人の正解を流用しただけの知識は、想定外の状況に直面したとき応用が利かないという意味。"
+          },
+          {
+            "id": "n2_mock_01-r13-03",
+            "number": 72,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n2_mock_01-p11r",
+            "target": null,
+            "stem": "筆者が この 文章で 最も 伝えたい ことは 何か。",
+            "options": [
+              "大きな 失敗ほど 賞賛されるべきなので、安全確認や 準備は 不要だ。",
+              "効率を 高める 工夫は 無意味なので、昔ながらの 方法だけで 働く べきだ。",
+              "すべての 組織は、マニュアルや 手順書を すぐに 廃棄する べきだ。",
+              "効率化の 価値を 認めつつも、小さな 失敗から 学び 自分の 判断力を 磨く 「試す時間」を 意識的に 残すべきだ。"
+            ],
+            "answer": 4,
+            "explanation": "「効率化そのものを悪者にする必要はない」と断った上で、致命的でない小さな失敗を許容し、自分で考え直す時間を設計することの重要性を主張している。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 14,
+        "key": "r14",
+        "type": "info_retrieval",
+        "instruction_ja": "下のページは、シェアオフィス「ワークベースみなと」の 会員プランと 会議室利用の 案内です。後の質問に対する答えとして最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Use the membership and meeting room guide to answer the questions.",
+        "questions": [
+          {
+            "id": "n2_mock_01-r14-01",
+            "number": 73,
+            "type": "info_retrieval",
+            "weight": 5,
+            "passage_id": "n2_mock_01-p12r",
+            "target": null,
+            "stem": "フリーランスで 働く 高橋さんは、平日の 日中（10:00〜17:00）と 土日の 両方で スペースを 利用したいと 考えて いる。また、仕事上 「法人登記」が 必須で、会議室を 毎月 合計6時間 利用する 予定だ。条件を 満たす 最も 安い プランを 選んだ 場合、毎月の 支払い合計（税込10%）は いくらか。",
+            "options": [
+              "21,400円",
+              "30,800円",
+              "23,540円",
+              "20,240円"
+            ],
+            "answer": 3,
+            "explanation": "平日日中＋土日の両方で利用でき法人登記が可能なのは「スタンダード」と「プレミアム」。スタンダードの場合：基本16,000円＋法人登記オプション3,000円＋会議室超過2時間（6−4時間）×1,200円＝2,400円 → 税抜合計21,400円 → 税込10%で23,540円。プレミアムは税込30,800円なのでスタンダードが最安。21,400円は税抜、20,240円は登記料の加算漏れ。"
+          },
+          {
+            "id": "n2_mock_01-r14-02",
+            "number": 74,
+            "type": "info_retrieval",
+            "weight": 5,
+            "passage_id": "n2_mock_01-p12r",
+            "target": null,
+            "stem": "4月1日に 「初月半額キャンペーン」を 使って スタンダードプランに 入会した 佐藤さんが、6月1日から ライトプランへ 変更したいと 考えて いる。また、今週末の 土曜日に 取引先1名を 招いて、会議室を 2時間 予約したい。この 案内から 考えて、正しい ものは どれか。",
+            "options": [
+              "会議室は 土曜日の 当日に 窓口へ 行けば 予約できるが、ゲストの 参加は 不可だ。",
+              "取引先は 非会員なので 1名でも 1時間につき 500円の ゲスト料が かかるが、変更申請は 可能だ。",
+              "5月15日までに マイページから 申請すれば、6月1日から ライトプランへ 変更できる。",
+              "取引先1名の ゲスト料は 無料だが、最低契約期間中のため 6月1日からの プラン変更は できない。"
+            ],
+            "answer": 4,
+            "explanation": "初月半額キャンペーン利用時は最低契約期間が3か月（4月・5月・6月）となり、期間中のプラン変更・解約はできない（最短変更は7月1日、申請締切は6月15日）。また、会員同伴の非会員ゲストは1日2名まで無料なので、取引先1名のゲスト料はかからない。会議室予約は前日17:00まで。"
+          }
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "id": "n2_mock_01-p1",
+        "kind": "cloze",
+        "title": "チャット時代の 集中力",
+        "text": "働き方が 多様化する [49]、職場でも チャットツールを 使う ことが 当たり前に なった。離れた 場所に いても すぐに やり取りできる 点は 大変 便利である。[50]、数分おきに 通知が 届く ことで、思考が 細切れに なって しまう という 新たな 課題も 浮かび上がって いる。\n　いつでも 返信できる 環境は、迅速さを 高める [51]、一つの 作業に 深く 集中する 時間を 奪いがちだ。実際に、通知を 切った 時間帯の ほうが、質の 高い 成果物が できた という 調査結果も ある。大切な のは ツールを 否定する ことではなく、「午前中は 急ぎの 連絡以外は 返信しない」といった 小さな ルールを チームで [52] ことだろう。つながりすぎない 工夫こそが、これからの 生産性を 支える 鍵に なる [53]。"
+      },
+      {
+        "id": "n2_mock_01-p2r",
+        "kind": "email",
+        "lead": "これは、社の 情報システム部から 全社員に 届いた メールです。",
+        "title": "件名：業務用パソコン OS更新のお願い",
+        "text": "社員各位\n\nセキュリティ強化のため、全社員の業務用パソコンを対象にOSの更新を実施します。つきましては、来週火曜日（15日）の午前9時までに、各自のパソコンで更新作業を完了させてください。作業時間は約20分です。\n更新後は通常どおり再起動されますが、万が一ログインできないなどの不具合が生じた場合は、情報システム部（内線4120）までお電話ください。問題なく完了した場合の報告は不要です。\nご協力のほど、よろしくお願いいたします。"
+      },
+      {
+        "id": "n2_mock_01-p3r",
+        "kind": "passage",
+        "title": "選択肢が多すぎることの矛盾",
+        "text": "品ぞろえが豊富な店は魅力的なものだが、選択肢が多すぎるとかえって買い物がしにくくなることがある。数十種類もの似た商品を前にすると、私たちは「失敗したくない」と慎重になり、比較するだけで疲れ果ててしまうのだ。さらに、苦労して一つを選んだあとでも、「別の商品のほうがよかったのではないか」という後悔が残りやすい。選ぶ自由があるはずなのに、納得感や満足感が下がってしまうという皮肉な現象は、情報にあふれた現代の暮らしのあちこちで起きている。"
+      },
+      {
+        "id": "n2_mock_01-p4r",
+        "kind": "notice",
+        "lead": "これは、社内掲示板に掲載された経理部からのお知らせです。",
+        "title": "交通費精算システム移行のご案内",
+        "text": "社員の皆様へ\n\n5月1日より、毎月の交通費精算を新オンラインシステムへ移行します。原則として、従来の紙の申請書は廃止されますが、システム操作に不慣れな方は5月分まで例外的に紙での提出を認めます。\nなお、オンラインで申請・承認が完了した後も、税務上の確認のため、当面の間は領収書の原本を経理部ボックスへ提出していただく必要があります。\n提出期限は従来どおり毎月25日です。ご理解とご協力をお願いします。"
+      },
+      {
+        "id": "n2_mock_01-p5r",
+        "kind": "passage",
+        "title": "失敗を学びへ変える声かけ",
+        "text": "子どもが何かに挑戦して失敗したとき、大人が結果だけを厳しく責めてしまうと、子どもは「次も失敗して怒られるくらいなら、やらないほうがいい」と守りに入りやすい。もちろん、何でも無条件に放置してよいわけではない。大切なのは、失敗した事実そのものを責めるのではなく、「どこまではうまくいったか」「次に変えるとしたら何か」を一緒に言葉にしていくことである。失敗を次に活かせる経験として扱ってもらえる安心感こそが、子どもが再び挑戦する意欲を支える。"
+      },
+      {
+        "id": "n2_mock_01-p6r",
+        "kind": "notice",
+        "lead": "オンラインショップの「返品・交換について」のページです。",
+        "title": "返品・交換のご案内",
+        "text": "お届けした商品に破損などの不良や誤配送があった場合は、商品到着後8日以内にメールまたはお問い合わせフォームよりご連絡ください。返送料は当社負担にて交換または返金を承ります。\nお客様のご都合による返品（イメージ違い・サイズ違い等）は、未開封・未使用かつ商品到着後7日以内にご連絡いただいた場合のみお受けします。この場合、返送料はお客様のご負担となります。なお、食品・オーダーメイド品は返品対象外です。"
+      },
+      {
+        "id": "n2_mock_01-p7r",
+        "kind": "essay",
+        "title": "あえて「不便」を残す価値",
+        "text": "私たちの暮らしは、この数十年で驚くほど便利になった。道に迷うこともなく、買い物は数回のタップで翌日に届き、翻訳や検索も一瞬で済む。もちろん、時間や体力の節約になること自体はありがたい。\n　しかし最近、すべてが滑らかで速くなったからこそ、少しだけ失われてしまったものがあるのではないかと感じる。たとえば、地図を片手に少し迷いながら歩いた町の裏通りは、何年たっても妙に覚えている。反対に、案内の画面だけを見てたどり着いた場所は、景色すらほとんど記憶に残らない。待ち時間や手間、ちょっとした迷いといった「少しの不便さ」があることで、人は立ち止まり、自分の目で周囲を見て、考えをめぐらす機会を得ていたのだ。\n　効率を追求し、<u>最短ルートを歩いているうちは見えない景色</u>は、仕事でも人間関係でも案外多い。最初から答えを調べる前に少し悩んでみる、急いでいる日でも一言だけ相手と直接話してみる。便利さを手放せと言いたいわけではない。ただ、すべてを自動化して済ませるのではなく、自分が味わいたい場面にだけはあえて手間を残す――そんな選び方が、これからの豊かな時間をつくるように思う。"
+      },
+      {
+        "id": "n2_mock_01-p8r",
+        "kind": "essay",
+        "title": "見えないところで組織を支える雑談",
+        "text": "在宅勤務が広がったことで、通勤の負担が減り、自分のペースで作業に集中しやすくなったという声は多い。一方で、オンライン中心のやり取りが続くうちに、「チームの空気が見えにくい」「ちょっとした相談がしづらくなった」という課題も聞こえてくる。\n　オフィスに出社していた頃は、会議の前後の数分間や、給湯室で偶然鉢合わせたときなど、目的のない雑談が自然に生まれていた。一見すると仕事と無関係な会話に思えるかもしれないが、こうしたやり取りは意外なほど大きな役割を果たしている。「今、少し詰まっていて」と深刻になる前に声をかけやすくなり、異なる部署の人から思いがけない解決のヒントをもらうこともあるからだ。\n　だからといって、毎日決まった時間に全員参加のオンライン雑談会を義務づけるのは逆効果になりやすい。無理に話すことを求められれば、人によってはかえって負担を感じ、窮屈な時間になってしまう。必要なのは、参加したい人が気軽に立ち寄れる自由な余白を設計し、業務の合間に雑談が生まれることを「無駄な時間」と見なさない職場の空気なのかもしれない。"
+      },
+      {
+        "id": "n2_mock_01-p9r",
+        "kind": "essay",
+        "title": "変わりゆく地域図書館のかたち",
+        "text": "かつて公共図書館といえば、「私語厳禁で、静かに本を借りたり読んだりする場所」という印象が強かった。しかし近年、各地でその姿が大きく変わりつつある。館内にカフェコーナーやコワーキングスペースを設けたり、子ども向けの読み聞かせや地域の歴史・防災を学ぶワークショップを積極的に開いたりする図書館が増えているのだ。\n　こうした変化の背景には、インターネットの普及で単純な調べ物なら自宅で済むようになったことや、少子高齢化によって地域住民が気軽に集える公共空間の価値が見直されていることがある。本を「貸し出す施設」から、人と情報、そして地域社会をつなぐ「開かれた拠点」へ進化しようとしているのである。\n　もっとも、こうした流れに対して慎重な意見もある。にぎわいを重視するあまり、話し声やイベントの音が増え、本来静かに読書や調査に打ち込みたい利用者の居場所が狭まってしまうのではないかという懸念だ。\n　どちらか一方を選ぶ必要はない。階やエリアによって会話可能な空間と静寂を守る空間を明確に分けたり、時間帯でイベントを調整したりする工夫を重ねれば、新しい図書館は多様な市民にとってより頼もしい存在になっていくはずだ。"
+      },
+      {
+        "id": "n2_mock_01-p10r",
+        "kind": "template",
+        "lead": "次のAとBは、企業の働き方に関するコラムの一部です。",
+        "title": "リモートワークと出社回帰をめぐる二つの意見",
+        "text": "以下の二つの文章を読み比べて、後の質問に答えなさい。",
+        "grid": {
+          "title": "A・Bの主張",
+          "items": [
+            {
+              "title": "【A】対面の価値を見直すべきだ",
+              "body": "在宅勤務の定着から数年がたち、再びオフィスへの出社を増やす企業が増えてきた。確かに一人で黙々と資料を作る作業には在宅が向いている。しかし、新しい企画を生み出す議論や、まだ仕事の進め方を覚えていない新入社員の育成においては、同じ空間で表情や細かな戸惑いを感じ取れる対面の強みは依然として大きい。もちろん週5日すべて出社に戻す必要はないが、業務の性質に合わせて対面とオンラインを意図的に組み合わせることこそ、組織全体の成長につながる。",
+              "note": "— 経営コンサルタントの視点"
+            },
+            {
+              "title": "【B】柔軟な働き方を手放すべきではない",
+              "body": "最近、一律で出社回数を増やす動きが広がっているが、その判断は慎重であるべきだ。通勤時間がなくなることで生まれた余力は、業務の質を高めるだけでなく、育児や介護と仕事を両立させる上でも決定的な意味を持つ。出社を義務づければ、遠方に住む優秀な人材の採用や定着が難しくなりかねない。チームの一体感は場所を共有しなくても工夫次第で保てる。全員を毎日集めるのではなく、本当に対面が必要な場面だけを選んで集まる設計のほうが、これからの時代には現実的だ。",
+              "note": "— 人事担当者の視点"
+            }
+          ]
+        }
+      },
+      {
+        "id": "n2_mock_01-p11r",
+        "kind": "essay",
+        "title": "「効率化」の先に残るもの",
+        "text": "今の社会では、仕事でも学びでも「いかに無駄を省き、最短で成果を出すか」が強く求められている。検索すれば数秒で模範解答が見つかり、自動化ツールを使えば面倒な下準備も一瞬で片づく。時間が限られている現代人にとって、効率化は確かに大きな味方である。\n　ただ、一つ気になることがある。最初から失敗しない手順や正解だけを探し続けるうちに、私たちは「遠回りして学ぶ力」を少しずつ失っていないだろうか。何かを作ってみて思い通りにいかず、「なぜだろう」と首をひねりながら試作品を作り直す。そうした過程は一見すると非効率に映るが、実はその試行錯誤の中にこそ、状況に応じて自分で判断する力が育つ種が隠れている。\n　誰かが整理してくれた手順や結論をそのまま当てはめるだけの<u>「借り物の正解」</u>は、前提条件が同じ間は頼りになる。しかし、想定外のトラブルや前例のない課題にぶつかったとき、自分で失敗して確かめた経験がなければ、次の一手をどう打てばよいか見えなくなってしまう。\n　もちろん、効率化そのものを悪者にする必要はないし、取り返しのつかない大きな失敗まで放置してよいわけでもない。重要なのは、致命的ではない「小さな失敗」を許容し、試して修正する時間を意識的に残すことだ。すべての余白をスピードで埋めてしまうのではなく、あえて手を動かして失敗できる余白を残すことが、結果として変化に強い個人と組織をつくるのではないだろうか。"
+      },
+      {
+        "id": "n2_mock_01-p12r",
+        "kind": "template",
+        "lead": "シェアオフィス「ワークベースみなと」の公式ウェブページに出ている利用案内です。",
+        "title": "ワークベースみなと　会員プラン・会議室利用案内",
+        "text": "お仕事や学習のスタイルに合わせて選べるプランをご用意しております。表示価格はすべて税抜きです（別途消費税10%がかかります）。",
+        "table": {
+          "headers": [
+            "プラン名",
+            "利用可能時間",
+            "料金（税抜）",
+            "会議室／法人登記"
+          ],
+          "rows": [
+            [
+              {
+                "head": "ドロップイン",
+                "sub": "都度利用（非会員）"
+              },
+              "平日 9:00〜19:00",
+              "1日 2,000円",
+              {
+                "head": "会議室：利用不可",
+                "sub": "法人登記：不可"
+              }
+            ],
+            [
+              {
+                "head": "ライト",
+                "sub": "平日日中向け"
+              },
+              "平日 9:00〜19:00",
+              "月額 8,000円",
+              {
+                "head": "無料枠2時間／超過1,500円/h",
+                "sub": "法人登記：不可"
+              }
+            ],
+            [
+              {
+                "head": "ナイト＆ホリデー",
+                "sub": "夜間・休日向け"
+              },
+              {
+                "head": "平日 18:00〜23:00",
+                "sub": "土日祝 7:00〜22:00"
+              },
+              "月額 10,000円",
+              {
+                "head": "無料枠2時間／超過1,500円/h",
+                "sub": "法人登記：不可"
+              }
+            ],
+            [
+              {
+                "head": "スタンダード",
+                "sub": "フルタイム定番"
+              },
+              "毎日 7:00〜22:00",
+              "月額 16,000円",
+              {
+                "head": "無料枠4時間／超過1,200円/h",
+                "sub": "法人登記：＋3,000円/月"
+              }
+            ],
+            [
+              {
+                "head": "プレミアム",
+                "sub": "24時間・法人向け"
+              },
+              "毎日 24時間",
+              "月額 28,000円",
+              {
+                "head": "無料枠10時間／超過1,000円/h",
+                "sub": "法人登記：料金込み"
+              }
+            ]
+          ]
+        },
+        "grid": {
+          "title": "ご利用・契約に関する規定",
+          "items": [
+            {
+              "title": "① 入会・キャンペーン",
+              "body": "初回登録料3,000円（税抜）。「初月半額キャンペーン」適用時は、最低契約期間が3か月となります。",
+              "note": "※最低契約期間中はプラン変更・解約不可（例：4月入会の場合、最短変更は7月1日）。"
+            },
+            {
+              "title": "② 会議室予約・ゲスト",
+              "body": "利用日の1か月前〜前日17:00までにマイページから予約。会員同伴の非会員ゲストは1日2名まで無料。",
+              "note": "※3名目以降は1名につき500円/時間（税抜）。当日予約不可。"
+            },
+            {
+              "title": "③ プラン変更・解約",
+              "body": "希望月の前月15日（23:59）までにマイページから申請してください。",
+              "note": "※16日以降の申請は翌々月1日からの適用となります。"
+            },
+            {
+              "title": "④ お支払い方法",
+              "body": "クレジットカード決済のみ。毎月25日に翌月分の月額料金・オプション料金を自動決済します。"
+            }
+          ]
+        },
+        "notes": [
+          "※すべての金額は税抜き表記です。お支払い時に消費税10%が加算されます。",
+          "※会議室の利用時間は1時間単位で切り上げ計算されます。未使用の無料枠は翌月へ繰り越せません。",
+          "※法人登記オプション（スタンダード：月3,000円・税抜）は契約開始月からのみ追加可能です。"
+        ],
+        "footer": "ワークベースみなと 運営事務局　https://workbase-minato.example/　（受付：平日 9:00〜18:00）"
+      }
+    ]
+  }
+]
