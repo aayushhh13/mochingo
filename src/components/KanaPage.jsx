@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useInert } from '../hooks/useInert.js';
 import { AppHeader, SegmentedControl } from './SharedControls.jsx';
 import { ArrowRightIcon, ChevronLeftIcon, RetryIcon, SpeakerIcon } from './Icons.jsx';
@@ -213,6 +213,19 @@ export function KanaPage({ active, onGoMenu }) {
   const [skipAsk, setSkipAsk] = useState(null);
   const [tick, setTick] = useState(0);
   const bump = () => setTick((t) => t + 1);
+
+  // This page stays mounted after the first visit, so leaving it must put the
+  // navigation back at the start (the lesson path), not on a stale
+  // lesson / chart / result / session screen.
+  useEffect(() => {
+    if (active) return;
+    setView('path');
+    setSession(null);
+    setResult(null);
+    setPicked(null);
+    setSkipAsk(null);
+    setTick((t) => t + 1);
+  }, [active]);
 
   const sel = cfg.s;
   const unlocked = kana.unlocked();

@@ -1,0 +1,54 @@
+diff --git a/src/components/KanaPage.jsx b/src/components/KanaPage.jsx
+index f18aa26..319fe1c 100644
+--- a/src/components/KanaPage.jsx
++++ b/src/components/KanaPage.jsx
+@@ -1,4 +1,4 @@
+-import React, { useMemo, useRef, useState } from 'react';
++import React, { useEffect, useMemo, useRef, useState } from 'react';
+ import { useInert } from '../hooks/useInert.js';
+ import { AppHeader, SegmentedControl } from './SharedControls.jsx';
+ import { ArrowRightIcon, ChevronLeftIcon, RetryIcon, SpeakerIcon } from './Icons.jsx';
+@@ -214,6 +214,19 @@ export function KanaPage({ active, onGoMenu }) {
+   const [tick, setTick] = useState(0);
+   const bump = () => setTick((t) => t + 1);
+ 
++  // This page stays mounted after the first visit, so leaving it must put the
++  // navigation back at the start (the lesson path), not on a stale
++  // lesson / chart / result / session screen.
++  useEffect(() => {
++    if (active) return;
++    setView('path');
++    setSession(null);
++    setResult(null);
++    setPicked(null);
++    setSkipAsk(null);
++    setTick((t) => t + 1);
++  }, [active]);
++
+   const sel = cfg.s;
+   const unlocked = kana.unlocked();
+ 
+diff --git a/src/components/MockTests.jsx b/src/components/MockTests.jsx
+index aff685b..4f0ddc6 100644
+--- a/src/components/MockTests.jsx
++++ b/src/components/MockTests.jsx
+@@ -866,6 +866,19 @@ export function MockTests({ active, onGoMenu }) {
+   examRef.current = exam;
+   const jumpRef = useRef(null);
+ 
++  // This page stays mounted after the first visit, so leaving it must put the
++  // navigation back at the start (level picker). A test that is still running
++  // is kept so a stray tap on Home doesn't throw the attempt away.
++  useEffect(() => {
++    if (active) return;
++    setResult(null);
++    if (!examRef.current) {
++      setView('levels');
++      setSoonLevel(null);
++      setOpenId(null);
++    }
++  }, [active]);
++
+   // Load the question bank the first time the page is shown.
+   useEffect(() => {
+     if (!active || tests) return;

@@ -866,6 +866,19 @@ export function MockTests({ active, onGoMenu }) {
   examRef.current = exam;
   const jumpRef = useRef(null);
 
+  // This page stays mounted after the first visit, so leaving it must put the
+  // navigation back at the start (level picker). A test that is still running
+  // is kept so a stray tap on Home doesn't throw the attempt away.
+  useEffect(() => {
+    if (active) return;
+    setResult(null);
+    if (!examRef.current) {
+      setView('levels');
+      setSoonLevel(null);
+      setOpenId(null);
+    }
+  }, [active]);
+
   // Load the question bank the first time the page is shown.
   useEffect(() => {
     if (!active || tests) return;
