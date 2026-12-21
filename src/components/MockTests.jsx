@@ -22,6 +22,8 @@ import {
   formatClock,
   loadAttempts,
   parseInfoRows,
+  parseRich,
+  plainText,
   saveAttempt,
   scoreTest,
   splitCloze,
@@ -31,8 +33,8 @@ import {
 } from '../utils/mockEngine.js';
 
 const LEVELS = [
-  { id: 'N5', blurb: 'Beginner', ready: true },
-  { id: 'N4', blurb: 'Upper beginner', ready: false },
+  { id: 'N5', blurb: 'Beginner', ready: true, count: '5 tests' },
+  { id: 'N4', blurb: 'Upper beginner', ready: true, count: '1 test' },
   { id: 'N3', blurb: 'Intermediate', ready: false },
   { id: 'N2', blurb: 'Upper intermediate', ready: false },
 ];
@@ -66,6 +68,14 @@ function Stem({ text }) {
   );
 }
 
+function Rich({ text, tokens = parseRich(text) }) {
+  return tokens.map((tok, i) => {
+    if (tok.u) return <u className="mk-ul" key={i}><Rich tokens={tok.u} /></u>;
+    if (tok.r) return <ruby key={i}>{tok.r}<rp>（</rp><rt>{tok.y}</rt><rp>）</rp></ruby>;
+    return <Stem key={i} text={tok.t} />;
+  });
+}
+
 function QuestionStem({ q }) {
   if (q.type === 'sentence_order') {
     return (
@@ -76,7 +86,7 @@ function QuestionStem({ q }) {
               {tok.slot === 'star' ? '★' : ''}
             </span>
           ) : (
-            <span key={i}>{tok.t}</span>
+            <span key={i}><Rich text={tok.t} /></span>
           )
         )}
       </p>
@@ -92,9 +102,9 @@ function QuestionStem({ q }) {
   const [a, u, b] = splitTarget(q);
   return (
     <p className="mk-stem jp" lang="ja">
-      <Stem text={a} />
-      {u && <u className="mk-ul"><Stem text={u} /></u>}
-      <Stem text={b} />
+      <Rich text={a} />
+      {u && <u className="mk-ul"><Rich text={u} /></u>}
+      <Rich text={b} />
     </p>
   );
 }
@@ -111,7 +121,7 @@ function PassageView({ p }) {
               {seg.n}
             </span>
           ) : (
-            <span key={i}>{seg.t}</span>
+            <span key={i}><Rich text={seg.t} /></span>
           )
         )}
       </p>
@@ -133,20 +143,42 @@ function PassageView({ p }) {
   } else {
     body = (
       <p className="mk-ptext jp" lang="ja">
-        {p.text}
+        <Rich text={p.text} />
       </p>
     );
   }
   return (
-    <figure className={`mk-passage ${p.kind}`}>
-      {p.title && <figcaption className="jp">{p.title}</figcaption>}
+    <div className={`mk-passage ${p.kind}`}>
+      {p.lead && <p className="mk-plead jp" lang="ja"><Rich text={p.lead} /></p>}
+      {p.title && <p className="mk-ptitle jp" lang="ja"><Rich text={p.title} /></p>}
+      {p.author && <p className="mk-pauthor jp" lang="ja"><Rich text={p.author} /></p>}
       {body}
-    </figure>
+      {p.table && (
+        <div className="mk-scroll">
+          <table className="mk-info jp" lang="ja">
+            <thead>
+              <tr>{p.table.headers.map((h, i) => <th key={i}><Rich text={h} /></th>)}</tr>
+            </thead>
+            <tbody>
+              {p.table.rows.map((row, i) => (
+                <tr key={i}>{row.map((c, j) => <td key={j}><Rich text={c} /></td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {p.notes && (
+        <ul className="mk-pnotes jp" lang="ja">
+          {p.notes.map((note, i) => <li key={i}><Rich text={note} /></li>)}
+        </ul>
+      )}
+      {p.footer && <p className="mk-pauthor jp" lang="ja"><Rich text={p.footer} /></p>}
+    </div>
   );
 }
 
 function optionLayout(options) {
-  const max = Math.max(...options.map((o) => [...o].length));
+  const max = Math.max(...options.map((o) => [...plainText(o)].length));
   if (max <= 7) return 'cols4';
   if (max <= 16) return 'cols2';
   return 'cols1';
@@ -166,7 +198,7 @@ function LevelPicker({ onPick }) {
           <button key={lv.id} className={`mk-level${lv.ready ? ' ready' : ''}`} onClick={() => onPick(lv)} aria-label={`${lv.id} mock tests${lv.ready ? '' : ', coming soon'}`}>
             <span className="mk-level-id jp">{lv.id}</span>
             <span className="mk-level-b">{lv.blurb}</span>
-            {lv.ready ? <span className="mk-pill ok">5 tests</span> : <span className="mk-pill">Coming soon</span>}
+            {lv.ready ? <span className="mk-pill ok">{lv.count}</span> : <span className="mk-pill">Coming soon</span>}
             <span className="mk-level-go" aria-hidden="true">
               <ChevronRightIcon size={20} />
             </span>
@@ -201,7 +233,7 @@ function TestCard({ test, summary, best, open, onToggle, onStart }) {
   return (
     <article className={`mk-test${open ? ' open' : ''}`}>
       <button className="mk-test-h" aria-expanded={open} aria-controls={`${test.id}-detail`} onClick={onToggle}>
-        <span className="mk-test-n jp">{test.title.replace(/^N5 Mock Test /, '')}</span>
+        <span className="mk-test-n jp">{test.title.replace(/^N\d Mock Test /, '')}</span>
         <span className="mk-test-t">
           <strong>{test.title}</strong>
           <small>{summary.marks} marks, {TOTAL_MINUTES} minutes</small>
@@ -266,7 +298,7 @@ function TestCard({ test, summary, best, open, onToggle, onStart }) {
 const DISCLAIMER =
   'Original practice questions written for Mochingo. The layout follows the general structure of the Japanese-Language Proficiency Test, but this app is independent and is not affiliated with or endorsed by the test organisers. Scores are estimates, not official scaled results.';
 
-function N5List({ tests, attempts, openId, onToggle, onStart, onBack }) {
+function TestList({ level, tests, attempts, openId, onToggle, onStart, onBack }) {
   const best = useMemo(() => bestByTest(attempts), [attempts]);
   return (
     <section className="mk-list" aria-labelledby="mkListH">
@@ -276,8 +308,8 @@ function N5List({ tests, attempts, openId, onToggle, onStart, onBack }) {
           <span>Levels</span>
         </button>
         <div>
-          <h2 id="mkListH">N5 mock tests</h2>
-          <p>Five full papers. Open one to see what is inside.</p>
+          <h2 id="mkListH">{level} mock tests</h2>
+          <p>Full papers. Open one to see what is inside.</p>
         </div>
       </div>
       {!tests ? (
@@ -336,7 +368,7 @@ function ExamQuestion({ q, answer, flagged, isActive, onAnswer, onFlag, onFocusQ
             }}
           >
             <span className="mk-ob" aria-hidden="true">{i + 1}</span>
-            <span className="mk-ot jp" lang="ja">{o}</span>
+            <span className="mk-ot jp" lang="ja"><Rich text={o} /></span>
           </button>
         ))}
       </div>
@@ -411,7 +443,7 @@ function ExamScreen({ exam, now, onAnswer, onFlag, onFocusQ, onMondai, onJump, o
           <header className="mk-ins">
             <span className="mk-mnum jp">{m.label}</span>
             <div>
-              <p className="jp" lang="ja">{m.ja}</p>
+              <p className="jp" lang="ja"><Rich text={m.ja} /></p>
               <small>{m.en}</small>
             </div>
           </header>
@@ -601,13 +633,13 @@ function ResultScreen({ result, onBack, onRetry }) {
                   {q.options.map((o, i) => (
                     <span key={i} className={`mk-rv-o${q.answer === i + 1 ? ' right' : ''}${mine === i + 1 && !ok ? ' wrong' : ''}`}>
                       <i>{i + 1}</i>
-                      <span className="jp" lang="ja">{o}</span>
+                      <span className="jp" lang="ja"><Rich text={o} /></span>
                     </span>
                   ))}
                 </div>
-                {q.correct_sentence && <p className="mk-rv-s jp" lang="ja">{q.correct_sentence}</p>}
+                {q.correct_sentence && <p className="mk-rv-s jp" lang="ja"><Rich text={q.correct_sentence} /></p>}
                 <p className="mk-rv-e">
-                  {mine ? `You chose ${mine}. ` : 'You left this blank. '}Answer: {q.answer}. {q.explanation}
+                  {mine ? `You chose ${mine}. ` : 'You left this blank. '}Answer: {q.answer}. <Rich text={q.explanation} />
                 </p>
               </li>
             );
@@ -627,6 +659,7 @@ export function MockTests({ active, onGoMenu }) {
   const desktop = useDesktop();
 
   const [view, setView] = useState('levels'); // levels | list | soon
+  const [level, setLevel] = useState('N5');
   const [soonLevel, setSoonLevel] = useState(null);
   const [openId, setOpenId] = useState(null);
   const [tests, setTests] = useState(null);
@@ -644,7 +677,9 @@ export function MockTests({ active, onGoMenu }) {
   useEffect(() => {
     if (!active || tests) return;
     let alive = true;
-    import('../data/mockN5.json').then((m) => alive && setTests(m.default));
+    Promise.all([import('../data/mockN5.json'), import('../data/mockN4.json')]).then(
+      ([n5, n4]) => alive && setTests([...n5.default, ...n4.default])
+    );
     return () => {
       alive = false;
     };
@@ -858,8 +893,9 @@ export function MockTests({ active, onGoMenu }) {
     body = <LevelSoon level={soonLevel} onBack={() => setView('levels')} />;
   } else if (view === 'list') {
     body = (
-      <N5List
-        tests={tests}
+      <TestList
+        level={level}
+        tests={tests?.filter((t) => t.level === level) ?? null}
         attempts={attempts}
         openId={openId}
         onToggle={(id) => setOpenId((cur) => (cur === id ? null : id))}
@@ -871,8 +907,10 @@ export function MockTests({ active, onGoMenu }) {
     body = (
       <LevelPicker
         onPick={(lv) => {
-          if (lv.ready) setView('list');
-          else {
+          if (lv.ready) {
+            setLevel(lv.id);
+            setView('list');
+          } else {
             setSoonLevel(lv);
             setView('soon');
           }

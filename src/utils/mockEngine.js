@@ -162,6 +162,23 @@ export function parseInfoRows(text) {
   return rows.length && rows.every((r) => r.length >= 2) ? rows : null;
 }
 
+/* Markup used in test text: {漢字|よみ} for furigana, <u>..</u> for underline. */
+export function parseRich(text) {
+  return String(text)
+    .split(/(<u>[\s\S]*?<\/u>|\{[^{}|]+\|[^{}|]+\})/)
+    .filter(Boolean)
+    .map((s) => {
+      if (s.startsWith('<u>')) return { u: parseRich(s.slice(3, -4)) };
+      const m = s.match(/^\{([^|]+)\|([^}]+)\}$/);
+      return m ? { r: m[1], y: m[2] } : { t: s };
+    });
+}
+
+/* Visible characters only, without markup or readings. */
+export function plainText(text) {
+  return String(text).replace(/<\/?u>/g, '').replace(/\{([^{}|]+)\|[^{}|]+\}/g, '$1');
+}
+
 /* ---------- history (localStorage) ---------- */
 
 export function loadAttempts() {
