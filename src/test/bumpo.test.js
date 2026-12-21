@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { BUMPO_WORDS, bbAdj, bbForms, bbVerb } from '../data/bumpoData.js';
+import { BUMPO_WORDS, FORMS_MAP, bbAdj, bbForms, bbVerb, formExample } from '../data/bumpoData.js';
+import { CARDS } from '../data/vocabData.js';
 
 describe('bbVerb conjugation rules', () => {
   it('conjugates ichidan verbs', () => {
@@ -67,6 +68,74 @@ describe('bbAdj & bbForms', () => {
     expect(BUMPO_WORDS.length).toBeGreaterThan(1000);
     for (const w of BUMPO_WORDS) {
       expect(Object.keys(w.f).length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('noun forms', () => {
+  const gakusei = bbForms('がくせい', 'noun', '');
+
+  it('builds the です family with every accepted answer', () => {
+    expect(gakusei.n_desu).toEqual(['がくせいです']);
+    expect(gakusei.n_deshita).toEqual(['がくせいでした']);
+    expect(gakusei.n_janai_desu).toEqual([
+      'がくせいじゃないです',
+      'がくせいではないです',
+      'がくせいじゃありません',
+      'がくせいではありません',
+    ]);
+    expect(gakusei.n_janakatta_desu).toEqual([
+      'がくせいじゃなかったです',
+      'がくせいではなかったです',
+      'がくせいじゃありませんでした',
+      'がくせいではありませんでした',
+    ]);
+    expect(gakusei.n_de).toEqual(['がくせいで']);
+  });
+
+  it('builds the plain forms and the extra forms', () => {
+    expect(gakusei.n_da).toEqual(['がくせいだ']);
+    expect(gakusei.n_janai).toEqual(['がくせいじゃない', 'がくせいではない']);
+    expect(gakusei.n_datta).toEqual(['がくせいだった']);
+    expect(gakusei.n_janakatta).toEqual(['がくせいじゃなかった', 'がくせいではなかった']);
+    expect(gakusei.n_deshou).toEqual(['がくせいでしょう']);
+    expect(gakusei.n_nara).toEqual(['がくせいなら', 'がくせいならば']);
+    expect(gakusei.cond_tara).toEqual(['がくせいだったら']);
+    expect(gakusei.nakereba).toEqual(['がくせいでなければ', 'がくせいじゃなければ']);
+    expect(gakusei.dearu).toEqual(['がくせいである']);
+    expect(gakusei.contraction_ja).toEqual(['がくせいじゃ']);
+  });
+
+  it('works for katakana and one-letter nouns', () => {
+    expect(bbForms('テレビ', 'noun', '').n_deshita).toEqual(['テレビでした']);
+    expect(bbForms('め', 'noun', '').n_janai_desu[0]).toBe('めじゃないです');
+  });
+
+  it('adds nouns to the word list without touching verbs and adjectives', () => {
+    const nouns = BUMPO_WORDS.filter((w) => w.kind === 'n');
+    expect(nouns.length).toBeGreaterThan(2000);
+    expect(new Set(BUMPO_WORDS.map((w) => w.id)).size).toBe(BUMPO_WORDS.length);
+    for (const n of nouns) {
+      expect(n.f.n_desu).toEqual([n.w + 'です']);
+      expect(n.cls).toBe('noun');
+    }
+    expect(BUMPO_WORDS.find((w) => w.id === '5-55').f.masu).toEqual(['あけます']);
+    expect(nouns.some((n) => n.w === 'がくせい')).toBe(true);
+    expect(new Set(nouns.map((n) => n.lvl))).toEqual(new Set([2, 3, 4, 5]));
+  });
+
+  it('uses real card ids from the vocabulary list', () => {
+    const ids = new Set(CARDS.map((c) => c.id));
+    for (const n of BUMPO_WORDS.filter((w) => w.kind === 'n')) {
+      expect(ids.has(n.id)).toBe(true);
+    }
+  });
+
+  it('every noun form has a name, a level and an example pattern', () => {
+    for (const k of Object.keys(gakusei)) {
+      expect(FORMS_MAP.get(k), k).toBeTruthy();
+      expect(formExample(k, 'n'), k).toContain('がくせい');
+      expect(formExample(k, 'v')).toBe(FORMS_MAP.get(k).ex);
     }
   });
 });

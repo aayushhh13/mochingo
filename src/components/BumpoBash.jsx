@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { BB_FORMS, BUMPO_WORDS, FORMS_MAP } from '../data/bumpoData.js';
+import { BB_FORMS, BUMPO_WORDS, FORMS_MAP, formExample } from '../data/bumpoData.js';
 import { norm } from '../utils/japanese.js';
 import { useInert } from '../hooks/useInert.js';
 import { useBashEngine } from '../hooks/useBashEngine.js';
@@ -190,6 +190,7 @@ export function BumpoBash({ active, onGoMenu }) {
                   { v: 'v', label: 'Verbs' },
                   { v: 'i', label: 'い-adj' },
                   { v: 'na', label: 'な-adj' },
+                  { v: 'n', label: 'Nouns' },
                 ]}
               />
             </div>
@@ -247,7 +248,7 @@ export function BumpoBash({ active, onGoMenu }) {
                 : 'No questions match. Try another word type or form.'}
             </p>
             <p className="b-pool" style={{ fontSize: '.74rem', opacity: 0.85 }}>
-              Verb groups come from JMdict (EDRDG, CC BY-SA 4.0). Answers are made by rules, so
+              Verb groups and noun types come from JMdict (EDRDG, CC BY-SA 4.0). Answers are made by rules, so
               please report any that look wrong.
             </p>
           </section>
@@ -337,7 +338,7 @@ export function BumpoBash({ active, onGoMenu }) {
                 id="pHint"
                 disabled={hintUsed}
                 onClick={() =>
-                  triggerHint(([, k]) => 'Pattern: ' + FORMS_MAP.get(k).ex, false)
+                  triggerHint(([e, k]) => 'Pattern: ' + formExample(k, e.kind), false)
                 }
               >
                 Hint
@@ -422,7 +423,7 @@ export function BumpoBash({ active, onGoMenu }) {
               </div>
               <div className="fb-def">
                 <span className="fb-r jp">Pattern</span>
-                <span className="fb-m jp">{fbForm.ex}</span>
+                <span className="fb-m jp">{formExample(fbFormKey, fbWord.kind)}</span>
               </div>
             </div>
           </>

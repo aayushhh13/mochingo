@@ -1,4 +1,5 @@
 import { PRAW } from './prawRaw.js';
+import { NRAW } from './nounRaw.js';
 
 export { PRAW };
 
@@ -17,6 +18,11 @@ export const BB_FORMS = [
   ['adj_past', 'Adjective past form', 5, 'a', 'たかい → たかかった · しずか → しずかだった'],
   ['adj_te', 'Adjective て-form', 5, 'a', 'たかい → たかくて · しずか → しずかで'],
   ['adj_adv', 'Adjective adverbial form', 5, 'a', 'たかい → たかく · しずか → しずかに'],
+  ['n_desu', 'Polite (です) form', 5, 'n', 'がくせい → がくせいです'],
+  ['n_janai_desu', 'Polite negative (じゃないです) form', 5, 'n', 'がくせい → がくせいじゃないです'],
+  ['n_deshita', 'Polite past (でした) form', 5, 'n', 'がくせい → がくせいでした'],
+  ['n_janakatta_desu', 'Polite past negative (じゃなかったです) form', 5, 'n', 'がくせい → がくせいじゃなかったです'],
+  ['n_de', 'で-form (noun)', 5, 'n', 'がくせい → がくせいで'],
   ['potential', 'Potential form', 4, 'v', 'のむ → のめる'],
   ['volitional', 'Volitional form', 4, 'v', 'のむ → のもう'],
   ['imperative', 'Imperative form', 4, 'v', 'のむ → のめ'],
@@ -26,6 +32,12 @@ export const BB_FORMS = [
   ['causative_passive', 'Causative-passive form', 4, 'v', 'のむ → のませられる / のまされる'],
   ['cond_ba', 'Conditional ば-form', 4, 'va', 'のむ → のめば · たかい → たかければ'],
   ['cond_tara', 'Conditional たら-form', 4, 'vaa', 'のむ → のんだら'],
+  ['n_da', 'Plain (だ) form', 4, 'n', 'がくせい → がくせいだ'],
+  ['n_janai', 'Plain negative (じゃない) form', 4, 'n', 'がくせい → がくせいじゃない'],
+  ['n_datta', 'Plain past (だった) form', 4, 'n', 'がくせい → がくせいだった'],
+  ['n_janakatta', 'Plain past negative (じゃなかった) form', 4, 'n', 'がくせい → がくせいじゃなかった'],
+  ['n_deshou', 'Polite probable (でしょう) form', 4, 'n', 'がくせい → がくせいでしょう'],
+  ['n_nara', 'Conditional なら form', 4, 'n', 'がくせい → がくせいなら'],
   ['zu', 'ず-form (ずに)', 3, 'v', 'のむ → のまずに'],
   ['nakereba', 'Negative conditional (なければ) form', 3, 'vaa', 'のむ → のまなければ'],
   ['masu_stem', 'Masu-stem (連用形)', 3, 'v', 'のむ → のみ'],
@@ -40,6 +52,14 @@ export const BB_FORMS = [
   ['contraction_ja', 'Colloquial contraction (じゃ)', 2, 'n', 'がくせい → がくせいじゃ'],
   ['contraction_cha', 'Colloquial contraction (ちゃ)', 2, 'v', 'たべる → たべちゃ · のむ → のんじゃ'],
 ];
+
+/* hint examples for the forms that nouns share with verbs and adjectives */
+const BB_NOUN_EX = {
+  cond_tara: 'がくせい → がくせいだったら',
+  nakereba: 'がくせい → がくせいでなければ',
+};
+export const formExample = (key, kind, forms = FORMS_MAP) =>
+  (kind === 'n' && BB_NOUN_EX[key]) || forms.get(key).ex;
 
 export const BB_ROWS = {
   u: 'わいえお',
@@ -337,7 +357,35 @@ export function bbAdj(w, cls) {
   return o;
 }
 
+/* Nouns (and pronouns) before the copula. Each form lists every accepted answer:
+   じゃ and では are both fine, and the 〜ありません style is accepted for the negatives. */
+export function bbNoun(w) {
+  return {
+    n_desu: [w + 'です'],
+    n_janai_desu: [w + 'じゃないです', w + 'ではないです', w + 'じゃありません', w + 'ではありません'],
+    n_deshita: [w + 'でした'],
+    n_janakatta_desu: [
+      w + 'じゃなかったです',
+      w + 'ではなかったです',
+      w + 'じゃありませんでした',
+      w + 'ではありませんでした',
+    ],
+    n_de: [w + 'で'],
+    n_da: [w + 'だ'],
+    n_janai: [w + 'じゃない', w + 'ではない'],
+    n_datta: [w + 'だった'],
+    n_janakatta: [w + 'じゃなかった', w + 'ではなかった'],
+    n_deshou: [w + 'でしょう'],
+    n_nara: [w + 'なら', w + 'ならば'],
+    cond_tara: [w + 'だったら'],
+    nakereba: [w + 'でなければ', w + 'じゃなければ'],
+    dearu: [w + 'である'],
+    contraction_ja: [w + 'じゃ'],
+  };
+}
+
 export function bbForms(w, cls, note) {
+  if (cls === 'noun') return bbNoun(w);
   return /^adj-/.test(cls) ? bbAdj(w, cls) : bbVerb(w, cls, note);
 }
 
@@ -345,13 +393,13 @@ export const FORMS_MAP = new Map(
   BB_FORMS.map((f) => [f[0], { k: f[0], name: f[1], lvl: f[2], ex: f[4] }])
 );
 
-export const BUMPO_WORDS = PRAW.map((r) => ({
+export const BUMPO_WORDS = [...PRAW, ...NRAW].map((r) => ({
   lvl: r[0],
   id: r[1],
   w: r[2],
   kj: r[3],
   cls: r[4],
   m: r[5],
-  kind: r[4] === 'adj-na' ? 'na' : /^adj-/.test(r[4]) ? 'i' : 'v',
+  kind: r[4] === 'noun' ? 'n' : r[4] === 'adj-na' ? 'na' : /^adj-/.test(r[4]) ? 'i' : 'v',
   f: bbForms(r[2], r[4], r[6]),
 }));

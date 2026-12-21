@@ -14,5 +14,5 @@ export const DECK_STATS = {
     2: 367,
   },
   bash: 4613,
-  bumpo: 1386,
+  bumpo: 4746,
 };
