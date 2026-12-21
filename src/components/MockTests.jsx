@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useInert } from '../hooks/useInert.js';
 import classroomArt from '../assets/mock/classroom.webp';
 import { AppHeader, HoldButton } from './SharedControls.jsx';
@@ -364,7 +365,7 @@ function optionLayout(options) {
 
 /* ---------- levels / list ---------- */
 
-function LevelPicker({ onPick, tests }) {
+function LevelPicker({ onPick, tests, active }) {
   return (
     <section className="mk-levels" aria-labelledby="mkLevelsH">
       <div className="mk-lead">
@@ -387,9 +388,13 @@ function LevelPicker({ onPick, tests }) {
           );
         })}
       </div>
-      <figure className="mk-scene" aria-hidden="true">
-        <img src={classroomArt} alt="" width="1600" height="1125" decoding="async" draggable="false" />
-      </figure>
+      {active &&
+        createPortal(
+          <figure className="mk-scene" aria-hidden="true">
+            <img src={classroomArt} alt="" width="2508" height="925" decoding="async" draggable="false" />
+          </figure>,
+          document.body
+        )}
     </section>
   );
 }
@@ -1118,6 +1123,7 @@ export function MockTests({ active, onGoMenu }) {
   } else {
     body = (
       <LevelPicker
+        active={active}
         tests={tests}
         onPick={(lv) => {
           if (lv.ready) {
