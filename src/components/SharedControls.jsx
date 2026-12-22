@@ -110,6 +110,7 @@ export function HoldButton({
   ariaLabel,
   hint = 'Press and hold to confirm',
   hintAlign = 'right',
+  hintDir = 'down',
   className = 'opt-btn',
   hidden = false,
 }) {
@@ -212,7 +213,10 @@ export function HoldButton({
         {icon}
         <span>{label}</span>
       </button>
-      <span className={`hold-hint${hintAlign === 'left' ? ' left' : ''}${hintShown ? ' show' : ''}`} role="status">
+      <span
+        className={`hold-hint${hintAlign === 'left' ? ' left' : ''}${hintDir === 'up' ? ' up' : ''}${hintShown ? ' show' : ''}`}
+        role="status"
+      >
         {hintShown ? hint : ''}
       </span>
     </span>

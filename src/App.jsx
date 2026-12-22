@@ -270,6 +270,7 @@ export default function App() {
         else if (e.key === '4') start('bumpo');
         else if (e.key === '5') start('vbash');
         else if (e.key === '6') start('progress');
+        else if (e.key === '7') start('kana');
         return;
       }
       if ((e.code === 'Space' || e.key === 'Enter') && !(e.target.closest && e.target.closest('a'))) {

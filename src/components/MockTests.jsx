@@ -472,6 +472,7 @@ function TestCard({ test, summary, best, open, onToggle, onStart }) {
                 id={`${test.id}-start`}
                 className="d-btn dark"
                 hintAlign="left"
+                hintDir="up"
                 hint="Keep holding to start"
                 label="Hold to start"
                 ariaLabel={`Start ${test.title}. Press and hold to confirm.`}
@@ -721,6 +722,7 @@ function ExamScreen({ exam, now, onAnswer, onFlag, onFocusQ, onMondai, onJump, o
               id="mkFinishPart"
               className="d-btn dark"
               hintAlign="left"
+              hintDir="up"
               hint={unanswered ? `${unanswered} unanswered. Keep holding to hand in` : 'Keep holding to hand in'}
               label={!isLastPart ? `Hold to hand in Part ${exam.partIdx + 1}` : 'Hold to hand in and see score'}
               ariaLabel="Hand in this part. Press and hold to confirm."

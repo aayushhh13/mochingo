@@ -302,147 +302,155 @@ function isKeyboardFocus(el) {
               </div>
             </div>
 
-            <section id="dVocab">
+            <section id="dVocab" className="d-modes" aria-label="Practice sections">
               <h2 className="d-h2">Pick a section</h2>
               <p className="d-sub">
-                Five active practice modes across N5–N2, plus more on the way. Press 1–6 to jump
+                Flashcards for relaxed study, Mochi Bash for ranked practice. Press 1–7 to jump
                 straight in.
               </p>
-              <div className="d-grid">
-                <div className="d-card vocab">
-                  <div className="d-ch">
-                    <div>
-                      <span
-                        className="d-ico jp"
-                        style={{ background: '#ff9a52', color: '#3a2013' }}
-                        aria-hidden="true"
-                      >
-                        あ
-                      </span>
-                      <h3>Vocab and Grammar</h3>
+              <div className="d-modes-grid">
+                <section className="d-mgroup flash" aria-labelledby="dFlashTitle">
+                  <div className="d-mg-h">
+                    <div className="d-mg-top">
+                      <h3 id="dFlashTitle">Flashcards</h3>
+                      <span className="m-badge soft">Practice only · unranked</span>
                     </div>
+                    <p>Study and review at your own pace. These do not count towards your rank.</p>
                   </div>
-                  <div className="d-tile">
-                    <div className="t">
-                      <h4>Vocab practice</h4>
-                      <span className="d-pill ok">Open</span>
-                    </div>
-                    <p>Flashcards for N5 to N2 with examples, kanji and readings.</p>
-                    <div className="f">
-                      <span id="dnV">{fmt(DECK_STATS.vocab)} words</span>
-                      <button
-                        className="d-btn"
-                        data-start="vocab"
-                        {...prefetchHandlers('vocab')}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onStart('vocab');
-                        }}
-                      >
-                        Start <kbd className="kbd-cap">1</kbd>
-                      </button>
-                    </div>
+                  <div className="d-mg-list">
+                    {[
+                      {
+                        mode: 'vocab',
+                        icon: iconVocab,
+                        title: 'Vocab',
+                        meta: `${fmt(DECK_STATS.vocab)} words`,
+                        desc: 'Flashcards for N5 to N2 with examples, kanji and readings.',
+                        key: '1',
+                        btn: '',
+                      },
+                      {
+                        mode: 'kanji',
+                        icon: iconKanji,
+                        title: 'Kanji',
+                        meta: `${fmt(DECK_STATS.kanji)} kanji`,
+                        desc: 'Meaning, on and kun readings and example words.',
+                        key: '2',
+                        btn: 'red',
+                      },
+                    ].map((t) => (
+                      <article className="d-mt" key={t.mode}>
+                        <div className="d-mt-top">
+                          <img className="d-mt-ico" src={t.icon} alt="" width="64" height="64" decoding="async" />
+                          <div>
+                            <h4>{t.title}</h4>
+                            <span className="d-mt-meta">{t.meta}</span>
+                          </div>
+                        </div>
+                        <p>{t.desc}</p>
+                        <button
+                          className={`d-btn ${t.btn}`.trim()}
+                          data-start={t.mode}
+                          aria-label={`Start ${t.title} flashcards`}
+                          {...prefetchHandlers(t.mode)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onStart(t.mode);
+                          }}
+                        >
+                          Start <kbd className="kbd-cap">{t.key}</kbd>
+                        </button>
+                      </article>
+                    ))}
                   </div>
-                  <div className="d-tile">
-                    <div className="t">
-                      <h4>Vocab Bash</h4>
-                      <span className="d-pill ok">Open</span>
-                    </div>
-                    <p>Type the reading or the Japanese word, quick-fire.</p>
-                    <div className="f">
-                      <span id="dnVB">{fmt(DECK_STATS.vocab)} words</span>
-                      <button
-                        className="d-btn amber"
-                        data-start="vbash"
-                        {...prefetchHandlers('vbash')}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onStart('vbash');
-                        }}
-                      >
-                        Start <kbd className="kbd-cap">5</kbd>
-                      </button>
-                    </div>
-                  </div>
-                  <div className="d-tile">
-                    <div className="t">
-                      <h4>Bumpo Bash</h4>
-                      <span className="d-pill ok">Open</span>
-                    </div>
-                    <p>Type the verb or adjective form asked, quick-fire.</p>
-                    <div className="f">
-                      <span id="dnP">{fmt(DECK_STATS.bumpo)} words</span>
-                      <button
-                        className="d-btn amber"
-                        data-start="bumpo"
-                        {...prefetchHandlers('bumpo')}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onStart('bumpo');
-                        }}
-                      >
-                        Start <kbd className="kbd-cap">4</kbd>
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                </section>
 
-                <div className="d-card kanji" id="dKanji">
-                  <div className="d-ch">
-                    <div>
-                      <span
-                        className="d-ico jp"
-                        style={{ background: '#c9474a' }}
-                        aria-hidden="true"
-                      >
-                        字
+                <section className="d-mgroup ranked" id="dKanji" aria-labelledby="dBashTitle">
+                  <div className="d-mg-h">
+                    <div className="d-mg-top">
+                      <h3 id="dBashTitle">Mochi Bash</h3>
+                      <span className="m-badge rank">
+                      <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      Ranked
                       </span>
-                      <h3>Kanji</h3>
                     </div>
+                    <p>Quick-fire typing drills. Every answer feeds your streak and Ranked Progress.</p>
                   </div>
-                  <div className="d-tile">
-                    <div className="t">
-                      <h4>Kanji practice</h4>
-                      <span className="d-pill ok">Open</span>
-                    </div>
-                    <p>Meaning, on and kun readings and example words.</p>
-                    <div className="f">
-                      <span id="dnK">{fmt(DECK_STATS.kanji)} kanji</span>
-                      <button
-                        className="d-btn red"
-                        data-start="kanji"
-                        {...prefetchHandlers('kanji')}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onStart('kanji');
-                        }}
-                      >
-                        Start <kbd className="kbd-cap">2</kbd>
-                      </button>
-                    </div>
+                  <div className="d-mg-list two">
+                    {[
+                      {
+                        mode: 'vbash',
+                        icon: iconVocabBash,
+                        title: 'Vocab Bash',
+                        meta: `${fmt(DECK_STATS.vocab)} words`,
+                        desc: 'Type the reading or the Japanese word, quick-fire.',
+                        key: '5',
+                      },
+                      {
+                        mode: 'bash',
+                        icon: iconKanjiBash,
+                        title: 'Kanji Bash',
+                        meta: `${fmt(DECK_STATS.bash)} words`,
+                        desc: 'Type the reading of each kanji word, quick-fire.',
+                        key: '3',
+                      },
+                      {
+                        mode: 'bumpo',
+                        icon: iconBumpoBash,
+                        title: 'Bumpo Bash',
+                        meta: `${fmt(DECK_STATS.bumpo)} words`,
+                        desc: 'Type the verb or adjective form asked, quick-fire.',
+                        key: '4',
+                      },
+                      {
+                        mode: 'kana',
+                        icon: null,
+                        title: 'Kana Bash',
+                        meta: 'Hiragana and katakana',
+                        desc: 'Learn and drill the kana until they stick.',
+                        key: '7',
+                      },
+                    ].map((t) => (
+                      <article className="d-mt" key={t.mode}>
+                        <div className="d-mt-top">
+                          {t.icon ? (
+                            <img className="d-mt-ico" src={t.icon} alt="" width="64" height="64" decoding="async" />
+                          ) : (
+                            <span className="d-mt-ico d-mt-kana" aria-hidden="true">
+                              <MochiUse />
+                              <b className="jp">あ</b>
+                            </span>
+                          )}
+                          <div>
+                            <h4>{t.title}</h4>
+                            <span className="d-mt-meta">{t.meta}</span>
+                          </div>
+                        </div>
+                        <p>{t.desc}</p>
+                        <button
+                          className="d-btn amber"
+                          data-start={t.mode}
+                          aria-label={`Start ${t.title}`}
+                          {...prefetchHandlers(t.mode)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onStart(t.mode);
+                          }}
+                        >
+                          Start <kbd className="kbd-cap">{t.key}</kbd>
+                        </button>
+                      </article>
+                    ))}
                   </div>
-                  <div className="d-tile">
-                    <div className="t">
-                      <h4>Kanji Bash</h4>
-                      <span className="d-pill ok">Open</span>
-                    </div>
-                    <p>Type the reading, quick-fire.</p>
-                    <div className="f">
-                      <span id="dnB">{fmt(DECK_STATS.bash)} words</span>
-                      <button
-                        className="d-btn amber"
-                        data-start="bash"
-                        {...prefetchHandlers('bash')}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onStart('bash');
-                        }}
-                      >
-                        Start <kbd className="kbd-cap">3</kbd>
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                </section>
               </div>
             </section>
 
