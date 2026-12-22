@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useInert } from '../../hooks/useInert.js'
 import { AppHeader, HoldButton } from '../../components/SharedControls.jsx'
 import { CloseIcon, MochiUse } from '../../components/Icons.jsx'
-import { store } from '../../utils/storage.js'
+import { progressTracker, store } from '../../utils/storage.js'
 import './mochiQuiz.css'
 
 const LEVELS = [['N5', 'Beginner'], ['N4', 'Elementary'], ['N3', 'Intermediate'], ['N2', 'Upper intermediate']]
@@ -16,23 +16,35 @@ function Ruby({ text }) {
   })
 }
 
-function Player({ quiz, active, onBack, onDone, onNext, onRunning }) {
+const shuffle = (list) => {
+  const out = [...list]
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
+}
+
+function Player({ quiz, ranked, active, onBack, onAgain, onDone, onNext, onRunning }) {
+  // Mounted once per attempt, so every attempt gets a new question order.
+  const [questions] = useState(() => shuffle(quiz.questions))
+  const [startedAt] = useState(() => Date.now())
   const [index, setIndex] = useState(0)
   const [picks, setPicks] = useState([])
   const [furigana, setFurigana] = useState(true)
   const [finished, setFinished] = useState(false)
-  const q = quiz.questions[index]
+  const q = questions[index]
   const picked = picks[index]
   const answered = picked !== undefined
-  const score = picks.filter((p, i) => p === quiz.questions[i].answerIndex).length
-  const last = index === quiz.questions.length - 1
+  const score = picks.filter((p, i) => p === questions[i].answerIndex).length
+  const last = index === questions.length - 1
 
   const choose = (i) => { if (!answered) setPicks([...picks, i]) }
   const advance = () => {
     if (!answered) return
     if (!last) return setIndex(index + 1)
     setFinished(true)
-    onDone(score)
+    onDone(score, Date.now() - startedAt)
   }
 
   // Lets the page know a quiz is in progress, so leaving needs a deliberate hold.
@@ -52,15 +64,16 @@ function Player({ quiz, active, onBack, onDone, onNext, onRunning }) {
   })
 
   if (finished) {
-    const missed = quiz.questions.filter((x, i) => picks[i] !== x.answerIndex)
+    const missed = questions.filter((x, i) => picks[i] !== x.answerIndex)
     return (
       <div className="mq-view">
         <div className="mq-result">
           <p className="mq-muted">{quiz.level} · Quiz {quiz.number} complete</p>
           <div className="mq-ring" style={{ '--pct': score * 10 }}><strong>{score}/10</strong></div>
+          <p><span className={`m-badge ${ranked ? 'rank' : 'soft'}`}>{ranked ? 'Ranked · saved to Ranked Progress' : 'Practice only · not saved to Ranked Progress'}</span></p>
           <div className="mq-actions">
             <button className="d-btn light" onClick={onBack}>All quizzes</button>
-            <button className="d-btn light" onClick={() => { setPicks([]); setIndex(0); setFinished(false) }}>Retry</button>
+            <button className="d-btn light" onClick={onAgain}>Try again</button>
             {onNext && <button className="d-btn dark" onClick={onNext}>Next quiz</button>}
           </div>
         </div>
@@ -89,7 +102,7 @@ function Player({ quiz, active, onBack, onDone, onNext, onRunning }) {
           icon={<CloseIcon size={16} strokeWidth={3} />}
           onComplete={onBack}
         />
-        <span>{quiz.level} · Quiz {quiz.number} · Question {index + 1} of 10</span>
+        <span>{quiz.level} · Quiz {quiz.number} · {ranked ? 'Ranked' : 'Practice only'} · Question {index + 1} of 10</span>
         <button className="d-btn light" aria-pressed={furigana} onClick={() => setFurigana(!furigana)}>
           Furigana {furigana ? 'on' : 'off'}
         </button>
@@ -133,6 +146,7 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
   const [level, setLevel] = useState(null)
   const [quizId, setQuizId] = useState(null)
   const [running, setRunning] = useState(false)
+  const [mode, setMode] = useState(null) // null (choosing) | 'ranked' | 'practice'
   const [best, setBest] = useState(() => store.get(KEY, {}))
 
   useEffect(() => {
@@ -145,6 +159,7 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
     if (active || running) return
     setLevel(null)
     setQuizId(null)
+    setMode(null)
   }, [active, running])
 
   // Holding Home is a confirmed exit, so the quiz in progress is dropped too.
@@ -156,11 +171,22 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
   const list = quizzes?.filter((x) => x.level === level) ?? []
   const quiz = list.find((x) => x.id === quizId)
 
-  const done = (score) => {
+  const openQuiz = (id) => {
+    setMode(null)
+    setQuizId(id)
+  }
+
+  const rankedBest = {}
+  for (const r of progressTracker.ranked('q')) rankedBest[r.id] = Math.max(r.got, rankedBest[r.id] ?? 0)
+
+  const done = (score, ms) => {
+    if (mode === 'ranked') {
+      progressTracker.recRanked('q', { id: quiz.id, lvl: quiz.level, got: score, max: 10, correct: score, answered: 10, total: 10, ms })
+    }
     const next = { ...best, [quiz.id]: Math.max(score, best[quiz.id] ?? 0) }
     setBest(next)
     store.set(KEY, next)
-    onComplete?.({ quizId: quiz.id, level: quiz.level, score, total: 10 }) // hook for Ranked
+    onComplete?.({ quizId: quiz.id, level: quiz.level, score, total: 10, ranked: mode === 'ranked' })
   }
 
   let body
@@ -168,8 +194,31 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
   else if (!quizzes) body = <p className="mq-muted">Loading quizzes…</p>
   else if (quiz) {
     const following = list[list.indexOf(quiz) + 1]
-    body = <Player key={quiz.id} quiz={quiz} active={active} onRunning={setRunning} onDone={done} onBack={() => setQuizId(null)}
-      onNext={following && (() => setQuizId(following.id))} />
+    body = mode ? (
+      <Player key={quiz.id} quiz={quiz} ranked={mode === 'ranked'} active={active} onRunning={setRunning} onDone={done}
+        onBack={() => openQuiz(null)} onAgain={() => setMode(null)} onNext={following && (() => openQuiz(following.id))} />
+    ) : (
+      <div className="mq-view">
+        <button className="d-btn light" onClick={() => openQuiz(null)}>← {level} quizzes</button>
+        <section className="mq-start">
+          <h2>{quiz.level} · Quiz {quiz.number}</h2>
+          <p className="mq-muted">10 questions, in a new order every attempt.</p>
+          <div className="mq-actions">
+            <HoldButton
+              id="mqRanked"
+              className="d-btn dark"
+              hintAlign="left"
+              hint="Keep holding to start ranked"
+              label="Hold to start ranked"
+              ariaLabel="Start this quiz as ranked. Press and hold to confirm."
+              onComplete={() => setMode('ranked')}
+            />
+            <button className="d-btn light" onClick={() => setMode('practice')}>Practice only</button>
+          </div>
+          <p className="mq-muted mq-note">Practice only does not affect Ranked Progress.</p>
+        </section>
+      </div>
+    )
   } else if (level) {
     body = (
       <div className="mq-view">
@@ -178,10 +227,10 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
         <p className="mq-muted">10 questions each · grammar and vocabulary</p>
         <div className="mq-grid mq-five">
           {list.map((x, i) => (
-            <button key={x.id} className="mq-card" style={{ '--i': i }} onClick={() => setQuizId(x.id)}>
+            <button key={x.id} className="mq-card" style={{ '--i': i }} onClick={() => openQuiz(x.id)}>
               <strong>Quiz {x.number}</strong>
-              <span className="mq-muted">{best[x.id] === undefined ? 'Not attempted' : `Best ${best[x.id]}/10`}</span>
-              <span className="mq-meter"><i style={{ width: `${(best[x.id] ?? 0) * 10}%` }} /></span>
+              <span className="mq-muted">{rankedBest[x.id] !== undefined ? `Ranked best ${rankedBest[x.id]}/10` : best[x.id] === undefined ? 'Not attempted' : `Practice best ${best[x.id]}/10`}</span>
+              <span className="mq-meter"><i style={{ width: `${(rankedBest[x.id] ?? best[x.id] ?? 0) * 10}%` }} /></span>
             </button>
           ))}
         </div>

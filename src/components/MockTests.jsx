@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useInert } from '../hooks/useInert.js';
+import { progressTracker } from '../utils/storage.js';
 import classroomArt from '../assets/mock/classroom.webp';
 import { AppHeader, HoldButton } from './SharedControls.jsx';
 import {
@@ -25,6 +26,7 @@ import {
   plainText,
   saveAttempt,
   scoreTest,
+  shuffleParts,
   splitCloze,
   splitOrderStem,
   splitTarget,
@@ -415,7 +417,7 @@ function LevelSoon({ level, onBack }) {
   );
 }
 
-function TestCard({ test, summary, best, open, onToggle, onStart }) {
+function TestCard({ test, summary, best, rankedBest, open, onToggle, onStart }) {
   const c = summary.counts;
   const parts = summary.parts;
   const isSingle = parts.length === 1;
@@ -427,7 +429,9 @@ function TestCard({ test, summary, best, open, onToggle, onStart }) {
           <strong>{test.title}</strong>
           <small>{summary.marks} marks, {summary.minutes} minutes</small>
         </span>
-        <span className={`mk-best${best ? ' has' : ''}`}>{best ? `Best ${best.score}/${best.max}` : 'Not tried yet'}</span>
+        <span className={`mk-best${best ? ' has' : ''}`}>
+          {rankedBest ? `Ranked best ${rankedBest.got}/${rankedBest.max}` : best ? `Practice best ${best.score}/${best.max}` : 'Not tried yet'}
+        </span>
         <span className="mk-chev" aria-hidden="true">
           <ChevronRightIcon size={20} />
         </span>
@@ -473,16 +477,18 @@ function TestCard({ test, summary, best, open, onToggle, onStart }) {
                 className="d-btn dark"
                 hintAlign="left"
                 hintDir="up"
-                hint="Keep holding to start"
-                label="Hold to start"
-                ariaLabel={`Start ${test.title}. Press and hold to confirm.`}
+                hint="Keep holding to start ranked"
+                label="Hold to start ranked"
+                ariaLabel={`Start ${test.title} as a ranked test. Press and hold to confirm.`}
                 icon={<ArrowRightIcon />}
-                onComplete={() => onStart(test)}
+                onComplete={() => onStart(test, true)}
               />
+              <button className="d-btn light" onClick={() => onStart(test, false)}>
+                Practice only
+              </button>
               <p>
-                {isSingle
-                  ? 'The timer starts at once and cannot be paused.'
-                  : 'The timer starts at once and cannot be paused. Each part locks when you hand it in.'}
+                Practice only does not affect Ranked Progress. Both are timed and cannot be paused
+                {isSingle ? '.' : ', and each part locks when you hand it in.'} Question order changes every attempt.
               </p>
             </div>
           </div>
@@ -497,6 +503,10 @@ const DISCLAIMER =
 
 function TestList({ level, tests, attempts, openId, onToggle, onStart, onBack }) {
   const best = useMemo(() => bestByTest(attempts), [attempts]);
+  const rankedBest = {};
+  for (const r of progressTracker.ranked('m')) {
+    if (!rankedBest[r.id] || r.got > rankedBest[r.id].got) rankedBest[r.id] = r;
+  }
   return (
     <section className="mk-list" aria-labelledby="mkListH">
       <div className="mk-lead row-lead">
@@ -519,6 +529,7 @@ function TestList({ level, tests, attempts, openId, onToggle, onStart, onBack })
               test={t}
               summary={summarizeTest(t)}
               best={best[t.id]}
+              rankedBest={rankedBest[t.id]}
               open={openId === t.id}
               onToggle={() => onToggle(t.id)}
               onStart={onStart}
@@ -608,7 +619,7 @@ function ExamScreen({ exam, now, onAnswer, onFlag, onFocusQ, onMondai, onJump, o
     <div className="mk-exam">
       <div className="mk-bar">
         <div className="mk-bar-t">
-          <span className="mk-bar-test">{exam.test.title}</span>
+          <span className="mk-bar-test">{exam.test.title} · {exam.ranked ? 'Ranked' : 'Practice only'}</span>
           <h2 className="jp">
             {!isSinglePart && <span className="mk-bar-part">Part {exam.partIdx + 1}</span>} {part.ja}
           </h2>
@@ -783,6 +794,11 @@ function ResultScreen({ result, onBack, onRetry }) {
           <span className="mk-res-l">{result.test.title}</span>
           <h2 id="mkResH"><b>{score.got}</b><span>/ {score.max}</span></h2>
           <p>{pct}% of the marks. {score.correct} of {score.total} questions correct.</p>
+          <p>
+            <span className={`m-badge ${result.ranked ? 'rank' : 'soft'}`}>
+              {result.ranked ? 'Ranked · saved to Ranked Progress' : 'Practice only · not saved to Ranked Progress'}
+            </span>
+          </p>
           <div className="mk-res-act">
             <button className="d-btn dark" onClick={onRetry}><RetryIcon /> Try again</button>
             <button className="d-btn light" onClick={onBack}>All tests</button>
@@ -908,7 +924,19 @@ export function MockTests({ active, onGoMenu }) {
     const score = scoreTest(e.parts, e.answers);
     const at = Date.now();
     setAttempts(saveAttempt({ testId: e.test.id, at, score: score.got, max: score.max, parts: score.byPart }));
-    setResult({ test: e.test, parts: e.parts, answers: e.answers, flags: e.flags, score, at });
+    if (e.ranked) {
+      progressTracker.recRanked('m', {
+        id: e.test.id,
+        lvl: e.test.level,
+        got: score.got,
+        max: score.max,
+        correct: score.correct,
+        answered: score.answered,
+        total: score.total,
+        ms: at - e.startedAt,
+      }, at);
+    }
+    setResult({ test: e.test, parts: e.parts, answers: e.answers, flags: e.flags, score, at, ranked: e.ranked });
     setExam(null);
     setTimeUp(false);
     window.scrollTo(0, 0);
@@ -953,8 +981,8 @@ export function MockTests({ active, onGoMenu }) {
     return () => window.removeEventListener('beforeunload', warn);
   }, [exam]);
 
-  const startTest = useCallback((test) => {
-    const parts = buildParts(test);
+  const startTest = useCallback((test, ranked) => {
+    const parts = shuffleParts(buildParts(test));
     const t = Date.now();
     setResult(null);
     setTimeUp(false);
@@ -962,6 +990,8 @@ export function MockTests({ active, onGoMenu }) {
     setExam({
       test,
       parts,
+      ranked,
+      startedAt: t,
       partIdx: 0,
       phase: 'part',
       mIdx: 0,
@@ -1089,7 +1119,14 @@ export function MockTests({ active, onGoMenu }) {
           setView('list');
           setOpenId(null);
         }}
-        onRetry={() => startTest(result.test)}
+        onRetry={() => {
+          // Back to the test card, so the next attempt picks ranked or practice again.
+          setLevel(result.test.level);
+          setView('list');
+          setOpenId(result.test.id);
+          setResult(null);
+          window.scrollTo(0, 0);
+        }}
       />
     );
   } else if (exam && exam.phase === 'break') {

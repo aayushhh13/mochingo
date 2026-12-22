@@ -38,6 +38,8 @@
 .mq-ring { width: 160px; height: 160px; margin: 20px auto; border-radius: 50%; display: grid; place-items: center; font-size: 2rem; position: relative; animation: mq-pop .5s ease; }
 .mq-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--primary) calc(var(--pct) * 1%), var(--line) 0);
   mask: radial-gradient(transparent 63%, #000 64%); }
+.mq-start { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 32px 24px 56px; text-align: center; background: var(--panel-solid); border: 2px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+.mq-note { margin-top: 28px; }
 .mq-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 .mq-review { border-top: 1px solid var(--line); padding: 8px 0; white-space: pre-line; }
 .mq .mq-mobile { display: none; }

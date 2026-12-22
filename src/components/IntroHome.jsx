@@ -489,7 +489,7 @@ function isKeyboardFocus(el) {
             <section className="m-sec" aria-labelledby="mFlashTitle">
               <div className="m-sec-h">
                 <h2 id="mFlashTitle">Flashcards</h2>
-                <span className="m-badge soft">Practice only · unranked</span>
+                <span className="m-badge soft">Practice only</span>
               </div>
               <div className="m-tiles">
               <button

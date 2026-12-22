@@ -71,6 +71,7 @@ export function migrateProgress(raw, now = Date.now()) {
       day: raw.day || {},
       sub: raw.sub || {},
       ses: Array.isArray(raw.ses) ? raw.ses : [],
+      ...(Array.isArray(raw.rk) ? { rk: raw.rk } : {}),
     };
   }
   if (raw.v === 1) {
@@ -227,6 +228,30 @@ export const progressTracker = {
     flush();
   },
 
+  /* one finished ranked attempt. kind: m (mock test) or q (Mochi Quiz).
+     got / max are marks, correct / answered / total are question counts. */
+  recRanked(kind, entry, now = Date.now()) {
+    const list = d.rk || (d.rk = []);
+    list.unshift({ ...entry, kind, t: now });
+    if (list.length > 300) list.length = 300;
+    if (entry.answered > 0) {
+      const day = dk(now);
+      const x = d.day[day] || (d.day[day] = {});
+      const y = x[kind] || (x[kind] = [0, 0]);
+      y[0] += entry.answered;
+      y[1] += entry.correct;
+    }
+    d.ses.unshift({ m: kind, t: now, ok: entry.correct, no: entry.total - entry.correct, ms: entry.ms || 0 });
+    if (d.ses.length > 40) d.ses.length = 40;
+    d.updatedAt = now;
+    flush();
+  },
+
+  /* newest first */
+  ranked(kind) {
+    return (d.rk || []).filter((x) => x.kind === kind);
+  },
+
   get(mode, id) {
     return d.it[mode + ':' + id] || null;
   },
@@ -323,6 +348,10 @@ export const progressTracker = {
       a += d.it[k].a;
       c += d.it[k].c;
       items++;
+    }
+    for (const r of d.rk || []) {
+      a += r.answered;
+      c += r.correct;
     }
     const today = (() => {
       const x = d.day[dk()] || {};

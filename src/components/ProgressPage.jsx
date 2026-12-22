@@ -1,4 +1,3 @@
-import { useDailyGoal } from '../utils/dailyGoal.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { useInert } from '../hooks/useInert.js';
 import { CARDS } from '../data/vocabData.js';
@@ -6,9 +5,10 @@ import { BUMPO_WORDS, FORMS_MAP } from '../data/bumpoData.js';
 import { findKanjiBashWord, countKanjiBashByLevel } from '../utils/kanjiBank.js';
 import { DAY_MS, downloadProgressJson, progressTracker } from '../utils/storage.js';
 import { AppHeader } from './SharedControls.jsx';
+import { RANKED_TOTALS } from '../data/rankedTotals.js';
 
 const byVocabId = new Map(CARDS.map((c) => [c.id, c]));
-const NAMES = { v: 'Vocab Bash', k: 'Kanji Bash', p: 'Bumpo Bash', a: 'Kana Practice' };
+const NAMES = { v: 'Vocab Bash', k: 'Kanji Bash', p: 'Bumpo Bash', a: 'Kana Practice', m: 'Mock Test', q: 'Mochi Quiz' };
 const DAY_NAMES = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
 const fmt = (n) => n.toLocaleString('en-US');
@@ -21,6 +21,61 @@ const bumpoPairCount = (l) =>
 const bumpoFormName = (k) => (FORMS_MAP.get(k) || { name: k }).name;
 const findBumpo = (id) => BUMPO_WORDS.find((e) => e.id === id);
 
+/* Ranked Mock Test or Mochi Quiz attempts. Practice only runs are never stored here. */
+function RankedCard({ kind, title, jp, noun, totals }) {
+  const list = progressTracker.ranked(kind);
+  const average = (rows) =>
+    rows.length ? Math.round(rows.reduce((n, r) => n + (r.got / r.max) * 100, 0) / rows.length) + '%' : '–';
+  const covered = new Set(list.map((r) => r.id)).size;
+  const all = Object.values(totals).reduce((n, v) => n + v, 0);
+  return (
+    <section className="panel gp-card" aria-label={`Ranked ${title}`}>
+      <div className="gp-h">
+        <h3>
+          <span className="gp-ico jp" aria-hidden="true">
+            {jp}
+          </span>
+          {title}
+        </h3>
+        <span>{average(list)} average</span>
+      </div>
+      <div className="gp-mini">
+        <div>
+          <b>{covered}</b>
+          <span>
+            {noun} of {all}
+          </span>
+        </div>
+        <div>
+          <b>{list.length}</b>
+          <span>attempts</span>
+        </div>
+        <div>
+          <b>{list.length ? Math.round(Math.max(...list.map((r) => (r.got / r.max) * 100))) + '%' : '–'}</b>
+          <span>best score</span>
+        </div>
+      </div>
+      {[5, 4, 3, 2].map((n) => {
+        const rows = list.filter((r) => r.lvl === `N${n}`);
+        const done = new Set(rows.map((r) => r.id)).size;
+        return (
+          <div className="gp-lv" key={n}>
+            <div className="l">
+              <span>N{n}</span>
+              <span>
+                {done} of {totals[n]} {noun} · {average(rows)} average
+              </span>
+            </div>
+            <div className="gp-track" role="img" aria-label={`${done} of ${totals[n]} ${noun} attempted`}>
+              <i style={{ width: `${pct(done, totals[n])}%` }}></i>
+            </div>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
 export function ProgressPage({ active, onGoMenu }) {
   const ref = useRef(null);
   useInert(ref, !active);
@@ -32,7 +87,6 @@ export function ProgressPage({ active, onGoMenu }) {
     }
   }, [active]);
 
-  const goal = useDailyGoal();
   const total = progressTracker.total();
   const streak = progressTracker.streak();
   const days = progressTracker.days(14);
@@ -145,7 +199,7 @@ export function ProgressPage({ active, onGoMenu }) {
   const handleReset = () => {
     if (
       window.confirm(
-        'Clear all ranked progress on this device? Your flashcard "known" marks stay.'
+        'Clear all ranked progress on this device, including ranked mock tests and quizzes? Your flashcard "known" marks stay.'
       )
     ) {
       progressTracker.reset();
@@ -168,12 +222,6 @@ export function ProgressPage({ active, onGoMenu }) {
           <span>Day streak</span>
         </div>
         <div className="gp-stat">
-          <b id="gpToday">
-            {fmt(total.today)} / {goal.target}
-          </b>
-          <span>{total.today >= goal.target ? 'Daily goal reached ✓' : 'Daily goal: answers today'}</span>
-        </div>
-        <div className="gp-stat">
           <b id="gpAns">{fmt(total.a)}</b>
           <span>Total answers</span>
         </div>
@@ -182,6 +230,11 @@ export function ProgressPage({ active, onGoMenu }) {
           <span>Accuracy</span>
         </div>
       </section>
+
+      <div className="gp-grid gp-exams">
+        <RankedCard kind="m" title="Mock Tests" jp="✓" noun="tests" totals={RANKED_TOTALS.m} />
+        <RankedCard kind="q" title="Mochi Quiz" jp="?" noun="quizzes" totals={RANKED_TOTALS.q} />
+      </div>
 
       <p className="gp-key">
         <span>
@@ -385,7 +438,7 @@ export function ProgressPage({ active, onGoMenu }) {
           Download my progress
         </button>
         <button className="b-btn" id="gpReset" onClick={handleReset}>
-          Clear bash progress
+          Clear ranked progress
         </button>
       </div>
       <p className="gp-note">

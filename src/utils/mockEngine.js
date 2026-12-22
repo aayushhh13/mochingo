@@ -94,6 +94,34 @@ export function buildParts(test) {
   }));
 }
 
+function shuffle(list, rnd) {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/* Reorder questions inside each mondai for a new attempt. The sections keep
+   their order, questions sharing a passage stay together, and the question
+   numbers still run in sequence. Cloze blanks are numbered inside the passage
+   text, so those sections are left as written. */
+export function shuffleParts(parts, rnd = Math.random) {
+  const mix = (m) => {
+    if (m.questions.some((q) => q.type === 'passage_cloze')) return m;
+    const groups = new Map();
+    for (const q of m.questions) {
+      const key = q.passage_id || q.id;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(q);
+    }
+    const mixed = shuffle([...groups.values()], rnd).flatMap((g) => shuffle(g, rnd));
+    return { ...m, questions: mixed.map((q, i) => ({ ...q, number: m.questions[i].number })) };
+  };
+  return parts.map((p) => ({ ...p, mondai: p.mondai.map(mix) }));
+}
+
 export function allQuestions(parts) {
   return parts.flatMap((p) => p.mondai.flatMap((m) => m.questions));
 }

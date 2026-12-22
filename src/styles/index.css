@@ -1023,7 +1023,7 @@
 
   /* ---- my progress page ---- */
   #prapp { max-width: 1000px; }
-  .gp-hero { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .gp-hero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .gp-stat { background: var(--panel-solid); border: 2px solid var(--line); border-radius: 18px; padding: 14px 10px; text-align: center; min-width: 0; }
   .gp-stat b { display: block; font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 900; color: var(--primary); line-height: 1.1; overflow-wrap: anywhere; }
   .gp-stat span { font-size: .74rem; font-weight: 800; color: var(--muted); }
@@ -1073,8 +1073,8 @@
   .gp-s .sc { grid-column: 1 / -1; font-size: .84rem; font-weight: 700; color: var(--muted); } .gp-s .sc b { color: var(--ink); }
   .gp-empty, .gp-note { font-size: .84rem; font-weight: 700; color: var(--muted); }
   .gp-data { display: flex; gap: 10px; flex-wrap: wrap; }
-  @media (min-width: 900px) { .gp-grid { grid-template-columns: repeat(3, 1fr); } .gp-two { grid-template-columns: 1fr 1fr; gap: 32px; } #prapp { padding-top: 32px; } }
-  @media (max-width: 380px) { .gp-hero { grid-template-columns: repeat(2, 1fr); } .gp-it { grid-template-columns: auto 1fr auto; } }
+  @media (min-width: 900px) { .gp-grid { grid-template-columns: repeat(3, 1fr); } .gp-two { grid-template-columns: 1fr 1fr; gap: 32px; } #prapp { padding-top: 32px; } .gp-grid.gp-exams { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 380px) { .gp-it { grid-template-columns: auto 1fr auto; } }
   .p-note { font-size: .78rem; font-weight: 800; color: var(--muted); min-height: 1em; text-align: center; }
   .fb-def mark { background: var(--warn-soft); color: inherit; border-radius: 4px; padding: 0 2px; }
 

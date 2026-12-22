@@ -96,7 +96,7 @@ export function JlptHub({ onView, onStart, prefetch, vocabKnown, kanjiKnown }) {
         <Tile
           art={<Art src={iconVocab} />}
           title="Flashcards"
-          badge={<span className="m-badge soft">Practice only · unranked</span>}
+          badge={<span className="m-badge soft">Practice only</span>}
           desc="Review vocabulary and kanji."
           label="Start practice"
           onClick={go(onView, 'flashcards')}
@@ -113,6 +113,7 @@ export function JlptHub({ onView, onStart, prefetch, vocabKnown, kanjiKnown }) {
         <Tile
           art={<BadgeArt mark="?" tone="quiz" />}
           title="Mochi Quiz"
+          badge={<span className="m-badge rank">Ranked</span>}
           desc="Multiple-choice questions."
           label="Start quiz"
           {...prefetch('quiz')}
@@ -121,6 +122,7 @@ export function JlptHub({ onView, onStart, prefetch, vocabKnown, kanjiKnown }) {
         <Tile
           art={<BadgeArt mark="✓" tone="mock" />}
           title="Mock Tests"
+          badge={<span className="m-badge rank">Ranked</span>}
           desc="Practise under test conditions."
           label="Start test"
           {...prefetch('mock')}
@@ -191,7 +193,7 @@ export function FlashPicker(props) {
     <Picker
       {...props}
       title="Vocab or kanji?"
-      sub="Practice only, unranked."
+      sub="Practice only."
       tiles={[
         {
           mode: 'vocab',
