@@ -46,6 +46,10 @@ function getGreeting() {
   };
 }
 
+const motionOk = () =>
+  typeof window.matchMedia !== 'function' ||
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function Roadmap({ id }) {
   return (
     <section className="d-road" aria-labelledby={id}>
@@ -75,14 +79,17 @@ export function IntroHome({
   activeTab,
 }) {
   const deskMainRef = useRef(null);
+  const phoneScrollRef = useRef(null);
 
   // The curtain opens when the JLPT tab is entered from another tab, but not
   // when stepping back to the hub from a picker, quiz or session opened from it.
-  const [curtainOn, setCurtainOn] = useState(introOpen && deskView === 'jlpt');
+  const [curtainOn, setCurtainOn] = useState(
+    () => introOpen && deskView === 'jlpt' && motionOk()
+  );
   const [lastTab, setLastTab] = useState(activeTab);
   if (activeTab !== lastTab) {
     setLastTab(activeTab);
-    setCurtainOn(activeTab === 'jlpt' && introOpen && deskView === 'jlpt');
+    setCurtainOn(activeTab === 'jlpt' && introOpen && deskView === 'jlpt' && motionOk());
   }
 
   const { target: DAILY_GOAL } = useDailyGoal();
@@ -105,8 +112,8 @@ export function IntroHome({
   // Each view starts at the top (the desktop panel and the phone page)
   useEffect(() => {
     if (deskMainRef.current) deskMainRef.current.scrollTop = 0;
-    window.scrollTo(0, 0);
-  }, [deskView]);
+    if (phoneScrollRef.current) phoneScrollRef.current.scrollTop = 0;
+  }, [deskView, introOpen]);
 
   const vk = Math.min(DECK_STATS.vocab, vocabKnownCount);
   const kk = Math.min(DECK_STATS.kanji, kanjiKnownCount);
@@ -174,7 +181,7 @@ function isKeyboardFocus(el) {
   return (
     <section
       ref={introRef}
-      className={introLeaving ? 'intro leaving' : 'intro'}
+      className={`intro${introLeaving ? ' leaving' : ''}${JLPT_VIEWS.has(deskView) ? ' jlpt-theme' : ''}`}
       id="intro"
       aria-label="Welcome to Mochingo"
       hidden={introHidden}
@@ -397,6 +404,7 @@ function isKeyboardFocus(el) {
             </svg>
           </button>
         </header>
+        <div className="m-scroll" ref={phoneScrollRef}>
         {jlptView ? (
           <div className="m-body m-jlpt">{jlptView}</div>
         ) : (
@@ -491,6 +499,7 @@ function isKeyboardFocus(el) {
           <Roadmap id="mRoadTitle" />
         </div>
         )}
+        </div>
       </div>
     </section>
   );

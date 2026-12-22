@@ -126,6 +126,23 @@
     display: flex; flex-direction: column; gap: 16px;
   }
 
+  /* phone: the strip under the status bar. It is what iOS reads to colour the area around the
+     Dynamic Island, and it hides page content that would show above the top edge. */
+  .top-tint { display: none; --tint: var(--bg-a); }
+  .top-tint.maroon { --tint: var(--jl-maroon); }
+  @media (max-width: 999px) {
+    .top-tint { display: block; position: fixed; top: 0; left: 0; right: 0; height: calc(4px + env(safe-area-inset-top)); z-index: 53; background-color: var(--tint); pointer-events: none; }
+    .top-tint::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 30px; background: var(--tint); }
+    .top-tint:not(.maroon)::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; background: linear-gradient(var(--tint), transparent); }
+    /* start the page on the same colour, then ease into the peach glow */
+    body {
+      background-image:
+        linear-gradient(var(--bg-a), transparent 180px),
+        radial-gradient(900px 500px at 12% -5%, var(--bg-b), transparent 60%),
+        radial-gradient(800px 500px at 95% 105%, var(--bg-c), transparent 60%);
+    }
+  }
+
   /* header */
   header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -1088,7 +1105,7 @@
   @media (min-width: 1000px) { body .tabbar { display: none !important; } }
   @media (max-width: 999px) {
     body[data-tab]:not([data-tab=""]) .app { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
-    body[data-tab]:not([data-tab=""]) .intro-inner { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    body[data-tab]:not([data-tab=""]) .m-scroll { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   }
   /* soon page and profile page */
   .soon { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 28px 8px; }
@@ -1449,11 +1466,11 @@
      bar. The extra 8vh clears the skewed edge. */
   .d-noren { display: none; }
   @media (prefers-reduced-motion: no-preference) {
-    .d-noren { display: block; position: fixed; inset: 0; z-index: 7; overflow: hidden; pointer-events: none; }
-    .d-noren span { position: absolute; top: 0; bottom: 0; box-sizing: border-box; width: 50%; display: flex; align-items: center; background: repeating-linear-gradient(90deg, #8f3f46 0 118px, #7d353c 118px 122px); color: #fff4e8; font-size: 120px; font-weight: 900; animation: norenLeft 1.3s .35s cubic-bezier(.7, 0, .2, 1) forwards; }
+    .d-noren { display: block; position: absolute; inset: 0; z-index: 7; overflow: hidden; pointer-events: none; }
+    .d-noren span { position: absolute; top: 0; bottom: 0; box-sizing: border-box; width: 50%; display: flex; align-items: center; background: repeating-linear-gradient(90deg, var(--jl-maroon) 0 118px, var(--jl-fold) 118px 122px); color: #fff4e8; font-size: 120px; font-weight: 900; animation: norenLeft 1.3s .35s cubic-bezier(.7, 0, .2, 1) forwards; }
     .d-noren span:first-child { left: 0; justify-content: flex-end; padding-right: 20px; }
     .d-noren span:last-child { right: 0; padding-left: 20px; animation-name: norenRight; }
-    @media (min-width: 1000px) { .d-noren { position: absolute; left: 272px; } }
+    @media (min-width: 1000px) { .d-noren { left: 272px; } }
     @media (max-width: 999px) { .d-noren span { font-size: 96px; } }
     @keyframes norenLeft { to { transform: translateX(calc(-100% - 8vh)) skewX(8deg); } }
     @keyframes norenRight { to { transform: translateX(calc(100% + 8vh)) skewX(-8deg); } }
@@ -1465,7 +1482,7 @@
     .d-phone-note { display: inline; color: var(--muted); }
     .m-jlpt { padding-top: 8px; }
     .m-jlpt .d-wrap { width: 100%; gap: 16px; }
-    .m-jlpt .d-hub-head { margin-bottom: 0; gap: 10px; }
+    .m-jlpt .d-hub-head { gap: 10px; }
     .m-jlpt .d-hub-head h1, .m-jlpt .d-picker h1 { font-size: 1.65rem; }
     .m-jlpt .d-hub-head svg { width: 96px; height: 74px; }
     .m-jlpt .d-picks { gap: 12px; }
@@ -1487,6 +1504,50 @@
     .m-body .d-road > svg:first-child { width: 130px; height: 101px; }
     .m-body .d-quote { flex: none; padding: 16px 18px; }
     .m-goal .d-wk-days { grid-column: 1 / -1; margin: 14px 0 0; }
+  }
+
+  /* ---------- JLPT tab: maroon and ivory ----------
+     The class is on body (page, tab bar, status bar) and on .intro, so the hub keeps its
+     colours while it fades out and the screen opening behind it has its own. */
+  :root { --jl-maroon: #8f3f46; --jl-fold: #7d353c; --jl-shade: #6d2b33; --jl-ivory: #fbf6ee; --jl-btn: #8f3f46; --jl-gold: #ecd9a8; --jl-gold-ink: #4a3108; }
+  :root[data-theme="dark"] { --jl-maroon: #7d343c; --jl-fold: #6b2b33; --jl-shade: #531f27; --jl-btn: #a34a53; --jl-gold: #d9b96f; --jl-gold-ink: #33210a; }
+  :root body.jlpt-theme:not(.kmode):not(.bmode), .intro.jlpt-theme {
+    --bg-a: #fbf6ee; --bg-b: #f6e8e0; --bg-c: #f5ecdf; --ink: #3b1d21; --muted: #75565a; --line: rgba(143, 63, 70, .17);
+    --panel: rgba(255, 253, 250, .8); --panel-solid: #fffdfa; --primary: #8f3f46; --primary-soft: rgba(143, 63, 70, .09);
+    --petal-a: #e7b7b4; --petal-b: #c9828a;
+    color: var(--ink);
+  }
+  :root[data-theme="dark"] body.jlpt-theme.jlpt-theme:not(.kmode):not(.bmode), :root[data-theme="dark"] .intro.jlpt-theme {
+    --bg-a: #1d1113; --bg-b: #2c181c; --bg-c: #251517; --ink: #f8ebe4; --muted: #d3b1ad; --line: rgba(237, 165, 165, .2);
+    --panel: rgba(45, 26, 29, .8); --panel-solid: #2d1a1d; --primary: #eda5a5; --primary-soft: rgba(237, 165, 165, .12);
+  }
+  .jlpt-theme .d-hub-head { background: repeating-linear-gradient(90deg, transparent 0 118px, rgba(60, 12, 20, .17) 118px 121px), var(--jl-maroon); }
+  .jlpt-theme .d-hub-head h1 { color: var(--jl-ivory); }
+  .jlpt-theme .d-hub-head .d-sub { color: #f3dcd6; }
+  .intro.jlpt-theme .d-btn { background: var(--jl-btn); color: var(--jl-ivory); box-shadow: 0 4px 0 var(--jl-shade); }
+  .intro.jlpt-theme .d-btn:active { box-shadow: 0 2px 0 var(--jl-shade); }
+  .intro.jlpt-theme .d-btn .kbd-cap { background: rgba(255, 255, 255, .18); }
+  .jlpt-theme .d-pick:hover { border-color: var(--primary); }
+  :root .intro.jlpt-theme .m-badge.rank { background: var(--jl-gold); color: var(--jl-gold-ink); }
+  .jlpt-theme .m-badge.soft { background: transparent; }
+  .jlpt-theme .d-pick-badge i { color: #8f3f46; }
+  .jlpt-theme .dn.on { background: var(--jl-maroon); color: var(--jl-ivory); }
+  .jlpt-theme .d-track.v i { background: linear-gradient(90deg, #b65a62, #8f3f46); }
+  .jlpt-theme .d-track.k i { background: linear-gradient(90deg, #dcbc78, #b98c35); }
+  .jlpt-theme .d-track.p i { background: linear-gradient(90deg, #e3b4ae, #c9828a); }
+  @media (min-width: 1000px) {
+    .jlpt-theme .d-hub-head { padding: 22px 34px; border-radius: 28px; margin-bottom: -6px; }
+  }
+  @media (max-width: 999px) {
+    .jlpt-theme .m-topbar { background: var(--jl-maroon); }
+    .jlpt-theme .m-topbar::after { height: 6px; background: linear-gradient(var(--jl-maroon), transparent); }
+    .jlpt-theme .m-profile, .jlpt-theme .m-streak, .jlpt-theme .m-bell { border-color: transparent; box-shadow: 0 3px 0 var(--jl-shade); }
+    .jlpt-theme .m-scroll { margin-top: -1px; }
+    .jlpt-theme .m-jlpt { padding-top: 0; }
+    /* full-width banner that the first row of tiles overlaps */
+    .m-jlpt .d-hub-head { margin: -8px calc(50% - 50vw) -58px; padding: 10px max(22px, calc(50vw - 230px)) 66px; border-radius: 0 0 30px 30px; }
+    .m-jlpt .d-picks { position: relative; }
+    .m-jlpt .d-picker { padding-top: 10px; }
   }
 
   /* ---------- coming soon pages ---------- */
@@ -1537,16 +1598,25 @@
   /* =====================================================================
      Mobile home v2: top bar, daily goal, continue card, quote and roadmap
      ===================================================================== */
-  /* Top bar is position:fixed on its own compositor layer (with a spacer on .intro-inner), so
-     scrolling never re-rasterises it; sticky inside the clipped .intro caused visible lag. */
-  .intro-inner { --m-topbar-h: calc(max(18px, env(safe-area-inset-top)) + 76px); padding-top: var(--m-topbar-h); }
+  /* The page itself does not scroll here: only .m-scroll does, below the top bar. iOS moves
+     position:fixed bars a frame behind a scrolling page, which made the bar shake. */
+  @media (max-width: 999px) {
+    .intro { position: fixed; inset: 0; min-height: 0; overflow: hidden; }
+    .intro-inner { height: 100%; min-height: 0; padding: 0; }
+  }
+  .m-scroll {
+    flex: 1 1 auto; min-height: 0; width: 100%; box-sizing: border-box; overflow-x: hidden; overflow-y: auto;
+    overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch;
+    padding: 8px max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left));
+  }
+  .m-scroll .m-body { margin: 0 auto; }
   .m-topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 6; box-sizing: border-box;
+    position: relative; flex: none; width: 100%; z-index: 6; box-sizing: border-box;
     padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    background: linear-gradient(var(--bg-a) 78%, transparent);
-    transform: translateZ(0); will-change: transform; backface-visibility: hidden; contain: layout style;
+    background: var(--bg-a);
   }
+  .m-topbar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; background: linear-gradient(var(--bg-a), transparent); pointer-events: none; }
   .m-streak {
     height: 50px; padding: 0 20px 0 14px; display: inline-flex; align-items: center; gap: 8px;
     border-radius: 26px; background: var(--panel-solid); border: 2px solid var(--line);
@@ -1642,7 +1712,7 @@
   .tabbar.more-open .tb-more { color: var(--primary); background: var(--primary-soft); border-color: var(--line); }
   .tabbar.more-open .tb-dots { transform: rotate(90deg); }
   .tabbar.more-open .tb-dots i:nth-child(2) { transform: scale(1.35); }
-  .tb-scrim { position: fixed; inset: 0; z-index: 54; background: rgba(74, 42, 26, .34); opacity: 0; pointer-events: none; transition: opacity .28s ease; }
+  .tb-scrim { position: fixed; inset: 0; z-index: 54; background: linear-gradient(rgba(74, 42, 26, 0), rgba(74, 42, 26, .34) 110px); opacity: 0; pointer-events: none; transition: opacity .28s ease; }
   .tb-scrim.on { opacity: 1; pointer-events: auto; }
   .tb-menu {
     position: absolute; right: 10px; bottom: calc(100% + 14px); width: min(272px, calc(100vw - 20px)); box-sizing: border-box; padding: 8px;

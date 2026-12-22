@@ -141,6 +141,9 @@ export default function App() {
       ? currentTab
       : 'jlpt';
 
+  // The JLPT hub and its pickers use the maroon and ivory colours
+  const jlptTheme = currentTab === 'home' && HUB_VIEWS.has(deskView);
+
   // Sync body classes and dataset.tab with active state
   useEffect(() => {
     const b = document.body;
@@ -154,8 +157,21 @@ export default function App() {
     b.classList.toggle('pmode', started && activeMode === 'bumpo');
     b.classList.toggle('vmode', started && activeMode === 'vbash');
     b.classList.toggle('gmode', started && activeMode === 'progress');
+    b.classList.toggle('jlpt-theme', jlptTheme);
     b.dataset.tab = currentTab || '';
-  }, [introOpen, started, activeMode, currentTab]);
+  }, [introOpen, started, activeMode, currentTab, jlptTheme]);
+
+  // Keep the phone status bar the same colour as the top of the page. iOS reads
+  // the .top-tint strip, other browsers read the theme-color tags.
+  const topTint = jlptTheme ? 'maroon' : '';
+  useEffect(() => {
+    const strip = document.querySelector('.top-tint');
+    if (!strip) return;
+    const color = getComputedStyle(strip).getPropertyValue('--tint').trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+      m.content = color;
+    });
+  }, [topTint, theme, started, activeMode]);
 
   useEffect(() => {
     return () => {
@@ -287,7 +303,9 @@ export default function App() {
         else if (deskView !== t) showDeskView(t);
         else {
           window.scrollTo({ top: 0, behavior: 'smooth' });
-          introRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+          introRef.current
+            ?.querySelector('.m-scroll')
+            ?.scrollTo({ top: 0, behavior: 'smooth' });
         }
       } else {
         start(t);
@@ -323,6 +341,8 @@ export default function App() {
   return (
     <>
       <MochiSymbol />
+      {/* A new key gives iOS a fresh element to read when the colour changes. */}
+      <div className={`top-tint ${topTint}`} key={`${topTint}-${theme}-${activeMode}`} aria-hidden="true" />
       <Petals id="petals" className="petals" count={9} />
 
       <IntroHome
