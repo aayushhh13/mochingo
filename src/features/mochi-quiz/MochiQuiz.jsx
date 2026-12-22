@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useInert } from '../../hooks/useInert.js'
-import { AppHeader } from '../../components/SharedControls.jsx'
-import { MochiUse } from '../../components/Icons.jsx'
+import { AppHeader, HoldButton } from '../../components/SharedControls.jsx'
+import { CloseIcon, MochiUse } from '../../components/Icons.jsx'
 import { store } from '../../utils/storage.js'
 import './mochiQuiz.css'
 
@@ -16,7 +16,7 @@ function Ruby({ text }) {
   })
 }
 
-function Player({ quiz, active, onBack, onDone, onNext }) {
+function Player({ quiz, active, onBack, onDone, onNext, onRunning }) {
   const [index, setIndex] = useState(0)
   const [picks, setPicks] = useState([])
   const [furigana, setFurigana] = useState(true)
@@ -34,6 +34,12 @@ function Player({ quiz, active, onBack, onDone, onNext }) {
     setFinished(true)
     onDone(score)
   }
+
+  // Lets the page know a quiz is in progress, so leaving needs a deliberate hold.
+  useEffect(() => {
+    onRunning(!finished)
+    return () => onRunning(false)
+  }, [finished, onRunning])
 
   useEffect(() => {
     const onKey = (e) => {
@@ -73,7 +79,16 @@ function Player({ quiz, active, onBack, onDone, onNext }) {
   return (
     <div className="mq-view">
       <div className="mq-bar">
-        <button className="d-btn light" onClick={onBack}>← Exit quiz</button>
+        <HoldButton
+          id="mqExit"
+          className="d-btn light"
+          hintAlign="left"
+          hint="Keep holding to exit the quiz"
+          label="Exit quiz"
+          ariaLabel="Exit the quiz. Press and hold to confirm."
+          icon={<CloseIcon size={16} strokeWidth={3} />}
+          onComplete={onBack}
+        />
         <span>{quiz.level} · Quiz {quiz.number} · Question {index + 1} of 10</span>
         <button className="d-btn light" aria-pressed={furigana} onClick={() => setFurigana(!furigana)}>
           Furigana {furigana ? 'on' : 'off'}
@@ -117,11 +132,26 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
   const [error, setError] = useState(false)
   const [level, setLevel] = useState(null)
   const [quizId, setQuizId] = useState(null)
+  const [running, setRunning] = useState(false)
   const [best, setBest] = useState(() => store.get(KEY, {}))
 
   useEffect(() => {
     import('./quizData.json').then((m) => setQuizzes(m.default.quizzes), () => setError(true))
   }, [])
+
+  // Once the page is left, start again from the level picker next time. A quiz
+  // still in progress (browser Back) is kept, the same as a running mock test.
+  useEffect(() => {
+    if (active || running) return
+    setLevel(null)
+    setQuizId(null)
+  }, [active, running])
+
+  // Holding Home is a confirmed exit, so the quiz in progress is dropped too.
+  const holdHome = () => {
+    setRunning(false)
+    onGoMenu()
+  }
 
   const list = quizzes?.filter((x) => x.level === level) ?? []
   const quiz = list.find((x) => x.id === quizId)
@@ -138,7 +168,7 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
   else if (!quizzes) body = <p className="mq-muted">Loading quizzes…</p>
   else if (quiz) {
     const following = list[list.indexOf(quiz) + 1]
-    body = <Player key={quiz.id} quiz={quiz} active={active} onDone={done} onBack={() => setQuizId(null)}
+    body = <Player key={quiz.id} quiz={quiz} active={active} onRunning={setRunning} onDone={done} onBack={() => setQuizId(null)}
       onNext={following && (() => setQuizId(following.id))} />
   } else if (level) {
     body = (
@@ -183,7 +213,7 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
 
   return (
     <main className="app mq" id="quizapp" ref={ref} hidden={!active}>
-      <AppHeader logo="?" sub="Mochi Quizz" onMenu={onGoMenu} menuBtnId="quizMenuBtn" />
+      <AppHeader logo="?" sub="Mochi Quizz" onMenu={running ? holdHome : onGoMenu} holdMenu={running} menuBtnId="quizMenuBtn" />
       <div className="mq-desktop">{body}</div>
       <section className="panel soon-card mq-mobile" role="note">
         <div className="soon-mochi" aria-hidden="true"><MochiUse /></div>

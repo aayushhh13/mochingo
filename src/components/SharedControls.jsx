@@ -227,6 +227,7 @@ export function AppHeader({
   onMenu,
   menuBtnId,
   hideMenu,
+  holdMenu,
   optBtnId,
   optPanelId,
   optOpen,
@@ -260,7 +261,17 @@ export function AppHeader({
             hint="Press and hold to finish"
           />
         )}
-        {onMenu && !hideMenu && !showFinish && (
+        {onMenu && !hideMenu && !showFinish && holdMenu && (
+          <HoldButton
+            id={menuBtnId}
+            onComplete={onMenu}
+            icon={<HomeNavIcon size={18} />}
+            label="Home"
+            ariaLabel="Back to home. Press and hold to confirm."
+            hint="Press and hold to leave the quiz"
+          />
+        )}
+        {onMenu && !hideMenu && !showFinish && !holdMenu && (
           <button className="opt-btn" id={menuBtnId} aria-label="Back to home" onClick={onMenu}>
             <HomeNavIcon size={18} />
             <span>Home</span>
