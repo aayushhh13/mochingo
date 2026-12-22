@@ -1444,6 +1444,18 @@
   }
   .intro:not(.leaving) .d-road { animation: introRise .42s .18s cubic-bezier(.2, .85, .25, 1) both; }
 
+  /* Maroon curtain (noren) that parts when the JLPT tab opens. It covers the main
+     area only; 272px is the sidebar width. The extra 8vh clears the skewed edge. */
+  .d-noren { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .d-noren { display: block; position: absolute; inset: 0 0 0 272px; z-index: 5; overflow: hidden; pointer-events: none; }
+    .d-noren span { position: absolute; top: 0; bottom: 0; box-sizing: border-box; width: 50%; display: flex; align-items: center; background: repeating-linear-gradient(90deg, #8f3f46 0 118px, #7d353c 118px 122px); color: #fff4e8; font-size: 120px; font-weight: 900; animation: norenLeft 1.3s .35s cubic-bezier(.7, 0, .2, 1) forwards; }
+    .d-noren span:first-child { left: 0; justify-content: flex-end; padding-right: 20px; }
+    .d-noren span:last-child { right: 0; padding-left: 20px; animation-name: norenRight; }
+    @keyframes norenLeft { to { transform: translateX(calc(-100% - 8vh)) skewX(8deg); } }
+    @keyframes norenRight { to { transform: translateX(calc(100% + 8vh)) skewX(-8deg); } }
+  }
+
   /* ---------- coming soon pages ---------- */
   .soon-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 40px 24px; }
   .soon-mochi svg { width: 140px; height: 108px; }

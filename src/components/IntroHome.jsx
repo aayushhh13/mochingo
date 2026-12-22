@@ -1,5 +1,5 @@
 import { useDailyGoal } from '../utils/dailyGoal.js';
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { DECK_STATS } from '../data/deckStats.js';
 import { progressTracker } from '../utils/storage.js';
 import { quoteOfTheDay } from '../data/quotes.js';
@@ -24,6 +24,9 @@ const WEEKDAYS = [
   { short: 'F', full: 'Friday' },
   { short: 'S', full: 'Saturday' },
 ];
+
+// The JLPT hub and the pickers opened from it
+const JLPT_VIEWS = new Set(['jlpt', 'flashcards', 'mochibash']);
 
 function getGreeting() {
   const hr = new Date().getHours();
@@ -63,6 +66,15 @@ export function IntroHome({
   onDeskView,
 }) {
   const deskMainRef = useRef(null);
+
+  // The curtain opens when the JLPT tab is entered from another tab, but not
+  // when stepping back to the hub from one of its own pickers.
+  const [curtainOn, setCurtainOn] = useState(deskView === 'jlpt');
+  const [lastView, setLastView] = useState(deskView);
+  if (deskView !== lastView) {
+    setLastView(deskView);
+    setCurtainOn(deskView === 'jlpt' && !JLPT_VIEWS.has(lastView));
+  }
 
   const { target: DAILY_GOAL } = useDailyGoal();
   const goalDone = (n) => n >= DAILY_GOAL;
@@ -134,7 +146,7 @@ function isKeyboardFocus(el) {
             ].map((n) => {
               const on =
                 n.view === deskView ||
-                (n.view === 'jlpt' && (deskView === 'flashcards' || deskView === 'mochibash'));
+                (n.view === 'jlpt' && JLPT_VIEWS.has(deskView));
               return (
                 <button
                   key={n.id}
@@ -328,6 +340,13 @@ function isKeyboardFocus(el) {
             </div>
           </div>
         </div>
+
+        {curtainOn && (
+          <div className="d-noren" aria-hidden="true" onAnimationEnd={() => setCurtainOn(false)}>
+            <span className="jp">合</span>
+            <span className="jp">格</span>
+          </div>
+        )}
       </div>
 
       <div className="intro-inner">
