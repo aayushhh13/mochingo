@@ -1,0 +1,50 @@
+/* Colours, shadows and buttons come from the Mochingo theme, so light and dark both work. */
+@media (min-width: 1000px) { #quizapp.app { max-width: 880px; } }
+.mq-muted { color: var(--muted); font-size: .92rem; font-weight: 700; }
+.mq-view { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; animation: mq-in .3s ease both; }
+.mq-view > .d-btn { align-self: flex-start; }
+.mq-lead { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.mq-mascot svg { width: 110px; height: 86px; }
+.mq-view h2, .mq-view h3 { font-weight: 900; }
+.mq-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.mq-five { grid-template-columns: repeat(5, 1fr); }
+.mq-card { display: flex; flex-direction: column; gap: 6px; padding: 18px; text-align: left; background: var(--panel-solid);
+  border: 2px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); animation: mq-in .35s ease both; animation-delay: calc(var(--i) * 35ms); transition: translate .2s, border-color .2s; }
+.mq-card:hover { translate: 0 -4px; border-color: var(--primary); }
+.mq-level strong { font-size: 2rem; }
+.mq-meter, .mq-progress { display: block; height: 5px; background: var(--line); border-radius: 9px; overflow: hidden; }
+.mq-meter i, .mq-progress i { display: block; height: 100%; background: var(--primary); transition: width .4s ease; }
+.mq-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.mq-sheet { background: var(--panel-solid); border: 2px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; animation: mq-slide .3s ease both; }
+.mq-prompt { background: var(--btn, var(--primary)); color: var(--btn-ink, #fff); padding: 12px 24px; font-weight: 600; }
+.mq-question { white-space: pre-line; font-size: 1.6rem; line-height: 2.3; margin: 0; padding: 20px 28px; }
+.mq rt { font-size: .5em; font-weight: 400; }
+.mq-no-ruby rt { visibility: hidden; }
+.mq-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 24px 24px; }
+.mq-option { display: flex; align-items: center; gap: 14px; padding: 14px 16px; min-height: 68px; font-size: 1.25rem !important;
+  background: transparent; border: 2px solid var(--line); border-radius: 16px; text-align: left; transition: background .2s, border-color .2s, opacity .2s; }
+.mq-option:enabled:hover { border-color: var(--primary); background: var(--primary-soft); }
+.mq-option b { font-size: .9rem; opacity: .6; }
+.mq-option em { margin-left: auto; font-style: normal; font-weight: 700; }
+.mq-option.is-right { border-color: var(--good); background: var(--good-soft); animation: mq-pop .35s ease; }
+.mq-option.is-wrong { border-color: var(--rose); background: var(--rose-soft); animation: mq-shake .35s ease; }
+.mq-option.is-dim { opacity: .5; }
+.mq-feedback { min-height: 88px; }
+.mq-explain { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 18px;
+  background: var(--panel-solid); border-left: 5px solid var(--primary); border-radius: 14px; animation: mq-in .25s ease both; }
+.mq-explain button { white-space: nowrap; }
+.mq-hint { text-align: center; }
+.mq-result { text-align: center; }
+.mq-ring { width: 160px; height: 160px; margin: 20px auto; border-radius: 50%; display: grid; place-items: center; font-size: 2rem; position: relative; animation: mq-pop .5s ease; }
+.mq-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--primary) calc(var(--pct) * 1%), var(--line) 0);
+  mask: radial-gradient(transparent 63%, #000 64%); }
+.mq-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.mq-review { border-top: 1px solid var(--line); padding: 8px 0; white-space: pre-line; }
+.mq .mq-mobile { display: none; }
+@media (max-width: 999px) { .mq .mq-desktop { display: none; } .mq .mq-mobile { display: flex; margin-top: 18px; } }
+@keyframes mq-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes mq-slide { from { opacity: 0; transform: translateX(24px); } }
+@keyframes mq-pop { 50% { transform: scale(1.04); } }
+@keyframes mq-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .mq *, .mq *::before { animation: none !important; transition: none !important; } }
+.mq .mq-option:focus-visible, .mq .mq-card:focus-visible { border-radius: 16px; }

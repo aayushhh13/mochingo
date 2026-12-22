@@ -25,7 +25,7 @@ const modeLoaders = {
   progress: () => import('./components/ProgressPage.jsx'),
   kana: () => import('./components/KanaPage.jsx'),
   about: () => import('./components/ProfilePage.jsx'),
-  quiz: () => import('./components/ComingSoonPage.jsx'),
+  quiz: () => import('./features/mochi-quiz/MochiQuiz.jsx'),
   mock: () => import('./components/MockTests.jsx'),
 };
 
@@ -42,9 +42,7 @@ const ProgressPage = lazy(() => modeLoaders.progress().then((m) => ({ default: m
 const KanaPage = lazy(() => modeLoaders.kana().then((m) => ({ default: m.KanaPage })));
 const ProfilePage = lazy(() => modeLoaders.about().then((m) => ({ default: m.ProfilePage })));
 const MockTests = lazy(() => modeLoaders.mock().then((m) => ({ default: m.MockTests })));
-const ComingSoonPage = lazy(() =>
-  modeLoaders.quiz().then((m) => ({ default: m.ComingSoonPage }))
-);
+const MochiQuiz = lazy(() => modeLoaders.quiz().then((m) => ({ default: m.MochiQuiz })));
 
 const TABPAGES = new Set(['progress', 'kana', 'about', 'quiz', 'mock']);
 const VALID_MODES = new Set(Object.keys(modeLoaders));
@@ -344,7 +342,7 @@ export default function App() {
         )}
 
         {visitedModes.has('quiz') && (
-          <ComingSoonPage kind="quiz" active={started && activeMode === 'quiz'} onGoMenu={goMenu} />
+          <MochiQuiz active={started && activeMode === 'quiz'} onGoMenu={goMenu} />
         )}
 
         {visitedModes.has('mock') && (

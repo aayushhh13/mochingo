@@ -158,7 +158,7 @@ function isKeyboardFocus(el) {
                 onStart('quiz');
               }}
             >
-              Mochi Quizz <span className="d-pill">Soon</span>
+              Mochi Quizz
             </button>
             <button
               className="dn"
