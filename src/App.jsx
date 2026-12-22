@@ -53,7 +53,7 @@ function parseHashMode() {
   return VALID_MODES.has(raw) ? raw : null;
 }
 
-// Desktop screens that live inside the home shell and have their own URL,
+// Screens that live inside the home shell and have their own URL,
 // so the browser Back button and a refresh keep you on them.
 const HUB_VIEWS = new Set(['jlpt', 'flashcards', 'mochibash']);
 
@@ -129,6 +129,17 @@ export default function App() {
     },
     [theme]
   );
+
+  // Tab that owns the current screen. Flashcards, Bash, quizzes and mock tests
+  // are all opened from JLPT.
+  const activeTab =
+    currentTab === 'home'
+      ? HUB_VIEWS.has(deskView)
+        ? 'jlpt'
+        : 'home'
+      : ['kana', 'progress', 'about'].includes(currentTab)
+      ? currentTab
+      : 'jlpt';
 
   // Sync body classes and dataset.tab with active state
   useEffect(() => {
@@ -268,8 +279,12 @@ export default function App() {
 
   const handleSelectTab = useCallback(
     (t) => {
-      if (t === 'home') {
-        if (currentTab !== 'home') goMenu();
+      if (t === 'home' || t === 'jlpt') {
+        if (t === 'jlpt' && currentTab !== 'home') {
+          openMenu({ pushHistory: false, view: 'jlpt' });
+          showDeskView('jlpt');
+        } else if (currentTab !== 'home') goMenu();
+        else if (deskView !== t) showDeskView(t);
         else {
           window.scrollTo({ top: 0, behavior: 'smooth' });
           introRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
@@ -278,7 +293,7 @@ export default function App() {
         start(t);
       }
     },
-    [currentTab, goMenu, start]
+    [currentTab, deskView, goMenu, openMenu, showDeskView, start]
   );
 
   // Intro keyboard shortcuts
@@ -323,6 +338,7 @@ export default function App() {
         kanjiKnownCount={kanjiKnown.size}
         deskView={deskView}
         onDeskView={showDeskView}
+        activeTab={activeTab}
       />
 
       <Suspense fallback={null}>
@@ -387,7 +403,7 @@ export default function App() {
       <GoalReminder activeMode={started ? activeMode : null} onPractise={() => start('vbash')} />
 
       <MobileTabBar
-        currentTab={currentTab}
+        currentTab={activeTab}
         onSelectTab={handleSelectTab}
         onPrefetch={prefetchMode}
       />

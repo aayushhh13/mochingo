@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { DECK_STATS } from '../data/deckStats.js';
 import { progressTracker } from '../utils/storage.js';
 import { MochiUse } from './Icons.jsx';
@@ -76,6 +76,7 @@ const go = (fn, arg) => (e) => {
 };
 
 export function JlptHub({ onView, onStart, prefetch, vocabKnown, kanjiKnown }) {
+  const progId = useId(); // the hub is in both the desktop and the phone layout
   const bumpoDone = Math.min(DECK_STATS.bumpo, progressTracker.stats('p').all.items);
   const rows = [
     { name: 'Vocab', n: vocabKnown, of: DECK_STATS.vocab, note: 'known', tone: 'v' },
@@ -123,6 +124,7 @@ export function JlptHub({ onView, onStart, prefetch, vocabKnown, kanjiKnown }) {
           art={<BadgeArt mark="✓" tone="mock" />}
           title="Mock Tests"
           badge={<span className="m-badge rank">Ranked</span>}
+          meta={<span className="d-phone-note">Laptop or PC only</span>}
           desc="Practise under test conditions."
           label="Start test"
           {...prefetch('mock')}
@@ -131,9 +133,9 @@ export function JlptHub({ onView, onStart, prefetch, vocabKnown, kanjiKnown }) {
       </div>
 
       <div className="d-hub-foot">
-        <section className="d-prog" aria-labelledby="dProgTitle">
+        <section className="d-prog" aria-labelledby={progId}>
           <div className="t">
-            <h3 id="dProgTitle">Your JLPT progress</h3>
+            <h3 id={progId}>Your JLPT progress</h3>
           </div>
           {rows.map((r) => (
             <div className="d-lv" key={r.name}>

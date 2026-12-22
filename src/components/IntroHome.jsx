@@ -5,12 +5,7 @@ import { progressTracker } from '../utils/storage.js';
 import { quoteOfTheDay } from '../data/quotes.js';
 import { Petals } from './Petals.jsx';
 import iconProfile from '../assets/icons/mochi-profile.webp';
-import iconVocab from '../assets/icons/mochi-vocab.webp';
-import iconKanji from '../assets/icons/mochi-kanji.webp';
-import iconVocabBash from '../assets/icons/mochi-vocab-bash.webp';
-import iconKanjiBash from '../assets/icons/mochi-kanji-bash.webp';
-import iconBumpoBash from '../assets/icons/mochi-bumpo-bash.webp';
-import { ArrowRightIcon, ChevronRightIcon, MochiUse } from './Icons.jsx';
+import { ChevronRightIcon, MochiUse } from './Icons.jsx';
 import { DeskNavIcon, FlashPicker, BashPicker, JlptHub } from './DeskHub.jsx';
 import { ProfileSections, ThemeButton } from './SharedControls.jsx';
 
@@ -51,6 +46,19 @@ function getGreeting() {
   };
 }
 
+function Roadmap({ id }) {
+  return (
+    <section className="d-road" aria-labelledby={id}>
+      <MochiUse />
+      <h2 id={id}>Roadmap coming soon…</h2>
+      <p>Mochi is still drawing the path.</p>
+      <svg className="d-road-path" viewBox="0 0 600 40" aria-hidden="true">
+        <path d="M6 28C80 4 140 4 220 22s150 22 220 2 110-20 154-6" />
+      </svg>
+    </section>
+  );
+}
+
 export function IntroHome({
   introOpen,
   introLeaving,
@@ -64,16 +72,17 @@ export function IntroHome({
   kanjiKnownCount,
   deskView,
   onDeskView,
+  activeTab,
 }) {
   const deskMainRef = useRef(null);
 
   // The curtain opens when the JLPT tab is entered from another tab, but not
-  // when stepping back to the hub from one of its own pickers.
-  const [curtainOn, setCurtainOn] = useState(deskView === 'jlpt');
-  const [lastView, setLastView] = useState(deskView);
-  if (deskView !== lastView) {
-    setLastView(deskView);
-    setCurtainOn(deskView === 'jlpt' && !JLPT_VIEWS.has(lastView));
+  // when stepping back to the hub from a picker, quiz or session opened from it.
+  const [curtainOn, setCurtainOn] = useState(introOpen && deskView === 'jlpt');
+  const [lastTab, setLastTab] = useState(activeTab);
+  if (activeTab !== lastTab) {
+    setLastTab(activeTab);
+    setCurtainOn(activeTab === 'jlpt' && introOpen && deskView === 'jlpt');
   }
 
   const { target: DAILY_GOAL } = useDailyGoal();
@@ -93,15 +102,14 @@ export function IntroHome({
     };
   }, [introOpen]);
 
-  // Each desktop view starts at the top
+  // Each view starts at the top (the desktop panel and the phone page)
   useEffect(() => {
     if (deskMainRef.current) deskMainRef.current.scrollTop = 0;
+    window.scrollTo(0, 0);
   }, [deskView]);
 
   const vk = Math.min(DECK_STATS.vocab, vocabKnownCount);
   const kk = Math.min(DECK_STATS.kanji, kanjiKnownCount);
-  const vPct = DECK_STATS.vocab ? (vk / DECK_STATS.vocab) * 100 : 0;
-  const kPct = DECK_STATS.kanji ? (kk / DECK_STATS.kanji) * 100 : 0;
   const fmt = (n) => n.toLocaleString('en-US');
 
 function isKeyboardFocus(el) {
@@ -120,6 +128,48 @@ function isKeyboardFocus(el) {
       if (isKeyboardFocus(e.currentTarget)) onPrefetch?.(mode);
     },
   });
+
+  // Shown in both the desktop and the phone layout
+  const weekDots = (
+    <ol className="d-wk-days">
+      {activity.week.map((day, i) => {
+        const label = WEEKDAYS[day.dow];
+        const done = day.a > 0;
+        return (
+          <li
+            key={day.key}
+            className={`d-wk-day${done ? ' on' : ''}${i === activity.week.length - 1 ? ' today' : ''}`}
+            aria-label={`${label.full}: ${done ? 'practised' : 'no practice'}`}
+          >
+            <span className="dc" aria-hidden="true">
+              {done ? '✓' : ''}
+            </span>
+            <span className="dl" aria-hidden="true">
+              {label.short}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+  const quoteCard = (
+    <section className="d-quote" aria-label="Quote of the day">
+      <span className="d-q-tag">Quote of the day</span>
+      <p className="d-q-jp jp" lang="ja">
+        {quote.jp}
+      </p>
+      <p className="d-q-en">{quote.en}</p>
+    </section>
+  );
+  const hubProps = { onView: onDeskView, onStart, prefetch: prefetchHandlers };
+  const jlptView =
+    deskView === 'jlpt' ? (
+      <JlptHub {...hubProps} vocabKnown={vk} kanjiKnown={kk} />
+    ) : deskView === 'flashcards' ? (
+      <FlashPicker {...hubProps} />
+    ) : deskView === 'mochibash' ? (
+      <BashPicker {...hubProps} />
+    ) : null;
 
   return (
     <section
@@ -219,26 +269,7 @@ function isKeyboardFocus(el) {
                       🔥 {activity.streak} day{activity.streak === 1 ? '' : 's'} streak
                     </span>
                   </div>
-                  <ol className="d-wk-days">
-                    {activity.week.map((day, i) => {
-                      const label = WEEKDAYS[day.dow];
-                      const done = day.a > 0;
-                      return (
-                        <li
-                          key={day.key}
-                          className={`d-wk-day${done ? ' on' : ''}${i === activity.week.length - 1 ? ' today' : ''}`}
-                          aria-label={`${label.full}: ${done ? 'practised' : 'no practice'}`}
-                        >
-                          <span className="dc" aria-hidden="true">
-                            {done ? '✓' : ''}
-                          </span>
-                          <span className="dl" aria-hidden="true">
-                            {label.short}
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ol>
+                  {weekDots}
                   <div className="d-goal">
                     <span>
                       🎯 {fmt(Math.min(activity.today, DAILY_GOAL))} / {DAILY_GOAL} answers today
@@ -265,41 +296,14 @@ function isKeyboardFocus(el) {
                   </p>
                 </section>
 
-                <section className="d-quote" aria-label="Quote of the day">
-                  <span className="d-q-tag">Quote of the day</span>
-                  <p className="d-q-jp jp" lang="ja">
-                    {quote.jp}
-                  </p>
-                  <p className="d-q-en">{quote.en}</p>
-                </section>
+                {quoteCard}
               </div>
             </div>
 
-            <section className="d-road" aria-labelledby="dRoadTitle">
-              <MochiUse />
-              <h2 id="dRoadTitle">Roadmap coming soon…</h2>
-              <p>Mochi is still drawing the path.</p>
-              <svg className="d-road-path" viewBox="0 0 600 40" aria-hidden="true">
-                <path d="M6 28C80 4 140 4 220 22s150 22 220 2 110-20 154-6" />
-              </svg>
-            </section>
+            <Roadmap id="dRoadTitle" />
           </div>
 
-          {deskView === 'jlpt' && (
-            <JlptHub
-              onView={onDeskView}
-              onStart={onStart}
-              prefetch={prefetchHandlers}
-              vocabKnown={vk}
-              kanjiKnown={kk}
-            />
-          )}
-          {deskView === 'flashcards' && (
-            <FlashPicker onView={onDeskView} onStart={onStart} prefetch={prefetchHandlers} />
-          )}
-          {deskView === 'mochibash' && (
-            <BashPicker onView={onDeskView} onStart={onStart} prefetch={prefetchHandlers} />
-          )}
+          {jlptView}
 
           <div className="d-wrap" id="dvProfile" hidden={deskView !== 'profile'}>
             <div>
@@ -341,13 +345,14 @@ function isKeyboardFocus(el) {
           </div>
         </div>
 
-        {curtainOn && (
-          <div className="d-noren" aria-hidden="true" onAnimationEnd={() => setCurtainOn(false)}>
-            <span className="jp">合</span>
-            <span className="jp">格</span>
-          </div>
-        )}
       </div>
+
+      {curtainOn && (
+        <div className="d-noren" aria-hidden="true" onAnimationEnd={() => setCurtainOn(false)}>
+          <span className="jp">合</span>
+          <span className="jp">格</span>
+        </div>
+      )}
 
       <div className="intro-inner">
         <header className="m-topbar">
@@ -392,6 +397,9 @@ function isKeyboardFocus(el) {
             </svg>
           </button>
         </header>
+        {jlptView ? (
+          <div className="m-body m-jlpt">{jlptView}</div>
+        ) : (
         <div className="m-body">
           <section className="m-greet" aria-label="Greeting">
             <div className="m-hill" aria-hidden="true"></div>
@@ -436,6 +444,7 @@ function isKeyboardFocus(el) {
             >
               <i style={{ width: `${Math.min(100, (activity.today / DAILY_GOAL) * 100)}%` }}></i>
             </div>
+            {weekDots}
           </section>
 
           <section className="m-cont" aria-label="Continue learning">
@@ -444,154 +453,44 @@ function isKeyboardFocus(el) {
             <p className="m-cont-big">
               {fmt(vk)} <small>/ {fmt(DECK_STATS.vocab)}</small>
             </p>
-            <p className="m-cont-lbl">words known</p>
+            <p className="m-cont-lbl">
+              words known
+              <br />
+              {fmt(kk)} / {fmt(DECK_STATS.kanji)} kanji known
+            </p>
             <div className="m-stack" aria-hidden="true">
               <i className="c1"></i>
               <i className="c2">
                 <MochiUse />
               </i>
             </div>
-            <button
-              className="m-go"
-              {...prefetchHandlers('vocab')}
-              onClick={(e) => {
-                e.stopPropagation();
-                onStart('vocab');
-              }}
-            >
-              Continue
-              <ChevronRightIcon size={18} strokeWidth={3} />
-            </button>
-          </section>
-
-          <section className="m-card m-know" aria-label="Your progress">
-            <div className="m-know-row">
-              <span>Words you know</span>
-              <b>
-                <span id="pgV">{fmt(vk)}</span> / <span id="pgVT">{fmt(DECK_STATS.vocab)}</span>
-              </b>
-            </div>
-            <div className="m-track">
-              <i id="pgVBar" style={{ width: `${vPct}%` }}></i>
-            </div>
-            <div className="m-know-row">
-              <span>Kanji you know</span>
-              <b>
-                <span id="pgK">{fmt(kk)}</span> / <span id="pgKT">{fmt(DECK_STATS.kanji)}</span>
-              </b>
-            </div>
-            <div className="m-track k">
-              <i id="pgKBar" style={{ width: `${kPct}%` }}></i>
+            <div className="m-go-row">
+              {[
+                ['vocab', 'Vocab'],
+                ['kanji', 'Kanji'],
+              ].map(([mode, label]) => (
+                <button
+                  key={mode}
+                  className="m-go"
+                  aria-label={`Continue ${mode} flashcards`}
+                  {...prefetchHandlers(mode)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onStart(mode);
+                  }}
+                >
+                  {label}
+                  <ChevronRightIcon size={18} strokeWidth={3} />
+                </button>
+              ))}
             </div>
           </section>
 
-          <div className="modes" id="modes">
-            <section className="m-sec" aria-labelledby="mFlashTitle">
-              <div className="m-sec-h">
-                <h2 id="mFlashTitle">Flashcards</h2>
-                <span className="m-badge soft">Practice only</span>
-              </div>
-              <div className="m-tiles">
-              <button
-                className="m-tile"
-                data-mode="vocab"
-                {...prefetchHandlers('vocab')}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onStart('vocab');
-                }}
-              >
-                <img src={iconVocab} alt="" width="84" height="84" decoding="async" />
-                <span className="mt">
-                  <b>Vocab</b>
-                  <small><span id="modeV">{fmt(DECK_STATS.vocab)}</span> words</small>
-                </span>
-              </button>
-              <button
-                className="m-tile"
-                data-mode="kanji"
-                {...prefetchHandlers('kanji')}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onStart('kanji');
-                }}
-              >
-                <img src={iconKanji} alt="" width="84" height="84" decoding="async" />
-                <span className="mt">
-                  <b>Kanji</b>
-                  <small><span id="modeK">{fmt(DECK_STATS.kanji)}</span> kanji</small>
-                </span>
-              </button>
-              </div>
-            </section>
-            <section className="m-sec m-ranked" aria-labelledby="mBashTitle">
-              <div className="m-sec-h">
-                <h2 id="mBashTitle">Mochi Bash</h2>
-                <span className="m-badge rank">
-                  <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  Ranked
-                </span>
-              </div>
-            <button
-              className="m-row"
-              data-mode="vbash"
-              {...prefetchHandlers('vbash')}
-              onClick={(e) => {
-                e.stopPropagation();
-                onStart('vbash');
-              }}
-            >
-              <img src={iconVocabBash} alt="" width="64" height="64" decoding="async" />
-              <span className="mt">
-                <b>Vocab Bash</b>
-                <small><span id="modeVB">{fmt(DECK_STATS.vocab)}</span> words · type the reading or word</small>
-              </span>
-              <ChevronRightIcon className="go" size={22} strokeWidth={3} />
-            </button>
-            <button
-              className="m-row"
-              data-mode="bash"
-              {...prefetchHandlers('bash')}
-              onClick={(e) => {
-                e.stopPropagation();
-                onStart('bash');
-              }}
-            >
-              <img src={iconKanjiBash} alt="" width="64" height="64" decoding="async" />
-              <span className="mt">
-                <b>Kanji Bash</b>
-                <small><span id="modeB">{fmt(DECK_STATS.bash)}</span> words · type the reading</small>
-              </span>
-              <ChevronRightIcon className="go" size={22} strokeWidth={3} />
-            </button>
-            <button
-              className="m-row"
-              data-mode="bumpo"
-              {...prefetchHandlers('bumpo')}
-              onClick={(e) => {
-                e.stopPropagation();
-                onStart('bumpo');
-              }}
-            >
-              <img src={iconBumpoBash} alt="" width="64" height="64" decoding="async" />
-              <span className="mt">
-                <b>Bumpo Bash</b>
-                <small><span id="modeP">{fmt(DECK_STATS.bumpo)}</span> words · verb and adjective forms</small>
-              </span>
-              <ChevronRightIcon className="go" size={22} strokeWidth={3} />
-            </button>
-            </section>
-          </div>
+          {quoteCard}
+
+          <Roadmap id="mRoadTitle" />
         </div>
+        )}
       </div>
     </section>
   );

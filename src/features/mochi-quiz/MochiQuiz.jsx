@@ -133,7 +133,7 @@ function Player({ quiz, ranked, active, onBack, onAgain, onDone, onNext, onRunni
           </div>
         )}
       </div>
-      <p className="mq-muted mq-hint">Press 1–4 to answer, Enter to continue</p>
+      <p className="mq-muted mq-hint kbd-only">Press 1–4 to answer, Enter to continue</p>
     </div>
   )
 }
@@ -160,6 +160,12 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
     setLevel(null)
     setQuizId(null)
     setMode(null)
+  }, [active, running])
+
+  // On phones the tab bar steps aside during a quiz, so leaving needs the hold.
+  useEffect(() => {
+    document.body.classList.toggle('quiz-running', active && running)
+    return () => document.body.classList.remove('quiz-running')
   }, [active, running])
 
   // Holding Home is a confirmed exit, so the quiz in progress is dropped too.
@@ -263,13 +269,7 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
   return (
     <main className="app mq" id="quizapp" ref={ref} hidden={!active}>
       <AppHeader logo="?" sub="Mochi Quizz" onMenu={running ? holdHome : onGoMenu} holdMenu={running} menuBtnId="quizMenuBtn" />
-      <div className="mq-desktop">{body}</div>
-      <section className="panel soon-card mq-mobile" role="note">
-        <div className="soon-mochi" aria-hidden="true"><MochiUse /></div>
-        <h2 className="soon-title">Mochi Quizz</h2>
-        <p className="soon-sub">Please use a laptop or PC. The mobile version is coming soon.</p>
-        <button className="d-btn dark soon-back" onClick={onGoMenu}>Back to home</button>
-      </section>
+      {body}
     </main>
   )
 }

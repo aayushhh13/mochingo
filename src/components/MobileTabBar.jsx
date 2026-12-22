@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { HomeNavIcon, MochiUse } from './Icons.jsx';
+import { DeskNavIcon } from './DeskHub.jsx';
+import { HomeNavIcon } from './Icons.jsx';
 
 function isKeyboardFocus(el) {
   try {
@@ -13,26 +14,13 @@ const MORE_ITEMS = [
   {
     tab: 'progress',
     title: 'Ranked Progress',
-    sub: 'Scores from Mochi Bash and Mock Tests',
+    sub: 'Mochi Bash, Mochi Quiz and Mock Tests',
     bg: '#F7D9D9',
     fg: '#B03A3A',
     icon: (
       <>
         <path d="M7 4h10v5a5 5 0 0 1-10 0z" />
         <path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v3M8 20h8M10 17h4" />
-      </>
-    ),
-  },
-  {
-    tab: 'mock',
-    title: 'Mock Tests',
-    sub: 'Timed JLPT practice papers',
-    bg: '#E4DCF7',
-    fg: '#5B3FB5',
-    icon: (
-      <>
-        <rect x="5" y="3.5" width="14" height="17" rx="2.5" />
-        <path d="M8.5 9h7M8.5 13h7M8.5 17h4" />
       </>
     ),
   },
@@ -120,20 +108,19 @@ export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
           <span>Kana Bash</span>
         </button>
         <button
-          className="tb-quiz"
-          data-tab="quiz"
-          aria-label="Mochi Quiz, coming soon"
-          aria-current={currentTab === 'quiz' ? 'page' : undefined}
+          className="tb-jlpt"
+          data-tab="jlpt"
+          aria-label="JLPT Practice Hub"
+          aria-current={currentTab === 'jlpt' ? 'page' : undefined}
           onClick={(e) => {
             e.stopPropagation();
-            onSelectTab('quiz');
+            onSelectTab('jlpt');
           }}
         >
           <span className="tb-face" aria-hidden="true">
-            <MochiUse />
-            <i>?</i>
+            <DeskNavIcon name="jlpt" />
           </span>
-          <span>Mochi Quiz</span>
+          <span>JLPT</span>
         </button>
         <button
           ref={moreRef}

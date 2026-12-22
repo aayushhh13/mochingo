@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { progressTracker } from '../utils/storage.js';
 import { reminderDue, snoozeToday, useDailyGoal } from '../utils/dailyGoal.js';
 
-const BUSY = new Set(['bash', 'bumpo', 'vbash', 'mock']);
+const BUSY = new Set(['bash', 'bumpo', 'vbash', 'mock', 'quiz']);
 
 /* In-app reminder: shows while Mochingo is open, never in the middle of a Bash run or a test. */
 export function GoalReminder({ activeMode, onPractise }) {
