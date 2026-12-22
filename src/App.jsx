@@ -53,6 +53,16 @@ function parseHashMode() {
   return VALID_MODES.has(raw) ? raw : null;
 }
 
+// Desktop screens that live inside the home shell and have their own URL,
+// so the browser Back button and a refresh keep you on them.
+const HUB_VIEWS = new Set(['jlpt', 'flashcards', 'mochibash']);
+
+function parseHashView() {
+  if (typeof window === 'undefined') return 'home';
+  const raw = window.location.hash.replace(/^#\/?/, '').trim();
+  return HUB_VIEWS.has(raw) ? raw : 'home';
+}
+
 export default function App() {
   const [initialMode] = useState(() => parseHashMode());
   const [theme, setTheme] = useState(() =>
@@ -67,6 +77,7 @@ export default function App() {
   const [introLeaving, setIntroLeaving] = useState(false);
   const [introHidden, setIntroHidden] = useState(() => Boolean(initialMode));
   const [pickerOn, setPickerOn] = useState(true);
+  const [deskView, setDeskView] = useState(() => parseHashView());
   const [currentTab, setCurrentTab] = useState(() =>
     initialMode ? (TABPAGES.has(initialMode) ? initialMode : '') : 'home'
   );
@@ -198,7 +209,7 @@ export default function App() {
     }
   }, [introHidden, started]);
 
-  const openMenu = useCallback(({ pushHistory = true } = {}) => {
+  const openMenu = useCallback(({ pushHistory = true, view = 'home' } = {}) => {
     if (hideTimerRef.current) {
       clearTimeout(hideTimerRef.current);
       hideTimerRef.current = null;
@@ -207,12 +218,22 @@ export default function App() {
       window.history.pushState(null, '', window.location.pathname + window.location.search);
     }
     returningToMenuRef.current = true;
+    setDeskView(view);
     setStarted(false);
     setActiveMode(null);
     setIntroOpen(true);
+    setIntroLeaving(false);
     setIntroHidden(false);
     setPickerOn(true);
     setCurrentTab('home');
+  }, []);
+
+  // Move between the screens of the home shell (sidebar, hub tiles, back links)
+  const showDeskView = useCallback((view) => {
+    const base = window.location.pathname + window.location.search;
+    const url = HUB_VIEWS.has(view) ? `${base}#${view}` : base;
+    if (url !== base + window.location.hash) window.history.pushState(null, '', url);
+    setDeskView(view);
   }, []);
 
   const goMenu = useCallback(() => {
@@ -228,7 +249,9 @@ export default function App() {
           activateMode(target, { pushHistory: false });
         }
       } else if (startedRef.current || activeModeRef.current !== null) {
-        openMenu({ pushHistory: false });
+        openMenu({ pushHistory: false, view: parseHashView() });
+      } else {
+        setDeskView(parseHashView());
       }
     };
     window.addEventListener('popstate', syncFromUrl);
@@ -298,6 +321,8 @@ export default function App() {
         onToggleTheme={toggleTheme}
         vocabKnownCount={vocabKnown.size}
         kanjiKnownCount={kanjiKnown.size}
+        deskView={deskView}
+        onDeskView={showDeskView}
       />
 
       <Suspense fallback={null}>

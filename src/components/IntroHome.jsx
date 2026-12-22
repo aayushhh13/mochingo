@@ -1,5 +1,5 @@
 import { useDailyGoal } from '../utils/dailyGoal.js';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { DECK_STATS } from '../data/deckStats.js';
 import { progressTracker } from '../utils/storage.js';
 import { quoteOfTheDay } from '../data/quotes.js';
@@ -11,6 +11,7 @@ import iconVocabBash from '../assets/icons/mochi-vocab-bash.webp';
 import iconKanjiBash from '../assets/icons/mochi-kanji-bash.webp';
 import iconBumpoBash from '../assets/icons/mochi-bumpo-bash.webp';
 import { ArrowRightIcon, ChevronRightIcon, MochiUse } from './Icons.jsx';
+import { DeskNavIcon, FlashPicker, BashPicker, JlptHub } from './DeskHub.jsx';
 import { ProfileSections, ThemeButton } from './SharedControls.jsx';
 
 
@@ -58,8 +59,9 @@ export function IntroHome({
   onToggleTheme,
   vocabKnownCount,
   kanjiKnownCount,
+  deskView,
+  onDeskView,
 }) {
-  const [deskView, setDeskView] = useState('home');
   const deskMainRef = useRef(null);
 
   const { target: DAILY_GOAL } = useDailyGoal();
@@ -79,16 +81,10 @@ export function IntroHome({
     };
   }, [introOpen]);
 
+  // Each desktop view starts at the top
   useEffect(() => {
-    if (introOpen && !introLeaving) {
-      setDeskView('home');
-    }
-  }, [introOpen, introLeaving]);
-
-  const switchDeskView = (v) => {
-    setDeskView(v);
     if (deskMainRef.current) deskMainRef.current.scrollTop = 0;
-  };
+  }, [deskView]);
 
   const vk = Math.min(DECK_STATS.vocab, vocabKnownCount);
   const kk = Math.min(DECK_STATS.kanji, kanjiKnownCount);
@@ -129,68 +125,33 @@ function isKeyboardFocus(el) {
             <span className="jp">Mochingo</span>
           </div>
           <nav className="d-nav" aria-label="Main">
-            <button
-              className={`dn${deskView === 'home' ? ' on' : ''}`}
-              data-v="home"
-              onClick={(e) => {
-                e.stopPropagation();
-                switchDeskView('home');
-              }}
-            >
-              Home
-            </button>
-            <button
-              className="dn"
-              data-start="kana"
-              {...prefetchHandlers('kana')}
-              onClick={(e) => {
-                e.stopPropagation();
-                onStart('kana');
-              }}
-            >
-              <span className="jp">あ</span> Kana Bash
-            </button>
-            <button
-              className="dn"
-              data-start="quiz"
-              onClick={(e) => {
-                e.stopPropagation();
-                onStart('quiz');
-              }}
-            >
-              Mochi Quizz
-            </button>
-            <button
-              className="dn"
-              data-start="mock"
-              onClick={(e) => {
-                e.stopPropagation();
-                onStart('mock');
-              }}
-            >
-              Mock tests
-            </button>
-            <button
-              className="dn"
-              data-start="progress"
-              {...prefetchHandlers('progress')}
-              onClick={(e) => {
-                e.stopPropagation();
-                onStart('progress');
-              }}
-            >
-              Ranked Progress
-            </button>
-            <button
-              className={`dn${deskView === 'profile' ? ' on' : ''}`}
-              data-v="profile"
-              onClick={(e) => {
-                e.stopPropagation();
-                switchDeskView('profile');
-              }}
-            >
-              Profile
-            </button>
+            {[
+              { id: 'home', label: 'Home', view: 'home' },
+              { id: 'jlpt', label: 'JLPT', view: 'jlpt' },
+              { id: 'kana', label: 'Kana Bash', mode: 'kana' },
+              { id: 'progress', label: 'Ranked Progress', mode: 'progress' },
+              { id: 'profile', label: 'Profile', view: 'profile' },
+            ].map((n) => {
+              const on =
+                n.view === deskView ||
+                (n.view === 'jlpt' && (deskView === 'flashcards' || deskView === 'mochibash'));
+              return (
+                <button
+                  key={n.id}
+                  className={`dn${on ? ' on' : ''}`}
+                  aria-current={on ? 'page' : undefined}
+                  {...(n.mode ? prefetchHandlers(n.mode) : {})}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (n.mode) onStart(n.mode);
+                    else onDeskView(n.view);
+                  }}
+                >
+                  <DeskNavIcon name={n.id} />
+                  {n.label}
+                </button>
+              );
+            })}
           </nav>
           <ThemeButton onToggle={onToggleTheme} showLabels />
           <p className="d-tag">
@@ -302,218 +263,31 @@ function isKeyboardFocus(el) {
               </div>
             </div>
 
-            <section id="dVocab" className="d-modes" aria-label="Practice sections">
-              <h2 className="d-h2">Pick a section</h2>
-              <p className="d-sub">
-                Flashcards for relaxed study, Mochi Bash for ranked practice. Press 1–7 to jump
-                straight in.
-              </p>
-              <div className="d-modes-grid">
-                <section className="d-mgroup flash" aria-labelledby="dFlashTitle">
-                  <div className="d-mg-h">
-                    <div className="d-mg-top">
-                      <h3 id="dFlashTitle">Flashcards</h3>
-                      <span className="m-badge soft">Practice only · unranked</span>
-                    </div>
-                    <p>Study and review at your own pace. These do not count towards your rank.</p>
-                  </div>
-                  <div className="d-mg-list">
-                    {[
-                      {
-                        mode: 'vocab',
-                        icon: iconVocab,
-                        title: 'Vocab',
-                        meta: `${fmt(DECK_STATS.vocab)} words`,
-                        desc: 'Flashcards for N5 to N2 with examples, kanji and readings.',
-                        key: '1',
-                        btn: '',
-                      },
-                      {
-                        mode: 'kanji',
-                        icon: iconKanji,
-                        title: 'Kanji',
-                        meta: `${fmt(DECK_STATS.kanji)} kanji`,
-                        desc: 'Meaning, on and kun readings and example words.',
-                        key: '2',
-                        btn: 'red',
-                      },
-                    ].map((t) => (
-                      <article className="d-mt" key={t.mode}>
-                        <div className="d-mt-top">
-                          <img className="d-mt-ico" src={t.icon} alt="" width="64" height="64" decoding="async" />
-                          <div>
-                            <h4>{t.title}</h4>
-                            <span className="d-mt-meta">{t.meta}</span>
-                          </div>
-                        </div>
-                        <p>{t.desc}</p>
-                        <button
-                          className={`d-btn ${t.btn}`.trim()}
-                          data-start={t.mode}
-                          aria-label={`Start ${t.title} flashcards`}
-                          {...prefetchHandlers(t.mode)}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onStart(t.mode);
-                          }}
-                        >
-                          Start <kbd className="kbd-cap">{t.key}</kbd>
-                        </button>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-
-                <section className="d-mgroup ranked" id="dKanji" aria-labelledby="dBashTitle">
-                  <div className="d-mg-h">
-                    <div className="d-mg-top">
-                      <h3 id="dBashTitle">Mochi Bash</h3>
-                      <span className="m-badge rank">
-                      <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                          d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.4"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      Ranked
-                      </span>
-                    </div>
-                    <p>Quick-fire typing drills. Every answer feeds your streak and Ranked Progress.</p>
-                  </div>
-                  <div className="d-mg-list two">
-                    {[
-                      {
-                        mode: 'vbash',
-                        icon: iconVocabBash,
-                        title: 'Vocab Bash',
-                        meta: `${fmt(DECK_STATS.vocab)} words`,
-                        desc: 'Type the reading or the Japanese word, quick-fire.',
-                        key: '5',
-                      },
-                      {
-                        mode: 'bash',
-                        icon: iconKanjiBash,
-                        title: 'Kanji Bash',
-                        meta: `${fmt(DECK_STATS.bash)} words`,
-                        desc: 'Type the reading of each kanji word, quick-fire.',
-                        key: '3',
-                      },
-                      {
-                        mode: 'bumpo',
-                        icon: iconBumpoBash,
-                        title: 'Bumpo Bash',
-                        meta: `${fmt(DECK_STATS.bumpo)} words`,
-                        desc: 'Type the verb or adjective form asked, quick-fire.',
-                        key: '4',
-                      },
-                      {
-                        mode: 'kana',
-                        icon: null,
-                        title: 'Kana Bash',
-                        meta: 'Hiragana and katakana',
-                        desc: 'Learn and drill the kana until they stick.',
-                        key: '7',
-                      },
-                    ].map((t) => (
-                      <article className="d-mt" key={t.mode}>
-                        <div className="d-mt-top">
-                          {t.icon ? (
-                            <img className="d-mt-ico" src={t.icon} alt="" width="64" height="64" decoding="async" />
-                          ) : (
-                            <span className="d-mt-ico d-mt-kana" aria-hidden="true">
-                              <MochiUse />
-                              <b className="jp">あ</b>
-                            </span>
-                          )}
-                          <div>
-                            <h4>{t.title}</h4>
-                            <span className="d-mt-meta">{t.meta}</span>
-                          </div>
-                        </div>
-                        <p>{t.desc}</p>
-                        <button
-                          className="d-btn amber"
-                          data-start={t.mode}
-                          aria-label={`Start ${t.title}`}
-                          {...prefetchHandlers(t.mode)}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onStart(t.mode);
-                          }}
-                        >
-                          Start <kbd className="kbd-cap">{t.key}</kbd>
-                        </button>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              </div>
+            <section className="d-road" aria-labelledby="dRoadTitle">
+              <MochiUse />
+              <h2 id="dRoadTitle">Roadmap coming soon…</h2>
+              <p>Mochi is still drawing the path.</p>
+              <svg className="d-road-path" viewBox="0 0 600 40" aria-hidden="true">
+                <path d="M6 28C80 4 140 4 220 22s150 22 220 2 110-20 154-6" />
+              </svg>
             </section>
-
-            <section id="dProgress" className="d-prog">
-              <div className="t">
-                <h3>Your study snapshot</h3>
-                <span>
-                  {activity.answers
-                    ? `${fmt(activity.answers)} Bash answers logged`
-                    : 'Every flashcard & Bash answer is saved on this device'}
-                </span>
-              </div>
-              <div className="d-lv">
-                <div className="l">
-                  <span>Vocab flashcards</span>
-                  <span>
-                    {fmt(vk)} / {fmt(DECK_STATS.vocab)} known
-                  </span>
-                </div>
-                <div className="d-track">
-                  <i style={{ width: `${vPct}%`, background: 'linear-gradient(90deg, #ffb340, #ee6a0b)' }}></i>
-                </div>
-              </div>
-              <div className="d-lv">
-                <div className="l">
-                  <span>Kanji flashcards</span>
-                  <span>
-                    {fmt(kk)} / {fmt(DECK_STATS.kanji)} known
-                  </span>
-                </div>
-                <div className="d-track">
-                  <i style={{ width: `${kPct}%`, background: 'linear-gradient(90deg, #de5a62, #c44350)' }}></i>
-                </div>
-              </div>
-              <div className="d-row">
-                <button
-                  className="d-btn dark"
-                  data-start="progress"
-                  {...prefetchHandlers('progress')}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onStart('progress');
-                  }}
-                >
-                  Open Ranked Progress <kbd className="kbd-cap">6</kbd>
-                </button>
-              </div>
-            </section>
-
-            <footer className="d-foot">
-              <span>Mochingo, made with care for JLPT learners.</span>
-              <button
-                className="d-link"
-                data-v="profile"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  switchDeskView('profile');
-                }}
-              >
-                Profile and credits
-              </button>
-            </footer>
           </div>
+
+          {deskView === 'jlpt' && (
+            <JlptHub
+              onView={onDeskView}
+              onStart={onStart}
+              prefetch={prefetchHandlers}
+              vocabKnown={vk}
+              kanjiKnown={kk}
+            />
+          )}
+          {deskView === 'flashcards' && (
+            <FlashPicker onView={onDeskView} onStart={onStart} prefetch={prefetchHandlers} />
+          )}
+          {deskView === 'mochibash' && (
+            <BashPicker onView={onDeskView} onStart={onStart} prefetch={prefetchHandlers} />
+          )}
 
           <div className="d-wrap" id="dvProfile" hidden={deskView !== 'profile'}>
             <div>
@@ -546,7 +320,7 @@ function isKeyboardFocus(el) {
                 data-v="home"
                 onClick={(e) => {
                   e.stopPropagation();
-                  switchDeskView('home');
+                  onDeskView('home');
                 }}
               >
                 Back to home
