@@ -22,8 +22,6 @@ const QUIZ = json('src/features/mochi-quiz/quizData.json');
 const MOCKS = [5, 4, 3, 2].flatMap((l) => json(`src/data/mockN${l}.json`));
 const RESERVE = json('src/data/n4ReadingReserve.json');
 const checks = json('scripts/dataset-inputs/source-checks.json');
-const glossRewrites = json('scripts/dataset-inputs/n5-gloss-rewrites.json');
-const mockRewrites = json('scripts/dataset-inputs/mock-question-rewrites.json');
 
 /* ---------- shared source and licence register ---------- */
 const SOURCES = {
@@ -58,18 +56,17 @@ const SOURCES = {
     licence: 'CC BY-SA 4.0',
     licence_url: 'https://www.edrdg.org/edrdg/license.html',
   },
-  mlc: {
-    name: 'MLC Meguro Language Center, "JLPT N5 Vocabulary List"',
-    url: 'https://www.mlcjapanese.co.jp/n5_04_01.html',
-    licence: 'None found. No permission to redistribute has been established.',
+  'n5-reference-list': {
+    name: 'A published N5 study list',
+    role: 'Used only to choose which N5 words to cover. Its example sentences, translations and longer meanings are not used.',
+    licence: 'None. Mochingo claims no rights in the choice of words.',
   },
-  unknown: { name: 'Source not established', licence: 'Unknown' },
 };
 
 const CATEGORIES = {
   A: 'Independently created for Mochingo (partly with AI help)',
   B: 'Third-party baseline, used largely as supplied',
-  C: 'Third-party baseline that was modified, extended or combined with Mochingo material',
+  C: 'Third-party or earlier baseline that was modified, extended or combined with Mochingo material',
   D: 'Legally uncertain, or origin not established: flagged for review',
 };
 
@@ -132,47 +129,40 @@ for (const r of [...PRAW, ...NRAW]) {
   if (!classes.get(r[1]).includes(r[4])) classes.get(r[1]).push(r[4]);
 }
 
-const newExamples = new Map(
-  text('scripts/dataset-inputs/n5-replacement-examples.txt')
-    .trim()
-    .split(/\r?\n/)
-    .map((line) => {
-      const [n, ja, en, gloss] = line.split('|');
-      const start = ja.indexOf('[');
-      const end = ja.indexOf(']') - 1;
-      return ['5-' + n, { ja: ja.replace(/[[\]]/g, ''), en, gloss, highlight: [start, end] }];
-    })
-);
-
 const VOCAB_PROFILES = {
   'n5-core': {
     category: 'C',
-    category_of_app_version: 'D',
     title: 'N5 core list',
-    sources: ['mlc', 'mochingo'],
-    word_list: 'Same words in the same order as the MLC N5 list',
-    meaning: 'See meaning_origin on each record',
-    example: 'New sentence and translation written for this dataset on ' + DATE + ' with AI help',
-    legal_flag:
-      "The app's own copy (src/data/vocab.json) still holds the older sentences and meanings, which match MLC's published list. They are not repeated here. The choice and order of words still follow MLC, so legal review is advised.",
+    sources: ['tanos', 'n5-reference-list', 'mochingo'],
+    word_list: 'Covers the openly licensed Tanos N5 list. The other words were kept from an earlier version, which followed a published N5 study list. The cards are in a different, shuffled order.',
+    meaning: 'Rewritten for Mochingo in Update 0.2, or a plain dictionary meaning such as "station"',
+    example: 'Sentence and translation written for Mochingo in Update 0.2 with AI help',
+    legal_flag: 'Mochingo claims no ownership of the choice of words. It does claim the sentences and translations, as far as the law allows.',
   },
   'n5-greetings': {
     category: 'C',
     title: 'N5 greetings and set phrases',
-    sources: ['mlc', 'mochingo'],
-    word_list: 'Same words as the greetings section of the MLC N5 list',
-    meaning: 'As in the app; not separately traced',
+    sources: ['n5-reference-list', 'mochingo'],
+    word_list: 'The choice of phrases follows a published N5 study list. The cards are in a different, shuffled order.',
+    meaning: 'Rewritten for Mochingo in Update 0.2',
     example: 'Written for Mochingo on 2026-12-17, probably with AI help',
-    legal_flag: 'The selection of words follows MLC, whose reuse terms could not be established.',
+    legal_flag: 'Mochingo claims no ownership of the choice of phrases.',
   },
   'n5-added': {
-    category: 'D',
+    category: 'C',
     title: 'N5 words added after the core list',
-    sources: ['unknown'],
-    word_list: 'Origin not recorded',
-    meaning: 'Origin not recorded',
-    example: 'Origin not recorded; present since the first data commit (2026-12-16)',
-    legal_flag: 'The developer should confirm where these rows came from.',
+    sources: ['mochingo'],
+    word_list: 'Everyday words from an earlier version. Who chose them was not recorded.',
+    meaning: 'Rewritten for Mochingo in Update 0.2',
+    example: 'Sentence and translation written for Mochingo in Update 0.2 with AI help',
+  },
+  'n5-new': {
+    category: 'A',
+    title: 'New N5 words in Update 0.2',
+    sources: ['mochingo'],
+    word_list: 'Everyday words chosen for Mochingo with AI help',
+    meaning: 'Written for Mochingo in Update 0.2',
+    example: 'Sentence and translation written for Mochingo in Update 0.2 with AI help',
   },
   'n4-list': {
     category: 'C',
@@ -183,13 +173,12 @@ const VOCAB_PROFILES = {
     example: 'Written for Mochingo on 2026-12-17, probably with AI help',
   },
   'n4-added': {
-    category: 'D',
+    category: 'C',
     title: 'N4 words added after the list',
-    sources: ['unknown'],
-    word_list: 'Origin not recorded',
-    meaning: 'Origin not recorded',
-    example: 'Origin not recorded; present since the first data commit (2026-12-16)',
-    legal_flag: 'The developer should confirm where these rows came from.',
+    sources: ['mochingo'],
+    word_list: 'Everyday words from an earlier version. Who chose them was not recorded.',
+    meaning: 'Rewritten for Mochingo in Update 0.2',
+    example: 'Sentence and translation written for Mochingo in Update 0.2 with AI help',
   },
   'n3-n2-list': {
     category: 'C',
@@ -200,19 +189,18 @@ const VOCAB_PROFILES = {
     example: "Many were written with AI help, according to the app's credits",
   },
   'n3-n2-added': {
-    category: 'D',
+    category: 'C',
     title: 'N3 and N2 words added after the lists',
-    sources: ['unknown', 'mochingo'],
-    word_list: 'Origin not recorded',
-    meaning: 'Origin not recorded',
+    sources: ['mochingo'],
+    word_list: 'From an earlier version. Who chose them was not recorded. Many are also in the Tanos lists (see public_list_match).',
+    meaning: 'Rewritten for Mochingo in Update 0.2, or the wording of the Tanos lists where same_meaning_text is true',
     example: "Many were written with AI help, according to the app's credits",
-    legal_flag: 'The developer should confirm where these words came from.',
   },
 };
 
 function vocabProfile(id) {
   const [set, n] = id.split('-').map(Number);
-  if (set === 5) return n <= 756 ? 'n5-core' : n <= 802 ? 'n5-greetings' : 'n5-added';
+  if (set === 5) return n <= 756 ? 'n5-core' : n <= 802 ? 'n5-greetings' : n <= 874 ? 'n5-added' : 'n5-new';
   if (set === 4) return n <= 634 ? 'n4-list' : 'n4-added';
   return n >= (set === 3 ? 1798 : 1832) ? 'n3-n2-added' : 'n3-n2-list';
 }
@@ -221,10 +209,6 @@ const tidy = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const vocabulary = VOCAB.map(([lvl, id, kana, romaji, en, kanji, tag, exj, exe, hl]) => {
   const profile = vocabProfile(id);
   const p = VOCAB_PROFILES[profile];
-  const fresh = profile === 'n5-core' ? newExamples.get(id) : null;
-  if (profile === 'n5-core' && !fresh) throw new Error('No new example for ' + id);
-  const rewritten = fresh && (fresh.gloss || glossRewrites[id]);
-  const meaning = rewritten || en;
   const cls = classes.get(id) || [];
   const found = checks.vocab[id] || '';
   return {
@@ -234,21 +218,19 @@ const vocabulary = VOCAB.map(([lvl, id, kana, romaji, en, kanji, tag, exj, exe, 
     kana,
     kanji: kanji || null,
     romaji,
-    meaning_en: meaning,
-    part_of_speech: cls.length ? cls.map(CLASS_LABEL).filter((x, i, a) => a.indexOf(x) === i) : tag ? [TAGS[tag] || tag] : null,
+    meaning_en: en,
+    part_of_speech: cls.length ? cls.map(CLASS_LABEL).filter((x, i, a) => a.indexOf(x) === i) : tag ? [TAGS[tag] || tag] : profile === 'n5-greetings' ? ['expression'] : /^～|～$/.test(kana) ? ['prefix, suffix or counter'] : null,
     conjugation_classes: cls,
     app_tag: tag || null,
-    example: fresh
-      ? { ja: fresh.ja, en: fresh.en, highlight: fresh.highlight }
-      : { ja: exj, en: exe, highlight: hl ?? null },
+    example: { ja: exj, en: exe, highlight: hl ?? null },
     provenance: {
       profile,
       category: p.category,
-      sources: cls.length ? [...p.sources, 'jmdict'] : p.sources,
-      ...(fresh && {
-        differs_from_app: rewritten && tidy(rewritten) !== tidy(en) ? ['example', 'meaning_en'] : ['example'],
-        meaning_origin: rewritten ? 'rewritten for this dataset' : 'short dictionary meaning, as in the app and in the MLC list',
-      }),
+      sources: [
+        ...p.sources,
+        ...(found.endsWith('g') && !p.sources.includes('tanos') ? ['tanos'] : []),
+        ...(cls.length && profile !== 'n5-new' ? ['jmdict'] : []),
+      ],
       public_list_match: found
         ? { list: 'Tanos/hanabira N' + found[0], same_meaning_text: found.endsWith('g') }
         : null,
@@ -269,17 +251,25 @@ write('mochingo-vocabulary-database.json', {
     records: vocabulary.length,
     records_by_level: countBy(vocabulary, (v) => v.jlpt_level),
     records_by_category: countBy(vocabulary, (v) => v.provenance.category),
+    statistics: {
+      examples: vocabulary.filter((v) => v.example.ja).length,
+      words_with_kanji: vocabulary.filter((v) => v.kanji).length,
+      records_by_group: countBy(vocabulary, (v) => v.provenance.profile),
+      records_by_part_of_speech: countBy(vocabulary, (v) => v.part_of_speech?.[0] || 'not set'),
+      home_page_quotes: QUOTES.length,
+    },
     content_categories: ['word', 'kana', 'kanji', 'romaji', 'English meaning', 'part of speech', 'example sentence', 'translation', 'JLPT level'],
     classification: CATEGORIES,
-    sources: pick('mochingo', 'mlc', 'tanos', 'hanabira', 'jmdict', 'unknown'),
+    sources: pick('mochingo', 'n5-reference-list', 'tanos', 'hanabira', 'jmdict'),
     mochingo_contributions: [
-      'Example sentences and translations, except in the "n5-added" and "n4-added" groups, whose origin is not recorded',
-      '747 new N5 example sentences and translations, written for this dataset',
+      'Example sentences and translations',
+      'All N5 core sentences and translations, those of the added N5 and N4 words, and 593 rewritten meanings, written for Update 0.2',
+      '40 new N5 words',
       'Romaji, level corrections and edits to meanings',
       'Selection and arrangement of the combined collection',
     ],
     modifications: [
-      'The example of every "n5-core" record differs from the app, and some meanings do too (see provenance.differs_from_app). All other values are the same as in the app.',
+      'All values are the same as in the app.',
       'Part of speech comes from the JMdict word class used in Bumpo Bash, or from the app tag.',
     ],
     known_limitations: [
@@ -296,18 +286,18 @@ write('mochingo-vocabulary-database.json', {
     provenance_profiles: VOCAB_PROFILES,
   },
   records: vocabulary,
+  home_page_quotes: QUOTES,
 });
 
 /* ---------- 2. kanji ---------- */
 const KANJI_PROFILES = {
   'n5-n4-themed': {
-    category: 'D',
+    category: 'C',
     title: 'N5 and N4 kanji in themed lessons',
-    sources: ['unknown', 'kanjidic2'],
-    selection_and_lessons: 'Origin not recorded. No matching published list was found.',
-    meaning_and_readings: 'Origin not recorded; partly the same wording as KANJIDIC2 (see kanjidic_meaning_match)',
-    related_words: 'Origin not recorded',
-    legal_flag: 'The developer should confirm where the lesson grouping and word lists came from.',
+    sources: ['kanjidic2', 'mochingo'],
+    selection_and_lessons: 'The lessons were newly arranged for Mochingo in Update 0.2. The set of kanji is from an earlier version whose origin was not recorded.',
+    meaning_and_readings: 'Meanings match KANJIDIC2 or were written for Mochingo (see kanjidic_meaning_match). Readings are the standard ones.',
+    related_words: 'One word was added to almost every kanji and many meanings were rewritten in Update 0.2. The other words are from an earlier version whose origin was not recorded.',
   },
   'n3-n2-frequency': {
     category: 'C',
@@ -320,7 +310,7 @@ const KANJI_PROFILES = {
 };
 const toKatakana = (s) => s.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 const seen = new Set();
-const sentencePool = vocabulary.filter((v) => !['n5-added', 'n4-added'].includes(v.provenance.profile));
+const sentencePool = vocabulary.slice();
 const kanji = KANJI.map(([ch, lvl, lessonNo, lessonName, meaning, on, kun, words]) => {
   const id = (seen.has(ch) ? 'k' + lvl + '-' : (seen.add(ch), 'k-')) + ch;
   const profile = lvl >= 4 ? 'n5-n4-themed' : 'n3-n2-frequency';
@@ -365,16 +355,23 @@ write('mochingo-kanji-database.json', {
     records_by_level: countBy(kanji, (k) => k.jlpt_level),
     records_by_category: countBy(kanji, (k) => k.provenance.category),
     related_words: kanji.reduce((a, k) => a + k.related_vocabulary.length, 0),
+    statistics: {
+      lessons_by_level: Object.fromEntries(
+        ['N5', 'N4', 'N3', 'N2'].map((l) => [l, new Set(kanji.filter((k) => k.jlpt_level === l).map((k) => k.lesson.number)).size])
+      ),
+      example_sentences: kanji.reduce((a, k) => a + k.example_sentences.length, 0),
+      kanji_without_example: kanji.filter((k) => !k.example_sentences.length).length,
+    },
     kana_supplement_records: KANA.characters.length,
     content_categories: ['character', 'on-yomi', 'kun-yomi', 'English meaning', 'stroke count', 'JLPT level', 'lesson', 'related vocabulary', 'example sentences', 'kana'],
     classification: CATEGORIES,
-    sources: pick('mochingo', 'hanabira', 'kanjidic2', 'unknown'),
+    sources: pick('mochingo', 'hanabira', 'kanjidic2'),
     licence_condition:
       'Meanings, readings and stroke counts that come from KANJIDIC2 stay under CC BY-SA 4.0. Mochingo claims no copyright in them, and adapted versions must be shared under the same licence.',
-    mochingo_contributions: ['Related words for N3 and N2 kanji', 'Example sentences', 'Selection and arrangement of the combined collection'],
+    mochingo_contributions: ['Lesson arrangement for N5 and N4 kanji', 'Related words for N3 and N2 kanji, and the words added to N5 and N4 kanji', 'Example sentences', 'Selection and arrangement of the combined collection'],
     modifications: [
       'Stroke counts, katakana on-yomi and example sentences are additions; the app does not hold them. All other values are the same as in the app.',
-      'Example sentences are linked from the Vocabulary Database. Words of unrecorded origin were left out of the links.',
+      'Example sentences are linked from the Vocabulary Database.',
     ],
     known_limitations: [
       'Some kanji appear at two levels, as they do in the app, so there are more records than distinct characters.',
@@ -387,10 +384,10 @@ write('mochingo-kanji-database.json', {
     provenance_profiles: {
       ...KANJI_PROFILES,
       'kana-supplement': {
-        category: 'D',
+        category: 'C',
         title: 'Hiragana and katakana set',
-        sources: ['unknown'],
-        note: 'Added on 2026-12-17. Kana, sounds and stroke counts are facts; the origin of the wording was not recorded.',
+        sources: ['mochingo'],
+        note: 'Added on 2026-12-17; the origin of the first version was not recorded. The rule texts were rewritten in Update 0.2. Kana, sounds and stroke counts are facts.',
       },
     },
   },
@@ -457,12 +454,11 @@ const gapAnswer = (section, n) => {
   const q = section.questions.find((x) => x.number === Number(n));
   return q && plain(q.options[q.answer - 1]);
 };
-const applyRewrite = (q) => (mockRewrites[q.id] ? { ...q, ...mockRewrites[q.id] } : q);
 const mockNotes = MOCKS.flatMap((t) =>
   t.sections
     .filter((s) => s.part === 'grammar')
     .flatMap((s) =>
-      s.questions.map(applyRewrite).map((q) => {
+      s.questions.map((q) => {
         const answer = plain(q.options[q.answer - 1]);
         const cloze = s.type === 'passage_cloze';
         const passage = cloze && t.passages.find((p) => p.id === q.passage_id);
@@ -496,7 +492,6 @@ const notes = [...quizNotes, ...mockNotes];
 
 const lexicon = [...PRAW, ...NRAW].map(([lvl, id, kana, kj, cls, meaning, note]) => {
   const v = vocabById.get(id);
-  const changed = v?.provenance.differs_from_app?.includes('meaning_en');
   return {
     vocabulary_id: id,
     jlpt_level: LEVEL(lvl),
@@ -505,14 +500,13 @@ const lexicon = [...PRAW, ...NRAW].map(([lvl, id, kana, kj, cls, meaning, note])
     kanji: kj || null,
     word_class: cls,
     word_class_label: CLASS_LABEL(cls),
-    meaning_en: changed ? v.meaning_en : meaning,
+    meaning_en: meaning,
     ...(note && { note }),
     forms: bbForms(kana, cls, note),
     provenance: {
       profile: 'conjugation-lexicon',
       category: 'C',
-      sources: [...new Set(['jmdict', ...(v ? v.provenance.sources : ['unknown'])])],
-      ...(changed && { differs_from_app: ['meaning_en'] }),
+      sources: [...new Set([...(v?.provenance.profile === 'n5-new' ? [] : ['jmdict']), ...(v ? v.provenance.sources : ['mochingo'])])],
     },
   };
 });
@@ -532,7 +526,7 @@ write('mochingo-grammar-database.json', {
     },
     content_categories: ['grammar point', 'formation', 'explanation', 'usage conditions', 'examples', 'translations', 'related forms', 'conjugation tables', 'JLPT level'],
     classification: CATEGORIES,
-    sources: pick('mochingo', 'jmdict', 'mlc', 'tanos', 'hanabira', 'unknown'),
+    sources: pick('mochingo', 'jmdict', 'n5-reference-list', 'tanos', 'hanabira'),
     licence_condition:
       'Word classes in conjugation_lexicon come from JMdict and stay under CC BY-SA 4.0. Mochingo claims no copyright in them, and adapted versions must be shared under the same licence.',
     mochingo_contributions: [
@@ -540,7 +534,7 @@ write('mochingo-grammar-database.json', {
       'Formation, explanation, usage, example and translation of all 47 forms, written for this dataset on ' + DATE + ' with AI help',
       'Explanations and sentences in practice_notes',
     ],
-    modifications: ['Some lexicon meanings differ from the app, for the same reason as in the Vocabulary Database (see provenance.differs_from_app).'],
+    modifications: ['Words, meanings and generated forms are the same as in the app.'],
     known_limitations: [
       'practice_notes keep the short explanations used in the app and have no English translation of the sentence (example.en is null).',
       'practice_notes are listed per question, so one grammar point can appear more than once.',
@@ -593,10 +587,9 @@ const mockTests = MOCKS.map((t) => ({
   sections: t.sections.map((s) => ({
     ...s,
     category: SECTION_NAME[s.type],
-    questions: s.questions.map(applyRewrite).map((q) => ({
+    questions: s.questions.map((q) => ({
       ...q,
       answer_text: q.options[q.answer - 1],
-      ...(mockRewrites[q.id] && { differs_from_app: Object.keys(mockRewrites[q.id]) }),
     })),
   })),
   provenance: { profile: FIRST[t.id] ? 'mock-tests-earlier' : 'mock-tests-2026-12-23', category: 'A', sources: ['mochingo'] },
@@ -635,8 +628,6 @@ write('mochingo-mock-tests-quizzes-database.json', {
     sources: pick('mochingo'),
     mochingo_contributions: ['Questions, options, explanations, reading texts and notices'],
     modifications: [
-      Object.keys(mockRewrites).length +
-        ' N5 mock questions were reworded here because they repeated, or nearly repeated, a sentence from the older N5 word list (see differs_from_app). The answers are unchanged. The app still has the earlier wording.',
       'answer_text, category, difficulty and question_count are additions. All other values are the same as in the app.',
     ],
     known_limitations: [
@@ -668,5 +659,5 @@ write('mochingo-mock-tests-quizzes-database.json', {
 });
 
 console.log(
-  `vocabulary ${vocabulary.length}, kanji ${kanji.length}, kana ${KANA.characters.length}, forms ${forms.length}, notes ${notes.length}, lexicon ${lexicon.length}, mock tests ${mockTests.length}, quizzes ${quizzes.length}, reserve ${RESERVE.length}, home quotes left out ${QUOTES.length}`
+  `vocabulary ${vocabulary.length}, kanji ${kanji.length}, kana ${KANA.characters.length}, forms ${forms.length}, notes ${notes.length}, lexicon ${lexicon.length}, mock tests ${mockTests.length}, quizzes ${quizzes.length}, reserve ${RESERVE.length}, home page quotes ${QUOTES.length}`
 );

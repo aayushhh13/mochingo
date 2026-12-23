@@ -2,8 +2,8 @@
 // through them automatically, one per calendar day.
 export const QUOTES = [
   {
-    jp: 'あなたが信じるものが、あなたの現実になる。',
-    en: 'What you believe becomes your reality.',
+    jp: '今日の小さな一歩が、明日の自信になる。',
+    en: 'Today’s small step becomes tomorrow’s confidence.',
   },
 ];
 

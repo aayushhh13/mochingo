@@ -27,7 +27,7 @@ The Developer claims **no ownership** of the material below. It stays under its 
 
 | Material | Where it is used | Owner or source | Licence |
 | --- | --- | --- | --- |
-| JLPT vocabulary lists | N4, N3 and N2 vocabulary | Jonathan Waller, [JLPT Resources](https://www.tanos.co.uk/jlpt/) | Creative Commons Attribution (CC BY). The version could not be confirmed. |
+| JLPT vocabulary lists | N5 to N2 vocabulary | Jonathan Waller, [JLPT Resources](https://www.tanos.co.uk/jlpt/) | Creative Commons Attribution (CC BY). The version could not be confirmed. |
 | Vocabulary and kanji data | N3 and N2 vocabulary and kanji | [hanabira.org](https://hanabira.org) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) in its repository. Its website also mentions ShareAlike, so the kanji data is treated here as CC BY-SA 4.0. |
 | KANJIDIC2 | Kanji meanings, readings and stroke counts | [Electronic Dictionary Research and Development Group](https://www.edrdg.org/) (EDRDG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [EDRDG licence](https://www.edrdg.org/edrdg/license.html) |
 | JMdict | Word classes in Bumpo Bash and the grammar and vocabulary datasets | EDRDG | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [EDRDG licence](https://www.edrdg.org/edrdg/license.html) |
@@ -38,9 +38,9 @@ These credits must stay in place, even where the material has been edited.
 
 **ShareAlike parts.** Data from KANJIDIC2 and JMdict, and adaptations of that data, may be copied and changed by anyone under CC BY-SA 4.0. The "all rights reserved" statement in section 1 does not apply to them.
 
-**N5 word list.** The core N5 words follow a list published by the MLC Meguro Language Center. No licence for that list was found, and Mochingo claims neither permission from MLC nor ownership of the list. The dataset audit report describes the open points.
+**N5 vocabulary.** The N5 words cover the openly licensed list credited above, with further words kept from an earlier version, which followed a published study list, and new words added by Mochingo. Mochingo claims no ownership of the choice of words that came from those lists. The N5 sentences and translations were written for Mochingo.
 
-**Entries of unrecorded origin.** Some entries are marked "Source not established" in the datasets. No ownership is claimed over them until their origin is known.
+**Entries of unrecorded origin.** For some words and kanji, the datasets say that the origin of an earlier version was not recorded. Mochingo claims only what it added or rewrote in those entries.
 
 ## 3. The Developer's modifications
 
@@ -70,14 +70,14 @@ Each file in `datasets/` lists its sources, and each record carries a `provenanc
 | :---: | --- |
 | A | Independently created for Mochingo (partly with AI help) |
 | B | Third-party baseline, used largely as supplied |
-| C | Third-party baseline that was modified, extended or combined with Mochingo material |
-| D | Legally uncertain, or origin not established |
+| C | Third-party or earlier baseline that was modified, extended or combined with Mochingo material |
+| D | Legally uncertain, or origin not established (no entry is in this category in Update 0.2) |
 
 Anyone who has permission to use a dataset must also follow the licence of every source named on its records.
 
 ## 6. Disclaimers
 
-- Mochingo is an independent project. It is not affiliated with, or endorsed by, the Japan Foundation, Japan Educational Exchanges and Services (JEES), MLC, EDRDG, hanabira.org or Jonathan Waller.
+- Mochingo is an independent project. It is not affiliated with, or endorsed by, the Japan Foundation, Japan Educational Exchanges and Services (JEES), EDRDG, hanabira.org or Jonathan Waller.
 - "JLPT" is used only to describe the exam that learners prepare for. The mock tests are practice material, not official questions, and their scores are estimates.
 - The content may contain mistakes and is provided without warranty.
 - Where this notice conflicts with a third-party licence, that licence decides for the third-party material.
@@ -90,7 +90,7 @@ Anyone who believes that Mochingo uses their work without permission or proper c
 
 This notice has not been reviewed by a lawyer. Before commercial use or wider publication, professional advice is recommended on:
 
-1. the N5 word list and the older N5 sentences and meanings that are still in the app and its public history;
+1. the choice of N5 words, and older versions of the N5 content in the public project history;
 2. how far AI-assisted text is protected;
 3. how the CC BY-SA parts and the reserved parts can be distributed together;
-4. entries of unrecorded origin.
+4. words and kanji whose earlier origin was not recorded.

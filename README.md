@@ -49,13 +49,13 @@ Mochingo currently includes the following vocabulary and kanji collections:
 
 | JLPT level | Vocabulary cards | Kanji cards |
 | :---: | ---: | ---: |
-| N5 | 847 | 104 |
+| N5 | 887 | 104 |
 | N4 | 672 | 178 |
 | N3 | 2,017 | 367 |
 | N2 | 1,984 | 367 |
-| **Total** | **5,520** | **1,016** |
+| **Total** | **5,560** | **1,016** |
 
-Additional practice banks include **4,613 Kanji Bash entries** and **4,746 entries in the Bumpo source dataset**. These are dataset counts, not a claim about the number of unique JLPT exam questions.
+Additional practice banks include **4,757 Kanji Bash entries** and **4,786 entries in the Bumpo source dataset**. These are dataset counts, not a claim about the number of unique JLPT exam questions.
 
 ### Mock-test availability
 
@@ -116,6 +116,15 @@ npm run check:stats -- --write
 npm run check:stats
 npm run build
 ```
+
+After any content change, rebuild and check the consolidated datasets:
+
+```bash
+node scripts/build-datasets.mjs
+node scripts/verify-datasets.mjs
+```
+
+**Dictionary updates.** Word classes come from JMdict and kanji data from KANJIDIC2. EDRDG asks projects to keep this data current, so compare it with the latest EDRDG release at every content update, and at least once a year.
 
 **Keep learner identifiers stable.** Vocabulary and kanji progress is associated with card identifiers stored in the browser. Do not change, recycle, or reuse existing IDs when editing the datasets; doing so can cause a learner's saved progress to point to the wrong item.
 

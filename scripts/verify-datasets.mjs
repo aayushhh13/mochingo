@@ -1,5 +1,4 @@
-/* Checks that datasets/ holds every record of the app's data and that nothing changed
-   except where a record says so. Run: node scripts/verify-datasets.mjs */
+/* Checks that datasets/ holds every record of the app's data, unchanged. Run: node scripts/verify-datasets.mjs */
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual as same } from 'node:util';
 import { KCARDS } from '../src/data/kanjiData.js';
@@ -23,31 +22,18 @@ const N = (x) => String(x).replace(/^N?/, 'N');
 const vocab = json('src/data/vocab.json');
 check('vocabulary: same count', V.records.length === vocab.length, vocab.length);
 check('vocabulary: unique ids', unique(V.records, (r) => r.id));
-let exDiff = 0, enDiff = 0, unmarked = [];
+const changed = [];
 vocab.forEach((a, i) => {
   const r = V.records[i];
-  const d = r.provenance.differs_from_app || [];
   const fixed = r.id === a[1] && r.jlpt_level === N(a[0]) && r.kana === a[2] && r.romaji === a[3] &&
     (r.kanji || '') === a[5] && (r.app_tag || '') === a[6];
   const ex = r.example.ja === a[7] && r.example.en === a[8] && same(r.example.highlight, a[9] ?? null);
   const en = r.meaning_en === a[4];
-  if (d.includes('example')) exDiff++;
-  if (d.includes('meaning_en')) enDiff++;
-  if (!fixed || (!ex && !d.includes('example')) || (!en && !d.includes('meaning_en') && r.provenance.meaning_origin !== 'rewritten for this dataset'))
-    unmarked.push(a[1]);
+  if (!fixed || !ex || !en) changed.push(a[1]);
 });
-check('vocabulary: every difference is marked', !unmarked.length, unmarked.slice(0, 5).join(' '));
-check('vocabulary: records with a new example / meaning', exDiff === 747, `${exDiff} / ${enDiff}`);
+check('vocabulary: values unchanged', !changed.length, changed.slice(0, 5).join(' '));
 check('vocabulary: example and translation on every record', V.records.every((r) => r.example.ja && r.example.en));
 check('vocabulary: highlight inside the sentence', V.records.every((r) => !r.example.highlight || (r.example.highlight[0] >= 0 && r.example.highlight[1] <= r.example.ja.length && r.example.highlight[0] < r.example.highlight[1])));
-
-/* none of the older n5-core sentences may remain in any dataset */
-const squash = (s) => (s || '').replace(/[\s　。、？！?!]/g, '');
-const old = new Map(vocab.filter((a) => /^5-/.test(a[1]) && Number(a[1].slice(2)) <= 756).map((a) => [squash(a[7]), a[1]]));
-const oldEn = new Set(vocab.filter((a) => /^5-/.test(a[1]) && Number(a[1].slice(2)) <= 756).map((a) => a[8].toLowerCase().trim()));
-check('n5-core: no older sentence left', V.records.filter((r) => r.provenance.profile === 'n5-core' && old.has(squash(r.example.ja))).length === 0);
-check('n5-core: no older translation left', V.records.filter((r) => r.provenance.profile === 'n5-core' && oldEn.has(r.example.en.toLowerCase().trim())).length === 0,
-  V.records.filter((r) => r.provenance.profile === 'n5-core' && oldEn.has(r.example.en.toLowerCase().trim())).map((r) => r.id).join(' '));
 
 /* kanji */
 const kanji = json('src/data/kanji.json');
@@ -71,14 +57,13 @@ check('lexicon: every word with the same forms as the app', G.conjugation_lexico
   BUMPO_WORDS.every((w, i) => {
     const r = G.conjugation_lexicon[i];
     return r.vocabulary_id === w.id && r.kana === w.w && (r.kanji || '') === (w.kj || '') && r.word_class === w.cls && same(r.forms, w.f) &&
-      (r.meaning_en === w.m || r.provenance.differs_from_app?.includes('meaning_en'));
+      r.meaning_en === w.m;
   }), BUMPO_WORDS.length);
 
 /* mock tests and quizzes */
 const mocks = [5, 4, 3, 2].flatMap((l) => json(`src/data/mockN${l}.json`));
 const quiz = json('src/features/mochi-quiz/quizData.json');
 const keep = (o, src) => Object.fromEntries(Object.keys(src).map((k) => [k, o[k]]));
-let reworded = 0;
 const bad = [];
 mocks.forEach((t, i) => {
   const r = M.mock_tests[i];
@@ -90,13 +75,11 @@ mocks.forEach((t, i) => {
     if (!same(keep(rs, srest), srest) || rs.questions.length !== qs.length) bad.push(t.id + s.key);
     qs.forEach((q, k) => {
       const rq = rs.questions[k];
-      const d = rq.differs_from_app || [];
-      if (d.length) reworded++;
-      if (!Object.keys(q).every((f) => d.includes(f) || same(rq[f], q[f])) || d.includes('answer') || rq.answer_text !== rq.options[q.answer - 1]) bad.push(q.id);
+      if (!Object.keys(q).every((f) => same(rq[f], q[f])) || rq.answer_text !== rq.options[q.answer - 1]) bad.push(q.id);
     });
   });
 });
-check('mock tests: all kept, differences marked', M.mock_tests.length === mocks.length && !bad.length, `${mocks.length} tests, ${M.metadata.records.mock_questions} questions, ${reworded} reworded ${bad.slice(0, 5)}`);
+check('mock tests: identical to the app', M.mock_tests.length === mocks.length && !bad.length, `${mocks.length} tests, ${M.metadata.records.mock_questions} questions ${bad.slice(0, 5)}`);
 check('quizzes: identical to the app', M.quizzes.length === quiz.quizzes.length && quiz.quizzes.every((z, i) => {
   const { questions: qs, ...rest } = z;
   return same(keep(M.quizzes[i], rest), rest) && qs.length === M.quizzes[i].questions.length && qs.every((q, k) => same(keep(M.quizzes[i].questions[k], q), q));

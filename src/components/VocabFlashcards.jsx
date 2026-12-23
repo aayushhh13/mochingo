@@ -254,7 +254,7 @@ export function VocabFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
               </button>
             </div>
             <p style={{ fontSize: '.75rem', color: 'var(--muted)', marginTop: '8px' }}>
-              N3 and N2 vocabulary:{' '}
+              N5 to N2 vocabulary:{' '}
               <a
                 href="https://hanabira.org"
                 target="_blank"

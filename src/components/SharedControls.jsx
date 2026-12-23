@@ -622,7 +622,7 @@ export function ProfileSections({
         <h3>Credits</h3>
         <ul>
           <li>
-            <b>N4, N3 and N2 vocabulary:</b>{' '}
+            <b>N5 to N2 vocabulary:</b>{' '}
             <a href="https://hanabira.org" target="_blank" rel="noopener">
               hanabira.org
             </a>
@@ -634,7 +634,7 @@ export function ProfileSections({
             <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">
               CC BY 4.0
             </a>
-            . Edited, with added examples.
+            . Edited and extended, with added words and examples.
           </li>
           <li>
             <b>N3 and N2 kanji:</b>{' '}

@@ -4233,7 +4233,7 @@
    "name": "Small tsu (sokuon)",
    "hiragana": "っ",
    "katakana": "ッ",
-   "rule": "Doubles the following consonant (a short pause). Written small. Not pronounced 'tsu'.",
+   "rule": "A small っ is a one-beat pause. The consonant after it is held, so きって sounds like 'kit-te'. It is never read 'tsu'.",
    "examples": [
     {
      "kana": "きって",
@@ -4262,7 +4262,7 @@
   {
    "id": "long_vowel_hiragana",
    "name": "Long vowels in hiragana",
-   "rule": "Extend the vowel by adding a vowel kana: a-column+あ, i-column+い, u-column+う, e-column+い (usually), o-column+う (usually).",
+   "rule": "To hold a vowel for two beats, hiragana adds one more vowel kana: あ after an a-sound, い after an i-sound, う after a u-sound, and usually い after an e-sound and う after an o-sound.",
    "examples": [
     {
      "kana": "おかあさん",
@@ -4299,7 +4299,7 @@
    "id": "long_vowel_katakana",
    "name": "Long vowel mark (chōonpu)",
    "katakana": "ー",
-   "rule": "In katakana a long vowel is written with ー (a horizontal line in horizontal text, vertical line in vertical text).",
+   "rule": "Katakana uses the bar ー to hold a vowel for one more beat. The bar turns upright when the text runs downwards.",
    "examples": [
     {
      "kana": "コーヒー",
@@ -4322,7 +4322,7 @@
   {
    "id": "n_sound",
    "name": "ん / ン",
-   "rule": "A standalone nasal mora, never starts a word. Pronounced m, n or ng depending on the next sound but always romanized 'n'.",
+   "rule": "ん takes a full beat of its own and no word begins with it. It can sound like m, n or ng depending on what follows, but in romaji it is always 'n'.",
    "examples": [
     {
      "kana": "ほんや",
@@ -4345,7 +4345,7 @@
   {
    "id": "particles",
    "name": "Particles written differently from pronounced",
-   "rule": "は is read 'wa', へ is read 'e', を is read 'o' when used as grammatical particles.",
+   "rule": "Three particles keep an old spelling: は sounds like 'wa', へ like 'e' and を like 'o'.",
    "examples": [
     {
      "kana": "わたしは がくせいです",
@@ -4367,12 +4367,12 @@
    "name": "Dakuten and handakuten",
    "dakuten": "゛",
    "handakuten": "゜",
-   "rule": "゛ voices a consonant (k→g, s→z, t→d, h→b). ゜ changes h to p. Only valid on specific rows."
+   "rule": "Two small strokes (゛) make a sound voiced: k becomes g, s becomes z, t becomes d and h becomes b. A small circle (゜) turns h into p."
   },
   {
    "id": "di_du",
    "name": "ぢ/づ vs じ/ず",
-   "rule": "ぢ (di) and づ (du) sound the same as じ (ji) and ず (zu). Used in rendaku and repeated-sound words.",
+   "rule": "ぢ and づ are read just like じ and ず. They mostly appear when a ち or つ is voiced inside a word, or right after another ち or つ.",
    "examples": [
     {
      "kana": "はなぢ",
@@ -4395,7 +4395,7 @@
   {
    "id": "yoon_rule",
    "name": "Combination sounds (yōon)",
-   "rule": "An i-column kana (not い itself) + small ゃ/ゅ/ょ (ャ/ュ/ョ) forms ONE syllable (e.g. き+ゃ = kya). The small kana must be rendered small; 'きや' (ki-ya) is a different 2-syllable sound.",
+   "rule": "A kana from the i-column joined to a small ゃ, ゅ or ょ makes one beat: き + ゃ = kya. With a full-size や it is two beats, 'ki-ya'.",
    "pairs_to_contrast": [
     {
      "yoon": "きゃ",
@@ -4415,17 +4415,17 @@
   {
    "id": "extended_katakana",
    "name": "Extended katakana",
-   "rule": "Small ァィゥェォ attach to a katakana to represent foreign sounds not native to Japanese (fa, ti, we, va...). Used only in loanwords. Hiragana has no standard equivalents."
+   "rule": "Small ァ ィ ゥ ェ ォ follow another katakana to spell sounds from foreign words, such as ファ 'fa' or ティ 'ti'. You will see them only in loanwords."
   },
   {
    "id": "devoiced_vowels",
    "name": "Devoiced vowels",
-   "rule": "i and u are often nearly silent between voiceless consonants or at word end (です ≈ des, すき ≈ ski). Listening-mode note only; do not mark as a spelling error."
+   "rule": "i and u often almost disappear between unvoiced consonants or at the end of a word, so です sounds close to 'des' and すき close to 'ski'."
   },
   {
    "id": "hepburn_variants",
    "name": "Romaji input variants",
-   "rule": "Accept Hepburn (default) and Nihon-shiki/Kunrei variants when typing: si=shi, ti=chi, tu=tsu, hu=fu, zi=ji, sya=sha, tya=cha, jya/zya=ja, etc. Always display Hepburn."
+   "rule": "Other romaji spellings count as correct when you type: si for shi, ti for chi, tu for tsu, hu for fu, zi for ji, sya for sha and so on. The app itself shows Hepburn spelling."
   }
  ],
  "cross_script_lookalikes": [
