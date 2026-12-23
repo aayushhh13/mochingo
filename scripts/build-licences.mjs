@@ -9,6 +9,7 @@ const PACKAGES = [
   'react',
   'react-dom',
   'scheduler',
+  'three',
   'vite',
   'vite-plugin-pwa',
   'workbox-core',

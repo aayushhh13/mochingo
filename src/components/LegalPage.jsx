@@ -42,7 +42,7 @@ export function LegalPage({ active, onBack }) {
         <h1>Copyright and data sources</h1>
         <p>
           This page explains where Mochingo’s content comes from, what we changed, and who may use
-          what. It covers all content up to Update 0.2. Last updated 23 December 2026.
+          what. It covers all content up to Update 0.22. Last updated 23 December 2026.
         </p>
       </section>
 
@@ -120,8 +120,8 @@ export function LegalPage({ active, onBack }) {
           <li>
             <h3>Fonts and code libraries</h3>
             <p>
-              Nunito and Zen Maru Gothic (SIL Open Font License 1.1), React and other open-source
-              code.
+              Nunito and Zen Maru Gothic (SIL Open Font License 1.1), React, three.js and other
+              open-source code.
             </p>
             <p>
               <Ext href={LINKS.notices}>Read the full licence texts</Ext>

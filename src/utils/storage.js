@@ -58,6 +58,10 @@ function estimateSrsFromBox(r) {
   };
 }
 
+// 12 cities, and 55 steps in each (54 lessons and the city review)
+const validRoad = (r) =>
+  Boolean(r) && Number.isInteger(r.at) && Number.isInteger(r.n) && r.at >= 0 && r.at < 12 && r.n >= 0 && r.n <= 55;
+
 export function migrateProgress(raw, now = Date.now()) {
   if (!raw || typeof raw !== 'object' || !raw.it) {
     return { v: 2, updatedAt: now, it: {}, fc: {}, day: {}, sub: {}, ses: [] };
@@ -72,6 +76,7 @@ export function migrateProgress(raw, now = Date.now()) {
       sub: raw.sub || {},
       ses: Array.isArray(raw.ses) ? raw.ses : [],
       ...(Array.isArray(raw.rk) ? { rk: raw.rk } : {}),
+      ...(validRoad(raw.rd) ? { rd: raw.rd } : {}),
     };
   }
   if (raw.v === 1) {
@@ -247,6 +252,28 @@ export const progressTracker = {
     flush();
   },
 
+  /* the roadmap: the city Mochi is in, and what is finished there (see features/roadmap/data/cities.js) */
+  road() {
+    return d.rd || { at: 0, n: 0 };
+  },
+
+  setRoad(road, now = Date.now()) {
+    d.rd = { at: road.at, n: road.n };
+    d.updatedAt = now;
+    flush();
+  },
+
+  /* answers from one roadmap lesson; they count towards the streak and the daily goal */
+  recRoad(answered, correct, now = Date.now()) {
+    if (answered <= 0) return;
+    const x = d.day[dk(now)] || (d.day[dk(now)] = {});
+    const y = x.r || (x.r = [0, 0]);
+    y[0] += answered;
+    y[1] += correct;
+    d.updatedAt = now;
+    flush();
+  },
+
   /* newest first */
   ranked(kind) {
     return (d.rk || []).filter((x) => x.kind === kind);
@@ -370,8 +397,9 @@ export const progressTracker = {
     return JSON.stringify(d);
   },
 
+  /* clears ranked progress; the roadmap trip is kept */
   reset() {
-    d = { v: 2, updatedAt: Date.now(), it: {}, fc: {}, day: {}, sub: {}, ses: [] };
+    d = { v: 2, updatedAt: Date.now(), it: {}, fc: {}, day: {}, sub: {}, ses: [], ...(d.rd ? { rd: d.rd } : {}) };
     flush();
   },
 };

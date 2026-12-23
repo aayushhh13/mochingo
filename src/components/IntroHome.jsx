@@ -8,6 +8,7 @@ import iconProfile from '../assets/icons/mochi-profile.webp';
 import { ChevronRightIcon, MochiUse } from './Icons.jsx';
 import { DeskNavIcon, FlashPicker, BashPicker, JlptHub } from './DeskHub.jsx';
 import { ProfileSections, ThemeButton } from './SharedControls.jsx';
+import { RoadmapCard } from '../features/roadmap/RoadmapCard.jsx';
 
 
 const WEEKDAYS = [
@@ -50,19 +51,6 @@ const motionOk = () =>
   typeof window.matchMedia !== 'function' ||
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function Roadmap({ id }) {
-  return (
-    <section className="d-road" aria-labelledby={id}>
-      <MochiUse />
-      <h2 id={id}>Roadmap coming soon…</h2>
-      <p>Mochi is still drawing the path.</p>
-      <svg className="d-road-path" viewBox="0 0 600 40" aria-hidden="true">
-        <path d="M6 28C80 4 140 4 220 22s150 22 220 2 110-20 154-6" />
-      </svg>
-    </section>
-  );
-}
-
 export function IntroHome({
   introOpen,
   introLeaving,
@@ -76,7 +64,9 @@ export function IntroHome({
   kanjiKnownCount,
   deskView,
   onDeskView,
+  onOpenRoadmap,
   activeTab,
+  children,
 }) {
   const deskMainRef = useRef(null);
   const phoneScrollRef = useRef(null);
@@ -97,17 +87,20 @@ export function IntroHome({
   const greeting = useMemo(() => getGreeting(), []);
   const quote = useMemo(() => quoteOfTheDay(), []);
 
-  // Recompute live bash activity when intro is visible
+  // Recompute live activity whenever this screen comes back
   const activity = useMemo(() => {
     void introOpen;
+    void deskView;
     const total = progressTracker.total();
     return {
       streak: progressTracker.streak(),
       today: total.today,
       answers: total.a,
       week: progressTracker.days(7),
+      road: progressTracker.road(),
     };
-  }, [introOpen]);
+  }, [introOpen, deskView]);
+  const onRoadmap = deskView === 'roadmap';
 
   // Each view starts at the top (the desktop panel and the phone page)
   useEffect(() => {
@@ -196,6 +189,7 @@ function isKeyboardFocus(el) {
           <nav className="d-nav" aria-label="Main">
             {[
               { id: 'home', label: 'Home', view: 'home' },
+              { id: 'roadmap', label: 'Roadmap', view: 'roadmap' },
               { id: 'jlpt', label: 'JLPT', view: 'jlpt' },
               { id: 'kana', label: 'Kana Bash', mode: 'kana' },
               { id: 'progress', label: 'Ranked Progress', mode: 'progress' },
@@ -209,10 +203,11 @@ function isKeyboardFocus(el) {
                   key={n.id}
                   className={`dn${on ? ' on' : ''}`}
                   aria-current={on ? 'page' : undefined}
-                  {...(n.mode ? prefetchHandlers(n.mode) : {})}
+                  {...(n.mode || n.view === 'roadmap' ? prefetchHandlers(n.mode || n.view) : {})}
                   onClick={(e) => {
                     e.stopPropagation();
                     if (n.mode) onStart(n.mode);
+                    else if (n.view === 'roadmap') onOpenRoadmap();
                     else onDeskView(n.view);
                   }}
                 >
@@ -230,7 +225,7 @@ function isKeyboardFocus(el) {
           </p>
         </aside>
 
-        <div className="d-main" id="deskMain" ref={deskMainRef}>
+        <div className="d-main" id="deskMain" ref={deskMainRef} hidden={onRoadmap}>
           <div className="d-wrap" id="dvHome" hidden={deskView !== 'home'}>
             <div className="d-top">
               <section className="d-hero">
@@ -299,7 +294,7 @@ function isKeyboardFocus(el) {
                   <p className="d-wk-note">
                     {activity.today > 0
                       ? `${fmt(activity.today)} answers today. Keep it going!`
-                      : 'Answer a few Bash questions today to light up the streak.'}
+                      : 'Answer a few questions today to light up the streak.'}
                   </p>
                 </section>
 
@@ -307,7 +302,12 @@ function isKeyboardFocus(el) {
               </div>
             </div>
 
-            <Roadmap id="dRoadTitle" />
+            <RoadmapCard
+              id="dRoadTitle"
+              road={activity.road}
+              onOpen={onOpenRoadmap}
+              prefetch={prefetchHandlers('roadmap')}
+            />
           </div>
 
           {jlptView}
@@ -362,7 +362,7 @@ function isKeyboardFocus(el) {
         </div>
       )}
 
-      <div className="intro-inner">
+      <div className="intro-inner" hidden={onRoadmap}>
         <header className="m-topbar">
           <button
             className="m-profile"
@@ -456,6 +456,13 @@ function isKeyboardFocus(el) {
             {weekDots}
           </section>
 
+          <RoadmapCard
+            id="mRoadTitle"
+            road={activity.road}
+            onOpen={onOpenRoadmap}
+            prefetch={prefetchHandlers('roadmap')}
+          />
+
           <section className="m-cont" aria-label="Continue learning">
             <h2>Continue Learning</h2>
             <p className="m-cont-sub">Vocab flashcards</p>
@@ -496,12 +503,11 @@ function isKeyboardFocus(el) {
           </section>
 
           {quoteCard}
-
-          <Roadmap id="mRoadTitle" />
         </div>
         )}
         </div>
       </div>
+      {children}
     </section>
   );
 }

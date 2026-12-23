@@ -645,10 +645,10 @@ export function ProfileSections({
         style={wrappedInGrid ? { gridColumn: '1/-1' } : undefined}
         aria-label="Dataset version"
       >
-        <h3>Mochingo — Update 0.2</h3>
+        <h3>Mochingo — Update 0.22</h3>
         <p>
           <b>Dataset coverage:</b> All vocabulary, Kanji, grammar, mock tests and quizzes included in
-          the Mochingo dataset up to Update 0.2.
+          the Mochingo dataset up to Update 0.22. Roadmap lessons are samples for now.
         </p>
       </section>
     </>
@@ -709,7 +709,7 @@ export function DailyGoalCard() {
         />
       </div>
       <p className="goal-note">
-        Counts your Bash answers, the same ones that keep your streak. The reminder appears while
+        Counts your Bash, quiz, mock test and Roadmap answers, the same ones that keep your streak. The reminder appears while
         Mochingo is open. Reminders when the app is closed will come with the Android app.
       </p>
     </section>

@@ -93,19 +93,19 @@ export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
           <span>Home</span>
         </button>
         <button
-          data-tab="kana"
-          aria-label="Kana Bash, hiragana and katakana practice"
-          aria-current={currentTab === 'kana' ? 'page' : undefined}
-          {...prefetchHandlers('kana')}
+          data-tab="roadmap"
+          aria-label="Roadmap"
+          aria-current={currentTab === 'roadmap' ? 'page' : undefined}
+          {...prefetchHandlers('roadmap')}
           onClick={(e) => {
             e.stopPropagation();
-            onSelectTab('kana');
+            onSelectTab('roadmap');
           }}
         >
-          <b className="jp" aria-hidden="true">
-            あ
-          </b>
-          <span>Kana Bash</span>
+          <span className="tb-map" aria-hidden="true">
+            <DeskNavIcon name="roadmap" />
+          </span>
+          <span>Roadmap</span>
         </button>
         <button
           className="tb-jlpt"
@@ -121,6 +121,21 @@ export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
             <DeskNavIcon name="jlpt" />
           </span>
           <span>JLPT</span>
+        </button>
+        <button
+          data-tab="kana"
+          aria-label="Kana Bash, hiragana and katakana practice"
+          aria-current={currentTab === 'kana' ? 'page' : undefined}
+          {...prefetchHandlers('kana')}
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelectTab('kana');
+          }}
+        >
+          <b className="jp" aria-hidden="true">
+            あ
+          </b>
+          <span>Kana</span>
         </button>
         <button
           ref={moreRef}

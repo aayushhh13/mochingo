@@ -4,6 +4,7 @@ import { useInert } from '../hooks/useInert.js';
 import { progressTracker } from '../utils/storage.js';
 import classroomArt from '../assets/mock/classroom.webp';
 import { AppHeader, HoldButton } from './SharedControls.jsx';
+import { ListLoader } from './Loaders.jsx';
 import NoticeArt from './MockArt.jsx';
 import {
   ArrowRightIcon,
@@ -521,7 +522,7 @@ function TestList({ level, tests, attempts, openId, onToggle, onStart, onBack })
         </div>
       </div>
       {!tests ? (
-        <p className="mk-loading" role="status">Loading tests…</p>
+        <ListLoader name={`${level} mock tests`} />
       ) : (
         <div className="mk-tests">
           {tests.map((t) => (

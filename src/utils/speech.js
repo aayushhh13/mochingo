@@ -90,16 +90,20 @@ export function stopSpeaking() {
   if (hasDeviceVoice) speechSynthesis.cancel();
 }
 
-/** Says a word. Give the kanji too when there is one: it picks the right pitch. */
-export async function speak(kana, kanji = '') {
-  const text = kana && spokenText(kana);
+/** True when the device itself can read Japanese aloud. */
+export const hasJapaneseVoice = () => !!jaVoice;
+
+/** Says a word. Give the kanji too when there is one: it picks the right pitch.
+    Whole sentences have no recording, so pass { recorded: false } for them. */
+export async function speak(kana, kanji = '', { recorded = true } = {}) {
+  const text = kana && (recorded ? spokenText(kana) : kana.replace(/\s/g, ''));
   if (!canSpeak || !text) return;
   stopSpeaking();
   const mine = turn;
   const began = performance.now();
   const wake = wakeSpeaker();
 
-  if (wake) {
+  if (wake && recorded) {
     try {
       const word = await loadFile(audioFile(kana, kanji));
       if (mine !== turn) return;

@@ -1,6 +1,5 @@
 import { GoalReminder } from './components/GoalReminder.jsx';
 import React, {
-  Suspense,
   lazy,
   useCallback,
   useEffect,
@@ -15,6 +14,8 @@ import { MochiSymbol } from './components/Icons.jsx';
 import { Petals } from './components/Petals.jsx';
 import { IntroHome } from './components/IntroHome.jsx';
 import { MobileTabBar } from './components/MobileTabBar.jsx';
+import { MochiLoader, PageGate } from './components/Loaders.jsx';
+import { prefetchRoadmap } from './features/roadmap/loadWorld.js';
 
 const modeLoaders = {
   vocab: () => import('./components/VocabFlashcards.jsx'),
@@ -29,6 +30,11 @@ const modeLoaders = {
   quiz: () => import('./features/mochi-quiz/MochiQuiz.jsx'),
   mock: () => import('./components/MockTests.jsx'),
 };
+
+// The roadmap lives inside the home shell, next to the menu
+const RoadmapPage = lazy(() =>
+  import('./features/roadmap/RoadmapPage.jsx').then((m) => ({ default: m.RoadmapPage }))
+);
 
 const VocabFlashcards = lazy(() =>
   modeLoaders.vocab().then((m) => ({ default: m.VocabFlashcards }))
@@ -58,11 +64,12 @@ function parseHashMode() {
 // Screens that live inside the home shell and have their own URL,
 // so the browser Back button and a refresh keep you on them.
 const HUB_VIEWS = new Set(['jlpt', 'flashcards', 'mochibash']);
+const URL_VIEWS = new Set([...HUB_VIEWS, 'roadmap']);
 
 function parseHashView() {
   if (typeof window === 'undefined') return 'home';
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
-  return HUB_VIEWS.has(raw) ? raw : 'home';
+  return URL_VIEWS.has(raw) ? raw : 'home';
 }
 
 export default function App() {
@@ -80,6 +87,10 @@ export default function App() {
   const [introHidden, setIntroHidden] = useState(() => Boolean(initialMode));
   const [pickerOn, setPickerOn] = useState(true);
   const [deskView, setDeskView] = useState(() => parseHashView());
+  // A new object every time the roadmap is opened, so it knows where to go
+  const [trip, setTrip] = useState({ to: 'map' });
+  const [roadVisited, setRoadVisited] = useState(false);
+  const [roadLesson, setRoadLesson] = useState(false);
   const [currentTab, setCurrentTab] = useState(() =>
     initialMode ? (TABPAGES.has(initialMode) ? initialMode : '') : 'home'
   );
@@ -109,7 +120,7 @@ export default function App() {
   }, []);
 
   const prefetchMode = useCallback((mode) => {
-    const load = modeLoaders[mode];
+    const load = mode === 'roadmap' ? prefetchRoadmap : modeLoaders[mode];
     if (load) load().catch(() => {});
   }, []);
 
@@ -138,6 +149,8 @@ export default function App() {
     currentTab === 'home'
       ? HUB_VIEWS.has(deskView)
         ? 'jlpt'
+        : deskView === 'roadmap'
+        ? 'roadmap'
         : 'home'
       : ['kana', 'progress', 'about'].includes(currentTab)
       ? currentTab
@@ -147,6 +160,8 @@ export default function App() {
 
   // The JLPT hub and its pickers use the maroon and ivory colours
   const jlptTheme = currentTab === 'home' && HUB_VIEWS.has(deskView);
+  const onRoadmap = introOpen && deskView === 'roadmap';
+  if (onRoadmap && !roadVisited) setRoadVisited(true);
 
   // Sync body classes and dataset.tab with active state
   useEffect(() => {
@@ -162,12 +177,13 @@ export default function App() {
     b.classList.toggle('vmode', started && activeMode === 'vbash');
     b.classList.toggle('gmode', started && activeMode === 'progress');
     b.classList.toggle('jlpt-theme', jlptTheme);
+    b.classList.toggle('rm-lesson-open', roadLesson);
     b.dataset.tab = currentTab || '';
-  }, [introOpen, started, activeMode, currentTab, jlptTheme]);
+  }, [introOpen, started, activeMode, currentTab, jlptTheme, roadLesson]);
 
   // Keep the phone status bar the same colour as the top of the page. iOS reads
   // the .top-tint strip, other browsers read the theme-color tags.
-  const topTint = jlptTheme ? 'maroon' : '';
+  const topTint = jlptTheme ? 'maroon' : onRoadmap && !roadLesson ? 'sea' : '';
   useEffect(() => {
     const strip = document.querySelector('.top-tint');
     if (!strip) return;
@@ -262,10 +278,21 @@ export default function App() {
   // Move between the screens of the home shell (sidebar, hub tiles, back links)
   const showDeskView = useCallback((view) => {
     const base = window.location.pathname + window.location.search;
-    const url = HUB_VIEWS.has(view) ? `${base}#${view}` : base;
+    const url = URL_VIEWS.has(view) ? `${base}#${view}` : base;
     if (url !== base + window.location.hash) window.history.pushState(null, '', url);
     setDeskView(view);
   }, []);
+
+  const openRoadmap = useCallback(
+    (to = 'map') => {
+      if (!introOpen) openMenu({ pushHistory: false, view: 'roadmap' });
+      setTrip({ to });
+      showDeskView('roadmap');
+    },
+    [introOpen, openMenu, showDeskView]
+  );
+
+  const goHomeView = useCallback(() => showDeskView('home'), [showDeskView]);
 
   const goMenu = useCallback(() => {
     openMenu({ pushHistory: true });
@@ -305,7 +332,8 @@ export default function App() {
 
   const handleSelectTab = useCallback(
     (t) => {
-      if (t === 'home' || t === 'jlpt') {
+      if (t === 'roadmap') openRoadmap();
+      else if (t === 'home' || t === 'jlpt') {
         if (t === 'jlpt' && currentTab !== 'home') {
           openMenu({ pushHistory: false, view: 'jlpt' });
           showDeskView('jlpt');
@@ -321,12 +349,12 @@ export default function App() {
         start(t);
       }
     },
-    [currentTab, deskView, goMenu, openMenu, showDeskView, start]
+    [currentTab, deskView, goMenu, openMenu, openRoadmap, showDeskView, start]
   );
 
   // Intro keyboard shortcuts
   useEffect(() => {
-    if (!introOpen) return;
+    if (!introOpen || deskView === 'roadmap') return;
     const onKeyDown = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (pickerOn) {
@@ -346,7 +374,7 @@ export default function App() {
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [introOpen, pickerOn, start, introAdvance]);
+  }, [introOpen, deskView, pickerOn, start, introAdvance]);
 
   return (
     <>
@@ -368,72 +396,113 @@ export default function App() {
         kanjiKnownCount={kanjiKnown.size}
         deskView={deskView}
         onDeskView={showDeskView}
+        onOpenRoadmap={openRoadmap}
         activeTab={activeTab}
-      />
+      >
+        {roadVisited && (
+          <PageGate
+            active={onRoadmap}
+            name="the roadmap"
+            fallback={
+              <div className="rm-wait">
+                <MochiLoader title="日本" note="Unfolding the map" />
+              </div>
+            }
+          >
+            <RoadmapPage
+              active={onRoadmap}
+              dark={theme === 'dark'}
+              trip={trip}
+              onHome={goHomeView}
+              onLessonOpen={setRoadLesson}
+            />
+          </PageGate>
+        )}
+      </IntroHome>
 
-      <Suspense fallback={null}>
-        {visitedModes.has('vocab') && (
+      {visitedModes.has('vocab') && (
+        <PageGate active={started && activeMode === 'vocab'} shape="cards" name="Vocab flashcards">
           <VocabFlashcards
             active={started && activeMode === 'vocab'}
             knownSet={vocabKnown}
             onKnownChange={handleVocabKnownChange}
             onGoMenu={goMenu}
           />
-        )}
+        </PageGate>
+      )}
 
-        {visitedModes.has('kanji') && (
+      {visitedModes.has('kanji') && (
+        <PageGate active={started && activeMode === 'kanji'} shape="cards" name="Kanji flashcards">
           <KanjiFlashcards
             active={started && activeMode === 'kanji'}
             knownSet={kanjiKnown}
             onKnownChange={handleKanjiKnownChange}
             onGoMenu={goMenu}
           />
-        )}
+        </PageGate>
+      )}
 
-        {visitedModes.has('bash') && (
+      {visitedModes.has('bash') && (
+        <PageGate active={started && activeMode === 'bash'} shape="list" name="Kanji Bash">
           <KanjiBash active={started && activeMode === 'bash'} onGoMenu={goMenu} />
-        )}
+        </PageGate>
+      )}
 
-        {visitedModes.has('bumpo') && (
+      {visitedModes.has('bumpo') && (
+        <PageGate active={started && activeMode === 'bumpo'} shape="list" name="Bumpo Bash">
           <BumpoBash active={started && activeMode === 'bumpo'} onGoMenu={goMenu} />
-        )}
+        </PageGate>
+      )}
 
-        {visitedModes.has('vbash') && (
+      {visitedModes.has('vbash') && (
+        <PageGate active={started && activeMode === 'vbash'} shape="list" name="Vocab Bash">
           <VocabBash active={started && activeMode === 'vbash'} onGoMenu={goMenu} />
-        )}
+        </PageGate>
+      )}
 
-        {visitedModes.has('progress') && (
+      {visitedModes.has('progress') && (
+        <PageGate active={started && activeMode === 'progress'} shape="progress" name="Ranked Progress">
           <ProgressPage
             active={started && activeMode === 'progress'}
             onGoMenu={goMenu}
           />
-        )}
+        </PageGate>
+      )}
 
-        {visitedModes.has('kana') && (
+      {visitedModes.has('kana') && (
+        <PageGate active={started && activeMode === 'kana'} shape="list" name="Kana Bash">
           <KanaPage active={started && activeMode === 'kana'} onGoMenu={goMenu} />
-        )}
+        </PageGate>
+      )}
 
-        {visitedModes.has('quiz') && (
+      {visitedModes.has('quiz') && (
+        <PageGate active={started && activeMode === 'quiz'} shape="list" name="Mochi Quiz">
           <MochiQuiz active={started && activeMode === 'quiz'} onGoMenu={goMenu} />
-        )}
+        </PageGate>
+      )}
 
-        {visitedModes.has('mock') && (
+      {visitedModes.has('mock') && (
+        <PageGate active={started && activeMode === 'mock'} shape="list" name="Mock Tests">
           <MockTests active={started && activeMode === 'mock'} onGoMenu={goMenu} />
-        )}
+        </PageGate>
+      )}
 
-        {visitedModes.has('about') && (
+      {visitedModes.has('about') && (
+        <PageGate active={started && activeMode === 'about'} shape="list" name="Profile">
           <ProfilePage
             active={started && activeMode === 'about'}
             theme={theme}
             onToggleTheme={toggleTheme}
             onOpenLegal={() => start('legal')}
           />
-        )}
+        </PageGate>
+      )}
 
-        {visitedModes.has('legal') && (
+      {visitedModes.has('legal') && (
+        <PageGate active={started && activeMode === 'legal'} shape="list" name="Copyright and data sources">
           <LegalPage active={started && activeMode === 'legal'} onBack={backToProfile} />
-        )}
-      </Suspense>
+        </PageGate>
+      )}
 
       <GoalReminder activeMode={started ? activeMode : null} onPractise={() => start('vbash')} />
 

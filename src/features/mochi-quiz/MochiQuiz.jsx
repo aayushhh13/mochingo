@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useInert } from '../../hooks/useInert.js'
 import { AppHeader, HoldButton } from '../../components/SharedControls.jsx'
 import { CloseIcon, MochiUse } from '../../components/Icons.jsx'
+import { ListLoader } from '../../components/Loaders.jsx'
 import { progressTracker, store } from '../../utils/storage.js'
 import './mochiQuiz.css'
 
@@ -197,7 +198,7 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
 
   let body
   if (error) body = <p>Could not load the quizzes. Please refresh the page.</p>
-  else if (!quizzes) body = <p className="mq-muted">Loading quizzes…</p>
+  else if (!quizzes) body = <ListLoader name="Mochi Quiz" />
   else if (quiz) {
     const following = list[list.indexOf(quiz) + 1]
     body = mode ? (

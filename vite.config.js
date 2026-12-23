@@ -42,6 +42,7 @@ export default defineConfig(({ command }) => ({
           '**/*.{js,css,html,ico,png,svg,webp,webmanifest,txt}',
           'assets/*-latin-*.woff2', // Latin fonts are small, so keep them offline from the first visit
         ],
+        globIgnores: ['**/city-*.webp'], // one picture for each roadmap city, kept once it has been seen
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallbackDenylist: [/^\/(?:mochingo\/)?api\//, /\.txt$/],
         runtimeCaching: [
@@ -54,6 +55,14 @@ export default defineConfig(({ command }) => ({
                 maxEntries: 3000,
                 maxAgeSeconds: 60 * 60 * 24 * 365,
               },
+            },
+          },
+          {
+            urlPattern: /\/city-[^/]+\.webp$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'roadmap-pictures',
+              expiration: { maxEntries: 40 },
             },
           },
           {
