@@ -3,7 +3,7 @@ import { useInert } from '../hooks/useInert.js';
 import { AppHeader, ProfileSections } from './SharedControls.jsx';
 import iconProfile from '../assets/icons/mochi-profile.webp';
 
-export function ProfilePage({ active, theme, onToggleTheme }) {
+export function ProfilePage({ active, theme, onToggleTheme, onOpenLegal }) {
   const ref = useRef(null);
   useInert(ref, !active);
 
@@ -22,6 +22,7 @@ export function ProfilePage({ active, theme, onToggleTheme }) {
       <ProfileSections
         theme={theme}
         onToggleTheme={onToggleTheme}
+        onOpenLegal={onOpenLegal}
         themeBtnId="abTheme"
         exportBtnId="abExport"
         vocabCountId="abV"

@@ -4,6 +4,8 @@
 **Date:** 23 December 2026
 **Rights holder for original Mochingo material:** Aayush Sharma ("the Developer")
 
+The app shows a shorter version of this notice under Profile, Copyright and data sources.
+
 This notice states what the Developer claims, what belongs to others, and how the material may be used. It is a statement by the Developer. It is not a contract with, or an endorsement by, any third party named here, and it is not legal advice.
 
 ## 1. Ownership statement
@@ -27,16 +29,16 @@ The Developer claims **no ownership** of the material below. It stays under its 
 
 | Material | Where it is used | Owner or source | Licence |
 | --- | --- | --- | --- |
-| JLPT vocabulary lists | N5 to N2 vocabulary | Jonathan Waller, [JLPT Resources](https://www.tanos.co.uk/jlpt/) | Creative Commons Attribution (CC BY). The version could not be confirmed. |
+| JLPT vocabulary and kanji lists | N5 to N2 vocabulary, and N5 and N4 kanji levels | Jonathan Waller, [JLPT Resources](https://www.tanos.co.uk/jlpt/) | Creative Commons Attribution (CC BY). The version could not be confirmed. |
 | Vocabulary and kanji data | N3 and N2 vocabulary and kanji | [hanabira.org](https://hanabira.org) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) in its repository. Its website also mentions ShareAlike, so the kanji data is treated here as CC BY-SA 4.0. |
-| KANJIDIC2 | Kanji meanings, readings and stroke counts | [Electronic Dictionary Research and Development Group](https://www.edrdg.org/) (EDRDG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [EDRDG licence](https://www.edrdg.org/edrdg/license.html) |
-| JMdict | Word classes in Bumpo Bash and the grammar and vocabulary datasets | EDRDG | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [EDRDG licence](https://www.edrdg.org/edrdg/license.html) |
-| Nunito and Zen Maru Gothic | App fonts | Their respective project authors | SIL Open Font License 1.1 |
-| Open-source software | App code libraries | Their respective authors | The licence supplied with each package |
+| KANJIDIC2 | Kanji meanings, readings and stroke counts | [Electronic Dictionary Research and Development Group](https://www.edrdg.org/) (EDRDG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [EDRDG licence](https://www.edrdg.org/edrdg/licence.html) |
+| JMdict | Word classes in Bumpo Bash and the grammar and vocabulary datasets | EDRDG | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [EDRDG licence](https://www.edrdg.org/edrdg/licence.html) |
+| Nunito and Zen Maru Gothic | App fonts | Their respective project authors | SIL Open Font License 1.1, [text](public/third-party-licences.txt) |
+| Open-source software | App code libraries | Their respective authors | The licence supplied with each package, [texts](public/third-party-licences.txt) |
 
 These credits must stay in place, even where the material has been edited.
 
-**ShareAlike parts.** Data from KANJIDIC2 and JMdict, and adaptations of that data, may be copied and changed by anyone under CC BY-SA 4.0. The "all rights reserved" statement in section 1 does not apply to them.
+**ShareAlike parts.** Data from KANJIDIC2 and JMdict, and adaptations of that data, may be copied and changed by anyone under CC BY-SA 4.0. Mochingo's adapted versions of that data are offered under the same licence. The "all rights reserved" statement in section 1 does not apply to them.
 
 **N5 vocabulary.** The N5 words cover the openly licensed list credited above, with further words kept from an earlier version, which followed a published study list, and new words added by Mochingo. Mochingo claims no ownership of the choice of words that came from those lists. The N5 sentences and translations were written for Mochingo.
 
@@ -79,6 +81,7 @@ Anyone who has permission to use a dataset must also follow the licence of every
 
 - Mochingo is an independent project. It is not affiliated with, or endorsed by, the Japan Foundation, Japan Educational Exchanges and Services (JEES), EDRDG, hanabira.org or Jonathan Waller.
 - "JLPT" is used only to describe the exam that learners prepare for. The mock tests are practice material, not official questions, and their scores are estimates.
+- All names and trademarks belong to their owners.
 - The content may contain mistakes and is provided without warranty.
 - Where this notice conflicts with a third-party licence, that licence decides for the third-party material.
 

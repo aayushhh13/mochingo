@@ -864,7 +864,6 @@ export const NRAW = [
 [3,"3-53","あやまり","誤り","noun","error",""],
 [3,"3-54","あら","粗","noun","defect, flaw, blemish",""],
 [3,"3-55","あらし","嵐","noun","storm, tempest",""],
-[3,"3-56","あらた","新た","noun","new, fresh, novel",""],
 [3,"3-60","あらわれ","現れ","noun","embodiment, materialization",""],
 [3,"3-66","アルバム","","noun","album",""],
 [3,"3-67","あわ","泡","noun","bubble, foam, froth",""],
@@ -2207,6 +2206,7 @@ export const NRAW = [
 [3,"3-2011","ルール","","noun","rule",""],
 [3,"3-2012","わく","枠","noun","frame, slide",""],
 [3,"3-2013","ひょうじ","表示","noun","display, indication",""],
+[3,"3-482","くつう","苦痛","noun","pain, agony",""],
 [2,"2-2","じゅうたん","","noun","carpet",""],
 [2,"2-5","だいいち","","noun","first, foremost, # 1",""],
 [2,"2-12","あかんぼう","","noun","baby",""],
@@ -2302,7 +2302,6 @@ export const NRAW = [
 [2,"2-211","おばさん","伯母さん","noun","(hon) aunt",""],
 [2,"2-212","おばさん","叔母さん","noun","aunt, middle-aged lady",""],
 [2,"2-214","おまいり","お参り","noun","worship, shrine visit",""],
-[2,"2-218","おめでたい","","noun","happy event, matter for congratulation, auspicious event",""],
 [2,"2-224","おやすみ","","noun","holiday, (exp) Good night",""],
 [2,"2-225","おやつ","","noun","between meal snack",""],
 [2,"2-226","おやゆび","親指","noun","thumb",""],
@@ -2905,7 +2904,6 @@ export const NRAW = [
 [2,"2-1045","たんぺん","短編","noun","short (e.g. story, film)",""],
 [2,"2-1046","たんぼ","田んぼ","noun","paddy field, farm",""],
 [2,"2-1048","ちかすい","地下水","noun","underground water",""],
-[2,"2-1049","ちかぢか","近々","noun","nearness, before long",""],
 [2,"2-1054","ちしつ","地質","noun","geological features",""],
 [2,"2-1055","ちじん","知人","noun","friend, acquaintance",""],
 [2,"2-1056","ちたい","地帯","noun","area, zone",""],
@@ -3384,7 +3382,6 @@ export const NRAW = [
 [2,"2-1914","かび","","noun","mould",""],
 [2,"2-1916","がんじつ","元日","noun","January 1st",""],
 [2,"2-1926","じたく","自宅","noun","one's own house",""],
-[2,"2-1928","しめた","","noun","got it! great!",""],
 [2,"2-1929","じめん","地面","noun","surface of the ground",""],
 [2,"2-1935","しょくば","職場","noun","place of work",""],
 [2,"2-1936","しょほ","初歩","noun","first steps, basics",""],
@@ -3402,5 +3399,6 @@ export const NRAW = [
 [2,"2-1974","ゆくえ","行方","noun","whereabouts",""],
 [2,"2-1980","カーペット","","noun","carpet",""],
 [2,"2-1981","アイデア","","noun","idea",""],
-[2,"2-1982","ミリメートル","","noun","millimetre",""]
+[2,"2-1982","ミリメートル","","noun","millimetre",""],
+[2,"2-85","いってい","一定","noun","fixed, settled, definite",""]
 ];

@@ -346,7 +346,7 @@ export function KanjiFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
               </button>
             </div>
             <p style={{ fontSize: '.75rem', color: 'var(--muted)', marginTop: '8px' }}>
-              N3 and N2 kanji data:{' '}
+              Kanji data: KANJIDIC2 (EDRDG) and, for N3 and N2,{' '}
               <a
                 href="https://hanabira.org"
                 target="_blank"
@@ -364,7 +364,7 @@ export function KanjiFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
               >
                 CC BY-SA 4.0
               </a>
-              . Adapted, with added example words.
+              . Adapted, with added example words. More under Profile, Copyright and data sources.
             </p>
           </section>
         </div>

@@ -331,6 +331,7 @@ function isKeyboardFocus(el) {
             <ProfileSections
               theme={theme}
               onToggleTheme={onToggleTheme}
+              onOpenLegal={() => onStart('legal')}
               themeBtnId="dabTheme"
               exportBtnId="dabExport"
               vocabCountId="daV"

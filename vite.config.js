@@ -39,11 +39,11 @@ export default defineConfig(({ command }) => ({
       },
       workbox: {
         globPatterns: [
-          '**/*.{js,css,html,ico,png,svg,webp,webmanifest}',
+          '**/*.{js,css,html,ico,png,svg,webp,webmanifest,txt}',
           'assets/*-latin-*.woff2', // Latin fonts are small, so keep them offline from the first visit
         ],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
-        navigateFallbackDenylist: [/^\/(?:mochingo\/)?api\//],
+        navigateFallbackDenylist: [/^\/(?:mochingo\/)?api\//, /\.txt$/],
         runtimeCaching: [
           {
             urlPattern: /\.woff2$/i, // Japanese font pieces download only when needed, then stay cached

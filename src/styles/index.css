@@ -1125,9 +1125,18 @@
   .ab-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--primary-soft); font-weight: 800; font-size: .9rem; }
   .ab-row .b-btn { min-height: 40px; padding: 0 14px; flex: none; }
   .ab-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
-  .ab-links a, .ab-credits a { color: var(--primary); font-weight: 800; overflow-wrap: anywhere; }
-  .ab-credits ul { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: .84rem; color: var(--muted); font-weight: 700; line-height: 1.5; }
-  .ab-credits li b { color: var(--ink); }
+  .ab-links a { color: var(--primary); font-weight: 800; overflow-wrap: anywhere; }
+  .legal { display: flex; flex-direction: column; gap: 14px; }
+  .legal[hidden] { display: none; }
+  .legal h1 { font-size: 1.4rem; font-weight: 900; }
+  .legal h2 { font-size: 1.08rem; font-weight: 900; }
+  .legal .ab-card h3 { font-size: .95rem; }
+  .legal a { color: var(--primary); font-weight: 800; overflow-wrap: anywhere; }
+  .legal ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: .9rem; color: var(--muted); font-weight: 700; line-height: 1.5; }
+  .legal li b { color: var(--ink); }
+  .legal .lg-src { list-style: none; padding: 0; gap: 10px; }
+  .legal .lg-src li { padding: 12px 14px; border-radius: 14px; background: var(--primary-soft); color: var(--ink); }
+  .legal .lg-src p { color: var(--ink); }
 
   /* =====================================================================
      Intro enhancements & app-like motion

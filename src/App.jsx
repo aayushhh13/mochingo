@@ -25,6 +25,7 @@ const modeLoaders = {
   progress: () => import('./components/ProgressPage.jsx'),
   kana: () => import('./components/KanaPage.jsx'),
   about: () => import('./components/ProfilePage.jsx'),
+  legal: () => import('./components/LegalPage.jsx'),
   quiz: () => import('./features/mochi-quiz/MochiQuiz.jsx'),
   mock: () => import('./components/MockTests.jsx'),
 };
@@ -41,10 +42,11 @@ const VocabBash = lazy(() => modeLoaders.vbash().then((m) => ({ default: m.Vocab
 const ProgressPage = lazy(() => modeLoaders.progress().then((m) => ({ default: m.ProgressPage })));
 const KanaPage = lazy(() => modeLoaders.kana().then((m) => ({ default: m.KanaPage })));
 const ProfilePage = lazy(() => modeLoaders.about().then((m) => ({ default: m.ProfilePage })));
+const LegalPage = lazy(() => modeLoaders.legal().then((m) => ({ default: m.LegalPage })));
 const MockTests = lazy(() => modeLoaders.mock().then((m) => ({ default: m.MockTests })));
 const MochiQuiz = lazy(() => modeLoaders.quiz().then((m) => ({ default: m.MochiQuiz })));
 
-const TABPAGES = new Set(['progress', 'kana', 'about', 'quiz', 'mock']);
+const TABPAGES = new Set(['progress', 'kana', 'about', 'legal', 'quiz', 'mock']);
 const VALID_MODES = new Set(Object.keys(modeLoaders));
 
 function parseHashMode() {
@@ -139,6 +141,8 @@ export default function App() {
         : 'home'
       : ['kana', 'progress', 'about'].includes(currentTab)
       ? currentTab
+      : currentTab === 'legal'
+      ? 'about'
       : 'jlpt';
 
   // The JLPT hub and its pickers use the maroon and ivory colours
@@ -289,6 +293,12 @@ export default function App() {
     };
   }, [activateMode, openMenu]);
 
+  // Desktop keeps Profile inside the home shell; phones have it as its own page
+  const backToProfile = useCallback(() => {
+    if (window.matchMedia('(min-width: 1000px)').matches) openMenu({ view: 'profile' });
+    else start('about');
+  }, [openMenu, start]);
+
   const introAdvance = useCallback(() => {
     if (!pickerOn) setPickerOn(true);
   }, [pickerOn]);
@@ -416,7 +426,12 @@ export default function App() {
             active={started && activeMode === 'about'}
             theme={theme}
             onToggleTheme={toggleTheme}
+            onOpenLegal={() => start('legal')}
           />
+        )}
+
+        {visitedModes.has('legal') && (
+          <LegalPage active={started && activeMode === 'legal'} onBack={backToProfile} />
         )}
       </Suspense>
 

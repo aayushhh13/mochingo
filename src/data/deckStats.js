@@ -6,13 +6,13 @@ export const DECK_STATS = {
   "n3": 2017,
   "n2": 1984,
   "vocab": 5560,
-  "kanji": 1016,
+  "kanji": 1020,
   "kanjiByLevel": {
     "2": 367,
     "3": 367,
-    "4": 178,
+    "4": 182,
     "5": 104
   },
-  "bash": 4757,
-  "bumpo": 4786
+  "bash": 4767,
+  "bumpo": 4784
 };

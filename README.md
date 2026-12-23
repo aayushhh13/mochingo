@@ -50,23 +50,21 @@ Mochingo currently includes the following vocabulary and kanji collections:
 | JLPT level | Vocabulary cards | Kanji cards |
 | :---: | ---: | ---: |
 | N5 | 887 | 104 |
-| N4 | 672 | 178 |
+| N4 | 672 | 182 |
 | N3 | 2,017 | 367 |
 | N2 | 1,984 | 367 |
-| **Total** | **5,560** | **1,016** |
+| **Total** | **5,560** | **1,020** |
 
-Additional practice banks include **4,757 Kanji Bash entries** and **4,786 entries in the Bumpo source dataset**. These are dataset counts, not a claim about the number of unique JLPT exam questions.
+Additional practice banks include **4,767 Kanji Bash entries** and **4,784 entries in the Bumpo source dataset**. These are dataset counts, not a claim about the number of unique JLPT exam questions.
 
 ### Mock-test availability
 
-The mock-test section is being expanded progressively.
-
 | Level | Availability |
 | :---: | --- |
-| N5 | 5 practice tests available |
-| N4 | 1 practice test available |
-| N3 | Not yet available |
-| N2 | Not yet available |
+| N5 | 7 practice tests available |
+| N4 | 5 practice tests available |
+| N3 | 5 practice tests available |
+| N2 | 5 practice tests available |
 
 Mock-test questions are original practice material written for Mochingo. The test layout follows the general structure of the Japanese-Language Proficiency Test, but Mochingo is an independent project. Scores are estimates and are **not official JLPT scaled results**.
 
@@ -124,7 +122,7 @@ node scripts/build-datasets.mjs
 node scripts/verify-datasets.mjs
 ```
 
-**Dictionary updates.** Word classes come from JMdict and kanji data from KANJIDIC2. EDRDG asks projects to keep this data current, so compare it with the latest EDRDG release at every content update, and at least once a year.
+**Dictionary updates.** Word classes come from JMdict and kanji data from KANJIDIC2. EDRDG requires projects to keep this data current, so run `node scripts/check-edrdg.mjs <folder>` at every content update and at least once a month. The script's header says which files to download. Last compared: 23 December 2026.
 
 **Keep learner identifiers stable.** Vocabulary and kanji progress is associated with card identifiers stored in the browser. Do not change, recycle, or reuse existing IDs when editing the datasets; doing so can cause a learner's saved progress to point to the wrong item.
 
@@ -192,15 +190,16 @@ The default Vite production base path is `/mochingo/`, which is suitable for a G
 
 ## Credits and Acknowledgements
 
-- The vocabulary study interface credits **Hanabira** as a reference for N3 and N2 vocabulary: [hanabira.org](https://hanabira.org/).
-- The JLPT vocabulary-level list is attributed in the application to **Jonathan Waller**: [tanos.co.uk/jlpt](https://www.tanos.co.uk/jlpt/), under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+- Sources, licences and terms are listed in the app under **Profile → Copyright and data sources**, and in [COPYRIGHT-AND-IP-NOTICE.md](COPYRIGHT-AND-IP-NOTICE.md).
+- Baseline data: Jonathan Waller's JLPT Resources (CC BY), [hanabira.org](https://hanabira.org/) (CC BY 4.0), and JMdict and KANJIDIC2 from EDRDG (CC BY-SA 4.0).
+- `node scripts/build-licences.mjs` refreshes the font and library licence texts after a dependency change.
 - Japanese pronunciation is provided through the browser's native speech-synthesis implementation; no prerecorded pronunciation library is bundled.
 
 Please retain applicable attribution when redistributing or adapting third-party study material.
 
 ## License
 
-No `LICENSE` file is currently present in this repository. The project's reuse and redistribution terms have therefore not been formally specified. Add a license file before granting permissions for external reuse.
+All rights reserved in the original Mochingo material. Third-party material keeps its own licence. See [COPYRIGHT-AND-IP-NOTICE.md](COPYRIGHT-AND-IP-NOTICE.md).
 
 ---
 
