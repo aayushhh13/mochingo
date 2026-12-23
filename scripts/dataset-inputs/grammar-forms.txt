@@ -1,0 +1,47 @@
+masu|verb ます-stem + ます|Makes a verb polite. It covers habits and future plans alike.|Default ending in shops, at work and with people you do not know well.|毎朝、駅まで歩きます。|I walk to the station every morning.|masen,mashita,masu_stem
+masen|verb ます-stem + ません|Polite way to say that something does not or will not happen.|Same settings as ます. Also softens a refusal.|日曜日は働きません。|I don't work on Sundays.|masu,nai
+mashita|verb ます-stem + ました|Polite statement that an action is finished.|Use with a completed event, often with a past time word.|昨日、友だちに手紙を書きました。|I wrote a letter to a friend yesterday.|masu,ta
+masen_deshita|verb ます-stem + ませんでした|Polite statement that something did not happen in the past.|Adds でした to the polite negative.|今朝は何も食べませんでした。|I didn't eat anything this morning.|masen,nakatta
+nai|godan: う-row → あ-row + ない; ichidan: drop る + ない; する → しない; 来る → こない|The plain negative of a verb.|Used with friends and family, and inside longer sentences. Verbs in う take わ (買わない).|弟は野菜を食べない。|My younger brother doesn't eat vegetables.|masen,nakatta,zu
+ta|て-form with て/で changed to た/だ|The plain past of a verb.|Used casually, and before nouns or patterns such as ことがある.|昨日、駅で先生に会った。|I ran into my teacher at the station yesterday.|mashita,te
+nakatta|ない-form: ない → なかった|The plain past negative.|ない changes like an い-adjective.|昨日は雨が降らなかった。|It didn't rain yesterday.|nai,masen_deshita
+te|う・つ・る → って; む・ぶ・ぬ → んで; く → いて; ぐ → いで; す → して; ichidan: る → て; 行く → 行って|Links a verb to what comes next, such as a following action or a helper verb.|Needed for requests (てください) and ongoing actions (ている).|窓を開けて、空気を入れかえた。|I opened the window and let in some fresh air.|ta,contraction_cha
+tai|verb ます-stem + たい|Says what the speaker wants to do.|Changes like an い-adjective. For another person's wish, use たがっている.|いつか自分の店を開きたい。|I want to open my own shop someday.|masu_stem
+mashou|verb ます-stem + ましょう|Polite "let's" or an offer to do something.|With か it becomes a suggestion or an offer of help.|少し休みましょう。|Let's rest a little.|volitional
+adj_neg|い-adjective: い → くない; な-adjective/noun: + じゃない|Says that a quality does not apply.|いい becomes よくない. ではない is the more formal choice after な-adjectives.|この問題は難しくない。|This problem isn't difficult.|adj_past
+adj_past|い-adjective: い → かった; な-adjective: + だった|Describes how something was.|いい becomes よかった.|昨日の映画は長かった。|Yesterday's movie was long.|adj_neg
+adj_te|い-adjective: い → くて; な-adjective: + で|Joins a description to another description or to its result.|Avoid it when the two qualities clash; use が or けど instead.|この部屋は広くて、明るい。|This room is spacious and bright.|adj_adv,te
+adj_adv|い-adjective: い → く; な-adjective: + に|Turns a description into one that modifies an action or a change.|Common before なる and する.|字を大きく書いてください。|Please write the characters large.|adj_te
+n_desu|noun + です|Polite way to identify or describe something.|Goes after nouns and な-adjectives.|兄は医者です。|My older brother is a doctor.|n_da,n_deshita
+n_janai_desu|noun + じゃないです / ではありません|Politely says that something is not the case.|ではありません is the most formal version.|これは私の傘じゃないです。|This isn't my umbrella.|n_janai,n_desu
+n_deshita|noun + でした|Polite past of です.|Used for past states and identities.|昨日は休みでした。|Yesterday was a day off.|n_datta,n_desu
+n_janakatta_desu|noun + じゃなかったです / ではありませんでした|Politely says that something was not the case.|The second version suits writing and formal speech.|その話は本当じゃなかったです。|That story wasn't true.|n_janakatta
+n_de|noun + で|Connects a noun statement to the next part of the sentence.|Works as the linking form of です.|父は教師で、母は看護師です。|My father is a teacher and my mother is a nurse.|n_desu,adj_te
+potential|godan: う-row → え-row + る; ichidan: drop る + られる; する → できる; 来る → こられる|Says that someone is able to do something, or that it is possible.|The object often takes が. In casual speech ら may drop (食べれる).|祖母はメールが送れる。|My grandmother can send email.|passive
+volitional|godan: う-row → お-row + う; ichidan: drop る + よう; する → しよう; 来る → こよう|Plain form for a proposal or a decision.|Followed by と思う it expresses an intention.|明日は早く起きよう。|I'll get up early tomorrow.|mashou,mai
+imperative|godan: う-row → え-row; ichidan: drop る + ろ; する → しろ; 来る → こい|A direct order.|Sounds harsh in conversation; normal on signs, in sport and in reported orders.|危ないから、早く逃げろ。|It's dangerous, so run, quickly.|prohibitive
+prohibitive|dictionary form + な|A direct order not to do something.|Strong; found in warnings and in rough speech.|ここに車を止めるな。|Don't park here.|imperative
+passive|godan: う-row → あ-row + れる; ichidan: drop る + られる; する → される; 来る → こられる|Presents the person or thing affected as the subject.|に marks who did it. It can also show that an event was a nuisance.|電車で足を踏まれた。|I had my foot stepped on in the train.|causative_passive,honorific_passive
+causative|godan: う-row → あ-row + せる; ichidan: drop る + させる; する → させる; 来る → こさせる|Says that someone makes or lets another person do something.|Context decides between "make" and "let".|母は妹に皿を洗わせた。|My mother made my younger sister wash the dishes.|causative_passive
+causative_passive|causative form with る → られる; many godan verbs also use あ-row + される|Says that the subject was made to do something, usually unwillingly.|す-verbs use only the long version (話させられる).|雨の中で一時間も待たされた。|I was made to wait a whole hour in the rain.|causative,passive
+cond_ba|verb: う-row → え-row + ば; い-adjective: い → ければ|States the condition needed for the result.|Good for advice and general truths.|駅に近ければ、家賃は高い。|If it is near the station, the rent is high.|cond_tara,nakereba
+cond_tara|plain past + ら|"If" or "when" one thing is completed, the next follows.|The most flexible conditional; requests may follow it.|家に着いたら、電話してください。|Please call me when you get home.|cond_ba,n_nara
+n_da|noun + だ|Plain version of です.|Casual speech and plain-style writing.|明日は試験だ。|Tomorrow is the exam.|n_desu,dearu
+n_janai|noun + じゃない / ではない|Plain negative for nouns and な-adjectives.|With rising intonation it can seek agreement.|彼は学生じゃない。|He isn't a student.|n_janai_desu
+n_datta|noun + だった|Plain past of だ.|Casual speech and plain-style writing.|ここは昔、海だった。|This place used to be sea.|n_deshita
+n_janakatta|noun + じゃなかった / ではなかった|Plain past negative for nouns.|ではなかった suits writing.|犯人は彼じゃなかった。|He wasn't the culprit.|n_janakatta_desu
+n_deshou|noun + でしょう|Politely gives a likely guess.|Heard in weather forecasts. With rising intonation it checks agreement.|午後は雨でしょう。|It will probably rain in the afternoon.|n_desu
+n_nara|noun + なら(ば)|Takes up a topic and says what holds in that case.|Often answers something the other person has just mentioned.|京都なら、秋がいいですよ。|If it's Kyoto you mean, autumn is the best time.|cond_tara
+zu|ない-form: ない → ずに (する → せずに)|"Without doing."|More written than ないで. ず alone also links clauses.|彼は傘を持たずに出かけた。|He went out without taking an umbrella.|nai,zaru
+nakereba|ない-form: ない → なければ; な-adjective/noun: + でなければ|"If not", or "unless".|With ならない it expresses duty.|急がなければ、間に合わない。|If we don't hurry, we won't make it.|cond_ba,contraction_kerya
+masu_stem|polite form without ます|Links clauses, and serves as the base for many endings and compound words.|As a link it sounds more written than the て-form.|朝早く起き、海まで走った。|I got up early and ran to the sea.|masu,te
+honorific_passive|same shape as the passive|Shows respect for the person who does the action.|Lighter than special honorific verbs. Context separates it from the passive.|先生は何時に帰られますか。|What time are you going home, Professor?|passive,modest
+modest|special verbs: する → いたす, 行く・来る → まいる, 言う → もうす, いる → おる|Polite wording that keeps the speaker's own action modest toward the listener.|Not used for the actions of someone you want to honour.|明日、私が駅までまいります。|I will come to the station tomorrow.|honorific_passive
+mai|godan: dictionary form + まい; ichidan: stem or dictionary form + まい; する → するまい / しまい|A firm decision not to do something, or a guess that something is not so.|Written or rather stiff speech.|二度と同じ失敗はするまい。|I will not make the same mistake again.|volitional
+beki|dictionary form + べき (する → するべき / すべき)|Says that something is the right thing to do.|A judgement or advice. It is not used for laws and rules, and not toward superiors.|約束は守るべきだ。|Promises should be kept.|nakereba
+zaru|ない-form: ない → ざる (する → せざる)|Old negative form that comes before a noun or を得ない.|Mostly met in 〜ざるを得ない, "have no choice but to".|計画を変えざるを得ない。|We have no choice but to change the plan.|zu,nai
+dearu|noun / な-adjective + である|Formal written version of だ.|Essays, reports and explanations. It can stand directly before a noun.|水は大切な資源である。|Water is an important resource.|n_da
+n_neg|ない-form: ない → ん (する → せん)|Short colloquial negative.|Common in western Japan and in the speech of some older men.|そんな話は知らん。|I don't know anything about that.|nai
+contraction_kerya|なければ → なけりゃ; ければ → けりゃ|Spoken short form of the ば-conditional.|Casual speech only.|早く行かなけりゃ、店が閉まる。|If we don't go soon, the shop will close.|nakereba,cond_ba
+contraction_ja|では → じゃ|Spoken short form of では.|Casual speech; also before ない.|子どもじゃ、このびんは開けられない。|A child couldn't open this jar.|n_janai
+contraction_cha|ては → ちゃ; では → じゃ|Spoken short form of ては. It also appears in ちゃう, from てしまう.|Casual speech, often in bans such as ちゃだめ.|ここで泳いじゃだめだよ。|You mustn't swim here.|te

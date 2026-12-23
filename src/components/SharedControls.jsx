@@ -622,7 +622,7 @@ export function ProfileSections({
         <h3>Credits</h3>
         <ul>
           <li>
-            <b>N3 and N2 vocabulary:</b>{' '}
+            <b>N4, N3 and N2 vocabulary:</b>{' '}
             <a href="https://hanabira.org" target="_blank" rel="noopener">
               hanabira.org
             </a>
@@ -649,7 +649,11 @@ export function ProfileSections({
             >
               CC BY-SA 4.0
             </a>
-            . Adapted, with added example words.
+            . Adapted, with added example words. Kanji meanings and readings follow KANJIDIC2,{' '}
+            <a href="https://www.edrdg.org/edrdg/license.html" target="_blank" rel="noopener">
+              EDRDG
+            </a>
+            , under the same license.
           </li>
           <li>
             <b>Examples:</b> many N3 and N2 examples were written with AI help and may contain
@@ -670,6 +674,17 @@ export function ProfileSections({
             <b>Mascot and icon:</b> original Mochingo artwork.
           </li>
         </ul>
+      </section>
+      <section
+        className="panel ab-card"
+        style={wrappedInGrid ? { gridColumn: '1/-1' } : undefined}
+        aria-label="Dataset version"
+      >
+        <h3>Mochingo — Update 0.2</h3>
+        <p>
+          <b>Dataset coverage:</b> All vocabulary, Kanji, grammar, mock tests and quizzes included in
+          the Mochingo dataset up to Update 0.2.
+        </p>
       </section>
     </>
   );

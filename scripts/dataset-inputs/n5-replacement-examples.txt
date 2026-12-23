@@ -1,0 +1,747 @@
+1|つぎは うえの[えき]です。|The next stop is Ueno Station.
+2|この パンは 二百[えん]です。|This bread is 200 yen.
+3|くつうりばは 四[かい]に あります。|The shoe department is on the fourth floor.
+4|一日に 三[かい] はを みがきます。|I brush my teeth three times a day.
+5|おおさかに 四[日間] とまります。|I'm staying in Osaka for four days.
+6|ギターを 六[か月] ならって います。|I have been learning the guitar for six months.
+7|この じの よみ[かた]が わかりません。|I don't know how to read this character.
+8|そつぎょうしきは 三[月]です。|The graduation ceremony is in March.
+9|おとうとは 犬を ほし[がって います]。|My little brother wants a dog.|to show signs of wanting or feeling something (said of someone else)
+10|かわの みぎ[がわ]に ホテルが 見えます。|You can see a hotel on the right side of the river.
+11|おこめを 五[キロ] かいました。|I bought five kilograms of rice.|... kilogram(s)
+12|つぎの まちまで 八[キロ] あります。|It is eight kilometers to the next town.|... kilometer(s)
+13|ここから くうこうまで 一時間[ぐらい] かかります。|It takes about an hour from here to the airport.
+14|さとうを 五十[グラム] 入れて ください。|Please add fifty grams of sugar.
+15|かごの 中に りんごが 六[こ] あります。|There are six apples in the basket.
+16|おばは フランス[語]の 先生です。|My aunt is a French teacher.
+17|まいばん 十一時[ごろ] ねます。|I go to bed around eleven every night.
+18|いもうとは らいねん 七[さい]に なります。|My younger sister will turn seven next year.
+19|としょかんで 本を 三[さつ] かりました。|I borrowed three books from the library.
+20|きむら[さん]は 三がいに います。|Ms. Kimura is on the third floor.
+21|コンサートは 六[時]に はじまります。|The concert starts at six o'clock.
+22|きのうは 九[時間] ねました。|I slept for nine hours yesterday.
+23|けがで 二[週間] 学校を 休みました。|I missed two weeks of school because of an injury.
+24|となりの へやの 人は カナダ[人]です。|The person in the next room is Canadian.
+25|もう 十二時[すぎ]ですから、ねましょう。|It's already past twelve, so let's go to bed.
+26|まいにち ひとつ[ずつ] かん字を おぼえます。|I memorize kanji one at a time every day.
+27|もり[先生]の テストは むずかしいです。|Mr. Mori's tests are difficult.
+28|うちの まえに 車が 二[だい] とまって います。|Two cars are parked in front of my house.
+29|こうえんで 学生[たち]が うたって います。|Students are singing in the park.
+30|じゅぎょう[中]は けいたいを つかわないで ください。|Please don't use your phone during class.
+31|みかんを 五[つ] もって きました。|I brought five mandarins.
+32|一年に 二[ど] そふに あいに いきます。|I go to see my grandfather twice a year.
+33|パーティーは 二十五[日]です。|The party is on the 25th.
+34|この クラスには 学生が 十八[人] います。|There are eighteen students in this class.
+35|この いえに 十[年] すんで います。|I have lived in this house for ten years.
+36|父は まいあさ おちゃを 二[はい] のみます。|My father drinks two cups of tea every morning.
+37|ひこうきは 七時[半]に つきます。|The plane arrives at half past seven.
+38|三[ばん]の バスに のって ください。|Please take the number three bus.
+39|いけに さかなが 五[ひき] います。|There are five fish in the pond.
+40|たまごを 八[ぷん] ゆでます。|Boil the eggs for eight minutes.
+41|きのうの よる 二十[ページ] よみました。|I read twenty pages last night.
+42|にわに 大きい 木が 三[ぼん] あります。|There are three big trees in the garden.
+43|はがきを 十[まい] かいて おくりました。|I wrote and sent ten postcards.
+44|三日[まえ]に かぎを なくしました。|I lost my key three days ago.
+45|この プールは 二十五[メートル]です。|This pool is twenty-five meters long.
+46|かどの 花[や]で ばらを かいました。|I bought roses at the flower shop on the corner.
+47|日よう日に どうぶつえんで いとこに [あいます]。|I'm meeting my cousin at the zoo on Sunday.
+48|なつの [青い] うみで およぎたいです。|I want to swim in the blue summer sea.
+49|しんごうが [赤]に なりました。|The traffic light turned red.
+50|おにいさんは [赤い] ぼうしを かぶって います。|My older brother is wearing a red cap.
+51|かいだんを [あがって]、ひだりの へやです。|Go up the stairs; it's the room on the left.
+52|この へやは まどが 大きくて [明るい]です。|This room has big windows and is bright.
+53|[秋]は 山の いろが かわります。|In autumn the mountains change color.
+54|おおきい おとで もんが [あきました]。|The gate opened with a loud noise.
+55|あついですから、まどを [あけましょう]。|It's hot, so let's open the window.
+56|母の 日に 花を [あげました]。|I gave my mother flowers on Mother's Day.
+57|[朝]は いつも とりの こえが きこえます。|In the morning I always hear birds.
+58|りょこう中は ホテルで [朝ごはん]を 食べます。|During the trip we eat breakfast at the hotel.
+59|[あさって]から なつ休みです。|Summer vacation starts the day after tomorrow.
+60|サッカーを して、[足]が いたいです。|My legs hurt from playing soccer.
+61|[あした]は あめですから、山へは いきません。|It will rain tomorrow, so I won't go to the mountains.
+62|ほら、[あそこ]に ふじさんが 見えますよ。|Look, you can see Mt. Fuji over there.
+63|子どもが すなで [あそんで] います。|A child is playing in the sand.
+64|きょうは [あたたかい]ですから、コートは いりません。|It's warm today, so you don't need a coat.
+65|[頭]の 上に 気を つけて ください。|Please watch your head.
+66|[新しい] じてんしゃで 海まで いきました。|I went to the sea on my new bicycle.
+67|おきゃくさま、エレベーターは [あちら]です。|Sir, the elevator is over there.|over there (more polite than あそこ)
+68|[あつい] おふろに 入って ねました。|I took a hot bath and went to sleep.
+69|こんなに [あつい] 本は よめません。|I can't read a book this thick.
+70|えいがの [あとで]、カフェで 話しました。|After the movie, we talked at a café.
+71|[兄]は びょういんで はたらいて います。|My older brother works at a hospital.
+72|[姉]は うたが とても 上手です。|My older sister is very good at singing.
+73|[あの] しろい ビルが 学校です。|That white building is the school.
+74|えきの うらの [アパート]を かりました。|I rented an apartment behind the station.
+75|サッカーの れんしゅうが おわって、シャワーを [あびました]。|I took a shower once soccer practice was over.
+76|よる、川の ちかくは [あぶない]ですから、いかないで ください。|It's dangerous near the river at night, so please don't go.
+77|[あまい] ものが 食べたいです。|I want to eat something sweet.
+78|さかなは [あまり] 食べません。|I don't eat fish very much.
+79|[雨]の おとで おきました。|I woke up to the sound of rain.
+80|らいねん [アメリカ]の 大学に 入ります。|I will enter a university in America next year.
+81|食べる まえに 手を [あらいます]。|I wash my hands before eating.
+82|れいぞうこに スープが [あります]。|There is soup in the refrigerator.
+83|らいしゅう ピアノの テストが [あります]。|I have a piano exam next week.
+84|くつが いたくて [あるく] ことが できません。|My shoes hurt and I can't walk.
+85|[あれ]は 父が つくった いすです。|That is a chair my father made.
+86|きょうは 気分が [いい]です。|I feel good today.
+87|おばあさんに ありがとうと [いいました]。|I said thank you to the old lady.
+88|山の 上に 小さい [家]が 見えます。|I can see a small house on top of the hill.
+89|冬に ほっかいどうへ [いきます]。|I'm going to Hokkaido in winter.
+90|たまごは [いくつ] いりますか。|How many eggs do you need?
+91|おとなの きっぷは [いくら]ですか。|How much is an adult ticket?
+92|こうえんの [いけ]に かめが います。|There are turtles in the park's pond.
+93|ねつが ありますから、[医者]に いきます。|I have a fever, so I'm going to the doctor.|doctor (お医者さん is more polite)
+94|おじいさん、この [いす]に どうぞ。|Please take this chair, sir.
+95|げつようびの あさは [いそがしい]です。|Monday mornings are busy.
+96|食べすぎて おなかが [いたい]です。|I ate too much and my stomach hurts.
+97|バナナが [一] 本 のこって います。|One banana is left.
+98|[一度] おきなわへ 行った ことが あります。|I have been to Okinawa once.
+99|雨で、しあいは [一日] おくれました。|The match was delayed by one day because of rain.
+100|くだものの 中で ももが [いちばん] すきです。|Of all fruits, I like peaches best.
+101|[いつ] 日本へ 来ましたか。|When did you come to Japan?
+102|こんげつの [五日]は 子どもの 日です。|The fifth of this month is Children's Day.
+103|妹と [いっしょに] ゲームを しました。|I played a game together with my little sister.
+104|テーブルに さらを [五つ] ならべました。|I set out five plates on the table.
+105|父は [いつも] めがねを かけて います。|My father always wears glasses.
+106|[いま]、バスを まって います。|I'm waiting for the bus now.
+107|やねの 上に ねこが [います]。|There is a cat on the roof.
+108|この ひょうしきの [意味]は 何ですか。|What does this sign mean?
+109|[妹]は ピアノを ひいて います。|My younger sister is playing the piano.
+110|さとうさんの [妹さん]は なん年生ですか。|What grade is Mr. Sato's little sister in?
+111|ひとりで よるの みちを あるくのは [いや]です。|I don't like walking alone on the streets at night.
+112|こうえんの [入口]で しゃしんを とりました。|We took a photo at the park entrance.
+113|パスポートを 作るには しゃしんが [いります]。|You need a photo to get a passport.
+114|スープに しおを [入れました]。|I put salt in the soup.
+115|さとうさんの 車は なに[色]ですか。|What color is Ms. Sato's car?
+116|まつりで [いろいろな] 食べものを 食べました。|I ate various foods at the festival.
+117|たなの [上]に かびんを おきました。|I put a vase on top of the shelf.
+118|わたしの [後ろ]に だれか いますか。|Is there someone behind me?
+119|この コーヒーは すこし [うすい]です。|This coffee is a little weak.
+120|子どもの とき、母に この [歌]を ならいました。|I learned this song from my mother as a child.
+121|おふろで [歌う] のが すきです。|I like singing in the bath.
+122|五時に しごとが おわって、[うち]に かえります。|Work ends at five and I go home.
+123|いとこに 女の子が [生まれました]。|My cousin had a baby girl.
+124|うちの まどから [海]が 見えます。|You can see the sea from my window.
+125|その みせは ふるい レコードを [うって] います。|That shop sells old records.
+126|となりの テレビが [うるさくて] ねられません。|The neighbor's TV is so loud I can't sleep.
+128|よるは さむいですから、[上着]を もって いきます。|It's cold at night, so I'll take a jacket.
+129|子どもが かべに [絵]を かきました。|The child drew a picture on the wall.
+130|ねる まえに [エアコン]を けします。|I turn off the air conditioner before bed.
+131|こわい [映画]は ひとりで 見ません。|I don't watch scary movies alone.
+132|[映画館]の いすは やわらかいです。|The seats in the movie theater are soft.
+133|兄は [英語]で でんわを して います。|My older brother is talking on the phone in English.
+134|[駅]に ついたら、でんわを ください。|Please call me when you get to the station.
+135|この 中から ひとつ [えらんで] ください。|Please choose one of these.
+136|[エレベーター]が こわれて、かいだんで のぼりました。|The elevator was broken, so I took the stairs.
+137|テストには [えんぴつ]を つかって ください。|Please use a pencil for the test.
+138|やまだ先生は [お]元気ですか。|Is Mr. Yamada well?|polite prefix added to some words (お茶, お金)
+139|おばあちゃんの カレーは [おいしい]です。|Grandma's curry is delicious.
+140|しゃちょうは もう [おいでに なりました]か。|Has the president already arrived?|come, go, be (respectful)
+141|この まちは さかが [多い]です。|There are many slopes in this town.
+142|ぞうは 耳が [大きい]です。|Elephants have big ears.
+143|むかし、ここに [大きな] 木が ありました。|There was once a big tree here.|big (used only before a noun)
+144|まつりの 日、おてらに 人が [おおぜい] あつまりました。|A great many people gathered at the temple on the day of the festival.
+145|ゆみさんの [お母さん]は 先生です。|Yumi's mother is a teacher.
+146|三時に みんなで [おかし]を 食べました。|We all ate sweets at three o'clock.
+147|りょこうの ために [お金]を ためて います。|I'm saving money for a trip.
+148|かばんは ここに [おいて] ください。|Please put your bag here.|put, place
+149|日よう日は 十時に [おきました]。|I got up at ten on Sunday.|get up, wake up
+150|たなかさんの [おくさん]は りょうりが 上手です。|Mr. Tanaka's wife is good at cooking.
+151|[お国]では いま、なん時ですか。|What time is it in your country now?|(your) country (polite)
+152|ひっこした ともだちに 本を [おくりました]。|I sent a book to a friend who moved away.
+153|父は [おさけ]を のみません。|My father doesn't drink alcohol.
+154|ケーキの [おさら]を あらいました。|I washed the cake plates.|plate, dish (polite form of さら)
+155|[おじさん]に つりを ならいました。|I learned fishing from my uncle.
+156|[おじいさん]は まいあさ しんぶんを よみます。|My grandfather reads the newspaper every morning.
+157|おばあさんに メールの かきかたを [教えました]。|I taught my grandmother how to write email.
+158|兄は あるくのが [おそい]です。|My older brother walks slowly.|late, slow
+159|ゆうべ [おそく] でんわが なりました。|The phone rang late last night.
+160|父は ごはんの あと、いつも [お茶]を いれて くれます。|My father always makes tea for us after a meal.
+161|[お手洗い]は うけつけの よこです。|The restroom is beside the reception desk.
+162|けんくんは [お父さん]に よく にて います。|Ken looks a lot like his father.
+163|[弟]に じてんしゃの のりかたを おしえました。|I taught my younger brother how to ride a bicycle.
+164|ゆみさんの [弟さん]は 高校生です。|Yumi's younger brother is a high school student.
+165|この くつは [男]の 人の くつです。|These are men's shoes.
+166|[男の子]が ボールを さがして います。|A boy is looking for his ball.
+167|[おととい]から のどが いたいです。|My throat has hurt since the day before yesterday.
+168|[おととし]、この はしが できました。|This bridge was completed the year before last.
+169|[大人]は 千円、子どもは 五百円です。|It is 1,000 yen for adults and 500 yen for children.
+170|あさから 何も 食べて いなくて、[おなか]が すきました。|I've eaten nothing since morning and I'm hungry.
+171|わたしたちは [同じ] 日に 生まれました。|We were born on the same day.
+172|みきさんの [お兄さん]は せが たかいです。|Miki's older brother is tall.
+173|山の 上で [おにぎり]を 食べました。|We ate rice balls at the top of the mountain.
+174|[お姉さん]は どこの 大学ですか。|Which university does your older sister go to?
+175|[おばさん]が ケーキを やいて くれました。|My aunt baked a cake for me.
+176|[おばあさん]に むかしの 話を ききました。|I heard stories of the old days from my grandmother.
+177|こうえんの ベンチで [お弁当]を 食べましょう。|Let's eat our lunch boxes on a park bench.
+178|一日に 五つ ことばを [おぼえます]。|I memorize five words a day.
+179|あの [お店]は 月よう日が 休みです。|That shop is closed on Mondays.|shop (polite form of 店)
+180|本を たくさん 入れて、かばんが [おもい]です。|I put in a lot of books and my bag is heavy.
+181|この まんがは [おもしろくて]、三かい よみました。|This comic is so fun that I read it three times.
+182|いぬが 川を [およいで] います。|A dog is swimming across the river.
+183|つぎの バスていで [おります]。|I'm getting off at the next bus stop.
+184|じゅぎょうは 三時に [おわります]。|Class ends at three.
+185|あるきながら [音楽]を ききます。|I listen to music while walking.
+186|うけつけに [女]の 人が います。|There is a woman at the reception desk.
+187|[女の子]が 三人 おどって います。|Three girls are dancing.
+188|ゴミの 日は [火]と 金です。|Garbage days are Tuesday and Friday.|Tuesday (short for 火曜日)
+189|いつか [外国]で くらしたいです。|I want to live abroad someday.
+190|この まちには [外国人]が たくさん います。|There are many foreigners in this town.
+191|あねの [会社]は くつを つくって います。|My older sister's company makes shoes.
+192|じしんの ときは [かいだん]を つかって ください。|Use the stairs in an earthquake.
+193|[解答用紙]に 名前を かいて ください。|Please write your name on the answer sheet.
+194|りょこうの まえに 大きい かばんを [買いました]。|I bought a big bag before the trip.
+195|土よう日は 母と [買い物]を します。|On Saturdays I go shopping with my mother.
+196|としょかんに 本を [返しました]。|I returned the book to the library.
+197|つかれましたから、もう [帰ります]。|I'm tired, so I'm going home now.
+198|あさ、つめたい 水で [顔]を あらいます。|In the morning I wash my face with cold water.
+199|カレーを 作るのに 二時間 [かかりました]。|It took two hours to make the curry.
+200|くるまの [かぎ]が 見つかりません。|I can't find the car key.
+201|まいばん 日記を [書いて] います。|I write in my diary every night.
+202|わたしは 日本語学校の [学生]です。|I'm a student at a Japanese language school.
+203|サングラスを [かけて] うみへ いきました。|I put on sunglasses and went to the sea.|put on, wear (glasses)
+204|よる、りょうしんに でんわを [かけます]。|I call my parents in the evening.|make (a phone call)
+205|でんしゃに [かさ]を わすれました。|I left my umbrella on the train.
+206|あねは わたしに ドレスを [かして] くれました。|My older sister lent me a dress.
+207|うみの [風]は きもちが いいです。|The sea breeze feels nice.
+208|[かぜ]ですから、きょうは はやく ねます。|I have a cold, so I'm going to bed early today.
+209|お正月は [家族]と すごします。|I spend New Year's with my family.
+210|つぎの [方]、どうぞ お入りください。|Next person, please come in.|person (polite)
+211|外国の 名前は [カタカナ]で かきます。|Foreign names are written in katakana.
+212|うちから [学校]まで じてんしゃで いきます。|I go from home to school by bicycle.
+213|はじめの [かど]に パン屋が あります。|There is a bakery at the first corner.
+215|おもい [かばん]を へやに おきました。|I left the heavy bag in the room.
+216|[花びん]の 水を まいにち かえます。|I change the water in the vase every day.
+217|この しごとでは ヘルメットを [かぶります]。|You wear a helmet for this job.
+218|[紙]で とりを つくりました。|I made a bird out of paper.
+219|そふの [カメラ]は まだ つかえます。|My grandfather's camera still works.
+220|びじゅつかんは [火よう日]が 休みです。|The art museum is closed on Tuesdays.
+221|[からい] ラーメンで あせが 出ました。|The spicy ramen made me sweat.
+222|およいだ あと、[体]が つめたく なりました。|My body got cold after swimming.
+223|としょかんで りょうりの 本を [かりました]。|I borrowed a cookbook from the library.
+224|この パソコンは [かるい]ですから、べんりです。|This computer is light, so it's handy.
+225|[カレンダー]に よていを かきました。|I wrote my plans on the calendar.
+226|子どもたちが [川]で さかなを とって います。|The children are catching fish in the river.
+227|うまれた ばかりの ねこは [かわいい]です。|Newborn kittens are cute.
+228|どこへ いくか まだ [考えて] います。|I'm still thinking about where to go.
+229|この [漢字]は 十二かくです。|This kanji has twelve strokes.
+231|[木]の 下で ひるねを しました。|I took a nap under a tree.
+232|秋に なると、はっぱが [黄色く] なります。|Leaves turn yellow in autumn.
+233|ろうそくの 火が [消えました]。|The candle flame went out.
+234|みちが わからなくて、おまわりさんに [聞きました]。|I didn't know the way, so I asked a police officer.
+235|[北]の まちは ゆきが おおいです。|Northern towns get a lot of snow.
+236|こうえんで [ギター]を ひいて いる 人が います。|There is someone playing the guitar in the park.
+237|どろで くつが [きたなく] なりました。|My shoes got dirty with mud.
+238|雨でしたから、[きっさてん]で 休みました。|It was raining, so we rested in a coffee shop.
+239|父は 外国の [切手]を あつめて います。|My father collects foreign stamps.
+240|[きっぷ]を なくさないで ください。|Please don't lose your ticket.
+241|[きのう]の よる、じしんが ありました。|There was an earthquake last night.
+242|あには バイクで [来ました]。|My older brother came by motorbike.
+243|けっこんしきに きものを [きて] いきます。|I'm going to wear a kimono to the wedding.
+244|えんぴつを [九] 本 けずりました。|I sharpened nine pencils.
+245|[牛肉]で カレーを 作りました。|I made curry with beef.
+246|ねこに [牛乳]を やらないで ください。|Please don't give the cat milk.
+247|[きょう]、かみを きりました。|I got a haircut today.
+248|[教室]の うしろに ロッカーが あります。|There are lockers at the back of the classroom.
+249|わたしは 四人[きょうだい]の 一ばん 上です。|I'm the oldest of four siblings.
+250|[京都]で ふるい おてらを 見ました。|I saw old temples in Kyoto.
+251|[去年]の ふゆは あまり さむく なかったです。|Last winter wasn't very cold.
+252|にんじんが [きらい]な 子どもは おおいです。|Many children dislike carrots.
+253|パンを うすく [きって] ください。|Please slice the bread thinly.
+254|そうじの あと、へやが [きれい]に なりました。|The room became clean after I tidied up.
+255|つぎの テストは [金]よう日で、木は 休みです。|The next test is on Friday, and Thursday is a holiday.|Friday (short for 金曜日)
+256|[銀行]は 三時に しまります。|The bank closes at three.
+257|[金よう日]の よるは でんしゃが こみます。|Trains are crowded on Friday nights.
+258|ごぜん [九]時の ひこうきに のります。|I'm taking the nine a.m. flight.
+259|この [薬]は しょくじの まえに のみます。|Take this medicine before meals.
+260|あさは [くだもの]だけ 食べます。|I only eat fruit in the morning.
+261|大きく [口]を あけて ください。|Please open your mouth wide.
+262|あたらしい [くつ]で たくさん あるきました。|I walked a lot in my new shoes.
+263|この [くつした]は あなが あいて います。|This sock has a hole in it.
+264|わたしの [国]には ゆきが ふりません。|It doesn't snow in my country.
+265|あしたの てんきは [くもり]です。|Tomorrow will be cloudy.
+266|ふゆは 五時に もう [くらい]です。|In winter it's already dark at five.
+267|おなじ [クラス]に スペインの 人が います。|There is a Spanish person in my class.
+268|この みちは [車]が とおれません。|Cars can't pass on this road.
+269|くつは [黒]と 茶色が あります。|The shoes come in black and brown.
+270|[黒い] くもが 出て きました。|Black clouds have appeared.
+271|かみを [黒く] そめました。|I dyed my hair black.
+272|たんじょう日に いちごの [ケーキ]を 食べました。|We ate strawberry cake on my birthday.
+273|[けさ]は みちに こおりが ありました。|There was ice on the road this morning.
+274|となりの 人に [けしゴム]を かりました。|I borrowed an eraser from the person next to me.
+275|ねる とき、でんきを [消します]。|I turn off the light when I go to sleep.
+276|やくそくは [月]よう日の ごごです。|The appointment is on Monday afternoon.|Monday (short for 月曜日)
+277|あねは はるに [けっこんします]。|My older sister is getting married in spring.
+278|[月よう日]の 一時間目は たいいくです。|First period on Monday is P.E.
+279|[げんかん]に くつが たくさん あります。|There are many shoes in the entrance hall.
+280|そふは 八十さいですが、[元気]です。|My grandfather is eighty, but he is healthy.
+281|かぞくは ぜんぶで [五]人です。|There are five people in my family in all.
+282|あさの [公園]を はしるのが すきです。|I like running in the park in the morning.
+283|さいふを ひろって、[交番]に とどけました。|I found a wallet and took it to the police box.
+284|もう すこし 大きい [声]で 話して ください。|Please speak in a slightly louder voice.
+285|はるに なって、[コート]を しまいました。|Spring came, so I put away my coat.
+286|さとうを 入れないで [コーヒー]を のみます。|I drink coffee without sugar.
+287|まいとし [ここ]で 花火を 見ます。|We watch the fireworks here every year.
+288|[午後]から はれるでしょう。|It will probably clear up in the afternoon.
+289|らいげつの [九日]に しけんが あります。|There is an exam on the ninth of next month.
+290|はこに ドーナツが [九つ] 入って います。|There are nine doughnuts in the box.
+291|となりの [ご主人]は いしゃです。|The husband next door is a doctor.
+292|[午前]は じゅぎょうが ありません。|There are no classes in the morning.
+293|この もんだいの [答え]は 三ばんです。|The answer to this question is number three.
+294|テストの まえに [答え方]を せつめいします。|I will explain how to answer before the test.
+295|先生の しつもんに 大きい 声で [答えました]。|I answered the teacher's question in a loud voice.
+296|おきゃくさま、[こちら]へ どうぞ。|This way, please.
+297|[コップ]に 水を いっぱい 入れました。|I filled the glass with water.
+298|[ことし]は さくらが はやく さきました。|The cherry blossoms bloomed early this year.
+299|おなじ [ことば]でも いみが ちがいます。|Even the same word can have different meanings.
+300|この 本は [子ども]も よめます。|Children can read this book too.
+301|[この] カレーは ぜんぜん からくないです。|This curry isn't spicy at all.
+302|あたたかい [ごはん]に たまごを かけます。|I put an egg over warm rice.
+303|パスポートの [コピー]を もって いて ください。|Please carry a copy of your passport.
+304|しりょうを 五まい [コピーしました]。|I made five copies of the document.
+305|けいたいが つかえなくて [こまりました]。|My phone didn't work and I was in trouble.
+306|[これ]は そぼに もらった ゆびわです。|This is a ring I got from my grandmother.
+307|[今月]は たんじょう日の 人が 三人 います。|Three people have birthdays this month.
+308|[今週]は まいにち テストが あります。|I have a test every day this week.
+309|[こんな] おいしい さかなは はじめてです。|I've never had fish this good.
+310|[今晩] ほしが 見えるでしょうか。|I wonder if we can see stars tonight.
+312|あさ、みなとで [魚]を かいました。|I bought fish at the harbor in the morning.
+313|わたしが [先]に いって、せきを とります。|I'll go ahead and get seats.
+314|にわに 白い 花が [さきました]。|White flowers have bloomed in the garden.
+315|なつ休みの [作文]を かきました。|I wrote a composition about summer vacation.
+316|雨ですが、子どもは かさを [さして] いません。|It's raining, but the child has no umbrella up.
+317|土よう日の あさ、[サッカー]の れんしゅうが あります。|There is soccer practice on Saturday morning.
+318|びょういんで [雑誌]を よんで まちました。|I read a magazine while waiting at the hospital.
+319|こうちゃに [さとう]を 二つ 入れます。|I put two sugars in my tea.
+320|きょうは [さむい]ですから、なべに しましょう。|It's cold today, so let's have hot pot.
+321|[さ来年]、あたらしい えきが できます。|A new station will open the year after next.
+322|ねこを [三]びき かって います。|I have three cats.
+323|雨が やんだら、いぬの [さんぽ]に いきます。|I'll take the dog for a walk when the rain stops.
+324|ばんごはんの あと、川の そばを [さんぽします]。|After dinner I take a walk by the river.
+325|[四]月に だいがくが はじまります。|University starts in April.|four (also read よん)
+326|この スープは [しお]が たりません。|This soup doesn't have enough salt.
+327|くすりを のみました。[しかし]、ねつは さがりませんでした。|I took medicine. However, my fever didn't go down.|however, but (formal)
+328|[時間]が ありませんから、タクシーで いきましょう。|We have no time, so let's go by taxi.
+329|兄は よるの [仕事]を して います。|My older brother works nights.
+330|しらない ことばを [辞書]で ひきます。|I look up words I don't know in a dictionary.
+331|ゆきの 日の あさは [しずか]です。|Snowy mornings are quiet.
+332|ベッドの [下]に ボールが ありました。|The ball was under the bed.
+333|じゅぎょうの あと、先生に [しつもん]を しました。|I asked the teacher a question after class.
+334|えきまで [自転車]で 十分です。|It's ten minutes to the station by bicycle.
+335|おじは [自動車]の こうじょうで はたらいて います。|My uncle works at a car factory.
+336|かって いた きんぎょが [しにました]。|My pet goldfish died.
+337|そふの [字引]は とても ふるいです。|My grandfather's dictionary is very old.|dictionary (old-fashioned word)
+338|[自分]の へやは 自分で そうじします。|I clean my own room myself.
+339|ごごから テニスを [します]。|I'm going to play tennis this afternoon.
+340|この もんは よる 九時に [しまります]。|This gate closes at nine at night.|close, be closed (by itself)
+341|さむいですから、ドアを [しめて] ください。|It's cold, so please close the door.|close, shut (something)
+342|つくえの 上に かぞくの [写真]が あります。|There is a photo of my family on the desk.
+343|[シャツ]の ボタンが とれました。|A button came off my shirt.
+344|この ホテルの [シャワー]は お湯が 出ません。|There's no hot water in this hotel's shower.
+345|[週]に 三日 アルバイトを します。|I work part-time three days a week.
+346|ゆびで [十]まで かぞえました。|I counted to ten on my fingers.
+347|りんごを しぼって [ジュース]を つくりました。|I squeezed apples and made juice.
+348|れきしの [授業]で ねむく なりました。|I got sleepy in history class.
+349|[しゅくだい]を して から あそびます。|I play after doing my homework.
+350|おねえさんは え が [上手]ですね。|Your older sister is good at drawing, isn't she?
+351|さかなが [上手に] やけました。|I grilled the fish well.
+352|この かばんは [じょうぶ]で、十年 つかって います。|This bag is sturdy; I've used it for ten years.
+353|とうふに [しょうゆ]を かけて 食べます。|I eat tofu with soy sauce on it.
+354|大学の [食堂]は 安くて 人気が あります。|The university cafeteria is cheap and popular.
+355|あの 人の 名前を [しって] いますか。|Do you know that person's name?
+356|[白い] ゆきの 上に あしあとが あります。|There are footprints on the white snow.
+357|雨で [新聞]が ぬれました。|The newspaper got wet in the rain.
+358|プールは 月と [水]に あいて います。|The pool is open on Mondays and Wednesdays.|Wednesday (short for 水曜日)
+359|ここで たばこを [すわないで] ください。|Please don't smoke here.
+360|[水よう日]は のこって はたらく 人が いません。|Nobody stays late to work on Wednesdays.
+361|この [スカート]に あう くつを さがして います。|I'm looking for shoes that match this skirt.
+362|ふゆの うみが [好き]です。|I like the sea in winter.
+363|この むらは 子どもが [少ない]です。|There are few children in this village.
+364|[すぐに] きゅうきゅう車を よんで ください。|Please call an ambulance right away.
+365|日本語が [すこし] わかります。|I understand a little Japanese.
+366|そつぎょうの おいわいに [すし]を 食べました。|We ate sushi to celebrate graduation.
+367|えきの 中の [すし屋]は 立って 食べます。|You eat standing at the sushi bar in the station.
+368|山の 上は なつでも [すずしい]です。|It's cool on the mountain even in summer.
+369|ねこが [ストーブ]の まえで ねて います。|The cat is sleeping in front of the heater.
+370|アイスクリームの [スプーン]を ください。|Please give me a spoon for the ice cream.
+371|見る [スポーツ]では すもうが すきです。|Among sports to watch, I like sumo.
+372|[ズボン]が すこし 長いですから、切って ください。|These trousers are a bit long, so please shorten them.
+373|ともだちは いなかに [すんで] います。|My friend lives in the countryside.
+374|ろうかは [スリッパ]で あるいて ください。|Please walk in the hallway in slippers.
+375|おとしよりが [すわって] から、バスが 出ました。|The bus left after the elderly person sat down.
+376|一年で [せ]が 十センチ のびました。|I grew ten centimeters in a year.
+377|この 中学校の [生徒]は 三百人です。|This junior high school has 300 students.
+378|母が あんだ [セーター]を もう 十年 きて います。|I've been wearing the sweater my mother knitted for ten years now.
+379|この [せっけん]は 花の においが します。|This soap smells of flowers.
+380|父は しごとの 日に [せびろ]を 着ます。|My father wears a suit on workdays.
+381|だいどころが [せまくて] つかいにくいです。|The kitchen is small and hard to use.
+382|しあいは [ゼロ]たい三で まけました。|We lost the game zero to three.
+383|この みせの ランチは [千]円です。|Lunch at this place is 1,000 yen.
+384|[先月] ひっこした ばかりです。|I just moved last month.
+385|[先週]の えんそくは たのしかったです。|Last week's field trip was fun.
+386|小学校の [先生]から てがみが 来ました。|A letter came from my elementary school teacher.
+387|雨の 日は [せんたく]が できません。|I can't do the laundry on rainy days.
+388|おかしを [ぜんぶ] 食べて しまいました。|I ate up all the sweets.
+389|まいしゅう 日よう日は おふろの [そうじ]の 日です。|Every Sunday is the day for cleaning the bath.
+390|きゃくが 来る まえに へやを [そうじします]。|I clean the room before guests come.
+391|[そこ]に ある はさみを とって ください。|Please pass me the scissors that are there.
+392|かおを あらいました。[そして]、はを みがきました。|I washed my face. Then I brushed my teeth.
+393|[そちら]の てんきは どうですか。|How is the weather where you are?
+394|[外]は さむいですから、中で まちましょう。|It's cold outside, so let's wait inside.
+395|[その] ぼうし、よく にあいますね。|That hat suits you well.
+396|うみの [そば]に 小さい みせが あります。|There is a small shop near the sea.
+397|よるの [空]に 月が 出て います。|The moon is out in the night sky.
+398|[それ]は だれの コップですか。|Whose glass is that?
+399|水を 入れて、[それから] たまごを 入れます。|Add the water, and then the egg.
+400|[それでは]、しけんを はじめます。|Well then, let's begin the exam.
+401|あねは [大学]で すうがくを べんきょうして います。|My older sister studies math at university.
+402|ビザの ことで [大使館]へ いきました。|I went to the embassy about my visa.
+403|すこし ころびましたが、[だいじょうぶ]です。|I fell a little, but I'm okay.
+404|弟は きょうりゅうが [大好き]です。|My little brother loves dinosaurs.
+405|これは そふに もらった [大切]な とけいです。|This is a precious watch from my grandfather.
+408|父が [台所]で さかなを やいて います。|My father is grilling fish in the kitchen.
+409|おへんじが おそく なり、[大変] しつれい しました。|I am very sorry for my late reply.
+410|三人の 子どもを そだてるのは [大変]です。|Raising three children is hard.
+411|えきの 近くの アパートは [高い]です。|Apartments near the station are expensive.
+412|せかいで 一ばん [高い] 山は どこですか。|What is the highest mountain in the world?
+413|きのう ねませんでした。[だから]、きょうは ねむいです。|I didn't sleep yesterday, so I'm sleepy today.
+414|よるの 空に ほしが [たくさん] 見えました。|I saw many stars in the night sky.
+415|にもつが おもくて、[タクシー]に のりました。|My luggage was heavy, so I took a taxi.
+416|ポケットから かぎを [出しました]。|I took the key out of my pocket.
+417|[正しい] 答えに まるを つけて ください。|Please circle the correct answer.
+418|名前を よばれた 人は [立って] ください。|Please stand up when your name is called.
+419|あの ふるい [建物]は むかしの びょういんです。|That old building is a former hospital.
+420|みんなで うたうのは [たのしい]です。|Singing together is fun.
+421|レストランで ハンバーグを [たのみました]。|I ordered a hamburger steak at the restaurant.
+422|ちちは 去年 [たばこ]を やめました。|My father quit smoking last year.
+423|かれは [たぶん] もう ねて います。|He is probably already asleep.
+424|きらいな [食べ物]は ありません。|There is no food I dislike.
+425|ねこが わたしの さかなを [食べました]。|The cat ate my fish.
+426|ケーキに [たまご]を 三つ つかいました。|I used three eggs in the cake.
+427|ドアの 外に [だれ]が いますか。|Who is outside the door?
+428|[たんじょう日]に じてんしゃを もらいました。|I got a bicycle for my birthday.
+429|はしって いると、[だんだん] いきが くるしく なりました。|As I ran, it gradually became hard to breathe.
+430|この くつは わたしには [小さい]です。|These shoes are too small for me.
+431|まどの 外で [小さな] 音が しました。|There was a small sound outside the window.
+432|ちずで 見ると、うみは [近い]です。|On the map, the sea is close.
+433|わたしと 兄は せいかくが [ちがいます]。|My older brother and I have different personalities.
+434|この [近く]に くすり屋は ありますか。|Is there a drugstore around here?
+435|[地下鉄]の えきは あついです。|The subway station is hot.
+436|みちに まよって、[地図]を 見ました。|I got lost and looked at a map.
+437|[父]は 休みの 日に つりを します。|My father goes fishing on his days off.
+438|[茶色]い かみの 人が わたしの あねです。|The person with brown hair is my older sister.
+439|あたらしい [茶わん]で ごはんを 食べました。|I ate rice from a new bowl.
+440|いま [ちょうど] 十二時です。|It is exactly twelve now.
+441|この くつは [ちょっと] きついです。|These shoes are a bit tight.
+442|一月[一日]に じんじゃへ いきます。|I go to a shrine on January first.
+443|はしを [つかって] 食べます。|I eat using chopsticks.
+444|一日中 あるいて、足が [つかれました]。|I walked all day and my feet are tired.
+445|雨ですから、[つぎ]の 日よう日に しましょう。|It's raining, so let's do it next Sunday.
+446|にもつは あした [つきます]。|The package will arrive tomorrow.
+447|[つくえ]の ひき出しに 手紙が ありました。|There was a letter in the desk drawer.
+448|みそしるの [作り方]を おぼえました。|I learned how to make miso soup.
+449|子どもと ゆきだるまを [作りました]。|I made a snowman with my child.
+450|くらいですから、でんきを [つけて] ください。|It's dark, so please turn on the light.
+451|兄は 銀行に [つとめて] います。|My older brother works for a bank.
+452|あの えいがは [つまらなくて]、ねて しまいました。|That movie was so boring that I fell asleep.
+453|うみの 水は まだ [つめたい]です。|The sea water is still cold.
+454|いもうとは 小さいですが、力が [つよい]です。|My little sister is small but strong.
+455|わかった 人は [手]を あげて ください。|Raise your hand if you understand.
+456|はなが 出ます。[ティッシュペーパー]は ありますか。|My nose is running. Do you have a tissue?
+457|はこを [テープ]で とめました。|I closed the box with tape.
+458|ふるい [テープレコーダー]で 音楽を ききました。|I listened to music on an old tape recorder.
+459|[テーブル]を かこんで トランプを しました。|We sat around the table and played cards.
+460|父は つりに [出かけました]。|My father went out fishing.
+461|おばあさんに ながい [手紙]を 書きました。|I wrote a long letter to my grandmother.
+462|妹は 一りん車に のる ことが [できます]。|My little sister can ride a unicycle.
+463|[出口]は かいだんの 下に あります。|The exit is at the bottom of the stairs.
+464|[テスト]の まえの 日は よく ねます。|I sleep well the day before a test.
+465|[では]、また 来週 会いましょう。|Well then, see you next week.|well then (じゃ is more casual)
+466|[デパート]の 上に レストランが あります。|There are restaurants at the top of the department store.
+467|十時の ふねは もう [出ました]。|The ten o'clock boat has already left.
+468|この くつは きれいです。[でも]、いたいです。|These shoes are pretty, but they hurt.
+469|そぼは [テレビ]を 見ながら ねて います。|My grandmother is asleep in front of the TV.
+470|[天気]が いい 日は まどを あけます。|I open the windows on days with good weather.
+471|だれも いない へやに [電気]が ついて います。|The light is on in an empty room.
+472|[電車]の まどから 山が 見えました。|I saw mountains from the train window.
+473|じゅぎょう中に [電話]が なりました。|The phone rang during class.
+474|おくれる ときは [電話して] ください。|Please call if you'll be late.
+475|母の [電話番号]は おぼえて います。|I remember my mother's phone number.
+476|ふるい 家の [戸]は おもいです。|The doors in old houses are heavy.
+477|[土]日は みせが こみます。|The shop is crowded on Saturdays and Sundays.|Saturday (short for 土曜日)
+478|だれかが [ドア]を たたいて います。|Someone is knocking at the door.
+479|でんしゃの 中に [トイレ]は ありますか。|Is there a toilet on the train?
+480|スーパーで [トイレットペーパー]を 十二こ かいました。|I bought twelve rolls of toilet paper at the supermarket.
+481|あたらしい しごとは [どう]ですか。|How is your new job?
+482|[東京]タワーまで あるきました。|We walked to Tokyo Tower.
+483|[どうして] ないて いるんですか。|Why are you crying?
+484|みそしるに [とうふ]を 入れます。|I put tofu in miso soup.
+485|この しまには めずらしい [どうぶつ]が います。|There are rare animals on this island.
+486|かぞくに おみやげを [十] かいました。|I bought ten souvenirs for my family.
+487|びょういんは ここから [とおい]ですか。|Is the hospital far from here?
+489|六月[十日]に はが ぬけました。|My tooth came out on June 10th.
+490|[ときどき] よるに さんぽを します。|I sometimes take walks at night.
+491|えきの 大きな [とけい]の 下で まって います。|I'll be waiting under the big clock at the station.
+492|すみません、エスカレーターは [どこ]ですか。|Excuse me, where is the escalator?
+493|つぎの 休みは [どこか] しずかな ところへ いきたいです。|I want to go somewhere quiet on my next holiday.
+494|ここは ほたるが 見られる [ところ]です。|This is a place where you can see fireflies.
+495|雨の 日は [図書館]で すごします。|I spend rainy days at the library.
+496|なつと ふゆと、[どちら]が すきですか。|Which do you like better, summer or winter?|which (of two); where, which way (polite)
+497|この みずうみは [とても] ふかいです。|This lake is very deep.
+498|しつれいですが、[どなた]ですか。|Excuse me, who is it, please?|who (more polite than だれ)
+499|[となり]の 人に えんぴつを かりました。|I borrowed a pencil from the person next to me.
+500|[どの] ボタンを おしますか。|Which button do I press?
+501|とりが みなみへ [とんで] いきました。|The birds flew off to the south.
+502|とけいが 三時で [とまって] います。|The clock has stopped at three.
+503|小学校の [友だち]と いまも あそびます。|I still see my friends from elementary school.
+504|[土よう日]の よる、花火が あります。|There are fireworks on Saturday night.
+505|あさ はやく [鳥]が なきます。|Birds sing early in the morning.
+506|[とり肉]を あぶらで あげます。|Deep-fry the chicken in oil.
+507|たなの 上の はこを [とって] ください。|Please get the box on top of the shelf.
+508|さくらの 木の 下で しゃしんを [とりました]。|We took a photo under a cherry tree.
+509|三つの 中で [どれ]が 一ばん やすいですか。|Which of the three is the cheapest?
+510|[どんな] おんがくを ききますか。|What kind of music do you listen to?
+511|りんごの かわを [ナイフ]で むきます。|I peel the apple with a knife.
+512|かさは くるまの [中]に あります。|The umbrella is inside the car.
+513|キリンの くびは [長い]です。|A giraffe's neck is long.
+514|よるに なると、かえるが [なきます]。|Frogs croak when night comes.|(of an animal) make its cry: sing, meow, croak, etc.
+515|[夏]は まいにち プールへ いきます。|In summer I go to the pool every day.
+516|つくえに ペンや ノート[など]が あります。|There are pens, notebooks and so on on the desk.
+517|にじには [七つ]の いろが あります。|A rainbow has seven colors.
+518|あさごはんに [何]を 食べましたか。|What did you have for breakfast?
+519|のどが かわきました。[何か] のみたいです。|I'm thirsty. I want something to drink.
+520|七月[七日]は たなばたです。|July 7th is the Star Festival.
+521|うちの いぬの [名前]は モモです。|Our dog's name is Momo.
+522|子どもの とき、じゅうどうを [ならいました]。|I learned judo as a child.
+523|チケットを 買う 人が [ならんで] います。|People are lining up to buy tickets.|line up, stand in a row
+524|げんかんに くつを [ならべました]。|I lined up the shoes in the entrance hall.|line (things) up, arrange in a row
+525|おとうとは けいさつかんに [なりました]。|My younger brother became a police officer.
+526|それは [何]の 本ですか。|What is that book about?
+527|日本の いまの 時間は [何時]ですか。|What time is it in Japan now?
+528|こんげつの しけんは [何日]ですか。|What day is this month's exam?
+529|アイスクリームを [二]こ ください。|Two ice creams, please.
+530|まつりの よるは まちが [にぎやか]です。|The town is lively on festival nights.
+531|ちちは [肉]より さかなが すきです。|My father likes fish more than meat.
+532|たいようは [西]に しずみます。|The sun sets in the west.
+533|土と [日]は アルバイトが 休みです。|I have Saturdays and Sundays off from my part-time job.|Sunday (short for 日曜日)
+534|[日よう日]の あさは パンケーキを やきます。|On Sunday mornings I make pancakes.
+535|フランスに [二年] りゅうがくしました。|I studied in France for two years.
+536|[日本]の なつは むしあついです。|Summer in Japan is humid.
+537|[日本語]で ゆめを 見ました。|I had a dream in Japanese.
+538|ホテルに [荷物]を あずけました。|I left my luggage at the hotel.
+539|あさの [ニュース]で じしんの ことを しりました。|I learned about the earthquake on the morning news.
+540|そぼは [庭]で トマトを そだてて います。|My grandmother grows tomatoes in the garden.
+541|あつくて セーターを [ぬぎました]。|I was hot, so I took off my sweater.
+542|かべを 白く [ぬりました]。|I painted the wall white.
+543|この [ネクタイ]は あねに もらいました。|I got this necktie from my older sister.
+544|あかちゃんが すやすや [ねて] います。|The baby is sleeping peacefully.
+545|かん字を [ノート]に 十かい かきました。|I wrote the kanji ten times in my notebook.
+546|さるが 木に [のぼって] います。|A monkey is climbing a tree.
+547|くすりは 水で [のんで] ください。|Please take the medicine with water.
+548|ピクニックの [飲み物]は わたしが かいます。|I'll buy the drinks for the picnic.
+549|まいあさ 七時の でんしゃに [のります]。|I take the seven o'clock train every morning.
+550|あまい ものは [歯]に よくないです。|Sweet things aren't good for your teeth.
+551|クリスマスの [パーティー]で うたいました。|I sang at the Christmas party.
+552|この みせに [はいざら]は ありません。|There are no ashtrays in this restaurant.
+553|ノックを して から [入って] ください。|Please knock before you enter.
+554|りょこうの とき、りょうしんに [はがき]を 出します。|When I travel, I send my parents a postcard.
+555|雨の 日は ながぐつを [はきます]。|I wear boots on rainy days.|put on, wear (shoes, trousers)
+556|この [はこ]には 古い しゃしんが 入って います。|This box holds old photographs.
+557|うどんは [はし]で 食べます。|You eat udon with chopsticks.
+558|あの [橋]を わたると、えきです。|Cross that bridge and you're at the station.
+559|えいがが もう [はじまりました]。|The movie has already begun.
+560|[はじめに] 名前と ばんごうを かいて ください。|First, please write your name and number.
+561|きのう [はじめて] なっとうを 食べました。|I ate natto for the first time yesterday.
+562|さいごの [バス]は 十一時です。|The last bus is at eleven.
+563|わすれものを して、[バス会社]に でんわしました。|I left something behind, so I called the bus company.
+564|[バスてい]に やねが ありません。|The bus stop has no roof.
+565|まちの 人たちと [バスりょこう]に いきました。|I went on a bus trip with people from the town.
+566|フライパンに [バター]を 入れて ください。|Put some butter in the frying pan.
+567|[はたち]の いわいに きものを きました。|I wore a kimono to celebrate turning twenty.
+568|そふは 七十さいまで [はたらきました]。|My grandfather worked until he was seventy.
+569|たこの 足は [八]本です。|An octopus has eight legs.
+570|おきゅうりょうは まいつき [二十日]に 出ます。|We are paid on the twentieth of each month.
+571|さむくて [はな]が あかく なりました。|My nose turned red from the cold.
+572|おみまいに [花]を もって いきました。|I took flowers when I visited the hospital.
+573|こわい [話]を きいて、ねられませんでした。|I heard a scary story and couldn't sleep.
+574|でんわで 一時間 [話しました]。|We talked on the phone for an hour.
+575|[母]は ラジオを ききながら りょうりを します。|My mother cooks while listening to the radio.
+576|五時は まだ [早い]です。もう すこし ねましょう。|Five is still early. Let's sleep a bit more.
+577|チーターは とても [速い] どうぶつです。|The cheetah is a very fast animal.
+578|[春]に なると、つばめが 来ます。|Swallows come when spring arrives.
+579|ふうとうに 切手を [はりました]。|I stuck a stamp on the envelope.
+580|あしたは 一日中 [晴れ]でしょう。|It will probably be fair all day tomorrow.
+581|雨が やんで、空が [晴れました]。|The rain stopped and the sky cleared.
+582|あさも [晩]も くすりを のみます。|I take medicine both morning and evening.
+583|やいた [パン]の いい においが します。|There is a nice smell of baked bread.
+584|なみだを [ハンカチ]で ふきました。|I wiped my tears with a handkerchief.
+585|へやの [番号]は 五〇七です。|The room number is 507.
+586|こんやの [ばんごはん]は なべです。|Tonight's dinner is hot pot.
+587|ケーキを 妹と [半分]に しました。|I split the cake in half with my little sister.
+588|[パン屋]は あさ 六時に あきます。|The bakery opens at six in the morning.
+589|はじめて 会った [日]を おぼえて いますか。|Do you remember the day we first met?
+590|[東]の 空が 明るく なりました。|The eastern sky grew light.
+591|この ドアは [ひいて] ください。|Please pull this door.
+592|あねは バイオリンを [ひきます]。|My older sister plays the violin.
+593|この つくえは 子どもには ちょうど いいですが、わたしには [低い]です。|This desk is just right for a child but low for me.
+594|大きい おとを 出して [ひこうき]が とびました。|The airplane took off with a loud noise.
+595|日本の 車は みちの [左]を はしります。|Cars in Japan drive on the left side of the road.
+596|まどの そばに しらない [人]が 立って います。|A stranger is standing by the window.
+597|チョコレートを もう [一つ] 食べても いいですか。|May I have one more chocolate?
+598|日本へ 来て [ひと月]に なります。|It has been a month since I came to Japan.|one month (いっかげつ is more common)
+599|よるの えいがかんに [一人]で いきました。|I went to a late-night movie alone.
+600|[ひま]な ときは まんがを かきます。|I draw comics when I have free time.
+601|この 木は [百]年 まえから あります。|This tree has been here for a hundred years.
+602|ころんで [病院]へ はこばれました。|I fell and was taken to the hospital.
+603|[病気]の ねこを いしゃに 見せました。|I took my sick cat to the vet.
+604|五さいの むすめは [ひらがな]が よめます。|My five-year-old daughter can read hiragana.
+605|[ひる]は あついですが、よるは すずしいです。|It's hot in the daytime but cool at night.
+607|[ひるごはん]は パンと ぎゅうにゅうだけでした。|Lunch was just bread and milk.
+608|[広い] にわで いぬが はしって います。|A dog is running in a spacious garden.
+609|この カメラには [フィルム]が いります。|This camera needs film.
+610|きれいな [ふうとう]に お金を 入れました。|I put the money in a pretty envelope.
+611|ホテルの 上に [プール]が あります。|There is a pool on top of the hotel.
+612|子どもは [フォーク]で スパゲッティを 食べます。|The child eats spaghetti with a fork.
+613|うみから つめたい かぜが [ふきます]。|A cold wind blows from the sea.
+614|小さく なった [服]を いとこに あげました。|I gave clothes I had outgrown to my cousin.
+615|めだまやきの たまごは [二つ] つかいます。|I use two eggs for fried eggs.
+616|キャベツと [ぶた肉]を いためました。|I stir-fried cabbage and pork.
+617|[二人]の むすこは もう 大人です。|Our two sons are already adults.
+618|[二日]から しごとが はじまります。|Work starts on the second.
+619|この 木は [ふとくて]、りょう手が とどきません。|This tree is so thick I can't get my arms around it.
+620|[冬]の あさは ふとんから 出たく ないです。|I don't want to leave my futon on winter mornings.
+621|きのうから ゆきが [ふって] います。|It has been snowing since yesterday.
+622|この [古い] てらは 木で できて います。|This old temple is made of wood.
+623|[おふろ]の おゆが あついです。|The bath water is hot.|bath (usually おふろ)
+624|みじかい [文]を 三つ 作って ください。|Please make three short sentences.
+625|この [文章]は 長いですが、やさしいです。|This text is long but easy.
+626|この [ページ]に 日本の ちずが あります。|There is a map of Japan on this page.
+627|わたしは じが [へた]ですから、パソコンで 書きます。|My handwriting is bad, so I write on a computer.
+628|ねこが [ベッド]の まん中で ねて います。|The cat is sleeping in the middle of the bed.
+629|兄の [部屋]は いつも おんがくが きこえます。|I always hear music from my older brother's room.
+630|この [辺]は よる しずかです。|This area is quiet at night.|area, vicinity
+631|あかい [ペン]で なおして ください。|Please correct it with a red pen.
+632|カフェで 二時間 [勉強しました]。|I studied for two hours at a café.
+633|この まちは でんしゃが おおくて [便利]です。|This town has many trains and is convenient.
+634|バスより じてんしゃの [ほう]が 早いです。|A bicycle is quicker than the bus.|side, direction; (in comparisons) the one that is more ...
+635|かぜで [ぼうし]が とびました。|My hat blew off in the wind.
+636|この [ボールペン]は もう 出ません。|This ballpoint pen no longer writes.
+637|[ほか]の いろも 見せて ください。|Please show me other colors too.
+639|[ポケット]に チョコレートが 入って いました。|There was chocolate in my pocket.
+640|にわの ある 家が [ほしい]です。|I want a house with a garden.
+641|この [ほそい] みちは 車が とおれません。|Cars can't go down this narrow road.
+642|つぎで おりる 人は [ボタン]を おします。|People getting off next press the button.
+643|うみが 見える [ホテル]に とまりたいです。|I want to stay at a hotel with a view of the sea.
+644|おもしろい [本]を よんで、ねるのが おそく なりました。|I read a fun book and went to bed late.
+645|[本だな]の 上に ねこが います。|There is a cat on top of the bookshelf.
+646|その 話は [本当]ですか。|Is that story true?
+647|えきの [本屋]で ざっしを 立って よみました。|I read a magazine standing in the station bookshop.
+648|[毎朝] 二十分 ヨガを します。|I do yoga for twenty minutes every morning.
+649|[毎月] 一日に かみを きります。|I get a haircut on the first of every month.
+650|[毎週] 木よう日に ピアノの レッスンが あります。|I have a piano lesson every Thursday.
+651|[毎日] 花に 水を やります。|I water the flowers every day.
+652|[毎年] 八月に そぼの 家へ いきます。|I go to my grandmother's house every August.
+653|[毎晩] ねる まえに 本を よみます。|I read a book every night before bed.
+654|かがみの [まえ]で かみを なおしました。|I fixed my hair in front of the mirror.
+655|バスが かどを [まがりました]。|The bus turned the corner.
+656|この くすりは とても [まずい]です。|This medicine tastes awful.
+657|[また] おなじ ところを まちがえました。|I made a mistake in the same place again.
+658|[まだ] ひるごはんを 食べて いません。|I haven't eaten lunch yet.
+659|この [町]には えきが ありません。|There is no station in this town.
+660|雨が やむのを [まちましょう]。|Let's wait for the rain to stop.
+661|よりみちを しないで [まっすぐ] かえります。|I go straight home without stopping anywhere.
+662|[マッチ]で ろうそくに 火を つけました。|I lit the candle with a match.
+663|とりが [まど]に ぶつかりました。|A bird hit the window.
+664|今夜の 月は [まるい]です。|The moon is round tonight.
+665|この コンサートには 三[万]人 来ました。|Thirty thousand people came to this concert.
+666|そつぎょうの おいわいに [万年筆]を もらいました。|I got a fountain pen as a graduation gift.
+667|父の くつを [みがきました]。|I polished my father's shoes.
+668|[右]の 手に けがを しました。|I hurt my right hand.
+669|ふゆは 日が [短い]です。|The days are short in winter.
+670|はしった あとの [水]は おいしいです。|Water tastes good after a run.
+671|この [店]の おきゃくは 学生が おおいです。|Many of this shop's customers are students.
+672|ともだちに あかちゃんの しゃしんを [見せました]。|I showed my friend photos of the baby.
+673|この [道]は うみまで つづいて います。|This road goes all the way to the sea.
+674|てがみは [三日]に とどきました。|The letter arrived on the third.
+675|ねがいを [三つ] いって ください。|Please make three wishes.
+676|[みなさん]、しずかに して ください。|Everyone, please be quiet.
+677|[南]の しまで ダイビングを しました。|I went diving on a southern island.
+678|よる、にわで ほしを [見ます]。|At night I look at the stars in the garden.
+679|うさぎの [耳]は 長いです。|Rabbits have long ears.
+680|クラスの [みんな]で そうじを しました。|Everyone in the class cleaned together.
+681|けんさの けっかは [六日]に わかります。|The test results will be known on the sixth.
+682|川の [向こう]に こうじょうが あります。|There is a factory on the other side of the river.
+683|この パズルは 大人にも [むずかしい]です。|This puzzle is difficult even for adults.
+684|にもつは ぜんぶで [六つ]です。|There are six pieces of luggage in all.
+685|ねむくて [目]が あきません。|I'm so sleepy I can't open my eyes.
+686|あの タワーは 三百[メートル]より 高いです。|That tower is taller than three hundred meters.
+687|[めがね]が ないと、何も 見えません。|I can't see anything without my glasses.
+688|れいぞうこに 母の [メモ]が ありました。|There was a memo from my mother on the refrigerator.
+689|きいた 番号を すぐ [メモしました]。|I noted down the number right away.
+690|でんしゃは [もう] 出て しまいました。|The train has already left.
+691|おちゃを [もう] 一ぱい いかがですか。|Would you like one more cup of tea?
+692|クリーニング屋は [木]が 休みです。|The cleaner's is closed on Thursdays.|Thursday (short for 木曜日)
+693|[木よう日]に 友だちが とまりに 来ます。|A friend is coming to stay on Thursday.
+694|[もしもし]、すずきさんの おたくですか。|Hello, is this the Suzuki residence?
+695|「いっしょに いきますか。」「[もちろん]!」|"Are you coming along?" "Of course!"
+696|おもい かばんを [もって] あげました。|I carried the heavy bag for someone.
+697|ピクニックに サンドイッチを [もって いきます]。|I'm taking sandwiches to the picnic.|take along (something); もってきます means bring
+698|[もっと] ゆっくり 話して ください。|Please speak more slowly.
+699|ひつような [もの]だけ かばんに 入れます。|I put only the things I need in my bag.
+700|おじいさんから とけいを [もらいました]。|I received a watch from my grandfather.
+701|学校の [門]の まえで まって います。|I'll be waiting in front of the school gate.
+702|さいごの [もんだい]が できませんでした。|I couldn't do the last question.
+703|[もんだいようし]は 五まい あります。|There are five question sheets.
+704|はじめに [もんだいれい]を よく 見て ください。|First, please look carefully at the sample question.
+705|[やおや]の おじさんが トマトを くれました。|The man at the vegetable shop gave me a tomato.
+706|スープに いろいろな [やさい]を 入れます。|I put various vegetables in the soup.
+707|まいごの 子どもに [やさしく] 話しました。|I spoke kindly to the lost child.
+708|[やじるし]の ほうへ すすんで ください。|Please go in the direction of the arrow.
+709|よるに なると、すしが [やすく] なります。|Sushi gets cheaper in the evening.
+710|なつ[休み]に じてんしゃで りょこうを しました。|I went on a bicycle trip during summer vacation.
+711|かぜで 学校を [休みました]。|I was absent from school with a cold.
+712|ピザを [八つ]に きりました。|I cut the pizza into eight pieces.
+713|ゆきの ある [山]へ スキーに いきます。|I'm going skiing on a snowy mountain.
+714|しゅくだいは あとで [やります]。|I'll do my homework later.
+715|[夕方]に なると、こうえんの 子どもは かえります。|The children in the park go home in the early evening.
+716|[郵便局]で にもつを おくりました。|I sent a package at the post office.
+717|この まちは りんごで [有名]です。|This town is famous for apples.
+718|けさ、はつ[雪]が ふりました。|The first snow of the season fell this morning.
+719|おんせんに [ゆっくり] 入りました。|I took a long, slow soak in the hot spring.
+720|四月[八日]に 入学式が あります。|The entrance ceremony is on April 8th.
+721|そぼは [洋服]より きものが すきです。|My grandmother prefers kimono to Western clothes.
+722|この こうえんには [よく] 来ます。|I often come to this park.
+723|ベッドの [よこ]に めがねを おきます。|I put my glasses beside the bed.
+724|この くるまには ドアが [四つ] あります。|This car has four doors.
+725|けっこんしきに 五十人 [よびました]。|We invited fifty people to our wedding.
+726|むすこに まいばん えほんを [よみます]。|I read my son a picture book every night.
+727|[夜]の こうえんは だれも いません。|There is nobody in the park at night.
+728|さむい よるは [ラーメン]が 食べたく なります。|On cold nights I feel like eating ramen.
+729|[来月] おとうとの しゅじゅつが あります。|My younger brother has an operation next month.
+730|[来週]の かいぎは なくなりました。|Next week's meeting was cancelled.
+731|[来年]の オリンピックが たのしみです。|I'm looking forward to next year's Olympics.
+732|くるまで [ラジオ]を ききます。|I listen to the radio in the car.
+733|おしろの [りっぱな] もんを くぐりました。|We went through the castle's magnificent gate.
+734|うちに [留学生]が 半年 とまって います。|An international student has been staying with us for half a year.
+735|[りょうしん]は おなじ 会社で 会いました。|My parents met at the same company.
+736|[りょうり]の あとの かたづけは きらいです。|I dislike cleaning up after cooking.
+737|[旅行会社]で きっぷと ホテルを たのみました。|I booked tickets and a hotel at a travel agency.
+738|バイクで 日本を [旅行しました]。|I traveled around Japan by motorbike.
+739|まいにち [りんご]を 一つ 食べます。|I eat an apple every day.
+740|先生が こくばんに [れい]を かきました。|The teacher wrote an example on the blackboard.
+741|[れいぞうこ]の 中が からっぽです。|The refrigerator is empty.
+742|父は [レコード]を 百まい もって います。|My father owns a hundred records.
+743|けっこん きねん日に [レストラン]を よやくしました。|I booked a restaurant for our wedding anniversary.
+744|まいにちの [れんしゅう]で 上手に なりました。|I got better through daily practice.
+745|よる、しずかに ギターを [れんしゅうします]。|I practice the guitar quietly at night.
+746|サイコロで [六]が 出ました。|I rolled a six on the dice.
+747|むしの 足は [六本]です。|Insects have six legs.
+748|まいばん [ワイシャツ]に アイロンを かけます。|I iron a dress shirt every night.
+749|この 会社は [若い] 人が おおいです。|There are many young people at this company.
+750|この ことばの いみが [わかりません]。|I don't understand the meaning of this word.
+751|バスに かばんを [わすれました]。|I left my bag on the bus.
+752|[わたくし]が ごあんない いたします。|I will show you the way.
+753|[わたし]の ばんは いつですか。|When is my turn?
+754|うけつけで しょるいを [わたしました]。|I handed over the documents at reception.
+755|あおに なって から [わたって] ください。|Please cross after the light turns green.
+756|うそを つくのは [わるい] ことです。|Telling lies is a bad thing.
