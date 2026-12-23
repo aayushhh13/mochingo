@@ -46,6 +46,17 @@ export default defineConfig(({ command }) => ({
         navigateFallbackDenylist: [/^\/(?:mochingo\/)?api\//, /\.txt$/],
         runtimeCaching: [
           {
+            urlPattern: /\/audio\/.+\.mp3$/i, // a word's sound downloads on first tap, then works offline
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'word-audio',
+              expiration: {
+                maxEntries: 3000,
+                maxAgeSeconds: 60 * 60 * 24 * 365,
+              },
+            },
+          },
+          {
             urlPattern: /\.woff2$/i, // Japanese font pieces download only when needed, then stay cached
             handler: 'CacheFirst',
             options: {

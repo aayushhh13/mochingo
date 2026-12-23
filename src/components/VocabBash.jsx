@@ -390,7 +390,8 @@ export function VocabBash({ active, onGoMenu }) {
         nextLabel={feedback?.last ? 'See my score' : 'Next'}
         sayId="vbSay"
         nextId="vbNext"
-        sayText={fbCard ? fbCard.kana.split('/')[0] : ''}
+        sayText={fbCard ? fbCard.kana : ''}
+        sayKanji={fbCard?.kanji}
         onNext={next}
       >
         {fbCard && (

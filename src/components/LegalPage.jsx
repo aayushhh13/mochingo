@@ -11,6 +11,7 @@ const LINKS = {
   hanabira: 'https://hanabira.org',
   kanjidic: 'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project',
   jmdict: 'https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project',
+  voicevox: 'https://voicevox.hiroshiba.jp/',
   notices: `${import.meta.env.BASE_URL}third-party-licences.txt`,
 };
 const CONTACT = 'aayushhsharma13@gmail.com';
@@ -101,6 +102,19 @@ export function LegalPage({ active, onBack }) {
               Group, and are used in line with the Group’s <Ext href={LINKS.edrdg}>licence</Ext>,{' '}
               <Ext href={LINKS.bySa}>CC BY-SA 4.0</Ext>. We last compared our data with their files
               on 23 December 2026.
+            </p>
+          </li>
+          <li>
+            <h3>Japanese voice</h3>
+            <p>
+              <b>Used for:</b> the sound of words and kana. It is a computer-made voice, so the pitch
+              may be wrong now and then.
+            </p>
+            <p>
+              Made with <Ext href={LINKS.voicevox}>VOICEVOX</Ext>, credit{' '}
+              <b lang="ja">VOICEVOX:四国めたん</b>. The sound files may only be used under the VOICEVOX
+              and voice character terms. Bumpo Bash, and any word without a sound file, uses your
+              device’s own voice.
             </p>
           </li>
           <li>

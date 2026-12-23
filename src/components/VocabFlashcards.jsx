@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { CARDS, TAGS } from '../data/vocabData.js';
-import { canSpeak, enSize, jpSize, speak } from '../utils/japanese.js';
+import { enSize, jpSize } from '../utils/japanese.js';
+import { canSpeak, speak } from '../utils/speech.js';
 import { progressTracker } from '../utils/storage.js';
 import { useInert } from '../hooks/useInert.js';
 import { useFlashcardDeck } from '../hooks/useFlashcardDeck.js';
@@ -49,9 +50,9 @@ export function VocabFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
     []
   );
 
-  const speakCard = useCallback((arg) => {
-    if (typeof arg === 'string') speak(arg);
-    else if (arg && arg.kana) speak(arg.kana);
+  const speakCard = useCallback((arg, kanji) => {
+    if (typeof arg === 'string') speak(arg, kanji);
+    else if (arg && arg.kana) speak(arg.kana, arg.kanji);
   }, []);
 
   const markVocabCard = useCallback((card, good) => {
@@ -345,6 +346,7 @@ export function VocabFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
                         <button
                           className="speak"
                           data-say={c.kana}
+                          data-kanji={c.kanji}
                           tabIndex={-1}
                           aria-label="Hear the pronunciation"
                         >
@@ -396,6 +398,7 @@ export function VocabFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
                     <button
                       className="speak"
                       data-say={c.kana}
+                      data-kanji={c.kanji}
                       tabIndex={-1}
                       aria-label="Hear the pronunciation"
                     >

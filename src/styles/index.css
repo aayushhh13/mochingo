@@ -258,6 +258,8 @@
   }
   .card.noanim { transition: none; }
   .card.flipped { transform: rotateY(180deg); }
+  /* The side facing away must not catch clicks, or its speaker button works through the card */
+  .card.flipped .front, .card:not(.flipped) .back { pointer-events: none; }
   .face {
     position: absolute; inset: 0;
     backface-visibility: hidden; -webkit-backface-visibility: hidden;

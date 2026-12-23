@@ -12,6 +12,7 @@ import {
   makeQuestion,
   playKana,
   playText,
+  stopSpeaking,
   refreshUnlocks,
   xpFor,
 } from '../utils/kanaEngine.js';
@@ -250,18 +251,10 @@ export function KanaSession({ active, cfg, onDone, onCancel }) {
     setTyped('');
   }, [phase, idx, ctx, finish, stats]);
 
-  const stopSpeech = () => {
-    try {
-      if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
-    } catch {
-      /* ignore */
-    }
-  };
-
   /* sound: auto-play listening prompts, and read the answer out after a slip */
   useEffect(() => {
     if (!active) {
-      stopSpeech();
+      stopSpeaking();
       return;
     }
     if (q.prompt && q.prompt.type === 'audio' && phase === 'ask') playKana(q.c, q.s);
@@ -387,7 +380,7 @@ export function KanaSession({ active, cfg, onDone, onCancel }) {
         <HoldButton
           className="b-btn ka-end"
           onComplete={() => {
-            stopSpeech();
+            stopSpeaking();
             finish(stats);
           }}
           icon={<CloseIcon size={16} strokeWidth={3} />}

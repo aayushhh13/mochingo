@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { KCARDS } from '../data/kanjiData.js';
-import { canSpeak, enSize, kata, speak } from '../utils/japanese.js';
+import { enSize, kata } from '../utils/japanese.js';
+import { canSpeak, speak } from '../utils/speech.js';
 import { progressTracker } from '../utils/storage.js';
 import { useInert } from '../hooks/useInert.js';
 import { useFlashcardDeck } from '../hooks/useFlashcardDeck.js';
@@ -63,9 +64,9 @@ export function KanjiFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
     []
   );
 
-  const speakKanjiCard = useCallback((arg) => {
-    if (typeof arg === 'string') speak(arg);
-    else if (arg && arg.show && arg.show[0]) speak(arg.show[0][1]);
+  const speakKanjiCard = useCallback((arg, kanji) => {
+    if (typeof arg === 'string') speak(arg, kanji);
+    else if (arg && arg.show && arg.show[0]) speak(arg.show[0][1], arg.show[0][0]);
   }, []);
 
   const markKanjiCard = useCallback((card, good) => {
@@ -228,6 +229,7 @@ export function KanjiFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
             className="kw"
             tabIndex={-1}
             data-say={w[1]}
+            data-kanji={w[0]}
             aria-label={`Hear ${w[0]}`}
           >
             <span className="kw-w jp">{w[0]}</span>
@@ -450,6 +452,7 @@ export function KanjiFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
                     <button
                       className="speak"
                       data-say={firstWord}
+                      data-kanji={c.show[0][0]}
                       tabIndex={-1}
                       aria-label="Hear an example word"
                     >

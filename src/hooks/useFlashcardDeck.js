@@ -264,7 +264,7 @@ export function useFlashcardDeck({
       const sp = e.target.closest('.speak, .kw');
       if (sp) {
         e.stopPropagation();
-        if (sp.dataset.say) onSpeakCard(sp.dataset.say);
+        if (sp.dataset.say) onSpeakCard(sp.dataset.say, sp.dataset.kanji);
         return;
       }
       if (!busyRef.current) setFlipped(!flipped);

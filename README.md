@@ -25,7 +25,7 @@ The experience is designed to feel approachable without compromising on substanc
 
 | Learning area | Capabilities |
 | --- | --- |
-| **Vocabulary Flashcards** | JLPT N5–N2 decks, shuffled or sequential study, Japanese/English card direction, readings, example sentences, kanji display, known-card tracking, and browser-based pronunciation. |
+| **Vocabulary Flashcards** | JLPT N5–N2 decks, shuffled or sequential study, Japanese/English card direction, readings, example sentences, kanji display, known-card tracking, and spoken pronunciation. |
 | **Kanji Flashcards** | JLPT-level and lesson-based decks, meanings, on'yomi and kun'yomi readings, example vocabulary, and known-card tracking. |
 | **Vocab Bash** | Active-recall drills for vocabulary meanings and readings, with live romaji-to-hiragana input, configurable practice, hints, answer feedback, and missed-item review. |
 | **Kanji Bash** | Quick-response kanji-reading practice with level filters, hints, streaks, and review of missed items. |
@@ -166,7 +166,7 @@ mochingo/
 - Mochingo does not require an account to use its study features.
 - Learner progress, known-card selections, preferences, and review state are stored in the browser's local storage on the current device/profile.
 - Progress is **not cloud-synchronised** between browsers or devices. Use the JSON export in the profile/progress area to keep a backup before clearing browser data.
-- Pronunciation uses the browser's Web Speech API. The availability and voice quality of Japanese speech depend on the browser and installed system voices.
+- Words and kana play computer-voice files from `public/audio`, downloaded on first tap and then cached. Bumpo Bash, and any word without a file, uses the browser's Web Speech API, whose quality depends on the device.
 - The PWA configuration registers an automatically updated service worker and caches static application assets and font files. Offline behaviour depends on the assets having been cached by the browser; the first visit still requires a network connection.
 
 ## Keyboard Shortcuts
@@ -193,7 +193,7 @@ The default Vite production base path is `/mochingo/`, which is suitable for a G
 - Sources, licences and terms are listed in the app under **Profile → Copyright and data sources**, and in [COPYRIGHT-AND-IP-NOTICE.md](COPYRIGHT-AND-IP-NOTICE.md).
 - Baseline data: Jonathan Waller's JLPT Resources (CC BY), [hanabira.org](https://hanabira.org/) (CC BY 4.0), and JMdict and KANJIDIC2 from EDRDG (CC BY-SA 4.0).
 - `node scripts/build-licences.mjs` refreshes the font and library licence texts after a dependency change.
-- Japanese pronunciation is provided through the browser's native speech-synthesis implementation; no prerecorded pronunciation library is bundled.
+- Japanese voice: made with [VOICEVOX](https://voicevox.hiroshiba.jp/), credit **VOICEVOX:四国めたん**. `node scripts/build-audio.mjs` makes files for new words; the steps are at the top of that script.
 
 Please retain applicable attribution when redistributing or adapting third-party study material.
 

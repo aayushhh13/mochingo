@@ -2,7 +2,8 @@
    question building and answer checking. No React in here. */
 import raw from '../data/kanaDataset.json';
 import { store } from './storage.js';
-import { canSpeak, shuffle, speak, toKana } from './japanese.js';
+import { shuffle, toKana } from './japanese.js';
+import { canSpeak, speak, stopSpeaking } from './speech.js';
 
 /* ---------- dataset ---------- */
 export const LESSONS = raw.lessons;
@@ -621,23 +622,8 @@ export function xpFor(streak, typed) {
 }
 
 /* ---------- sound ---------- */
-/* The dataset names mp3 files per kana. They are not in the project yet, so the
-   device voice is used. Flip this on once audio/kana/*.mp3 sits in /public. */
-const USE_AUDIO_FILES = false;
-let audioEl = null;
 export function playKana(c, s = 'h') {
-  if (!c) return;
-  if (USE_AUDIO_FILES && c.audio) {
-    try {
-      if (audioEl) audioEl.pause();
-      audioEl = new Audio(`${import.meta.env.BASE_URL}${c.audio}`);
-      audioEl.play().catch(() => speak(glyph(c, s) || glyph(c, 'k')));
-      return;
-    } catch {
-      /* fall through to speech */
-    }
-  }
-  speak(glyph(c, s) || glyph(c, 'k'));
+  if (c) speak(glyph(c, s) || glyph(c, 'k'));
 }
 export const playText = (t) => speak(t);
-export { canSpeak as canListen };
+export { canSpeak as canListen, stopSpeaking };

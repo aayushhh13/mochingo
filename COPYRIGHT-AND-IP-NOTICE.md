@@ -33,6 +33,7 @@ The Developer claims **no ownership** of the material below. It stays under its 
 | Vocabulary and kanji data | N3 and N2 vocabulary and kanji | [hanabira.org](https://hanabira.org) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) in its repository. Its website also mentions ShareAlike, so the kanji data is treated here as CC BY-SA 4.0. |
 | KANJIDIC2 | Kanji meanings, readings and stroke counts | [Electronic Dictionary Research and Development Group](https://www.edrdg.org/) (EDRDG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [EDRDG licence](https://www.edrdg.org/edrdg/licence.html) |
 | JMdict | Word classes in Bumpo Bash and the grammar and vocabulary datasets | EDRDG | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [EDRDG licence](https://www.edrdg.org/edrdg/licence.html) |
+| Japanese voice recordings (computer-made) | Sound files in `public/audio` | Made with [VOICEVOX](https://voicevox.hiroshiba.jp/). Credit: **VOICEVOX:四国めたん** | [VOICEVOX terms](https://voicevox.hiroshiba.jp/term/) and [voice character terms](https://zunko.jp/con_ongen_kiyaku.html). Commercial use is allowed with this credit. |
 | Nunito and Zen Maru Gothic | App fonts | Their respective project authors | SIL Open Font License 1.1, [text](public/third-party-licences.txt) |
 | Open-source software | App code libraries | Their respective authors | The licence supplied with each package, [texts](public/third-party-licences.txt) |
 

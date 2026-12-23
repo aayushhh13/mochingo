@@ -9,7 +9,7 @@ import {
   CloseIcon,
   SpeakerIcon,
 } from './Icons.jsx';
-import { canSpeak, speak } from '../utils/japanese.js';
+import { canSpeak, speak } from '../utils/speech.js';
 import { DECK_STATS } from '../data/deckStats.js';
 import { downloadProgressJson } from '../utils/storage.js';
 
@@ -351,6 +351,7 @@ export function BashFeedbackModal({
   sayId,
   nextId,
   sayText,
+  sayKanji,
   onNext,
   children,
 }) {
@@ -419,7 +420,7 @@ export function BashFeedbackModal({
                   id={sayId}
                   tabIndex={-1}
                   aria-label="Hear it"
-                  onClick={() => speak(sayText)}
+                  onClick={() => speak(sayText, sayKanji)}
                 >
                   <SpeakerIcon />
                 </button>

@@ -371,7 +371,8 @@ export function KanjiBash({ active, onGoMenu }) {
         nextLabel={feedback?.last ? 'See my score' : 'Next kanji'}
         sayId="bSay"
         nextId="bNext"
-        sayText={feedback?.item?.defs[0]?.r.split('/')[0] || ''}
+        sayText={feedback?.item?.defs[0]?.r || ''}
+        sayKanji={feedback?.item?.w}
         onNext={next}
       >
         {feedback && (
