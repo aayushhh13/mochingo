@@ -1630,5 +1630,6387 @@
         "footer": "青空市民大学 事務局　TEL：042-555-0192（9:00〜17:00／月曜休館）"
       }
     ]
+  },
+  {
+    "id": "n3_mock_02",
+    "title": "N3 Mock Test 2",
+    "level": "N3",
+    "total_points": 120,
+    "time_limit_minutes": 100,
+    "license": "Original content created for Mochingo; not copied from any official exam.",
+    "sections": [
+      {
+        "part": "vocab",
+        "mondai": 1,
+        "key": "m1",
+        "type": "kanji_reading",
+        "instruction_ja": "＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the best reading for the underlined word.",
+        "questions": [
+          {
+            "id": "n3_mock_02-m1-01",
+            "number": 1,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "努力",
+            "stem": "毎日の努力が、今日の合格につながった。",
+            "options": [
+              "どりょく",
+              "どろく",
+              "のうりょく",
+              "どうりょく"
+            ],
+            "answer": 1,
+            "explanation": "努力（どりょく）= effort."
+          },
+          {
+            "id": "n3_mock_02-m1-02",
+            "number": 2,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "過去",
+            "stem": "過去の失敗を、いつまでも気にしてはいけない。",
+            "options": [
+              "かきょ",
+              "かこ",
+              "かご",
+              "かっこ"
+            ],
+            "answer": 2,
+            "explanation": "過去（かこ）= the past."
+          },
+          {
+            "id": "n3_mock_02-m1-03",
+            "number": 3,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "交換",
+            "stem": "サイズが合わなかったので、店で交換してもらった。",
+            "options": [
+              "きょうかん",
+              "こかん",
+              "こうかん",
+              "こうがん"
+            ],
+            "answer": 3,
+            "explanation": "交換（こうかん）= exchange."
+          },
+          {
+            "id": "n3_mock_02-m1-04",
+            "number": 4,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "命令",
+            "stem": "犬に「待て」と命令すると、静かにすわった。",
+            "options": [
+              "めれい",
+              "めいりょう",
+              "みょうれい",
+              "めいれい"
+            ],
+            "answer": 4,
+            "explanation": "命令（めいれい）= order, command."
+          },
+          {
+            "id": "n3_mock_02-m1-05",
+            "number": 5,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "表面",
+            "stem": "月の表面には、{丸|まる}い{穴|あな}がたくさんある。",
+            "options": [
+              "ひょうみん",
+              "ひょうめん",
+              "おもてめん",
+              "ひょめん"
+            ],
+            "answer": 2,
+            "explanation": "表面（ひょうめん）= surface."
+          },
+          {
+            "id": "n3_mock_02-m1-06",
+            "number": 6,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "帰宅",
+            "stem": "父は毎晩、九時ごろ帰宅する。",
+            "options": [
+              "きたく",
+              "きったく",
+              "かえたく",
+              "きだく"
+            ],
+            "answer": 1,
+            "explanation": "帰宅（きたく）= returning home."
+          },
+          {
+            "id": "n3_mock_02-m1-07",
+            "number": 7,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "断る",
+            "stem": "友人の頼みを断るのは難しい。",
+            "options": [
+              "まもる",
+              "さわる",
+              "あやまる",
+              "ことわる"
+            ],
+            "answer": 4,
+            "explanation": "断る（ことわる）= refuse."
+          },
+          {
+            "id": "n3_mock_02-m1-08",
+            "number": 8,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "冷える",
+            "stem": "夜になると冷えるので、上着を持っていこう。",
+            "options": [
+              "ふるえる",
+              "こごえる",
+              "ひえる",
+              "さめる"
+            ],
+            "answer": 3,
+            "explanation": "冷える（ひえる）= get cold."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 2,
+        "key": "m2",
+        "type": "orthography",
+        "instruction_ja": "＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the correct kanji for the underlined word.",
+        "questions": [
+          {
+            "id": "n3_mock_02-m2-01",
+            "number": 9,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "けっか",
+            "stem": "{検査|けんさ}のけっかは、来週わかるそうだ。",
+            "options": [
+              "決果",
+              "結果",
+              "結課",
+              "決過"
+            ],
+            "answer": 2,
+            "explanation": "結果 = result."
+          },
+          {
+            "id": "n3_mock_02-m2-02",
+            "number": 10,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "あらって",
+            "stem": "食事の前に、手をよくあらってください。",
+            "options": [
+              "流って",
+              "活って",
+              "洗って",
+              "汚って"
+            ],
+            "answer": 3,
+            "explanation": "洗う = wash."
+          },
+          {
+            "id": "n3_mock_02-m2-03",
+            "number": 11,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "そうだん",
+            "stem": "進学について、{担任|たんにん}の先生にそうだんした。",
+            "options": [
+              "想談",
+              "相断",
+              "総談",
+              "相談"
+            ],
+            "answer": 4,
+            "explanation": "相談 = consultation."
+          },
+          {
+            "id": "n3_mock_02-m2-04",
+            "number": 12,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "きけん",
+            "stem": "この川は流れが速くてきけんだ。",
+            "options": [
+              "危険",
+              "机険",
+              "危検",
+              "危験"
+            ],
+            "answer": 1,
+            "explanation": "危険 = danger."
+          },
+          {
+            "id": "n3_mock_02-m2-05",
+            "number": 13,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "ほうこく",
+            "stem": "会議の内容を{課長|かちょう}にほうこくした。",
+            "options": [
+              "放告",
+              "報告",
+              "報国",
+              "法告"
+            ],
+            "answer": 2,
+            "explanation": "報告 = report."
+          },
+          {
+            "id": "n3_mock_02-m2-06",
+            "number": 14,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "むかえ",
+            "stem": "空港まで友人をむかえに行った。",
+            "options": [
+              "向え",
+              "送え",
+              "仰え",
+              "迎え"
+            ],
+            "answer": 4,
+            "explanation": "迎える = go to meet."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 3,
+        "key": "m3",
+        "type": "vocab_in_context",
+        "instruction_ja": "（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the word that best fits the blank.",
+        "questions": [
+          {
+            "id": "n3_mock_02-m3-01",
+            "number": 15,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "暑い日が続いて、食べ物が（　）やすくなっている。",
+            "options": [
+              "こおり",
+              "かれ",
+              "くさり",
+              "しずみ"
+            ],
+            "answer": 3,
+            "explanation": "腐る = go bad."
+          },
+          {
+            "id": "n3_mock_02-m3-02",
+            "number": 16,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "新しいスマートフォンの（　）がわからなくて、説明書を読んだ。",
+            "options": [
+              "{操作|そうさ}",
+              "工作",
+              "{製作|せいさく}",
+              "動作"
+            ],
+            "answer": 1,
+            "explanation": "操作 = operating a device."
+          },
+          {
+            "id": "n3_mock_02-m3-03",
+            "number": 17,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "弟は（　）が強くて、一度やると決めたら最後までやる。",
+            "options": [
+              "注意",
+              "意味",
+              "意外",
+              "{意志|いし}"
+            ],
+            "answer": 4,
+            "explanation": "意志が強い = strong-willed."
+          },
+          {
+            "id": "n3_mock_02-m3-04",
+            "number": 18,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "彼女は何も言わずに、（　）うなずいた。",
+            "options": [
+              "ずっと",
+              "そっと",
+              "ほっと",
+              "ざっと"
+            ],
+            "answer": 2,
+            "explanation": "そっと = quietly, gently."
+          },
+          {
+            "id": "n3_mock_02-m3-05",
+            "number": 19,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "今年の夏は暑かったので、アイスクリームの（　）が去年の{二倍|にばい}になった。",
+            "options": [
+              "値引き",
+              "売り上げ",
+              "売り切れ",
+              "売り場"
+            ],
+            "answer": 2,
+            "explanation": "売り上げ = sales."
+          },
+          {
+            "id": "n3_mock_02-m3-06",
+            "number": 20,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "駅の（　）を出ようとしたとき、{切符|きっぷ}が見つからなくてあわてた。",
+            "options": [
+              "信号",
+              "通路",
+              "{線路|せんろ}",
+              "{改札|かいさつ}"
+            ],
+            "answer": 4,
+            "explanation": "You need the ticket at the ticket gate."
+          },
+          {
+            "id": "n3_mock_02-m3-07",
+            "number": 21,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この仕事は、だれにでもできる（　）作業です。",
+            "options": [
+              "正直な",
+              "重大な",
+              "{単純|たんじゅん}な",
+              "{貴重|きちょう}な"
+            ],
+            "answer": 3,
+            "explanation": "単純な作業 = simple work."
+          },
+          {
+            "id": "n3_mock_02-m3-08",
+            "number": 22,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "雨の日は道が（　）から、気をつけて歩いてください。",
+            "options": [
+              "すべる",
+              "たおれる",
+              "ころがる",
+              "ながれる"
+            ],
+            "answer": 1,
+            "explanation": "道がすべる = the road is slippery."
+          },
+          {
+            "id": "n3_mock_02-m3-09",
+            "number": 23,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "家具の（　）を変えたら、部屋が前より広く感じる。",
+            "options": [
+              "位置",
+              "{順位|じゅんい}",
+              "立場",
+              "{方角|ほうがく}"
+            ],
+            "answer": 1,
+            "explanation": "位置 = position."
+          },
+          {
+            "id": "n3_mock_02-m3-10",
+            "number": 24,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "旅行の（　）を立てるときが、いちばん楽しい。",
+            "options": [
+              "約束",
+              "{目的地|もくてきち}",
+              "計画",
+              "用意"
+            ],
+            "answer": 3,
+            "explanation": "計画を立てる = make a plan."
+          },
+          {
+            "id": "n3_mock_02-m3-11",
+            "number": 25,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "会議で自分の意見を（　）言えるようになりたい。",
+            "options": [
+              "びっくり",
+              "ぎっしり",
+              "ぐっすり",
+              "はっきり"
+            ],
+            "answer": 4,
+            "explanation": "はっきり言う = say clearly."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 4,
+        "key": "m4",
+        "type": "paraphrase",
+        "instruction_ja": "＿＿の文に意味が最も近いものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the sentence closest in meaning.",
+        "questions": [
+          {
+            "id": "n3_mock_02-m4-01",
+            "number": 26,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この本の内容は、少しややこしい。",
+            "options": [
+              "この本の内容は、少し{複雑|ふくざつ}でわかりにくい。",
+              "この本の内容は、少し短くてものたりない。",
+              "この本の内容は、少しこわくて読みにくい。",
+              "この本の内容は、少し古くてつまらない。"
+            ],
+            "answer": 1,
+            "explanation": "ややこしい = complicated."
+          },
+          {
+            "id": "n3_mock_02-m4-02",
+            "number": 27,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "田中さんは、年中忙しそうだ。",
+            "options": [
+              "田中さんは、年を取ってから忙しそうだ。",
+              "田中さんは、年末だけ忙しそうだ。",
+              "田中さんは、去年から忙しそうだ。",
+              "田中さんは、一年じゅういつも忙しそうだ。"
+            ],
+            "answer": 4,
+            "explanation": "年中 = all year round."
+          },
+          {
+            "id": "n3_mock_02-m4-03",
+            "number": 28,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "新しいルールをみんなに知らせた。",
+            "options": [
+              "新しいルールをみんなに聞いた。",
+              "新しいルールをみんなに伝えた。",
+              "新しいルールをみんなで守った。",
+              "新しいルールをみんなで決めた。"
+            ],
+            "answer": 2,
+            "explanation": "知らせる = inform."
+          },
+          {
+            "id": "n3_mock_02-m4-04",
+            "number": 29,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "くたびれたので、少し休もう。",
+            "options": [
+              "眠れなかったので、少し休もう。",
+              "おなかがすいたので、少し休もう。",
+              "疲れたので、少し休もう。",
+              "暑くなったので、少し休もう。"
+            ],
+            "answer": 3,
+            "explanation": "くたびれる = get tired."
+          },
+          {
+            "id": "n3_mock_02-m4-05",
+            "number": 30,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "会議の日がのびた。",
+            "options": [
+              "会議の日が早くなった。",
+              "会議の日が遅くなった。",
+              "会議の日がなくなった。",
+              "会議の日がわからなくなった。"
+            ],
+            "answer": 2,
+            "explanation": "のびる = be postponed."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 5,
+        "key": "m5",
+        "type": "usage",
+        "instruction_ja": "つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the sentence that uses the word correctly.",
+        "questions": [
+          {
+            "id": "n3_mock_02-m5-01",
+            "number": 31,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "あきらめる",
+            "stem": "あきらめる",
+            "options": [
+              "冬が来る前に、古い服をあきらめて着た。",
+              "駅で友だちをあきらめて、一緒に帰った。",
+              "雨が強くなったので、山に登るのをあきらめた。",
+              "ボタンを押して、エアコンをあきらめた。"
+            ],
+            "answer": 3,
+            "explanation": "あきらめる = give up."
+          },
+          {
+            "id": "n3_mock_02-m5-02",
+            "number": 32,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "きっかけ",
+            "stem": "きっかけ",
+            "options": [
+              "旅行がきっかけで、日本語に{興味|きょうみ}を持った。",
+              "{事故|じこ}のきっかけは、まだだれにもけががない。",
+              "電車のきっかけまで、あと五分ある。",
+              "部屋のきっかけに、大きな{机|つくえ}を置いた。"
+            ],
+            "answer": 1,
+            "explanation": "きっかけ = what started something."
+          },
+          {
+            "id": "n3_mock_02-m5-03",
+            "number": 33,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "まぶしい",
+            "stem": "まぶしい",
+            "options": [
+              "{隣|となり}の部屋の音がまぶしくて、眠れない。",
+              "朝の光がまぶしくて、目を開けていられない。",
+              "このスープはまぶしくて、{舌|した}が痛い。",
+              "夜の道はまぶしくて、何も見えない。"
+            ],
+            "answer": 2,
+            "explanation": "まぶしい = dazzling."
+          },
+          {
+            "id": "n3_mock_02-m5-04",
+            "number": 34,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "修理",
+            "stem": "修理",
+            "options": [
+              "けがをした足を病院で{修理|しゅうり}した。",
+              "作文のまちがいを先生に{修理|しゅうり}してもらった。",
+              "散らかった部屋を急いで{修理|しゅうり}した。",
+              "動かなくなった時計を{修理|しゅうり}に出した。"
+            ],
+            "answer": 4,
+            "explanation": "修理 = repair of machines or objects."
+          },
+          {
+            "id": "n3_mock_02-m5-05",
+            "number": 35,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "ためる",
+            "stem": "ためる",
+            "options": [
+              "ごみを決められた日にためて出した。",
+              "毎月少しずつお金をためている。",
+              "時間がないので、速く歩いてためた。",
+              "{荷物|にもつ}が重いので、友だちにためてもらった。"
+            ],
+            "answer": 2,
+            "explanation": "お金をためる = save money."
+          }
+        ]
+      },
+      {
+        "part": "grammar",
+        "mondai": 1,
+        "key": "g1",
+        "type": "grammar_fill",
+        "instruction_ja": "つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the grammar expression that best fits the blank.",
+        "questions": [
+          {
+            "id": "n3_mock_02-g1-01",
+            "number": 36,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "日本に来た（　）、あいさつもできなかったが、今は電話でも話せる。",
+            "options": [
+              "とたんに",
+              "以上は",
+              "ばかりのころは",
+              "たびに"
+            ],
+            "answer": 3,
+            "explanation": "〜たばかりのころ = when I had only just."
+          },
+          {
+            "id": "n3_mock_02-g1-02",
+            "number": 37,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "このアパートは駅から遠い（　）、{家賃|やちん}が安い。",
+            "options": [
+              "ついでに",
+              "かわりに",
+              "うちに",
+              "とおりに"
+            ],
+            "answer": 2,
+            "explanation": "〜かわりに = in exchange for."
+          },
+          {
+            "id": "n3_mock_02-g1-03",
+            "number": 38,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "あの店には、二度と（　）。店員の{態度|たいど}がひどすぎる。",
+            "options": [
+              "行くものか",
+              "行くことか",
+              "行くところだ",
+              "行くわけだ"
+            ],
+            "answer": 1,
+            "explanation": "〜ものか = I'll never."
+          },
+          {
+            "id": "n3_mock_02-g1-04",
+            "number": 39,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "冷めない（　）、どうぞ{召し上|めしあ}がってください。",
+            "options": [
+              "ところに",
+              "あいだ",
+              "まえに",
+              "うちに"
+            ],
+            "answer": 4,
+            "explanation": "〜ないうちに = before it gets cold."
+          },
+          {
+            "id": "n3_mock_02-g1-05",
+            "number": 40,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "林さん（　）、時間を守らない人はいない。いつも遅れてくる。",
+            "options": [
+              "こそ",
+              "まで",
+              "ほど",
+              "から"
+            ],
+            "answer": 3,
+            "explanation": "〜ほど〜ない = nobody is as … as."
+          },
+          {
+            "id": "n3_mock_02-g1-06",
+            "number": 41,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "A「部長はどちらですか。」B「ただ今、会議室に（　）。」",
+            "options": [
+              "まいります",
+              "うかがいます",
+              "おります",
+              "いらっしゃいます"
+            ],
+            "answer": 4,
+            "explanation": "Respectful form of いる, used for the manager within the company."
+          },
+          {
+            "id": "n3_mock_02-g1-07",
+            "number": 42,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "彼の話し方（　）、どうやら本当のことを知らないらしい。",
+            "options": [
+              "のせいで",
+              "からすると",
+              "をはじめ",
+              "にすると"
+            ],
+            "answer": 2,
+            "explanation": "〜からすると = judging from."
+          },
+          {
+            "id": "n3_mock_02-g1-08",
+            "number": 43,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "宿題を忘れて、先生に{叱|しか}られて（　）。",
+            "options": [
+              "しまった",
+              "おいた",
+              "みせた",
+              "あげた"
+            ],
+            "answer": 1,
+            "explanation": "〜てしまう expresses regret."
+          },
+          {
+            "id": "n3_mock_02-g1-09",
+            "number": 44,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "母に電話を（　）としたとき、ちょうど母から電話がかかってきた。",
+            "options": [
+              "しよう",
+              "すれば",
+              "して",
+              "した"
+            ],
+            "answer": 1,
+            "explanation": "〜ようとしたとき = just as I was about to."
+          },
+          {
+            "id": "n3_mock_02-g1-10",
+            "number": 45,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "このボタンは、非常のとき以外は（　）ことになっている。",
+            "options": [
+              "押したい",
+              "押しながら",
+              "押してはいけない",
+              "押すまい"
+            ],
+            "answer": 3,
+            "explanation": "〜ことになっている = it is a rule."
+          },
+          {
+            "id": "n3_mock_02-g1-11",
+            "number": 46,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "調べれば調べる（　）、わからないことが増えていく。",
+            "options": [
+              "まま",
+              "ほど",
+              "くらい",
+              "だけに"
+            ],
+            "answer": 2,
+            "explanation": "〜ば〜ほど = the more, the more."
+          },
+          {
+            "id": "n3_mock_02-g1-12",
+            "number": 47,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "祖父は、九十歳とは（　）ほど元気だ。",
+            "options": [
+              "思うなら",
+              "思わせる",
+              "思ったら",
+              "思えない"
+            ],
+            "answer": 4,
+            "explanation": "〜とは思えない = hard to believe."
+          },
+          {
+            "id": "n3_mock_02-g1-13",
+            "number": 48,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この問題は、小学生（　）解けるのだから、難しくないはずだ。",
+            "options": [
+              "とか",
+              "でさえ",
+              "だけ",
+              "なんか"
+            ],
+            "answer": 2,
+            "explanation": "〜でさえ = even."
+          }
+        ]
+      },
+      {
+        "part": "grammar",
+        "mondai": 2,
+        "key": "g2",
+        "type": "sentence_order",
+        "instruction_ja": "つぎの文の ★ に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the phrase that goes in the ★ position.",
+        "questions": [
+          {
+            "id": "n3_mock_02-g2-01",
+            "number": 49,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この町に ＿＿ ＿＿ ★ ＿＿ 楽しくてしかたがない。",
+            "options": [
+              "毎日が",
+              "から",
+              "というもの",
+              "引っ越してきて"
+            ],
+            "correct_order": [
+              4,
+              2,
+              3,
+              1
+            ],
+            "answer": 3,
+            "correct_sentence": "この町に引っ越してきてからというもの毎日が楽しくてしかたがない。",
+            "explanation": "〜てからというもの = ever since."
+          },
+          {
+            "id": "n3_mock_02-g2-02",
+            "number": 50,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "彼は ＿＿ ＿＿ ★ ＿＿ 上手に話せる。",
+            "options": [
+              "中国語も",
+              "日本語",
+              "なく",
+              "だけで"
+            ],
+            "correct_order": [
+              2,
+              4,
+              3,
+              1
+            ],
+            "answer": 3,
+            "correct_sentence": "彼は日本語だけでなく中国語も上手に話せる。",
+            "explanation": "〜だけでなく = not only."
+          },
+          {
+            "id": "n3_mock_02-g2-03",
+            "number": 51,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "今日は ＿＿ ★ ＿＿ ＿＿ ので、おなかがぺこぺこだ。",
+            "options": [
+              "何も",
+              "いない",
+              "食べて",
+              "朝から"
+            ],
+            "correct_order": [
+              4,
+              1,
+              3,
+              2
+            ],
+            "answer": 1,
+            "correct_sentence": "今日は朝から何も食べていないので、おなかがぺこぺこだ。",
+            "explanation": "何も〜ない = nothing at all."
+          },
+          {
+            "id": "n3_mock_02-g2-04",
+            "number": 52,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "昨日 ＿＿ ＿＿ ★ ＿＿ おもしろかった。",
+            "options": [
+              "友だちに",
+              "映画は",
+              "{勧|すす}められた",
+              "思ったより"
+            ],
+            "correct_order": [
+              1,
+              3,
+              2,
+              4
+            ],
+            "answer": 2,
+            "correct_sentence": "昨日友だちに{勧|すす}められた映画は思ったよりおもしろかった。",
+            "explanation": "友だちに勧められた describes 映画."
+          },
+          {
+            "id": "n3_mock_02-g2-05",
+            "number": 53,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "山田さんは ＿＿ ★ ＿＿ ＿＿ ない。",
+            "options": [
+              "忘れる",
+              "ような",
+              "人では",
+              "約束を"
+            ],
+            "correct_order": [
+              4,
+              1,
+              2,
+              3
+            ],
+            "answer": 1,
+            "correct_sentence": "山田さんは約束を忘れるような人ではない。",
+            "explanation": "〜ような人ではない = not the kind of person who."
+          }
+        ]
+      },
+      {
+        "part": "grammar",
+        "mondai": 3,
+        "key": "g3",
+        "type": "passage_cloze",
+        "instruction_ja": "つぎの文章を読んで、文章全体の内容を考えて、[54]から[58]の中に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Read the passage and choose the best expression for each blank.",
+        "questions": [
+          {
+            "id": "n3_mock_02-g3-01",
+            "number": 54,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_02-p1",
+            "target": null,
+            "stem": "[54]",
+            "options": [
+              "とおりに",
+              "うちに",
+              "ところに",
+              "たびに"
+            ],
+            "answer": 4,
+            "explanation": "〜たびに = every time."
+          },
+          {
+            "id": "n3_mock_02-g3-02",
+            "number": 55,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_02-p1",
+            "target": null,
+            "stem": "[55]",
+            "options": [
+              "断られてしまった",
+              "断るはずがない",
+              "断るつもりだった",
+              "断ったおかげだ"
+            ],
+            "answer": 3,
+            "explanation": "He dislikes getting up early, so he meant to refuse."
+          },
+          {
+            "id": "n3_mock_02-g3-03",
+            "number": 56,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_02-p1",
+            "target": null,
+            "stem": "[56]",
+            "options": [
+              "集まっていたのだ",
+              "集めておいたのだ",
+              "集めたことがある",
+              "集まるべきだ"
+            ],
+            "answer": 1,
+            "explanation": "Describes the surprising scene."
+          },
+          {
+            "id": "n3_mock_02-g3-04",
+            "number": 57,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_02-p1",
+            "target": null,
+            "stem": "[57]",
+            "options": [
+              "そのうえ",
+              "それでも",
+              "または",
+              "つまり"
+            ],
+            "answer": 2,
+            "explanation": "Short, but still effective."
+          },
+          {
+            "id": "n3_mock_02-g3-05",
+            "number": 58,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_02-p1",
+            "target": null,
+            "stem": "[58]",
+            "options": [
+              "みせる",
+              "いった",
+              "おいた",
+              "いこう"
+            ],
+            "answer": 4,
+            "explanation": "〜ていこうと思う = intend to keep on."
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 4,
+        "key": "r4",
+        "type": "reading_short",
+        "instruction_ja": "つぎの(1)から(4)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Read each short text and answer the question.",
+        "questions": [
+          {
+            "id": "n3_mock_02-r4-01",
+            "number": 59,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_02-p2r",
+            "target": null,
+            "stem": "{出張|しゅっちょう}で、決められた日に{健康診断|けんこうしんだん}を受けられない人は、どうしなければならないか。",
+            "options": [
+              "5月18日までに、別の病院を予約する。",
+              "5月11日までに、受けたい日を{総務部|そうむぶ}に伝える。",
+              "別の表に、自分で新しい日を書く。",
+              "{出張|しゅっちょう}から戻ったあとで、西田さんに連絡する。"
+            ],
+            "answer": 2,
+            "explanation": "「5月11日（月）までに、総務部の西田に希望の日を知らせてください」とある。"
+          },
+          {
+            "id": "n3_mock_02-r4-02",
+            "number": 60,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_02-p3r",
+            "target": null,
+            "stem": "大野さんは、原さんに何をしてほしいと言っているか。",
+            "options": [
+              "本を森さんに貸してもいいかどうか、返事をする。",
+              "森さんから本を受け取って、大野さんに渡す。",
+              "明日の{授業|じゅぎょう}に、別の本を持ってくる。",
+              "本をできるだけ早く返す。"
+            ],
+            "answer": 1,
+            "explanation": "森くんに直接渡してもよいか、「今日中に返事を」と頼んでいる。"
+          },
+          {
+            "id": "n3_mock_02-r4-03",
+            "number": 61,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_02-p4r",
+            "target": null,
+            "stem": "{筆者|ひっしゃ}は今、「とりあえず」という言葉をどう考えているか。",
+            "options": [
+              "仕事では使わないほうがいい言葉だ。",
+              "{完璧|かんぺき}な計画を作るために必要な言葉だ。",
+              "よく考えない人が使う、いいかげんな言葉だ。",
+              "始めることを楽にしてくれる言葉だ。"
+            ],
+            "answer": 4,
+            "explanation": "「最初の一歩を軽くしてくれる言葉なのだ」と述べている。"
+          },
+          {
+            "id": "n3_mock_02-r4-04",
+            "number": 62,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_02-p5r",
+            "target": null,
+            "stem": "ジョンさんが家で{荷物|にもつ}を受け取ったら、まず何をするか。",
+            "options": [
+              "大きい箱を開けて、中身を確かめる。",
+              "二つの箱を{玄関|げんかん}に{並|なら}べておく。",
+              "小さい箱を{冷凍庫|れいとうこ}に入れる。",
+              "お店に電話をして、{届|とど}いたことを伝える。"
+            ],
+            "answer": 3,
+            "explanation": "「受け取ったらすぐに冷凍庫に」とあるのは小さい箱。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 5,
+        "key": "r5",
+        "type": "reading_medium",
+        "instruction_ja": "つぎの(1)と(2)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Read the medium passages and answer the questions.",
+        "questions": [
+          {
+            "id": "n3_mock_02-r5-01",
+            "number": 63,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_02-p6r",
+            "target": null,
+            "stem": "このサービスについて、本文の内容と合っているものはどれか。",
+            "options": [
+              "新しい{傘|かさ}を買うのと、同じくらいの料金がかかる。",
+              "借りた場所と違う場所に返すことができる。",
+              "一日だけなら、{無料|むりょう}で借りることができる。",
+              "店の人に頼んで、{傘|かさ}を出してもらう。"
+            ],
+            "answer": 2,
+            "explanation": "「近くにある別の置き場に返せばいい」とある。"
+          },
+          {
+            "id": "n3_mock_02-r5-02",
+            "number": 64,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_02-p6r",
+            "target": null,
+            "stem": "<u>心配なこと</u>とは、どんなことか。",
+            "options": [
+              "貸した{傘|かさ}が返ってこないこと",
+              "雨の日に{傘|かさ}が足りなくなること",
+              "{傘|かさ}の料金が高すぎること",
+              "{傘|かさ}を借りる人が少ないこと"
+            ],
+            "answer": 1,
+            "explanation": "無料の傘がほとんど戻ってこなかった話を聞いていたため。"
+          },
+          {
+            "id": "n3_mock_02-r5-03",
+            "number": 65,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_02-p6r",
+            "target": null,
+            "stem": "{筆者|ひっしゃ}は、このサービスについてどう考えているか。",
+            "options": [
+              "便利だが、ごみを増やす原因になりそうだ。",
+              "借りた人の名前がわかるのは、よくないことだ。",
+              "昔の{無料|むりょう}の{傘|かさ}のほうが、使いやすくてよかった。",
+              "物をみんなで使う考え方が、ほかの物にも広がりそうだ。"
+            ],
+            "answer": 4,
+            "explanation": "最後の一文「傘以外の物にも広がっていきそうだ」。"
+          },
+          {
+            "id": "n3_mock_02-r5-04",
+            "number": 66,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_02-p7r",
+            "target": null,
+            "stem": "「私」が、東京に来たころあまり話さないようにしていたのは、なぜか。",
+            "options": [
+              "東京の言葉の意味がわからなかったから",
+              "店長に話し方を注意されたから",
+              "自分の話し方がはずかしいと思っていたから",
+              "アルバイトが忙しくて疲れていたから"
+            ],
+            "answer": 3,
+            "explanation": "聞き返されて「はずかしくて顔が赤くなった」とある。"
+          },
+          {
+            "id": "n3_mock_02-r5-05",
+            "number": 67,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_02-p7r",
+            "target": null,
+            "stem": "<u>人と人を近づけてくれた</u>とあるが、近づけてくれたものは何か。",
+            "options": [
+              "「私」のふるさとの言葉",
+              "東京の人の話し方",
+              "店長が作ってくれた料理",
+              "店長の母からの手紙"
+            ],
+            "answer": 1,
+            "explanation": "「私が隠そうとしていたもの」＝ふるさとの言葉。"
+          },
+          {
+            "id": "n3_mock_02-r5-06",
+            "number": 68,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_02-p7r",
+            "target": null,
+            "stem": "「私」は今、言葉をどのように使っているか。",
+            "options": [
+              "ふるさとの人とだけ、話すようにしている。",
+              "いつもふるさとの言葉だけで話している。",
+              "相手や場面に合わせて、使い分けている。",
+              "仕事でも友だちとでも、東京の言葉で話している。"
+            ],
+            "answer": 3,
+            "explanation": "仕事の説明ではわかる言葉、友だちとは自然な言葉。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 6,
+        "key": "r6",
+        "type": "reading_long",
+        "instruction_ja": "つぎの文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Read the long passage and answer the questions.",
+        "questions": [
+          {
+            "id": "n3_mock_02-r6-01",
+            "number": 69,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_02-p8r",
+            "target": null,
+            "stem": "「私」が、はじめにノートを読んで笑ったのは、なぜか。",
+            "options": [
+              "{材料|ざいりょう}の{量|りょう}の書き方が、あいまいだったから",
+              "祖母の字がとても下手だったから",
+              "父の子どものころの失敗が書いてあったから",
+              "料理と関係のない絵がかいてあったから"
+            ],
+            "answer": 1,
+            "explanation": "「しょうゆは少し」など、量がはっきり書かれていなかったため。"
+          },
+          {
+            "id": "n3_mock_02-r6-02",
+            "number": 70,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_02-p8r",
+            "target": null,
+            "stem": "<u>これは、ただの料理のノートではない</u>とあるが、「私」はなぜそう思ったのか。",
+            "options": [
+              "祖母の若いころの仕事について書かれていたから",
+              "有名な料理人の作り方が書かれていたから",
+              "今では手に入らない{材料|ざいりょう}が書かれていたから",
+              "家族のことを思う気持ちが書かれていたから"
+            ],
+            "answer": 4,
+            "explanation": "天気や、受験前の父が残さず食べたことなど、家族の様子が書いてあった。"
+          },
+          {
+            "id": "n3_mock_02-r6-03",
+            "number": 71,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_02-p8r",
+            "target": null,
+            "stem": "祖母が「食べる人の顔を見て決めるのよ」と言ったのは、どういう意味か。",
+            "options": [
+              "食べる人に、味の好みを質問するという意味",
+              "食べる人の様子に合わせて、味を変えるという意味",
+              "食べる人の{年齢|ねんれい}によって、料理の種類を決めるという意味",
+              "食べる人がおいしいと言うまで、作り直すという意味"
+            ],
+            "answer": 2,
+            "explanation": "疲れた人には濃く、体調の悪い人には薄くする。"
+          },
+          {
+            "id": "n3_mock_02-r6-04",
+            "number": 72,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_02-p8r",
+            "target": null,
+            "stem": "「私」が今していることは何か。",
+            "options": [
+              "祖母のノートを、きれいに書き直している。",
+              "{量|りょう}を書かずに、料理の思い出だけを書いている。",
+              "{量|りょう}と、一緒に食べた人のことをノートに書いている。",
+              "祖母と一緒に、毎週日曜日に料理を作っている。"
+            ],
+            "answer": 3,
+            "explanation": "最後の段落：量はきちんと書き、だれと食べたかも書く。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 7,
+        "key": "r7",
+        "type": "info_retrieval",
+        "instruction_ja": "下のページは、旅行会社の「秋の山歩きツアー」の案内です。質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Use the hiking tour guide below to answer the questions.",
+        "questions": [
+          {
+            "id": "n3_mock_02-r7-01",
+            "number": 73,
+            "type": "info_retrieval",
+            "weight": 5,
+            "passage_id": "n3_mock_02-p9r",
+            "target": null,
+            "stem": "オリビアさんは、小学生の息子と二人で参加したいと思っている。山を歩くのは二人とも初めてで、土曜日は仕事がある。二人の料金は合わせていくらになるか。",
+            "options": [
+              "9,800円",
+              "9,750円",
+              "8,700円",
+              "7,350円"
+            ],
+            "answer": 4,
+            "explanation": "日曜日で、初めての人向けなのはⒹだけ。大人4,900円＋小学生半額2,450円＝7,350円。Ⓐ（土）は8,700円、Ⓒ（土）は9,750円、Ⓓを割引なしで計算すると9,800円。"
+          },
+          {
+            "id": "n3_mock_02-r7-02",
+            "number": 74,
+            "type": "info_retrieval",
+            "weight": 5,
+            "passage_id": "n3_mock_02-p9r",
+            "target": null,
+            "stem": "11月14日のⒸに申し込んだ人が、11月7日にキャンセルすることにした。この案内の内容と合っているものはどれか。",
+            "options": [
+              "出発の5日前より早いので、お金はかからない。",
+              "出発の7日前なので、料金の30%を払わなければならない。",
+              "出発の1週間前までなので、料金の半分を払えばいい。",
+              "{温泉|おんせん}に入る料金だけを払わなければならない。"
+            ],
+            "answer": 2,
+            "explanation": "14日の7日前。9日前から2日前までは30%。"
+          }
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "id": "n3_mock_02-p1",
+        "kind": "cloze",
+        "title": "{公園|こうえん}のラジオ{体操|たいそう}",
+        "text": "今年の夏休み、弟は毎朝六時に起きて、近所の{公園|こうえん}へラジオ{体操|たいそう}に行っていた。小学生は、行く[54]カードにスタンプを押してもらえるのだ。\n　私は大学生だが、ある朝、弟に「一緒に行こう」と起こされた。早起きは苦手なので、はじめは[55]。ところが、行ってみておどろいた。{公園|こうえん}には子どもだけでなく、お年寄りや会社員まで、五十人ほどの人が[56]。\n　{体操|たいそう}は十分もかからない。[57]、終わったあとは体が軽くなり、朝ご飯がとてもおいしかった。夏休みが終わり、スタンプはもうもらえなくなったが、弟と私は今でも日曜日の朝だけ{公園|こうえん}に通っている。冬になって寒くなっても、できるだけ続けて[58]と思っている。"
+      },
+      {
+        "id": "n3_mock_02-p2r",
+        "kind": "notice",
+        "title": "{健康診断|けんこうしんだん}のお知らせ",
+        "lead": "これは、会社の{掲示板|けいじばん}にはってあるお知らせです。",
+        "text": "社員のみなさまへ\n\n今年の{健康診断|けんこうしんだん}を、5月18日（月）から22日（金）まで、2{階|かい}の大会議室で行います。受ける日は部によって決まっています。別の表で確認してください。\n当日は、朝食を食べずに来てください。水は飲んでもかまいません。\n決められた日に受けられない方は、5月11日（月）までに、{総務部|そうむぶ}の西田に{希望|きぼう}の日を知らせてください。何も連絡がない場合は、決められた日に受けるものとします。"
+      },
+      {
+        "id": "n3_mock_02-p3r",
+        "kind": "email",
+        "title": "件名：借りていた本のこと",
+        "lead": "これは、大学の{先輩|せんぱい}から{届|とど}いたメールです。",
+        "text": "原さん\n\n先月貸してもらった本、とてもおもしろかったです。返すのが遅くなってしまって、ごめんなさい。\n実は、同じゼミの森くんも読みたいと言っています。もし原さんがよければ、私から{直接|ちょくせつ}森くんに渡して、読み終わったら森くんから原さんに返してもらおうと思うのですが、どうでしょうか。\nすぐに必要なら、明日の{授業|じゅぎょう}のときに私が持っていきます。どちらがいいか、今日中に返事をもらえると助かります。\n\n大野"
+      },
+      {
+        "id": "n3_mock_02-p4r",
+        "kind": "passage",
+        "title": "「とりあえず」",
+        "text": "「とりあえず」という言葉を、私はあまりよくない言葉だと思っていた。よく考えずに、適当に始める感じがしたからだ。\nしかし、仕事を始めてから考えが変わった。{完璧|かんぺき}な計画を作ろうとして、なかなか動けない人より、とりあえずやってみる人のほうが、早くまちがいに気づいて直すことができる。「とりあえず」は、いいかげんな言葉ではなく、最初の一歩を軽くしてくれる言葉なのだ。"
+      },
+      {
+        "id": "n3_mock_02-p5r",
+        "kind": "memo",
+        "title": "ジョンへ",
+        "lead": "これは、ルームメートが書いたメモです。",
+        "text": "今日の午後、{荷物|にもつ}が二つ{届|とど}く予定です。小さい箱は{冷凍|れいとう}の{魚|さかな}なので、受け取ったらすぐに{冷凍庫|れいとうこ}に入れてください。大きい箱は開けなくていいから、{玄関|げんかん}に置いておいて。中身は来週使うキャンプの道具です。\nもし出かけるなら、夜の8時以降にもう一度持ってきてもらえるように、お店に電話してください。番号は{冷蔵庫|れいぞうこ}にはってあります。\n健太"
+      },
+      {
+        "id": "n3_mock_02-p6r",
+        "kind": "essay",
+        "title": "{傘|かさ}を「借りる」という考え方",
+        "text": "急に雨が降ってきて、コンビニで{傘|かさ}を買う。家に帰ると、同じような{傘|かさ}がもう何本もある。そんな経験のある人は多いだろう。\n　最近、駅や店に置かれた{傘|かさ}を、必要なときだけ借りられるサービスが広がっている。スマートフォンで手続きをして、使い終わったら、近くにある別の置き場に返せばいい。料金は一日百円くらいで、新しい{傘|かさ}を買うよりずっと安い。\n　このサービスを始めた会社の人によると、はじめは<u>心配なこと</u>があったそうだ。昔、ある駅で{無料|むりょう}の{傘|かさ}を貸し出したところ、ほとんど戻ってこなかったという話を聞いていたからだ。しかし、実際に始めてみると、なくなる{傘|かさ}はとても少なかった。だれが借りたのかがわかるし、返さないと料金が増えていくからだろう。\n　便利なだけではない。{使い捨|つかいす}てのように買われる{傘|かさ}が{減|へ}れば、ごみも{減|へ}る。一本の{傘|かさ}をみんなで使うという考え方は、{傘|かさ}以外の物にも広がっていきそうだ。"
+      },
+      {
+        "id": "n3_mock_02-p7r",
+        "kind": "essay",
+        "title": "ふるさとの言葉",
+        "text": "大学に入って東京に来たとき、私は自分の話し方が気になって、しばらくの間あまり話さないようにしていた。私のふるさとの言葉は、東京の言葉とアクセントがかなり違う。店で注文をして聞き返されると、はずかしくて顔が赤くなった。\n　ある日、アルバイト先の店長に「出身はどこ？」と聞かれた。答えると、店長は「やっぱり。母と同じ話し方だから、なつかしくてね」と笑った。それから店長は、子どものころに食べた料理や、冬の雪の話をしてくれた。私が{隠|かく}そうとしていたものが、<u>人と人を近づけてくれた</u>のだ。\n　それ以来、私はふるさとの言葉を{無理|むり}に直すのをやめた。もちろん、仕事で大切な説明をするときは、だれにでもわかる言葉を選ぶ。けれども、友だちと話すときは、自然に出てくる言葉でいいと思っている。言葉には、意味を伝えるだけでなく、その人が育った場所の空気を伝える力もあるのだから。"
+      },
+      {
+        "id": "n3_mock_02-p8r",
+        "kind": "essay",
+        "title": "祖母のノート",
+        "lead": "これは、会社員の「私」が書いた{文章|ぶんしょう}です。",
+        "text": "去年の冬、祖母が引っ越すことになり、私は{片|かた}づけを手伝いに行った。台所の引き出しの{奥|おく}から、{一冊|いっさつ}の古いノートが出てきた。表紙には何も書かれていなかったが、開いてみると、祖母が若いころから書いてきた料理の作り方だった。\n　おもしろかったのは、{材料|ざいりょう}の{量|りょう}がはっきり書かれていないことだ。「しょうゆは少し」「ちょうどいい色になるまで」。これでは、祖母以外の人には作れない。私は笑ってしまった。けれども、ページのすみには、料理と関係のないことも書いてあった。「今日は雨。みんなよく食べた」「健一、受験の前の日。残さず食べた」。健一は私の父の名前だ。それを読んで、私は笑うのをやめた。<u>これは、ただの料理のノートではない</u>と思ったのだ。\n　私は祖母に頼んでノートを借り、日曜日に{煮物|にもの}を作ってみた。もちろん、一度ではうまくいかない。電話で「少しって、どのくらい？」と聞くと、祖母は「食べる人の顔を見て決めるのよ」と言った。答えになっていないと思ったが、何度も作るうちに、少しずつわかってきた。疲れて帰ってきた人には味を{濃|こ}くし、体の調子が悪い人には{薄|うす}くする。祖母は、料理ではなく、食べる人を見ていたのだ。\n　今、私は新しいノートを{一冊|いっさつ}買い、自分の料理を書きはじめている。{量|りょう}はきちんと書くことにした。でも、ページのすみには、その日だれと食べたのかも書くようにしている。いつかだれかが引き出しの{奥|おく}で見つけて、笑ってくれたらうれしい。"
+      },
+      {
+        "id": "n3_mock_02-p9r",
+        "kind": "template",
+        "title": "秋の山歩きツアー　参加者{募集|ぼしゅう}",
+        "art": "mountain",
+        "artLabel": "みなと旅行",
+        "lead": "旅行会社のホームページに出ている案内です。",
+        "text": "ガイドと一緒に、秋の山を楽しみませんか。どのツアーも、みなと駅前からバスで出発する日帰りツアーです。",
+        "table": {
+          "headers": [
+            "コース",
+            "日時",
+            "歩く時間・レベル",
+            "料金（一人）"
+          ],
+          "rows": [
+            [
+              {
+                "head": "Ⓐ もみじの{谷|たに}",
+                "sub": "川にそって歩く"
+              },
+              {
+                "head": "11/7（土）",
+                "sub": "8:00〜16:00"
+              },
+              {
+                "head": "2時間",
+                "sub": "はじめての方向け"
+              },
+              {
+                "head": "5,800円",
+                "sub": "昼食つき"
+              }
+            ],
+            [
+              {
+                "head": "Ⓑ {雲|くも}の見える山",
+                "sub": "頂上から海が見える"
+              },
+              {
+                "head": "11/8（日）",
+                "sub": "6:30〜17:30"
+              },
+              {
+                "head": "5時間",
+                "sub": "経験のある方向け"
+              },
+              {
+                "head": "7,200円",
+                "sub": "昼食つき"
+              }
+            ],
+            [
+              {
+                "head": "Ⓒ 森と{温泉|おんせん}",
+                "sub": "歩いた後に{温泉|おんせん}へ"
+              },
+              {
+                "head": "11/14（土）",
+                "sub": "9:00〜17:00"
+              },
+              {
+                "head": "2時間半",
+                "sub": "はじめての方向け"
+              },
+              {
+                "head": "6,500円",
+                "sub": "昼食なし・{入浴料|にゅうよくりょう}こみ"
+              }
+            ],
+            [
+              {
+                "head": "Ⓓ {湖一周|みずうみいっしゅう}",
+                "sub": "鳥の観察"
+              },
+              {
+                "head": "11/15（日）",
+                "sub": "8:30〜15:30"
+              },
+              {
+                "head": "3時間",
+                "sub": "はじめての方向け"
+              },
+              {
+                "head": "4,900円",
+                "sub": "昼食なし"
+              }
+            ],
+            [
+              {
+                "head": "Ⓔ 朝日の山",
+                "sub": "山で日の出を見る"
+              },
+              {
+                "head": "11/22（日）",
+                "sub": "3:00〜11:00"
+              },
+              {
+                "head": "3時間",
+                "sub": "経験のある方向け"
+              },
+              {
+                "head": "6,000円",
+                "sub": "朝食つき"
+              }
+            ]
+          ]
+        },
+        "grid": {
+          "title": "お申し込みの前に",
+          "items": [
+            {
+              "title": "① 申し込み",
+              "body": "出発の5日前まで、電話かホームページで受け付けます。",
+              "note": "※定員は{各|かく}コース20名です。"
+            },
+            {
+              "title": "② 割引",
+              "body": "小学生は、料金が{半額|はんがく}になります。4人以上のグループは、一人500円引きです。",
+              "note": "※二つの割引は、同時に使えません。"
+            },
+            {
+              "title": "③ キャンセル料",
+              "body": "出発の10日前までは{無料|むりょう}です。9日前から2日前までは30%、前日は50%、当日は100%かかります。"
+            },
+            {
+              "title": "④ 持ち物",
+              "body": "歩きやすい靴、雨具、飲み物。昼食なしのコースは、昼食もお持ちください。"
+            }
+          ]
+        },
+        "notes": [
+          "※小学生だけでの参加はできません。大人の方と一緒にお申し込みください。",
+          "※ⒷとⒺは、中学生以上の方が参加できます。",
+          "※雨の場合は中止し、料金は{全額|ぜんがく}お返しします。"
+        ],
+        "footer": "みなと旅行　TEL：045-555-0136（10:00〜18:00／水曜休み）"
+      }
+    ]
+  },
+  {
+    "id": "n3_mock_03",
+    "title": "N3 Mock Test 3",
+    "level": "N3",
+    "total_points": 120,
+    "time_limit_minutes": 100,
+    "license": "Original content created for Mochingo; not copied from any official exam.",
+    "sections": [
+      {
+        "part": "vocab",
+        "mondai": 1,
+        "key": "m1",
+        "type": "kanji_reading",
+        "instruction_ja": "＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the best reading for the underlined word.",
+        "questions": [
+          {
+            "id": "n3_mock_03-m1-01",
+            "number": 1,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "観客",
+            "stem": "試合が終わると、観客は立って{拍手|はくしゅ}をした。",
+            "options": [
+              "かんぎゃく",
+              "かんきゃく",
+              "かんかく",
+              "けんきゃく"
+            ],
+            "answer": 2,
+            "explanation": "観客（かんきゃく）= audience, spectators."
+          },
+          {
+            "id": "n3_mock_03-m1-02",
+            "number": 2,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "作業",
+            "stem": "この作業は、二人でやれば一時間で終わる。",
+            "options": [
+              "さごう",
+              "さくぎょう",
+              "さぎょう",
+              "そうぎょう"
+            ],
+            "answer": 3,
+            "explanation": "作業（さぎょう）= work, task."
+          },
+          {
+            "id": "n3_mock_03-m1-03",
+            "number": 3,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "平均",
+            "stem": "クラスの平均点は、七十二点だった。",
+            "options": [
+              "へきん",
+              "へいぎん",
+              "びょうきん",
+              "へいきん"
+            ],
+            "answer": 4,
+            "explanation": "平均（へいきん）= average."
+          },
+          {
+            "id": "n3_mock_03-m1-04",
+            "number": 4,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "商品",
+            "stem": "{棚|たな}に新しい商品を{並|なら}べた。",
+            "options": [
+              "しょうひん",
+              "せいひん",
+              "しょうしな",
+              "しょひん"
+            ],
+            "answer": 1,
+            "explanation": "商品（しょうひん）= goods."
+          },
+          {
+            "id": "n3_mock_03-m1-05",
+            "number": 5,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "疑う",
+            "stem": "彼の話を疑う人は、だれもいなかった。",
+            "options": [
+              "うたがう",
+              "さからう",
+              "したがう",
+              "うかがう"
+            ],
+            "answer": 1,
+            "explanation": "疑う（うたがう）= doubt."
+          },
+          {
+            "id": "n3_mock_03-m1-06",
+            "number": 6,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "細かく",
+            "stem": "{玉|たま}ねぎを細かく切ってください。",
+            "options": [
+              "みじかく",
+              "こまかく",
+              "やわらかく",
+              "ほそかく"
+            ],
+            "answer": 2,
+            "explanation": "細かい（こまかい）= fine, small. 細い is ほそい."
+          },
+          {
+            "id": "n3_mock_03-m1-07",
+            "number": 7,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "首都",
+            "stem": "カナダの首都はオタワだ。",
+            "options": [
+              "くびと",
+              "しゅうと",
+              "しゅと",
+              "しゅとう"
+            ],
+            "answer": 3,
+            "explanation": "首都（しゅと）= capital city."
+          },
+          {
+            "id": "n3_mock_03-m1-08",
+            "number": 8,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "倒れ",
+            "stem": "電車が急に止まって、倒れそうになった。",
+            "options": [
+              "つぶれ",
+              "はなれ",
+              "こわれ",
+              "たおれ"
+            ],
+            "answer": 4,
+            "explanation": "倒れる（たおれる）= fall over."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 2,
+        "key": "m2",
+        "type": "orthography",
+        "instruction_ja": "＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the correct kanji for the underlined word.",
+        "questions": [
+          {
+            "id": "n3_mock_03-m2-01",
+            "number": 9,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "ざんねん",
+            "stem": "一点差で負けて、とてもざんねんだった。",
+            "options": [
+              "浅念",
+              "残年",
+              "残念",
+              "惨念"
+            ],
+            "answer": 3,
+            "explanation": "残念 = regrettable."
+          },
+          {
+            "id": "n3_mock_03-m2-02",
+            "number": 10,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "ねがって",
+            "stem": "家族の健康をねがって、お参りをした。",
+            "options": [
+              "願って",
+              "頼って",
+              "頭って",
+              "祝って"
+            ],
+            "answer": 1,
+            "explanation": "願う = wish."
+          },
+          {
+            "id": "n3_mock_03-m2-03",
+            "number": 11,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "かんせい",
+            "stem": "新しい{橋|はし}がかんせいした。",
+            "options": [
+              "完整",
+              "完成",
+              "完生",
+              "官成"
+            ],
+            "answer": 2,
+            "explanation": "完成 = completion."
+          },
+          {
+            "id": "n3_mock_03-m2-04",
+            "number": 12,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "しゅるい",
+            "stem": "この店には、多くのしゅるいのお茶がある。",
+            "options": [
+              "重類",
+              "種数",
+              "種頼",
+              "種類"
+            ],
+            "answer": 4,
+            "explanation": "種類 = kind, type."
+          },
+          {
+            "id": "n3_mock_03-m2-05",
+            "number": 13,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "うしなった",
+            "stem": "火事で家をうしなった人を助けたい。",
+            "options": [
+              "矢った",
+              "夫った",
+              "失った",
+              "敗った"
+            ],
+            "answer": 3,
+            "explanation": "失う = lose."
+          },
+          {
+            "id": "n3_mock_03-m2-06",
+            "number": 14,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "へいわ",
+            "stem": "世界のへいわを考える会に参加した。",
+            "options": [
+              "平話",
+              "並和",
+              "兵和",
+              "平和"
+            ],
+            "answer": 4,
+            "explanation": "平和 = peace."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 3,
+        "key": "m3",
+        "type": "vocab_in_context",
+        "instruction_ja": "（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the word that best fits the blank.",
+        "questions": [
+          {
+            "id": "n3_mock_03-m3-01",
+            "number": 15,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "電車の中で足を（　）、「すみません」とあやまられた。",
+            "options": [
+              "{伸|の}ばして",
+              "{蹴|け}って",
+              "組んで",
+              "{踏|ふ}まれて"
+            ],
+            "answer": 4,
+            "explanation": "踏まれる = be stepped on."
+          },
+          {
+            "id": "n3_mock_03-m3-02",
+            "number": 16,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "彼は（　）がいいから、一度聞いた話は忘れない。",
+            "options": [
+              "{記憶力|きおくりょく}",
+              "体力",
+              "{視力|しりょく}",
+              "{想像力|そうぞうりょく}"
+            ],
+            "answer": 1,
+            "explanation": "記憶力 = memory."
+          },
+          {
+            "id": "n3_mock_03-m3-03",
+            "number": 17,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "このかばんは（　）がたくさんあって、小さい物を分けて入れられる。",
+            "options": [
+              "ベルト",
+              "ボタン",
+              "ポケット",
+              "ラベル"
+            ],
+            "answer": 3,
+            "explanation": "ポケット = pocket."
+          },
+          {
+            "id": "n3_mock_03-m3-04",
+            "number": 18,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "カレーを一晩おくと、味が（　）なっておいしい。",
+            "options": [
+              "{浅|あさ}く",
+              "{濃|こ}く",
+              "{鋭|するど}く",
+              "{細|ほそ}く"
+            ],
+            "answer": 2,
+            "explanation": "味が濃い = rich in taste."
+          },
+          {
+            "id": "n3_mock_03-m3-05",
+            "number": 19,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "くつのひもが（　）ので、しゃがんで結び直した。",
+            "options": [
+              "はずれた",
+              "くずれた",
+              "やぶれた",
+              "ほどけた"
+            ],
+            "answer": 4,
+            "explanation": "ひもがほどける = come undone."
+          },
+          {
+            "id": "n3_mock_03-m3-06",
+            "number": 20,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "予約の（　）は、明日の午後六時までです。",
+            "options": [
+              "終わり方",
+              "{締め切|しめき}り",
+              "売り切れ",
+              "行き止まり"
+            ],
+            "answer": 2,
+            "explanation": "締め切り = deadline."
+          },
+          {
+            "id": "n3_mock_03-m3-07",
+            "number": 21,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "同じ失敗を（　）ように、メモを取っておこう。",
+            "options": [
+              "引き受けない",
+              "追い越さない",
+              "{繰り返|くりかえ}さない",
+              "{裏返|うらがえ}さない"
+            ],
+            "answer": 3,
+            "explanation": "繰り返す = repeat."
+          },
+          {
+            "id": "n3_mock_03-m3-08",
+            "number": 22,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "空が暗くなったと思ったら、（　）雨が降りだした。",
+            "options": [
+              "たちまち",
+              "いつか",
+              "そのうち",
+              "しばらく"
+            ],
+            "answer": 1,
+            "explanation": "たちまち = in an instant."
+          },
+          {
+            "id": "n3_mock_03-m3-09",
+            "number": 23,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "駅前の工事の（　）がうるさくて、窓を開けられない。",
+            "options": [
+              "{騒音|そうおん}",
+              "高音",
+              "発音",
+              "{録音|ろくおん}"
+            ],
+            "answer": 1,
+            "explanation": "騒音 = noise."
+          },
+          {
+            "id": "n3_mock_03-m3-10",
+            "number": 24,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "姉はとても（　）で、{机|つくえ}の上はいつもきれいに{片|かた}づいている。",
+            "options": [
+              "おしゃべり",
+              "わがまま",
+              "きちょうめん",
+              "のんき"
+            ],
+            "answer": 3,
+            "explanation": "きちょうめん = neat, methodical."
+          },
+          {
+            "id": "n3_mock_03-m3-11",
+            "number": 25,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "わからない単語があったが、前後の文から意味を（　）した。",
+            "options": [
+              "予報",
+              "{観測|かんそく}",
+              "予習",
+              "{推測|すいそく}"
+            ],
+            "answer": 4,
+            "explanation": "推測 = guess, infer."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 4,
+        "key": "m4",
+        "type": "paraphrase",
+        "instruction_ja": "＿＿の文に意味が最も近いものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the sentence closest in meaning.",
+        "questions": [
+          {
+            "id": "n3_mock_03-m4-01",
+            "number": 26,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "林さんは、おとなしい子どもだった。",
+            "options": [
+              "林さんは、静かであまりさわがない子どもだった。",
+              "林さんは、よく{泣|な}いてよく怒る子どもだった。",
+              "林さんは、勉強がとてもよくできる子どもだった。",
+              "林さんは、体が大きくて強い子どもだった。"
+            ],
+            "answer": 1,
+            "explanation": "おとなしい = quiet, well-behaved."
+          },
+          {
+            "id": "n3_mock_03-m4-02",
+            "number": 27,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "部屋をかたづけるように言われた。",
+            "options": [
+              "部屋を借りるように言われた。",
+              "部屋を{整理|せいり}するように言われた。",
+              "部屋を出るように言われた。",
+              "部屋を{暖|あたた}めるように言われた。"
+            ],
+            "answer": 2,
+            "explanation": "かたづける = tidy up."
+          },
+          {
+            "id": "n3_mock_03-m4-03",
+            "number": 28,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この道はいつも車が少なくて、がらがらだ。",
+            "options": [
+              "この道はいつもこんでいる。",
+              "この道はいつもうるさい。",
+              "この道はいつもぬれている。",
+              "この道はいつもすいている。"
+            ],
+            "answer": 4,
+            "explanation": "がらがら = almost empty."
+          },
+          {
+            "id": "n3_mock_03-m4-04",
+            "number": 29,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "彼女はさっき帰ったばかりだ。",
+            "options": [
+              "彼女はずっと前に帰った。",
+              "彼女はこれから帰るところだ。",
+              "彼女は少し前に帰った。",
+              "彼女は一人で帰った。"
+            ],
+            "answer": 3,
+            "explanation": "さっき = a short while ago."
+          },
+          {
+            "id": "n3_mock_03-m4-05",
+            "number": 30,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "その話を聞いて、がっかりした。",
+            "options": [
+              "その話を聞いて、不思議に思った。",
+              "その話を聞いて、なつかしく思った。",
+              "その話を聞いて、うれしく思った。",
+              "その話を聞いて、残念に思った。"
+            ],
+            "answer": 4,
+            "explanation": "がっかりする = be disappointed."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 5,
+        "key": "m5",
+        "type": "usage",
+        "instruction_ja": "つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the sentence that uses the word correctly.",
+        "questions": [
+          {
+            "id": "n3_mock_03-m5-01",
+            "number": 31,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "身につける",
+            "stem": "身につける",
+            "options": [
+              "毎日{練習|れんしゅう}して、正しい発音を身につけた。",
+              "電気を身につけたまま、寝てしまった。",
+              "{壁|かべ}に大きな絵を身につけた。",
+              "道で会った友だちを、急いで身につけた。"
+            ],
+            "answer": 1,
+            "explanation": "身につける = acquire a skill."
+          },
+          {
+            "id": "n3_mock_03-m5-02",
+            "number": 32,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "ゆるい",
+            "stem": "ゆるい",
+            "options": [
+              "この問題はゆるくて、だれも答えられない。",
+              "今日は風がゆるくて、{涼|すず}しい一日だ。",
+              "やせたので、ズボンがゆるくなった。",
+              "{坂道|さかみち}がゆるくて、息が切れてしまった。"
+            ],
+            "answer": 3,
+            "explanation": "ゆるい = loose."
+          },
+          {
+            "id": "n3_mock_03-m5-03",
+            "number": 33,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "通勤",
+            "stem": "通勤",
+            "options": [
+              "{荷物|にもつ}は明日の午前中に通勤する。",
+              "週末に、家族で{温泉|おんせん}に通勤した。",
+              "娘は歩いて小学校に通勤している。",
+              "毎日、{片道|かたみち}一時間かけて通勤している。"
+            ],
+            "answer": 4,
+            "explanation": "通勤 = commute to work."
+          },
+          {
+            "id": "n3_mock_03-m5-04",
+            "number": 34,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "かれる",
+            "stem": "かれる",
+            "options": [
+              "雨にぬれて、くつがかれてしまった。",
+              "水をやるのを忘れて、花がかれてしまった。",
+              "{冷蔵庫|れいぞうこ}に入れなかった{牛乳|ぎゅうにゅう}がかれた。",
+              "長く使ったので、いすがかれてしまった。"
+            ],
+            "answer": 2,
+            "explanation": "かれる = wither."
+          },
+          {
+            "id": "n3_mock_03-m5-05",
+            "number": 35,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "思い切って",
+            "stem": "思い切って",
+            "options": [
+              "気がつくと、外は思い切って暗くなっていた。",
+              "前から好きだった人に、思い切って手紙を渡した。",
+              "この道は、思い切って駅まで続いている。",
+              "時計の音が思い切って聞こえてきた。"
+            ],
+            "answer": 2,
+            "explanation": "思い切って = boldly, taking the plunge."
+          }
+        ]
+      },
+      {
+        "part": "grammar",
+        "mondai": 1,
+        "key": "g1",
+        "type": "grammar_fill",
+        "instruction_ja": "つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the grammar expression that best fits the blank.",
+        "questions": [
+          {
+            "id": "n3_mock_03-g1-01",
+            "number": 36,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この映画は、本当にあった話を（　）作られた。",
+            "options": [
+              "めぐって",
+              "もとで",
+              "もとに",
+              "こめて"
+            ],
+            "answer": 3,
+            "explanation": "〜をもとに = based on."
+          },
+          {
+            "id": "n3_mock_03-g1-02",
+            "number": 37,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "電車が遅れた（　）、大事な{面接|めんせつ}に間に合わなかった。",
+            "options": [
+              "くせに",
+              "せいで",
+              "おかげで",
+              "うちに"
+            ],
+            "answer": 2,
+            "explanation": "〜せいで = because of (bad result)."
+          },
+          {
+            "id": "n3_mock_03-g1-03",
+            "number": 38,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "宿題をしている（　）、いつの間にか寝てしまった。",
+            "options": [
+              "うちに",
+              "たびに",
+              "とおりに",
+              "ついでに"
+            ],
+            "answer": 1,
+            "explanation": "〜ているうちに = while doing."
+          },
+          {
+            "id": "n3_mock_03-g1-04",
+            "number": 39,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "彼は歌手（　）だけでなく、作家としても有名だ。",
+            "options": [
+              "について",
+              "にして",
+              "とともに",
+              "として"
+            ],
+            "answer": 4,
+            "explanation": "〜として = as."
+          },
+          {
+            "id": "n3_mock_03-g1-05",
+            "number": 40,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "こんなに高い物を、ただで（　）わけにはいきません。",
+            "options": [
+              "もらう",
+              "もらった",
+              "もらおう",
+              "もらって"
+            ],
+            "answer": 1,
+            "explanation": "〜わけにはいかない = cannot (for social reasons)."
+          },
+          {
+            "id": "n3_mock_03-g1-06",
+            "number": 41,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "「危ないから、ここに（　）な」と父に注意された。",
+            "options": [
+              "入ろう",
+              "入り",
+              "入る",
+              "入った"
+            ],
+            "answer": 3,
+            "explanation": "Dictionary form + な = prohibition."
+          },
+          {
+            "id": "n3_mock_03-g1-07",
+            "number": 42,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "妹は、ほしいおもちゃを（　）まで{泣|な}きつづけた。",
+            "options": [
+              "買っておく",
+              "買ってあげる",
+              "買ってやる",
+              "買ってもらう"
+            ],
+            "answer": 4,
+            "explanation": "She cried until someone bought it for her."
+          },
+          {
+            "id": "n3_mock_03-g1-08",
+            "number": 43,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "田中さんなら、もう（　）はずですよ。くつがありませんから。",
+            "options": [
+              "帰り",
+              "帰った",
+              "帰って",
+              "帰ろう"
+            ],
+            "answer": 2,
+            "explanation": "Plain past + はず."
+          },
+          {
+            "id": "n3_mock_03-g1-09",
+            "number": 44,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "習った（　）すぐ使ってみると、単語はよく覚えられる。",
+            "options": [
+              "ては",
+              "と",
+              "なら",
+              "ら"
+            ],
+            "answer": 4,
+            "explanation": "〜たら = when, after."
+          },
+          {
+            "id": "n3_mock_03-g1-10",
+            "number": 45,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "最近、忙し（　）て、友だちとゆっくり話す時間もない。",
+            "options": [
+              "すぎ",
+              "がち",
+              "そう",
+              "だらけ"
+            ],
+            "answer": 1,
+            "explanation": "忙しすぎて = too busy."
+          },
+          {
+            "id": "n3_mock_03-g1-11",
+            "number": 46,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "祖母は若いころ、よく山に登った（　）。",
+            "options": [
+              "ことだ",
+              "ものだ",
+              "ところだ",
+              "はずだ"
+            ],
+            "answer": 2,
+            "explanation": "〜たものだ = used to."
+          },
+          {
+            "id": "n3_mock_03-g1-12",
+            "number": 47,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "私には、彼がうそをついている（　）思えない。",
+            "options": [
+              "とまで",
+              "にしか",
+              "としか",
+              "とでも"
+            ],
+            "answer": 3,
+            "explanation": "〜としか思えない = can only think that."
+          },
+          {
+            "id": "n3_mock_03-g1-13",
+            "number": 48,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "A「この{荷物|にもつ}、私が（　）か。」B「ありがとう。助かります。」",
+            "options": [
+              "運んでくださいます",
+              "お運びしましょう",
+              "運ばれます",
+              "お運びになります"
+            ],
+            "answer": 2,
+            "explanation": "お〜する = humble offer."
+          }
+        ]
+      },
+      {
+        "part": "grammar",
+        "mondai": 2,
+        "key": "g2",
+        "type": "sentence_order",
+        "instruction_ja": "つぎの文の ★ に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the phrase that goes in the ★ position.",
+        "questions": [
+          {
+            "id": "n3_mock_03-g2-01",
+            "number": 49,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "医者に ＿＿ ＿＿ ★ ＿＿ なければならない。",
+            "options": [
+              "長い間",
+              "勉強し",
+              "ためには",
+              "なる"
+            ],
+            "correct_order": [
+              4,
+              3,
+              1,
+              2
+            ],
+            "answer": 1,
+            "correct_sentence": "医者になるためには長い間勉強しなければならない。",
+            "explanation": "〜ためには = in order to."
+          },
+          {
+            "id": "n3_mock_03-g2-02",
+            "number": 50,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "私が ＿＿ ★ ＿＿ ＿＿ ありません。",
+            "options": [
+              "知っている",
+              "かぎり",
+              "銀行は",
+              "この近くに"
+            ],
+            "correct_order": [
+              1,
+              2,
+              4,
+              3
+            ],
+            "answer": 2,
+            "correct_sentence": "私が知っているかぎりこの近くに銀行はありません。",
+            "explanation": "〜かぎり = as far as."
+          },
+          {
+            "id": "n3_mock_03-g2-03",
+            "number": 51,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "彼女の ＿＿ ＿＿ ★ ＿＿ ものよりおいしい。",
+            "options": [
+              "作った",
+              "売っている",
+              "ケーキは",
+              "店で"
+            ],
+            "correct_order": [
+              1,
+              3,
+              4,
+              2
+            ],
+            "answer": 4,
+            "correct_sentence": "彼女の作ったケーキは店で売っているものよりおいしい。",
+            "explanation": "店で売っている describes もの."
+          },
+          {
+            "id": "n3_mock_03-g2-04",
+            "number": 52,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "昨日は ＿＿ ＿＿ ★ ＿＿ 寝てしまった。",
+            "options": [
+              "疲れていた",
+              "夕飯も",
+              "せいか",
+              "食べずに"
+            ],
+            "correct_order": [
+              1,
+              3,
+              2,
+              4
+            ],
+            "answer": 2,
+            "correct_sentence": "昨日は疲れていたせいか夕飯も食べずに寝てしまった。",
+            "explanation": "〜せいか = perhaps because."
+          },
+          {
+            "id": "n3_mock_03-g2-05",
+            "number": 53,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "いつか ＿＿ ＿＿ ★ ＿＿ かなえたい。",
+            "options": [
+              "という",
+              "夢を",
+              "持つ",
+              "自分の店を"
+            ],
+            "correct_order": [
+              4,
+              3,
+              1,
+              2
+            ],
+            "answer": 1,
+            "correct_sentence": "いつか自分の店を持つという夢をかなえたい。",
+            "explanation": "〜という夢 = the dream of."
+          }
+        ]
+      },
+      {
+        "part": "grammar",
+        "mondai": 3,
+        "key": "g3",
+        "type": "passage_cloze",
+        "instruction_ja": "つぎの文章を読んで、文章全体の内容を考えて、[54]から[58]の中に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Read the passage and choose the best expression for each blank.",
+        "questions": [
+          {
+            "id": "n3_mock_03-g3-01",
+            "number": 54,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_03-p1",
+            "target": null,
+            "stem": "[54]",
+            "options": [
+              "らしかった",
+              "つもりだった",
+              "べきだった",
+              "わけがなかった"
+            ],
+            "answer": 1,
+            "explanation": "どうやら〜らしい = apparently."
+          },
+          {
+            "id": "n3_mock_03-g3-02",
+            "number": 55,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_03-p1",
+            "target": null,
+            "stem": "[55]",
+            "options": [
+              "そのうえ",
+              "だから",
+              "たとえば",
+              "しかし"
+            ],
+            "answer": 4,
+            "explanation": "The mood changes after the father speaks."
+          },
+          {
+            "id": "n3_mock_03-g3-03",
+            "number": 56,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_03-p1",
+            "target": null,
+            "stem": "[56]",
+            "options": [
+              "のを",
+              "のに",
+              "のが",
+              "ので"
+            ],
+            "answer": 3,
+            "explanation": "見るのが楽しみ."
+          },
+          {
+            "id": "n3_mock_03-g3-04",
+            "number": 57,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_03-p1",
+            "target": null,
+            "stem": "[57]",
+            "options": [
+              "教えてあげた",
+              "教えてくれた",
+              "教わった",
+              "教えてもらった"
+            ],
+            "answer": 2,
+            "explanation": "Mother told us: 〜てくれる."
+          },
+          {
+            "id": "n3_mock_03-g3-05",
+            "number": 58,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_03-p1",
+            "target": null,
+            "stem": "[58]",
+            "options": [
+              "かもしれない",
+              "とは限らない",
+              "ことにする",
+              "はずがない"
+            ],
+            "answer": 1,
+            "explanation": "A guess about how she felt."
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 4,
+        "key": "r4",
+        "type": "reading_short",
+        "instruction_ja": "つぎの(1)から(4)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Read each short text and answer the question.",
+        "questions": [
+          {
+            "id": "n3_mock_03-r4-01",
+            "number": 59,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_03-p2r",
+            "target": null,
+            "stem": "10月から変わることは何か。",
+            "options": [
+              "集会室を利用できる時間",
+              "集会室を予約するときのやり方",
+              "集会室を利用できる人",
+              "集会室のかぎを返す場所"
+            ],
+            "answer": 2,
+            "explanation": "「予約の方法が変わります」。時間は「今までと同じ」。"
+          },
+          {
+            "id": "n3_mock_03-r4-02",
+            "number": 60,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_03-p3r",
+            "target": null,
+            "stem": "上田さんは、子ども用のいすを使いたいと思っている。どうすればよいか。",
+            "options": [
+              "12月5日の18時までに、電話をする。",
+              "自分でいすを用意して、持っていく。",
+              "12月3日までに、メールで返事をする。",
+              "レストランに着いてから、店の人に頼む。"
+            ],
+            "answer": 3,
+            "explanation": "「12月3日（木）までに、このメールに返信して」とある。"
+          },
+          {
+            "id": "n3_mock_03-r4-03",
+            "number": 61,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_03-p4r",
+            "target": null,
+            "stem": "「私」が、休みの日に娘の速さで歩くことにしているのは、なぜか。",
+            "options": [
+              "急いでいると気づかないものが見えるから",
+              "娘がもっと速く歩けるようになるから",
+              "娘が石を{拾|ひろ}うのを手伝いたいから",
+              "駅まで五分で着く必要がないから"
+            ],
+            "answer": 1,
+            "explanation": "「急いでいた私は、何も見ていなかったのだ」とある。"
+          },
+          {
+            "id": "n3_mock_03-r4-04",
+            "number": 62,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_03-p5r",
+            "target": null,
+            "stem": "「秋の川そうじ」に参加する人について、このお知らせの内容と合っているものはどれか。",
+            "options": [
+              "ごみを入れる{袋|ふくろ}を、自分で用意しなければならない。",
+              "前の日までに、参加を申し込まなければならない。",
+              "雨が降ったら、今年はもう参加できない。",
+              "長靴を持っている人は、はいていったほうがいい。"
+            ],
+            "answer": 4,
+            "explanation": "「お持ちの方はご自分のものをはいてきてください」。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 5,
+        "key": "r5",
+        "type": "reading_medium",
+        "instruction_ja": "つぎの(1)と(2)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Read the medium passages and answer the questions.",
+        "questions": [
+          {
+            "id": "n3_mock_03-r5-01",
+            "number": 63,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_03-p6r",
+            "target": null,
+            "stem": "<u>{周|まわ}りの目を気にした</u>とあるが、どういうことか。",
+            "options": [
+              "{周|まわ}りがうるさくて、眠れないと思った。",
+              "目が疲れて、仕事ができなかった。",
+              "寝ている顔を見られるのがはずかしかった。",
+              "なまけていると思われるのを心配した。"
+            ],
+            "answer": 4,
+            "explanation": "「仕事中に寝ていると思われたくない」という気持ち。"
+          },
+          {
+            "id": "n3_mock_03-r5-02",
+            "number": 64,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_03-p6r",
+            "target": null,
+            "stem": "一年後に調べて、わかったことは何か。",
+            "options": [
+              "社員のほとんどが、三十分以上昼寝をしていた。",
+              "昼寝をしても、仕事には何も変化がなかった。",
+              "短い昼寝をするようになって、仕事のまちがいが{減|へ}った。",
+              "昼寝の時間が長いほど、仕事がよくできるようになった。"
+            ],
+            "answer": 3,
+            "explanation": "計算や書きまちがいが減ったが、三十分以上は逆効果だった。"
+          },
+          {
+            "id": "n3_mock_03-r5-03",
+            "number": 65,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_03-p6r",
+            "target": null,
+            "stem": "この{文章|ぶんしょう}で、{筆者|ひっしゃ}がいちばん言いたいことは何か。",
+            "options": [
+              "会社は、社員が昼寝をする時間をもっと長くするべきだ。",
+              "新しい決まりを広めるには、上の人が自分でやってみせることが大切だ。",
+              "会社が決まりをきちんと作れば、社員は何も言われなくてもすぐに守るようになる。",
+              "昼ご飯を食べすぎると、午後の仕事が進まなくなる。"
+            ],
+            "answer": 2,
+            "explanation": "「上に立つ人がまずやってみせることが大切」。"
+          },
+          {
+            "id": "n3_mock_03-r5-04",
+            "number": 66,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_03-p7r",
+            "target": null,
+            "stem": "くつ屋の主人がベンチを置いたのは、なぜか。",
+            "options": [
+              "母親から、座る所がないと聞いたから",
+              "店の古いベンチを売りたかったから",
+              "{祭|まつ}りの日に、客が疲れていたから",
+              "スーパーにベンチがあるのを見たから"
+            ],
+            "answer": 1,
+            "explanation": "母親の言葉が「きっかけだった」とある。"
+          },
+          {
+            "id": "n3_mock_03-r5-05",
+            "number": 67,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_03-p7r",
+            "target": null,
+            "stem": "売り上げが<u>戻ってきている</u>のは、なぜか。",
+            "options": [
+              "駅の向こう側のスーパーがなくなったから",
+              "{商店街|しょうてんがい}の店が、スーパーより値段を安くしたから",
+              "{商店街|しょうてんがい}で長く過ごす人が増え、買い物もするようになったから",
+              "毎週のように大きな{祭|まつ}りを開いて、遠くからも客を集めるようになったから"
+            ],
+            "answer": 3,
+            "explanation": "「長くいる人が増えると、ついでに果物でも…」とある。"
+          },
+          {
+            "id": "n3_mock_03-r5-06",
+            "number": 68,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_03-p7r",
+            "target": null,
+            "stem": "くつ屋の主人は、{商店街|しょうてんがい}のよさは何だと考えているか。",
+            "options": [
+              "急がずに過ごせる場所であること",
+              "商品の値段がとても安いこと",
+              "新しい店が次々にできること",
+              "駅から近くて便利なこと"
+            ],
+            "answer": 1,
+            "explanation": "「ゆっくりできる場所にはなれるんです」。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 6,
+        "key": "r6",
+        "type": "reading_long",
+        "instruction_ja": "つぎの文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Read the long passage and answer the questions.",
+        "questions": [
+          {
+            "id": "n3_mock_03-r6-01",
+            "number": 69,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_03-p8r",
+            "target": null,
+            "stem": "「私」がマラソン大会に申し込んだ理由は何か。",
+            "options": [
+              "子どものころから走るのが好きだったから",
+              "町の人と友だちになりたかったから",
+              "会社の{先輩|せんぱい}に一緒に出ようと言われたから",
+              "医者に運動をすすめられたから"
+            ],
+            "answer": 4,
+            "explanation": "健康診断で「もう少し運動しましょう」と言われたため。"
+          },
+          {
+            "id": "n3_mock_03-r6-02",
+            "number": 70,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_03-p8r",
+            "target": null,
+            "stem": "<u>あわててしまい</u>とあるが、「私」はなぜあわてたのか。",
+            "options": [
+              "スタートの合図が聞こえなかったから",
+              "ほかの人が、自分より速く走っていったから",
+              "走っている途中で、足が痛くなったから",
+              "{練習|れんしゅう}を十分にしていなかったから"
+            ],
+            "answer": 2,
+            "explanation": "「周りの人がどんどん私を追い越していった」。"
+          },
+          {
+            "id": "n3_mock_03-r6-03",
+            "number": 71,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_03-p8r",
+            "target": null,
+            "stem": "五キロを過ぎてから、「私」はどのように走ったか。",
+            "options": [
+              "男性を{応援|おうえん}しながら、後ろを走った。",
+              "男性に追いつくために、急いで走った。",
+              "男性と話をしながら、ゆっくり走った。",
+              "男性に先に行ってもらい、一人で歩いた。"
+            ],
+            "answer": 3,
+            "explanation": "「話せるくらいの速さで走った」。"
+          },
+          {
+            "id": "n3_mock_03-r6-04",
+            "number": 72,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_03-p8r",
+            "target": null,
+            "stem": "「私」がこの経験から感じたことは何か。",
+            "options": [
+              "自分に合った速さで進めば、遠くまで行ける。",
+              "運動は、一人でするより{大勢|おおぜい}でするほうが楽だ。",
+              "大会では、{練習|れんしゅう}より速く走ったほうがいい。",
+              "{順位|じゅんい}がよくなければ、努力しても意味がない。"
+            ],
+            "answer": 1,
+            "explanation": "「自分の速さで進めば、遠くまで行ける」。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 7,
+        "key": "r7",
+        "type": "info_retrieval",
+        "instruction_ja": "下のページは、「ふれあいキッチン」の料理教室の案内です。質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Use the cooking class guide below to answer the questions.",
+        "questions": [
+          {
+            "id": "n3_mock_03-r7-01",
+            "number": 73,
+            "type": "info_retrieval",
+            "weight": 5,
+            "passage_id": "n3_mock_03-p9r",
+            "target": null,
+            "stem": "会社員のニーナさんは、肉も{魚|さかな}も食べない。平日は午後6時まで働いていて、土曜日と日曜日は用事がある。ニーナさんはセンターの会員で、エプロンは借りるつもりだ。当日いくら払うか。",
+            "options": [
+              "2,600円",
+              "2,100円",
+              "1,400円",
+              "2,300円"
+            ],
+            "answer": 4,
+            "explanation": "肉・魚なしは②と④。土曜は用事があるので②。2,400−300＋200＝2,300円。"
+          },
+          {
+            "id": "n3_mock_03-r7-02",
+            "number": 74,
+            "type": "info_retrieval",
+            "weight": 5,
+            "passage_id": "n3_mock_03-p9r",
+            "target": null,
+            "stem": "この案内の内容と合っているものはどれか。",
+            "options": [
+              "{材料費|ざいりょうひ}は、当日参加費とは別に払わなければならない。",
+              "金曜日のクラスは、3日前に予約すれば参加できる。",
+              "小学生の子どもと母親は、一緒に⑤のクラスに参加できる。",
+              "日曜日のクラスは、2月の毎週日曜日に行われる。"
+            ],
+            "answer": 3,
+            "explanation": "④と⑤は小学生以上。③は1週間前まで、材料費は参加費にふくまれ、⑤は第2・第4日曜日。"
+          }
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "id": "n3_mock_03-p1",
+        "kind": "cloze",
+        "title": "ベランダの小さな客",
+        "text": "四月の終わりごろ、うちのベランダに小さな鳥が{二羽|にわ}やって来た。毎日、口に土や草をくわえて飛んでくる。どうやら、{巣|す}を作っている[54]。\n　母は、{洗濯物|せんたくもの}がよごれるので困った顔をしていた。[55]、父が「子どもが育つまで、一か月くらいだよ」と言うと、母は何も言わずに{洗濯物|せんたくもの}を部屋の中に{干|ほ}すようになった。\n　五月の中ごろ、{巣|す}の中から小さな声が聞こえてきた。それからは、家族全員が{巣|す}を見る[56]楽しみになった。母も、毎朝いちばんにカーテンを開けて、鳥の様子を私たちに[57]。\n　六月のある朝、{巣|す}は空になっていた。家の中が急に静かになった気がした。「来年も来るかな」と母が小さな声で言った。いちばんさびしかったのは、母[58]。"
+      },
+      {
+        "id": "n3_mock_03-p2r",
+        "kind": "notice",
+        "title": "集会室の利用について",
+        "lead": "これは、マンションの入口にはってあるお知らせです。",
+        "text": "住民のみなさまへ\n\n{一階|いっかい}の集会室は、これまで{管理室|かんりしつ}のノートに名前を書けば利用できましたが、10月からは予約の方法が変わります。\n利用したい方は、利用日の一週間前までに、申込書を{管理室|かんりしつ}のポストに入れてください。申込書は{管理室|かんりしつ}の前に置いてあります。{管理人|かんりにん}が確認して、二日以内に電話で返事をします。\n利用できる時間は今までと同じ、午前9時から午後8時までです。使ったあとは、いすと{机|つくえ}を元の場所に戻し、かぎを{管理室|かんりしつ}に返してください。"
+      },
+      {
+        "id": "n3_mock_03-p3r",
+        "kind": "email",
+        "title": "件名：ご予約の確認",
+        "lead": "これは、レストランから{届|とど}いたメールです。",
+        "text": "上田様\n\nこのたびは、レストラン「みどりの風」にご予約いただき、ありがとうございます。\n12月5日（土）18時から、大人4名様、お子様1名様でお席をご用意いたします。\nお子様用のいすは、数に限りがございます。ご{希望|きぼう}の方は、12月3日（木）までに、このメールに返信してお知らせください。\nご予約の時間を15分過ぎてもいらっしゃらない場合は、キャンセルとさせていただくことがあります。遅れる場合は、必ずお電話ください。"
+      },
+      {
+        "id": "n3_mock_03-p4r",
+        "kind": "passage",
+        "title": "歩く速さ",
+        "text": "三歳の娘と歩くと、駅までの五分の道が二十分かかる。石を{拾|ひろ}ったり、アリを見たりして、なかなか進まないからだ。以前の私は、「早く、早く」とばかり言っていた。\nある日、時間があったので、娘に合わせてゆっくり歩いてみた。すると、毎日通っている道なのに、知らない花や、おもしろい形の{屋根|やね}が目に入ってきた。急いでいた私は、何も見ていなかったのだ。それからは、休みの日だけでも、娘の速さで歩くことにしている。"
+      },
+      {
+        "id": "n3_mock_03-p5r",
+        "kind": "notice",
+        "title": "秋の川そうじ",
+        "lead": "これは、町の{掲示板|けいじばん}にはってあるお知らせです。",
+        "text": "今年も、町の川をきれいにする「秋の川そうじ」を行います。\n\n日時：10月25日（日）午前8時〜10時\n集合：{中央橋|ちゅうおうばし}の下\n持ち物：{手袋|てぶくろ}、飲み物\n\nごみを入れる{袋|ふくろ}は、町で用意します。長靴は貸し出しますが、サイズによっては足りなくなることがありますので、お持ちの方はご自分のものをはいてきてください。\n申し込みは必要ありません。雨の場合は、11月1日（日）に行います。"
+      },
+      {
+        "id": "n3_mock_03-p6r",
+        "kind": "essay",
+        "title": "昼寝をする会社",
+        "text": "昼ご飯のあと、眠くて仕事が進まない。そんな経験はだれにでもあるだろう。ある会社では、午後一時から三時の間に、十五分だけ昼寝をしてもよいという決まりを作った。\n　始めたころは、社員のほとんどが利用しなかったそうだ。「仕事中に寝ていると思われたくない」と、<u>{周|まわ}りの目を気にした</u>からである。そこで社長は、自分から毎日昼寝をすることにした。社長が寝ているのを見て、社員も少しずつ利用するようになった。\n　一年後に調べてみると、午後の{計算|けいさん}まちがいや書きまちがいが、以前より{減|へ}っていた。一方で、三十分以上寝た人は、起きたあともしばらく頭がぼんやりしてしまうこともわかった。\n　短い休みは、なまけることとは違う。よい仕事をするための{準備|じゅんび}だと考えることもできる。ただし、決まりを作るだけでは人は動かない。上に立つ人がまずやってみせることが大切なのだと、この会社の例は教えてくれる。"
+      },
+      {
+        "id": "n3_mock_03-p7r",
+        "kind": "essay",
+        "title": "ベンチが増えた{商店街|しょうてんがい}",
+        "text": "私の町の{商店街|しょうてんがい}は、十年ほど前から客が{減|へ}りつづけていた。大きなスーパーが駅の向こう側にできたからだ。{商店街|しょうてんがい}の人たちは、値段を下げたり、{祭|まつ}りを開いたりしたが、客は{祭|まつ}りの日しか来なかった。\n　そんなとき、くつ屋の主人が店の前に古いベンチを一つ置いた。自分の母親が、「買い物の途中で座る所がないから、{商店街|しょうてんがい}には行かない」と言ったのがきっかけだったという。すると、買い物をしない人まで座って、おしゃべりをするようになった。それを見て、ほかの店も次々にベンチを置きはじめた。\n　今では、{商店街|しょうてんがい}に三十ほどのベンチがある。長くいる人が増えると、「ついでに果物でも買って帰ろう」という人も出てくる。売り上げは、少しずつだが<u>戻ってきている</u>そうだ。\n　くつ屋の主人は言う。「うちは値段ではスーパーに勝てない。でも、ゆっくりできる場所にはなれるんです」。"
+      },
+      {
+        "id": "n3_mock_03-p8r",
+        "kind": "essay",
+        "title": "最後から二番目",
+        "lead": "これは、会社員の「私」が書いた{文章|ぶんしょう}です。",
+        "text": "去年の秋、私は町のマラソン大会に出た。十キロのコースだ。申し込んだのは、{健康診断|けんこうしんだん}で医者に「もう少し運動しましょう」と言われたからで、走るのが好きだったわけではない。\n　{練習|れんしゅう}を始めたころは、五分走っただけで苦しくなった。会社の{先輩|せんぱい}に話すと、「速く走ろうとするからだよ。{隣|となり}の人と話せるくらいの速さで走ってごらん」と言われた。そのとおりにしてみると、少しずつ長く走れるようになった。三か月後には、八キロを休まずに走れた。\n　大会の日、スタートの合図が鳴ると、{周|まわ}りの人がどんどん私を追い越していった。私は<u>あわててしまい</u>、{練習|れんしゅう}のときよりずっと速く走った。そのせいで、五キロを過ぎたところで足が動かなくなった。歩いていると、後ろから来た七十歳くらいの男性が、「あと半分ですね。ゆっくり行きましょう」と声をかけてくれた。私たちは、仕事や{孫|まご}の話をしながら、話せるくらいの速さで走った。気がつくと、ゴールが見えていた。\n　結果は、最後から二番目だった。いちばん最後は、私に「お先にどうぞ」と言って笑ったあの男性だ。{順位|じゅんい}だけを見れば、はずかしい結果かもしれない。けれども私は、なぜかとてもいい気分だった。自分の速さで進めば、遠くまで行ける。それは、走ることだけの話ではないような気がした。\n　今も私は、週に二回、だれかと話せるくらいの速さで走っている。"
+      },
+      {
+        "id": "n3_mock_03-p9r",
+        "kind": "template",
+        "title": "ふれあいキッチン　2月の料理教室",
+        "art": "pot",
+        "artLabel": "ふれあいキッチン",
+        "lead": "市民センターに置いてある案内です。",
+        "text": "世界の家庭料理を、作って食べて楽しみましょう。どのクラスも一回だけの参加ができます。",
+        "table": {
+          "headers": [
+            "クラス",
+            "曜日・時間",
+            "内容",
+            "参加費"
+          ],
+          "rows": [
+            [
+              {
+                "head": "① インドのカレー",
+                "sub": "{辛|から}さは選べます"
+              },
+              {
+                "head": "毎週火曜日",
+                "sub": "10:30〜13:00"
+              },
+              {
+                "head": "カレー2種類とパン",
+                "sub": "肉を使います"
+              },
+              "2,000円"
+            ],
+            [
+              {
+                "head": "② イタリアのパスタ",
+                "sub": "めんから手作り"
+              },
+              {
+                "head": "毎週木曜日",
+                "sub": "18:30〜21:00"
+              },
+              {
+                "head": "パスタとサラダ",
+                "sub": "肉・{魚|さかな}は使いません"
+              },
+              "2,400円"
+            ],
+            [
+              {
+                "head": "③ {韓国|かんこく}の家庭料理",
+                "sub": "人気のクラス"
+              },
+              {
+                "head": "毎週金曜日",
+                "sub": "19:00〜21:30"
+              },
+              {
+                "head": "なべ料理とおかず3種類",
+                "sub": "肉・{魚|さかな}を使います"
+              },
+              "2,200円"
+            ],
+            [
+              {
+                "head": "④ メキシコの朝ご飯",
+                "sub": "短い時間で作れます"
+              },
+              {
+                "head": "毎週土曜日",
+                "sub": "9:00〜11:00"
+              },
+              {
+                "head": "{卵料理|たまごりょうり}とスープ",
+                "sub": "肉・{魚|さかな}は使いません"
+              },
+              "1,500円"
+            ],
+            [
+              {
+                "head": "⑤ 和食の{基本|きほん}",
+                "sub": "だしの取り方から"
+              },
+              {
+                "head": "{第|だい}2・{第|だい}4日曜日",
+                "sub": "10:00〜13:00"
+              },
+              {
+                "head": "{焼き魚|やきざかな}・みそしる・ご飯",
+                "sub": "{魚|さかな}を使います"
+              },
+              "1,800円"
+            ]
+          ]
+        },
+        "grid": {
+          "title": "参加の方法",
+          "items": [
+            {
+              "title": "① 予約",
+              "body": "参加する日の3日前までに、電話か窓口で予約してください。",
+              "note": "※③は人気があるため、1週間前までです。"
+            },
+            {
+              "title": "② 会員割引",
+              "body": "センターの会員は、参加費が一回300円引きになります。",
+              "note": "※会員になるには、年会費1,000円がかかります。"
+            },
+            {
+              "title": "③ 持ち物",
+              "body": "エプロンとタオルを持ってきてください。",
+              "note": "※エプロンは200円で借りられます。"
+            },
+            {
+              "title": "④ お子さまの参加",
+              "body": "①〜③は中学生以上、④と⑤は小学生以上の方が参加できます。小学生は大人と一緒に参加してください。"
+            }
+          ]
+        },
+        "notes": [
+          "※参加費には{材料費|ざいりょうひ}がふくまれています。",
+          "※当日のキャンセルは、参加費を{全額|ぜんがく}いただきます。"
+        ],
+        "footer": "ふれあい市民センター　TEL：048-555-0172（9:00〜17:00／月曜休み）"
+      }
+    ]
+  },
+  {
+    "id": "n3_mock_04",
+    "title": "N3 Mock Test 4",
+    "level": "N3",
+    "total_points": 120,
+    "time_limit_minutes": 100,
+    "license": "Original content created for Mochingo; not copied from any official exam.",
+    "sections": [
+      {
+        "part": "vocab",
+        "mondai": 1,
+        "key": "m1",
+        "type": "kanji_reading",
+        "instruction_ja": "＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the best reading for the underlined word.",
+        "questions": [
+          {
+            "id": "n3_mock_04-m1-01",
+            "number": 1,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "記録",
+            "stem": "彼はマラソンで、新しい記録を作った。",
+            "options": [
+              "きろく",
+              "ぎろく",
+              "きおく",
+              "きりょく"
+            ],
+            "answer": 1,
+            "explanation": "記録（きろく）= record."
+          },
+          {
+            "id": "n3_mock_04-m1-02",
+            "number": 2,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "訪問",
+            "stem": "来週、取引先の会社を訪問する。",
+            "options": [
+              "ぼうもん",
+              "ほもん",
+              "ほうもん",
+              "ほうかん"
+            ],
+            "answer": 3,
+            "explanation": "訪問（ほうもん）= visit."
+          },
+          {
+            "id": "n3_mock_04-m1-03",
+            "number": 3,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "発展",
+            "stem": "この町は、駅ができてから大きく発展した。",
+            "options": [
+              "はっでん",
+              "はってい",
+              "はつてん",
+              "はってん"
+            ],
+            "answer": 4,
+            "explanation": "発展（はってん）= development."
+          },
+          {
+            "id": "n3_mock_04-m1-04",
+            "number": 4,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "位置",
+            "stem": "地図で学校の位置を確かめた。",
+            "options": [
+              "くらい",
+              "いち",
+              "いじ",
+              "いっち"
+            ],
+            "answer": 2,
+            "explanation": "位置（いち）= position."
+          },
+          {
+            "id": "n3_mock_04-m1-05",
+            "number": 5,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "笑顔",
+            "stem": "子どもたちの笑顔を見ると、元気が出る。",
+            "options": [
+              "わらいがお",
+              "えかお",
+              "えがお",
+              "しょうがん"
+            ],
+            "answer": 3,
+            "explanation": "笑顔（えがお）= smiling face."
+          },
+          {
+            "id": "n3_mock_04-m1-06",
+            "number": 6,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "夢中",
+            "stem": "弟はゲームに夢中で、呼んでも返事をしない。",
+            "options": [
+              "むちゅう",
+              "ゆめなか",
+              "むじゅう",
+              "むうちゅう"
+            ],
+            "answer": 1,
+            "explanation": "夢中（むちゅう）= absorbed in."
+          },
+          {
+            "id": "n3_mock_04-m1-07",
+            "number": 7,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "頼んだ",
+            "stem": "重い{荷物|にもつ}は、店の人に運ぶのを頼んだ。",
+            "options": [
+              "さけんだ",
+              "つかんだ",
+              "たたんだ",
+              "たのんだ"
+            ],
+            "answer": 4,
+            "explanation": "頼む（たのむ）= ask, request."
+          },
+          {
+            "id": "n3_mock_04-m1-08",
+            "number": 8,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "昨夜",
+            "stem": "昨夜は遅くまで仕事をしていた。",
+            "options": [
+              "さやく",
+              "さくや",
+              "きのや",
+              "さくよる"
+            ],
+            "answer": 2,
+            "explanation": "昨夜（さくや）= last night."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 2,
+        "key": "m2",
+        "type": "orthography",
+        "instruction_ja": "＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the correct kanji for the underlined word.",
+        "questions": [
+          {
+            "id": "n3_mock_04-m2-01",
+            "number": 9,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "ほうりつ",
+            "stem": "国のほうりつで、二十歳未満の飲酒は{禁止|きんし}されている。",
+            "options": [
+              "法立",
+              "方律",
+              "法律",
+              "法率"
+            ],
+            "answer": 3,
+            "explanation": "法律 = law."
+          },
+          {
+            "id": "n3_mock_04-m2-02",
+            "number": 10,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "とどく",
+            "stem": "注文した本が、明日とどくそうだ。",
+            "options": [
+              "居く",
+              "届く",
+              "展く",
+              "屈く"
+            ],
+            "answer": 2,
+            "explanation": "届く = be delivered."
+          },
+          {
+            "id": "n3_mock_04-m2-03",
+            "number": 11,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "かんこう",
+            "stem": "京都には、毎年多くのかんこう客が来る。",
+            "options": [
+              "勧光",
+              "歓光",
+              "観行",
+              "観光"
+            ],
+            "answer": 4,
+            "explanation": "観光 = sightseeing."
+          },
+          {
+            "id": "n3_mock_04-m2-04",
+            "number": 12,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "じょうほう",
+            "stem": "インターネットで旅行のじょうほうを集めた。",
+            "options": [
+              "情報",
+              "情法",
+              "状報",
+              "常報"
+            ],
+            "answer": 1,
+            "explanation": "情報 = information."
+          },
+          {
+            "id": "n3_mock_04-m2-05",
+            "number": 13,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "つづけて",
+            "stem": "健康のために、運動をつづけている。",
+            "options": [
+              "綾けて",
+              "読けて",
+              "結けて",
+              "続けて"
+            ],
+            "answer": 4,
+            "explanation": "続ける = continue."
+          },
+          {
+            "id": "n3_mock_04-m2-06",
+            "number": 14,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "しょうらい",
+            "stem": "しょうらい、自分の店を持ちたい。",
+            "options": [
+              "将来",
+              "象来",
+              "将未",
+              "招来"
+            ],
+            "answer": 1,
+            "explanation": "将来 = future."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 3,
+        "key": "m3",
+        "type": "vocab_in_context",
+        "instruction_ja": "（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the word that best fits the blank.",
+        "questions": [
+          {
+            "id": "n3_mock_04-m3-01",
+            "number": 15,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "このシャツは{洗濯|せんたく}したら、（　）子ども用のサイズになってしまった。",
+            "options": [
+              "{包|つつ}んで",
+              "進んで",
+              "{縮|ちぢ}んで",
+              "{沈|しず}んで"
+            ],
+            "answer": 3,
+            "explanation": "縮む = shrink."
+          },
+          {
+            "id": "n3_mock_04-m3-02",
+            "number": 16,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "来月の{家賃|やちん}を（　）のを忘れないでください。",
+            "options": [
+              "{振り込|ふりこ}む",
+              "申し込む",
+              "割り込む",
+              "飛び込む"
+            ],
+            "answer": 1,
+            "explanation": "振り込む = pay by bank transfer."
+          },
+          {
+            "id": "n3_mock_04-m3-03",
+            "number": 17,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "彼女は英語はもちろん、フランス語も（　）話せる。",
+            "options": [
+              "ばらばら",
+              "ふらふら",
+              "ぴかぴか",
+              "ぺらぺら"
+            ],
+            "answer": 4,
+            "explanation": "ぺらぺら = fluently."
+          },
+          {
+            "id": "n3_mock_04-m3-04",
+            "number": 18,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "{面接|めんせつ}では、とても（　）して、うまく話せなかった。",
+            "options": [
+              "満足",
+              "{緊張|きんちょう}",
+              "{興奮|こうふん}",
+              "感動"
+            ],
+            "answer": 2,
+            "explanation": "緊張 = nervousness."
+          },
+          {
+            "id": "n3_mock_04-m3-05",
+            "number": 19,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "チームが勝てるように、みんなで大きな声で（　）した。",
+            "options": [
+              "応対",
+              "{歓迎|かんげい}",
+              "{応援|おうえん}",
+              "支度"
+            ],
+            "answer": 3,
+            "explanation": "応援 = cheering on."
+          },
+          {
+            "id": "n3_mock_04-m3-06",
+            "number": 20,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この薬は苦いが、よく（　）。",
+            "options": [
+              "助ける",
+              "利用する",
+              "治る",
+              "{効|き}く"
+            ],
+            "answer": 4,
+            "explanation": "薬が効く = the medicine works."
+          },
+          {
+            "id": "n3_mock_04-m3-07",
+            "number": 21,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "店の人の（　）がよかったので、また行きたいと思った。",
+            "options": [
+              "サービス",
+              "バランス",
+              "スタイル",
+              "レベル"
+            ],
+            "answer": 1,
+            "explanation": "サービス = service."
+          },
+          {
+            "id": "n3_mock_04-m3-08",
+            "number": 22,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "くわしいことは、（　）の者から説明いたします。",
+            "options": [
+              "本人",
+              "{担当|たんとう}",
+              "相手",
+              "出身"
+            ],
+            "answer": 2,
+            "explanation": "担当の者 = the person in charge."
+          },
+          {
+            "id": "n3_mock_04-m3-09",
+            "number": 23,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "約束の時間を（　）して、一時間も早く着いてしまった。",
+            "options": [
+              "{勘違|かんちが}い",
+              "{言い訳|いいわけ}",
+              "見送り",
+              "{仲|なか}直り"
+            ],
+            "answer": 1,
+            "explanation": "勘違い = misunderstanding, mistake."
+          },
+          {
+            "id": "n3_mock_04-m3-10",
+            "number": 24,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "姉は（　）性格で、小さいことは気にしない。",
+            "options": [
+              "{臆病|おくびょう}な",
+              "地味な",
+              "おおらかな",
+              "{細|こま}かな"
+            ],
+            "answer": 3,
+            "explanation": "おおらかな = easygoing."
+          },
+          {
+            "id": "n3_mock_04-m3-11",
+            "number": 25,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この山の頂上から見る（　）は、すばらしい。",
+            "options": [
+              "見出し",
+              "{眺|なが}め",
+              "見本",
+              "{視線|しせん}"
+            ],
+            "answer": 2,
+            "explanation": "眺め = view."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 4,
+        "key": "m4",
+        "type": "paraphrase",
+        "instruction_ja": "＿＿の文に意味が最も近いものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the sentence closest in meaning.",
+        "questions": [
+          {
+            "id": "n3_mock_04-m4-01",
+            "number": 26,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "あの店の店員は、愛想がいい。",
+            "options": [
+              "あの店の店員は、背が高くてかっこいい。",
+              "あの店の店員は、明るくて感じがいい。",
+              "あの店の店員は、仕事がとても速い。",
+              "あの店の店員は、商品のことをよく知っている。"
+            ],
+            "answer": 2,
+            "explanation": "愛想がいい = friendly."
+          },
+          {
+            "id": "n3_mock_04-m4-02",
+            "number": 27,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "このごろ、よく眠れない。",
+            "options": [
+              "最近、よく眠れない。",
+              "たまに、よく眠れない。",
+              "昨日だけ、よく眠れなかった。",
+              "昔から、よく眠れない。"
+            ],
+            "answer": 1,
+            "explanation": "このごろ = recently."
+          },
+          {
+            "id": "n3_mock_04-m4-03",
+            "number": 28,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "彼は約束をやぶった。",
+            "options": [
+              "彼は約束をしたがらなかった。",
+              "彼は約束を覚えていた。",
+              "彼は約束を守らなかった。",
+              "彼は約束を変えてもらった。"
+            ],
+            "answer": 3,
+            "explanation": "やぶる = break (a promise)."
+          },
+          {
+            "id": "n3_mock_04-m4-04",
+            "number": 29,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "窓ガラスがぴかぴかになった。",
+            "options": [
+              "窓ガラスが割れてしまった。",
+              "窓ガラスがくもってしまった。",
+              "窓ガラスが動かなくなった。",
+              "窓ガラスがとてもきれいになった。"
+            ],
+            "answer": 4,
+            "explanation": "ぴかぴか = shiny clean."
+          },
+          {
+            "id": "n3_mock_04-m4-05",
+            "number": 30,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "その案には反対だ。",
+            "options": [
+              "その案には気がつかなかった。",
+              "その案には{興味|きょうみ}がない。",
+              "その案にはお金がかかる。",
+              "その案には賛成できない。"
+            ],
+            "answer": 4,
+            "explanation": "反対 = opposed."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 5,
+        "key": "m5",
+        "type": "usage",
+        "instruction_ja": "つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the sentence that uses the word correctly.",
+        "questions": [
+          {
+            "id": "n3_mock_04-m5-01",
+            "number": 31,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "くわしい",
+            "stem": "くわしい",
+            "options": [
+              "新しいベッドはくわしくて、よく眠れる。",
+              "森さんは、この町の{歴史|れきし}にくわしい。",
+              "スープがくわしくて、体が{温|あたた}まった。",
+              "夜空の{星|ほし}が、とてもくわしく光っている。"
+            ],
+            "answer": 2,
+            "explanation": "〜にくわしい = know a lot about."
+          },
+          {
+            "id": "n3_mock_04-m5-02",
+            "number": 32,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "なつかしい",
+            "stem": "なつかしい",
+            "options": [
+              "小学校の写真を見て、なつかしい気持ちになった。",
+              "明日の旅行がなつかしくて、眠れない。",
+              "この料理は、{塩|しお}を入れすぎてなつかしい。",
+              "初めて来た町なので、なつかしくて道に迷った。"
+            ],
+            "answer": 1,
+            "explanation": "なつかしい = nostalgic."
+          },
+          {
+            "id": "n3_mock_04-m5-03",
+            "number": 33,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "延期",
+            "stem": "延期",
+            "options": [
+              "会議が{延期|えんき}して、夜の九時までかかった。",
+              "道路を{延期|えんき}して、{隣|となり}の町とつなげた。",
+              "大雨のため、試合は来週に{延期|えんき}された。",
+              "髪が{延期|えんき}したので、美容院に行った。"
+            ],
+            "answer": 3,
+            "explanation": "延期 = postponement."
+          },
+          {
+            "id": "n3_mock_04-m5-04",
+            "number": 34,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "すれちがう",
+            "stem": "すれちがう",
+            "options": [
+              "風が強くて、ドアがすれちがった。",
+              "テストで、二つの問題をすれちがった。",
+              "くつを左右すれちがって、はいてしまった。",
+              "駅の{階段|かいだん}で、昔の先生とすれちがった。"
+            ],
+            "answer": 4,
+            "explanation": "すれちがう = pass by each other."
+          },
+          {
+            "id": "n3_mock_04-m5-05",
+            "number": 35,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "発明",
+            "stem": "発明",
+            "options": [
+              "電話を発明した人の本を読んだ。",
+              "なくしたかぎを、{机|つくえ}の下で発明した。",
+              "来月の予定を、会議で発明した。",
+              "近所で、おいしいパン屋を発明した。"
+            ],
+            "answer": 1,
+            "explanation": "発明 = invention."
+          }
+        ]
+      },
+      {
+        "part": "grammar",
+        "mondai": 1,
+        "key": "g1",
+        "type": "grammar_fill",
+        "instruction_ja": "つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the grammar expression that best fits the blank.",
+        "questions": [
+          {
+            "id": "n3_mock_04-g1-01",
+            "number": 36,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "先生に相談した（　）、この大学を受けることに決めた。",
+            "options": [
+              "ばかりに",
+              "うちに",
+              "とおりで",
+              "うえで"
+            ],
+            "answer": 4,
+            "explanation": "〜たうえで = after doing (carefully)."
+          },
+          {
+            "id": "n3_mock_04-g1-02",
+            "number": 37,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "どんなに忙しく（　）、朝ご飯は必ず食べるようにしている。",
+            "options": [
+              "たら",
+              "ては",
+              "ても",
+              "ながら"
+            ],
+            "answer": 3,
+            "explanation": "どんなに〜ても = no matter how."
+          },
+          {
+            "id": "n3_mock_04-g1-03",
+            "number": 38,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この町は、昔に（　）、ずいぶんにぎやかになった。",
+            "options": [
+              "加えて",
+              "{比|くら}べて",
+              "関して",
+              "対して"
+            ],
+            "answer": 2,
+            "explanation": "〜に比べて = compared to."
+          },
+          {
+            "id": "n3_mock_04-g1-04",
+            "number": 39,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "彼が来ない（　）、会議を始めることができない。",
+            "options": [
+              "ことには",
+              "ものには",
+              "ばかりか",
+              "とともに"
+            ],
+            "answer": 1,
+            "explanation": "〜ないことには = unless."
+          },
+          {
+            "id": "n3_mock_04-g1-05",
+            "number": 40,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "子どもに（　）と思って、本を{何冊|なんさつ}も買ってきた。",
+            "options": [
+              "読ませよう",
+              "読まれよう",
+              "読めよう",
+              "読もう"
+            ],
+            "answer": 1,
+            "explanation": "Causative volitional: intend to have them read."
+          },
+          {
+            "id": "n3_mock_04-g1-06",
+            "number": 41,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "お客様がお待ちです。すぐに会議室へ（　）ください。",
+            "options": [
+              "お越しして",
+              "お越しいたし",
+              "お越し",
+              "お越しに"
+            ],
+            "answer": 3,
+            "explanation": "お越しください = please come (honorific)."
+          },
+          {
+            "id": "n3_mock_04-g1-07",
+            "number": 42,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "あの人は、知っている（　）、知らないふりをしている。",
+            "options": [
+              "からこそ",
+              "くせに",
+              "ために",
+              "ように"
+            ],
+            "answer": 2,
+            "explanation": "〜くせに = even though (criticism)."
+          },
+          {
+            "id": "n3_mock_04-g1-08",
+            "number": 43,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "今日は一日中雨が降っ（　）で、{洗濯|せんたく}ができなかった。",
+            "options": [
+              "ていたり",
+              "たまま",
+              "たばかり",
+              "たりやんだり"
+            ],
+            "answer": 4,
+            "explanation": "〜たりやんだり = on and off."
+          },
+          {
+            "id": "n3_mock_04-g1-09",
+            "number": 44,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "弟は、部屋に入った（　）、ベッドに倒れて寝てしまった。",
+            "options": [
+              "最中",
+              "次{第|だい}",
+              "以来",
+              "とたん"
+            ],
+            "answer": 4,
+            "explanation": "〜たとたん = the moment."
+          },
+          {
+            "id": "n3_mock_04-g1-10",
+            "number": 45,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "このスープは、もう少し{塩|しお}を入れる（　）、おいしくなりますよ。",
+            "options": [
+              "と",
+              "ては",
+              "まで",
+              "のに"
+            ],
+            "answer": 1,
+            "explanation": "〜と = if/when (natural result)."
+          },
+          {
+            "id": "n3_mock_04-g1-11",
+            "number": 46,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "駅前にできた店は、安い（　）味もよくて、毎日こんでいる。",
+            "options": [
+              "わりに",
+              "うえに",
+              "かわりに",
+              "くせに"
+            ],
+            "answer": 2,
+            "explanation": "〜うえに = in addition."
+          },
+          {
+            "id": "n3_mock_04-g1-12",
+            "number": 47,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "やると言った（　）、最後までやるしかない。",
+            "options": [
+              "ところで",
+              "ばかりで",
+              "からには",
+              "からでは"
+            ],
+            "answer": 3,
+            "explanation": "〜からには = now that."
+          },
+          {
+            "id": "n3_mock_04-g1-13",
+            "number": 48,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "A「駅まで車で（　）よ。」B「ありがとうございます。お願いします。」",
+            "options": [
+              "送ってもらいます",
+              "送ってあげます",
+              "送られます",
+              "送ってくれます"
+            ],
+            "answer": 2,
+            "explanation": "The speaker offers to do it."
+          }
+        ]
+      },
+      {
+        "part": "grammar",
+        "mondai": 2,
+        "key": "g2",
+        "type": "sentence_order",
+        "instruction_ja": "つぎの文の ★ に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the phrase that goes in the ★ position.",
+        "questions": [
+          {
+            "id": "n3_mock_04-g2-01",
+            "number": 49,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この歌を ＿＿ ＿＿ ★ ＿＿ なつかしくなる。",
+            "options": [
+              "聞く",
+              "たびに",
+              "思い出して",
+              "学生のころを"
+            ],
+            "correct_order": [
+              1,
+              2,
+              4,
+              3
+            ],
+            "answer": 4,
+            "correct_sentence": "この歌を聞くたびに学生のころを思い出してなつかしくなる。",
+            "explanation": "〜たびに = every time."
+          },
+          {
+            "id": "n3_mock_04-g2-02",
+            "number": 50,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "今度の旅行は ＿＿ ＿＿ ★ ＿＿ なるだろう。",
+            "options": [
+              "雨さえ",
+              "ものに",
+              "降らなければ",
+              "楽しい"
+            ],
+            "correct_order": [
+              1,
+              3,
+              4,
+              2
+            ],
+            "answer": 4,
+            "correct_sentence": "今度の旅行は雨さえ降らなければ楽しいものになるだろう。",
+            "explanation": "〜さえ〜ば = as long as."
+          },
+          {
+            "id": "n3_mock_04-g2-03",
+            "number": 51,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "明日までに ＿＿ ＿＿ ★ ＿＿ ではないだろうか。",
+            "options": [
+              "のは",
+              "{無理|むり}",
+              "この仕事を",
+              "終わらせる"
+            ],
+            "correct_order": [
+              3,
+              4,
+              1,
+              2
+            ],
+            "answer": 1,
+            "correct_sentence": "明日までにこの仕事を終わらせるのは{無理|むり}ではないだろうか。",
+            "explanation": "〜のは無理ではないだろうか."
+          },
+          {
+            "id": "n3_mock_04-g2-04",
+            "number": 52,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "父は ＿＿ ＿＿ ★ ＿＿ 返事をしない。",
+            "options": [
+              "読んだまま",
+              "新聞を",
+              "聞いても",
+              "何を"
+            ],
+            "correct_order": [
+              4,
+              3,
+              2,
+              1
+            ],
+            "answer": 2,
+            "correct_sentence": "父は何を聞いても新聞を読んだまま返事をしない。",
+            "explanation": "〜たまま = while remaining."
+          },
+          {
+            "id": "n3_mock_04-g2-05",
+            "number": 53,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "外国で ＿＿ ★ ＿＿ ＿＿ わかった。",
+            "options": [
+              "生活してみて",
+              "自分の国の",
+              "はじめて",
+              "よさが"
+            ],
+            "correct_order": [
+              1,
+              3,
+              2,
+              4
+            ],
+            "answer": 3,
+            "correct_sentence": "外国で生活してみてはじめて自分の国のよさがわかった。",
+            "explanation": "〜てはじめて = only after."
+          }
+        ]
+      },
+      {
+        "part": "grammar",
+        "mondai": 3,
+        "key": "g3",
+        "type": "passage_cloze",
+        "instruction_ja": "つぎの文章を読んで、文章全体の内容を考えて、[54]から[58]の中に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Read the passage and choose the best expression for each blank.",
+        "questions": [
+          {
+            "id": "n3_mock_04-g3-01",
+            "number": 54,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_04-p1",
+            "target": null,
+            "stem": "[54]",
+            "options": [
+              "切っておいたのだ",
+              "切ってもらったのだ",
+              "切れそうにないのだ",
+              "切れてしまったのだ"
+            ],
+            "answer": 4,
+            "explanation": "Bad luck: the battery ran out."
+          },
+          {
+            "id": "n3_mock_04-g3-02",
+            "number": 55,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_04-p1",
+            "target": null,
+            "stem": "[55]",
+            "options": [
+              "かかせてくれた",
+              "かいてもらった",
+              "かいてくれた",
+              "かいてあげた"
+            ],
+            "answer": 3,
+            "explanation": "The woman drew it for me."
+          },
+          {
+            "id": "n3_mock_04-g3-03",
+            "number": 56,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_04-p1",
+            "target": null,
+            "stem": "[56]",
+            "options": [
+              "すると",
+              "ところで",
+              "それとも",
+              "なぜなら"
+            ],
+            "answer": 1,
+            "explanation": "すると = and then (I found)."
+          },
+          {
+            "id": "n3_mock_04-g3-04",
+            "number": 57,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_04-p1",
+            "target": null,
+            "stem": "[57]",
+            "options": [
+              "ものではない",
+              "かもしれない",
+              "はずがない",
+              "に決まっていない"
+            ],
+            "answer": 2,
+            "explanation": "かもしれない…けれども."
+          },
+          {
+            "id": "n3_mock_04-g3-05",
+            "number": 58,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_04-p1",
+            "target": null,
+            "stem": "[58]",
+            "options": [
+              "とるところだ",
+              "とられている",
+              "とってある",
+              "とっている最中だ"
+            ],
+            "answer": 3,
+            "explanation": "〜てある = kept on purpose."
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 4,
+        "key": "r4",
+        "type": "reading_short",
+        "instruction_ja": "つぎの(1)から(4)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Read each short text and answer the question.",
+        "questions": [
+          {
+            "id": "n3_mock_04-r4-01",
+            "number": 59,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_04-p2r",
+            "target": null,
+            "stem": "三日前に、この図書館で{財布|さいふ}をなくした人は、どうすればよいか。",
+            "options": [
+              "一週間待ってから、図書館に電話する。",
+              "図書館の{一階|いっかい}の受付に行く。",
+              "{中央警察署|ちゅうおうけいさつしょ}に聞いてみる。",
+              "市役所の「忘れ物センター」に行く。"
+            ],
+            "answer": 3,
+            "explanation": "財布は「その日のうちに警察に届けています」とある。"
+          },
+          {
+            "id": "n3_mock_04-r4-02",
+            "number": 60,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_04-p3r",
+            "target": null,
+            "stem": "{岡本|おかもと}さんがこのメールに返事をしなかった場合、どうなるか。",
+            "options": [
+              "2週間後に、3点が一緒に送られてくる。",
+              "3点の注文が、すべて取り消される。",
+              "送料を2回分払うことになる。",
+              "マグカップ以外の2点が、先に送られてくる。"
+            ],
+            "answer": 4,
+            "explanation": "「お返事がない場合は、(2)の方法で」とある。"
+          },
+          {
+            "id": "n3_mock_04-r4-03",
+            "number": 61,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_04-p4r",
+            "target": null,
+            "stem": "{筆者|ひっしゃ}は、まちがいノートのどんなところがよかったと言っているか。",
+            "options": [
+              "まちがえた問題を、先生に直してもらえるところ",
+              "まちがえた原因がわかり、何をすればよいかわかるところ",
+              "テストに出る問題が、前もってわかるところ",
+              "自分がだめだと感じるので、前よりもっと努力するようになるところ"
+            ],
+            "answer": 2,
+            "explanation": "「次にすることを教えてくれた」。"
+          },
+          {
+            "id": "n3_mock_04-r4-04",
+            "number": 62,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_04-p5r",
+            "target": null,
+            "stem": "4月1日からの3番バスについて、正しいものはどれか。",
+            "options": [
+              "平日の朝7時台は、今までよりバスが多くなる。",
+              "「病院前」には、工事のため止まらなくなる。",
+              "新しい時刻表は、病院でもらうことができる。",
+              "土曜日の昼は、今までよりバスが少なくなる。"
+            ],
+            "answer": 1,
+            "explanation": "「平日の朝7時台は…6本に増えます」。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 5,
+        "key": "r5",
+        "type": "reading_medium",
+        "instruction_ja": "つぎの(1)と(2)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Read the medium passages and answer the questions.",
+        "questions": [
+          {
+            "id": "n3_mock_04-r5-01",
+            "number": 63,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_04-p6r",
+            "target": null,
+            "stem": "{無人|むじん}の店について、店の人にとってよい点は何か。",
+            "options": [
+              "客とゆっくり話ができること",
+              "カメラを置かなくてもよいこと",
+              "商品を安く仕入れられること",
+              "人を{雇|やと}わなくても、長い時間店を開けられること"
+            ],
+            "answer": 4,
+            "explanation": "「働く人を集めなくてもよく、夜中でも店を開けておける」。"
+          },
+          {
+            "id": "n3_mock_04-r5-02",
+            "number": 64,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_04-p6r",
+            "target": null,
+            "stem": "<u>問題がないわけではない</u>とあるが、どんな問題があるか。",
+            "options": [
+              "夜中に客が集まってうるさいこと",
+              "品物の種類が少ないこと",
+              "お金を払わない人がいること",
+              "{機械|きかい}やカードの使い方が難しいこと"
+            ],
+            "answer": 3,
+            "explanation": "直後に「お金を払わずに持っていく人がいる」とある。"
+          },
+          {
+            "id": "n3_mock_04-r5-03",
+            "number": 65,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_04-p6r",
+            "target": null,
+            "stem": "{筆者|ひっしゃ}は、家の近くの{無人|むじん}の店について、どう感じているか。",
+            "options": [
+              "店員はいなくても、人とのつながりが感じられる。",
+              "店の人が返事を書くのは、大変そうだ。",
+              "店員がいないので、とてもさびしい感じがする。",
+              "ノートに{文句|もんく}を書く客が多くて、残念だ。"
+            ],
+            "answer": 1,
+            "explanation": "「ちゃんと人の声があるように感じられる」。"
+          },
+          {
+            "id": "n3_mock_04-r5-04",
+            "number": 66,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_04-p7r",
+            "target": null,
+            "stem": "ケーキの実験で、どんなことがわかったか。",
+            "options": [
+              "白い色のケーキのほうが、黒い色のケーキより{甘|あま}かった。",
+              "{皿|さら}の色によって、{甘|あま}さの感じ方が違った。",
+              "黒い{皿|さら}のケーキのほうが、多く食べられた。",
+              "{皿|さら}の色は、味の感じ方に関係がなかった。"
+            ],
+            "answer": 2,
+            "explanation": "白い皿で食べた人のほうが「甘い」と答えた。"
+          },
+          {
+            "id": "n3_mock_04-r5-05",
+            "number": 67,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_04-p7r",
+            "target": null,
+            "stem": "<u>そのためだ</u>とあるが、「その」は何を指しているか。",
+            "options": [
+              "目を閉じると、食欲がなくなってしまうこと",
+              "{甘|あま}い物より、{辛|から}い物のほうがわかりやすいこと",
+              "{舌|した}だけで、食べ物の味を正しく感じられること",
+              "目で見て予想したことが、味の感じ方に{影響|えいきょう}すること"
+            ],
+            "answer": 4,
+            "explanation": "直前の「予想は、実際の味の感じ方に影響する」を指す。"
+          },
+          {
+            "id": "n3_mock_04-r5-06",
+            "number": 68,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_04-p7r",
+            "target": null,
+            "stem": "「私」の母が黒い茶わんを使ったのは、なぜか。",
+            "options": [
+              "祖父が黒い色を好きだったから",
+              "黒い茶わんのほうが軽くて持ちやすいから",
+              "白いご飯が、祖父に見えやすくなるから",
+              "黒い色を見ると、ご飯がもっと{甘|あま}く感じられるから"
+            ],
+            "answer": 3,
+            "explanation": "白い茶わんでは、ご飯がよく見えなかったため。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 6,
+        "key": "r6",
+        "type": "reading_long",
+        "instruction_ja": "つぎの文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Read the long passage and answer the questions.",
+        "questions": [
+          {
+            "id": "n3_mock_04-r6-01",
+            "number": 69,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_04-p8r",
+            "target": null,
+            "stem": "父が、わざと負けなかったのはなぜか。",
+            "options": [
+              "「私」が{泣|な}くところを見たくなかったから",
+              "母に、勝たせるなと言われていたから",
+              "{将棋|しょうぎ}に負けるのが、とてもくやしかったから",
+              "「私」を、一人の相手として大切に考えていたから"
+            ],
+            "answer": 4,
+            "explanation": "第4段落で「一人の相手として向き合ってくれていた」と気づく。"
+          },
+          {
+            "id": "n3_mock_04-r6-02",
+            "number": 70,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_04-p8r",
+            "target": null,
+            "stem": "<u>それは失礼だよ</u>とあるが、「それ」は何を指しているか。",
+            "options": [
+              "「私」と、毎週{将棋|しょうぎ}をすること",
+              "わざと負けて、「私」に勝たせること",
+              "「私」が、負けて{泣|な}くこと",
+              "母が、{将棋|しょうぎ}を見ていること"
+            ],
+            "answer": 2,
+            "explanation": "母の「一回くらい勝たせてあげたら」を受けている。"
+          },
+          {
+            "id": "n3_mock_04-r6-03",
+            "number": 71,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_04-p8r",
+            "target": null,
+            "stem": "中学生になってから、「私」と父の関係はどうなったか。",
+            "options": [
+              "話すことが{減|へ}って、何を話せばいいかわからなくなった。",
+              "大きなけんかをして、話をしなくなった。",
+              "{将棋|しょうぎ}の話だけは、続けるようになった。",
+              "部活動のことを相談するようになり、前よりもっと{仲|なか}がよくなった。"
+            ],
+            "answer": 1,
+            "explanation": "「けんかをしたわけではない」とある。"
+          },
+          {
+            "id": "n3_mock_04-r6-04",
+            "number": 72,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_04-p8r",
+            "target": null,
+            "stem": "この{文章|ぶんしょう}の内容と合っているものはどれか。",
+            "options": [
+              "父は、大人になった「私」にわざと負けてくれた。",
+              "「私」は、父に勝ったことをすぐに母に話した。",
+              "{将棋|しょうぎ}をしたことで、「私」は父の気持ちに気づいた。",
+              "「私」は、もう父と{将棋|しょうぎ}をしないつもりだ。"
+            ],
+            "answer": 3,
+            "explanation": "勝ったとき、父の昔の言葉の意味がわかった。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 7,
+        "key": "r7",
+        "type": "info_retrieval",
+        "instruction_ja": "下のページは、「しおかぜ水族館」の案内です。質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Use the aquarium guide below to answer the questions.",
+        "questions": [
+          {
+            "id": "n3_mock_04-r7-01",
+            "number": 73,
+            "type": "info_retrieval",
+            "weight": 5,
+            "passage_id": "n3_mock_04-p9r",
+            "target": null,
+            "stem": "パクさんは、日曜日に、妻と小学生の娘と5歳の息子の四人で水族館へ行く。娘はペンギンにえさをやりたいと言っている。Ⓑには娘とパクさんの二人だけが参加する。四人が払うお金は、全部でいくらか。",
+            "options": [
+              "4,500円",
+              "5,400円",
+              "4,800円",
+              "4,200円"
+            ],
+            "answer": 3,
+            "explanation": "大人1,800×2＋小学生600＋5歳は無料＝4,200円。Ⓑは300×2＝600円。合計4,800円。"
+          },
+          {
+            "id": "n3_mock_04-r7-02",
+            "number": 74,
+            "type": "info_retrieval",
+            "weight": 5,
+            "passage_id": "n3_mock_04-p9r",
+            "target": null,
+            "stem": "この案内の内容と合っているものはどれか。",
+            "options": [
+              "「夜の海の話」は、日曜日の15時30分からも行われる。",
+              "土曜日には、イルカショーを16時からも見ることができる。",
+              "水族館の{裏側|うらがわ}ツアーは、平日でも参加できる。",
+              "ペンギンの食事に参加するには、前の日までに電話で予約する。"
+            ],
+            "answer": 2,
+            "explanation": "Ⓐは「土日は16:00もあります」。"
+          }
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "id": "n3_mock_04-p1",
+        "kind": "cloze",
+        "title": "手でかいた地図",
+        "text": "先月、知らない町で道に迷った。運の悪いことに、スマートフォンの電池が[54]。しかたなく、近くの花屋に入って、美術館への行き方を聞いた。\n　店の女性は、すぐに紙とペンを出して、地図を[55]。大きな道だけでなく、「ここにポスト」「犬のいる家」といった{目印|めじるし}まで書いてある。私はお礼を言って、その地図のとおりに歩いた。[56]、本当に犬のいる家があり、犬は私を見てうれしそうに{尾|お}を{振|ふ}った。\n　スマートフォンなら、もっと早く着いた[57]。けれども、あのとき見た町の様子を、私は今でもはっきり思い出せる。手でかいた地図には、道だけでなく、その人が毎日見ている景色もかかれていた。私はその地図を、{捨|す}てずに大切に[58]。"
+      },
+      {
+        "id": "n3_mock_04-p2r",
+        "kind": "notice",
+        "title": "忘れ物をした方へ",
+        "lead": "これは、図書館の入口にはってあるお知らせです。",
+        "text": "館内で見つかった忘れ物は、{一階|いっかい}の受付で一週間お{預|あず}かりしています。心当たりのある方は、受付にお越しください。受け取りには、お名前を確認できるものが必要です。\n一週間を過ぎた物は、市役所の「忘れ物センター」に送ります。センターでは三か月間お{預|あず}かりします。\nただし、{財布|さいふ}や{携帯電話|けいたいでんわ}などの大切な物は、その日のうちに警察に{届|とど}けています。なくされた方は、図書館ではなく、{中央警察署|ちゅうおうけいさつしょ}にお問い合わせください。"
+      },
+      {
+        "id": "n3_mock_04-p3r",
+        "kind": "email",
+        "title": "件名：ご注文の商品について",
+        "lead": "これは、インターネットの店から{届|とど}いたメールです。",
+        "text": "{岡本|おかもと}様\n\nこのたびは、ご注文ありがとうございます。\nご注文いただいた3点のうち、「{青|あお}いマグカップ」が売り切れとなっており、次に入るのは2週間後の予定です。\n{申し訳|もうしわけ}ございませんが、次のどちらかをお選びいただき、明日までにお返事をお願いいたします。\n\n(1) マグカップが入ってから、3点まとめてお送りする。\n(2) 先に2点をお送りし、マグカップは後からお送りする。送料は1回分だけいただきます。\n\nお返事がない場合は、(2)の方法でお送りします。"
+      },
+      {
+        "id": "n3_mock_04-p4r",
+        "kind": "passage",
+        "title": "まちがいノート",
+        "text": "高校生のとき、数学の先生に「まちがいノートを作りなさい」と言われた。テストでまちがえた問題だけを集めて、なぜまちがえたのかを書くノートだ。はじめは、自分のだめなところばかり見るようで、いやだった。\nところが、半年続けてみると、同じようなまちがいを何度もしていることがわかった。私は{計算|けいさん}が苦手なのではなく、問題を最後まで読んでいなかったのだ。原因がわかれば、直すことができる。あのノートは、私の弱いところではなく、次にすることを教えてくれた。"
+      },
+      {
+        "id": "n3_mock_04-p5r",
+        "kind": "notice",
+        "title": "3番バスをご利用のお客様へ",
+        "lead": "これは、バス{停|てい}にはってあるお知らせです。",
+        "text": "4月1日から、3番バスの時刻が変わります。\n平日の朝7時台は、今まで1時間に4本でしたが、6本に増えます。その代わり、昼の12時から3時までは、1時間に3本から2本に{減|へ}ります。土曜日と日曜日は、今までどおりです。\nまた、「病院前」は、工事のため3月末まで止まりませんでしたが、4月1日からは、また止まるようになります。\n新しい時刻表は、バスの中でも配っています。"
+      },
+      {
+        "id": "n3_mock_04-p6r",
+        "kind": "essay",
+        "title": "店員のいない店",
+        "text": "道のそばに小さな{棚|たな}があり、野菜が{並|なら}んでいる。店員はいない。客は、箱にお金を入れて、好きな野菜を持って帰る。昔から{田舎|いなか}でよく見られる「{無人販売所|むじんはんばいじょ}」だ。\n　最近、これが町の中にも増えている。売っているのは野菜だけではない。{冷凍|れいとう}のギョーザや、ケーキ、本や服まである。店の人にとっては、働く人を集めなくてもよく、夜中でも店を開けておけるのが大きな利点だ。客にとっても、人と話さずに、好きな時間にゆっくり選べるのがいいらしい。\n　もちろん、<u>問題がないわけではない</u>。お金を払わずに持っていく人がいるのだ。そのため、カメラを置いたり、カードでしか払えないようにしたりする店も多い。\n　私の家の近くの{無人|むじん}の店には、小さなノートが置いてある。「ギョーザ、おいしかったです」「次はエビも入れてください」。客が書いた言葉に、店の人が短い返事を書いている。人がいない店なのに、そこにはちゃんと人の声があるように感じられる。"
+      },
+      {
+        "id": "n3_mock_04-p7r",
+        "kind": "essay",
+        "title": "色で変わる食事",
+        "text": "同じ料理でも、{皿|さら}の色が変わると、おいしさの感じ方が変わることがあるという。ある実験では、同じ味のケーキを、白い{皿|さら}と黒い{皿|さら}にのせて食べてもらった。すると、白い{皿|さら}で食べた人のほうが「{甘|あま}い」と答えたそうだ。\n　私たちは、{舌|した}だけで味わっているのではない。まず目で見て、「{甘|あま}そうだ」「{辛|から}そうだ」と予想してから口に入れている。予想は、実際の味の感じ方に{影響|えいきょう}する。目を閉じて食べると、何を食べているのかわからなくなることがあるのも、<u>そのためだ</u>。\n　この話を聞いて、私は祖父のことを思い出した。病気で食欲がなくなった祖父に、母はいつも、白いご飯を黒い茶わんに入れて出していた。祖父は目が悪くなっていて、白い茶わんでは、ご飯がどれだけ残っているのかよく見えなかったからだ。茶わんを変えてから、祖父は残さず食べるようになった。\n　色は、おいしさだけでなく、食べやすさも作ってくれる。毎日の食事で{皿|さら}を選ぶことは、小さいけれど、大切な思いやりなのかもしれない。"
+      },
+      {
+        "id": "n3_mock_04-p8r",
+        "kind": "essay",
+        "title": "父との{将棋|しょうぎ}",
+        "lead": "これは、大学生の「私」が書いた{文章|ぶんしょう}です。",
+        "text": "小学生のころ、日曜日の夜はいつも父と{将棋|しょうぎ}をした。父は強く、私は一度も勝ったことがなかった。わざと負けてくれることもなかったので、私はよく{泣|な}いた。母が「一回くらい勝たせてあげたら」と言っても、父は「<u>それは失礼だよ</u>」と答えるだけだった。当時の私には、その意味がわからなかった。\n　中学生になると、部活動や友だちとの約束が増えて、{将棋|しょうぎ}をすることはなくなった。父と話すことも、だんだん少なくなった。けんかをしたわけではない。ただ、何を話せばいいのか、わからなかったのだ。\n　今年の正月、実家に帰ると、部屋のすみに{将棋|しょうぎ}の箱があった。何となく「やる？」と聞くと、父は少しおどろいた顔をして、すぐに箱を開けた。私たちは、ほとんど話さずに{将棋|しょうぎ}をさした。途中で、父が長い間考えこんだ。そして、「まいりました」と頭を下げた。初めて勝ったのだ。\n　うれしいはずなのに、私は何と言えばいいかわからなかった。父は、本気で負けた顔をしていた。そのとき、子どものころの父の言葉を思い出した。父は、小さかった私を、子どもだからと軽く見ずに、一人の相手として向き合ってくれていたのだ。わざと負けないことが、父の私に対する{礼儀|れいぎ}だったのだろう。\n　帰りの電車で、父から短いメッセージが{届|とど}いた。「次は負けない」。私は笑って、「いつでもどうぞ」と返した。"
+      },
+      {
+        "id": "n3_mock_04-p9r",
+        "kind": "template",
+        "title": "しおかぜ水族館　ご利用案内",
+        "art": "fish",
+        "artLabel": "しおかぜ水族館",
+        "lead": "水族館のホームページに出ている案内です。",
+        "text": "開館時間：9:30〜17:00（入館は16:00まで）　休館日：毎週水曜日",
+        "table": {
+          "headers": [
+            "イベント",
+            "時間",
+            "場所・定員",
+            "料金（入館料とは別）"
+          ],
+          "rows": [
+            [
+              {
+                "head": "Ⓐ イルカショー",
+                "sub": "約20分"
+              },
+              {
+                "head": "11:00／14:00",
+                "sub": "土日は16:00もあります"
+              },
+              {
+                "head": "屋外プール",
+                "sub": "定員なし"
+              },
+              "{無料|むりょう}"
+            ],
+            [
+              {
+                "head": "Ⓑ ペンギンの食事",
+                "sub": "えさをやることができます"
+              },
+              {
+                "head": "10:30／15:00",
+                "sub": "約15分"
+              },
+              {
+                "head": "ペンギン広場",
+                "sub": "{各|かく}回20名"
+              },
+              "300円"
+            ],
+            [
+              {
+                "head": "Ⓒ 水族館の{裏側|うらがわ}ツアー",
+                "sub": "{飼育係|しいくがかり}がご案内"
+              },
+              {
+                "head": "13:00",
+                "sub": "約40分・土日だけ"
+              },
+              {
+                "head": "入口に集合",
+                "sub": "15名"
+              },
+              "500円"
+            ],
+            [
+              {
+                "head": "Ⓓ 夜の海の話",
+                "sub": "スライドを使った話"
+              },
+              {
+                "head": "15:30",
+                "sub": "約30分・平日だけ"
+              },
+              {
+                "head": "2{階|かい}ホール",
+                "sub": "50名"
+              },
+              "{無料|むりょう}"
+            ]
+          ]
+        },
+        "grid": {
+          "title": "料金と申し込み",
+          "items": [
+            {
+              "title": "① 入館料",
+              "body": "大人1,800円、中学生・高校生1,000円、小学生600円。小学生になる前のお子さまは{無料|むりょう}です。"
+            },
+            {
+              "title": "② {団体割引|だんたいわりびき}",
+              "body": "10名以上のグループは、入館料が一人200円引きになります。",
+              "note": "※前の日までに電話で予約してください。"
+            },
+            {
+              "title": "③ イベントの申し込み",
+              "body": "ⒷとⒸは、当日の朝9:30から入口の受付で申し込めます。{先着順|せんちゃくじゅん}です。",
+              "note": "※電話での予約はできません。"
+            },
+            {
+              "title": "④ イベントの{対象|たいしょう}",
+              "body": "Ⓒは小学生以上の方が参加できます。暗い場所を通るので、小学生は大人と一緒に参加してください。"
+            }
+          ]
+        },
+        "notes": [
+          "※天気が悪いとき、Ⓐは中止になることがあります。",
+          "※館内で食事ができるのは、1{階|かい}の休けい所だけです。"
+        ],
+        "footer": "しおかぜ水族館　TEL：0467-55-0119"
+      }
+    ]
+  },
+  {
+    "id": "n3_mock_05",
+    "title": "N3 Mock Test 5",
+    "level": "N3",
+    "total_points": 120,
+    "time_limit_minutes": 100,
+    "license": "Original content created for Mochingo; not copied from any official exam.",
+    "sections": [
+      {
+        "part": "vocab",
+        "mondai": 1,
+        "key": "m1",
+        "type": "kanji_reading",
+        "instruction_ja": "＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the best reading for the underlined word.",
+        "questions": [
+          {
+            "id": "n3_mock_05-m1-01",
+            "number": 1,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "実力",
+            "stem": "試合では、自分の実力を全部出すことができた。",
+            "options": [
+              "じつりき",
+              "じっりょく",
+              "みりょく",
+              "じつりょく"
+            ],
+            "answer": 4,
+            "explanation": "実力（じつりょく）= real ability."
+          },
+          {
+            "id": "n3_mock_05-m1-02",
+            "number": 2,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "感謝",
+            "stem": "お世話になった先生に、感謝の手紙を書いた。",
+            "options": [
+              "かんしゃ",
+              "がんしゃ",
+              "かんさ",
+              "かんじゃ"
+            ],
+            "answer": 1,
+            "explanation": "感謝（かんしゃ）= gratitude."
+          },
+          {
+            "id": "n3_mock_05-m1-03",
+            "number": 3,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "応募",
+            "stem": "写真のコンテストに応募してみた。",
+            "options": [
+              "おうも",
+              "おうぼう",
+              "おうぼ",
+              "おんぼ"
+            ],
+            "answer": 3,
+            "explanation": "応募（おうぼ）= apply, enter."
+          },
+          {
+            "id": "n3_mock_05-m1-04",
+            "number": 4,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "成績",
+            "stem": "今学期は、成績がとてもよかった。",
+            "options": [
+              "じょうせき",
+              "せいせき",
+              "せせき",
+              "せいせい"
+            ],
+            "answer": 2,
+            "explanation": "成績（せいせき）= grades."
+          },
+          {
+            "id": "n3_mock_05-m1-05",
+            "number": 5,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "得意",
+            "stem": "私の得意な科目は、理科です。",
+            "options": [
+              "とおくい",
+              "どくい",
+              "とくい",
+              "とくぎ"
+            ],
+            "answer": 3,
+            "explanation": "得意（とくい）= good at."
+          },
+          {
+            "id": "n3_mock_05-m1-06",
+            "number": 6,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "減って",
+            "stem": "この村の人口は、年々減っている。",
+            "options": [
+              "へって",
+              "まさって",
+              "けって",
+              "あまって"
+            ],
+            "answer": 1,
+            "explanation": "減る（へる）= decrease."
+          },
+          {
+            "id": "n3_mock_05-m1-07",
+            "number": 7,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "独身",
+            "stem": "兄は三十歳だが、まだ独身だ。",
+            "options": [
+              "とくしん",
+              "どくしん",
+              "どくみ",
+              "ひとりみ"
+            ],
+            "answer": 2,
+            "explanation": "独身（どくしん）= single."
+          },
+          {
+            "id": "n3_mock_05-m1-08",
+            "number": 8,
+            "type": "kanji_reading",
+            "weight": 1,
+            "passage_id": null,
+            "target": "出張",
+            "stem": "来週、{大阪|おおさか}に出張することになった。",
+            "options": [
+              "しゅつちょう",
+              "しゅちょう",
+              "でばり",
+              "しゅっちょう"
+            ],
+            "answer": 4,
+            "explanation": "出張（しゅっちょう）= business trip."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 2,
+        "key": "m2",
+        "type": "orthography",
+        "instruction_ja": "＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the correct kanji for the underlined word.",
+        "questions": [
+          {
+            "id": "n3_mock_05-m2-01",
+            "number": 9,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "きょうりょく",
+            "stem": "クラス全員できょうりょくして、{劇|げき}を作った。",
+            "options": [
+              "協力",
+              "競力",
+              "共力",
+              "強力"
+            ],
+            "answer": 1,
+            "explanation": "協力 = cooperation."
+          },
+          {
+            "id": "n3_mock_05-m2-02",
+            "number": 10,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "まもり",
+            "stem": "交通ルールをまもりましょう。",
+            "options": [
+              "宇り",
+              "寺り",
+              "守り",
+              "宗り"
+            ],
+            "answer": 3,
+            "explanation": "守る = obey, protect."
+          },
+          {
+            "id": "n3_mock_05-m2-03",
+            "number": 11,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "えいよう",
+            "stem": "野菜にはえいようがたくさんある。",
+            "options": [
+              "営養",
+              "英養",
+              "栄要",
+              "栄養"
+            ],
+            "answer": 4,
+            "explanation": "栄養 = nutrition."
+          },
+          {
+            "id": "n3_mock_05-m2-04",
+            "number": 12,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "けいさん",
+            "stem": "買い物の合計をけいさんした。",
+            "options": [
+              "記算",
+              "計算",
+              "計産",
+              "計参"
+            ],
+            "answer": 2,
+            "explanation": "計算 = calculation."
+          },
+          {
+            "id": "n3_mock_05-m2-05",
+            "number": 13,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "くらべた",
+            "stem": "二つの商品の値段をくらべた。",
+            "options": [
+              "北べた",
+              "並べた",
+              "比べた",
+              "批べた"
+            ],
+            "answer": 3,
+            "explanation": "比べる = compare."
+          },
+          {
+            "id": "n3_mock_05-m2-06",
+            "number": 14,
+            "type": "orthography",
+            "weight": 1,
+            "passage_id": null,
+            "target": "かいはつ",
+            "stem": "会社で、新しい商品をかいはつしている。",
+            "options": [
+              "開発",
+              "開初",
+              "解発",
+              "改発"
+            ],
+            "answer": 1,
+            "explanation": "開発 = development."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 3,
+        "key": "m3",
+        "type": "vocab_in_context",
+        "instruction_ja": "（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the word that best fits the blank.",
+        "questions": [
+          {
+            "id": "n3_mock_05-m3-01",
+            "number": 15,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "{坂道|さかみち}で自転車の（　）がきかなくなって、こわかった。",
+            "options": [
+              "ライト",
+              "ハンドル",
+              "ブレーキ",
+              "エンジン"
+            ],
+            "answer": 3,
+            "explanation": "ブレーキがきく = the brakes work."
+          },
+          {
+            "id": "n3_mock_05-m3-02",
+            "number": 16,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "せっけんで手を洗うと、（　）がたくさん出た。",
+            "options": [
+              "くず",
+              "あわ",
+              "ほこり",
+              "しみ"
+            ],
+            "answer": 2,
+            "explanation": "あわ = foam, bubbles."
+          },
+          {
+            "id": "n3_mock_05-m3-03",
+            "number": 17,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "会議の時間が変わったことを、全員に（　）した。",
+            "options": [
+              "連絡",
+              "連続",
+              "関連",
+              "{接続|せつぞく}"
+            ],
+            "answer": 1,
+            "explanation": "連絡 = contact, inform."
+          },
+          {
+            "id": "n3_mock_05-m3-04",
+            "number": 18,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この{魚|さかな}は（　）で、海から取ったばかりだそうだ。",
+            "options": [
+              "{清潔|せいけつ}",
+              "{豪華|ごうか}",
+              "正確",
+              "{新鮮|しんせん}"
+            ],
+            "answer": 4,
+            "explanation": "新鮮 = fresh."
+          },
+          {
+            "id": "n3_mock_05-m3-05",
+            "number": 19,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "迷子の子どもが、（　）{泣|な}きながら母親を呼んでいた。",
+            "options": [
+              "にこにこ",
+              "わんわん",
+              "わくわく",
+              "いらいら"
+            ],
+            "answer": 2,
+            "explanation": "わんわん泣く = cry loudly."
+          },
+          {
+            "id": "n3_mock_05-m3-06",
+            "number": 20,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "友人の結婚式に（　）されて、スピーチをした。",
+            "options": [
+              "招待",
+              "{接待|せったい}",
+              "{紹介|しょうかい}",
+              "指定"
+            ],
+            "answer": 1,
+            "explanation": "招待 = invitation."
+          },
+          {
+            "id": "n3_mock_05-m3-07",
+            "number": 21,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "長い間使っていなかった部屋は、空気が（　）感じがする。",
+            "options": [
+              "やぶれた",
+              "おぼれた",
+              "ゆれた",
+              "よごれた"
+            ],
+            "answer": 4,
+            "explanation": "空気がよごれる = the air is stale, dirty."
+          },
+          {
+            "id": "n3_mock_05-m3-08",
+            "number": 22,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "試験の前なのに、テレビが気になって（　）できない。",
+            "options": [
+              "注文",
+              "中心",
+              "集中",
+              "集合"
+            ],
+            "answer": 3,
+            "explanation": "集中 = concentrate."
+          },
+          {
+            "id": "n3_mock_05-m3-09",
+            "number": 23,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "町の人口が増えて、新しい学校が（　）された。",
+            "options": [
+              "{建設|けんせつ}",
+              "{製造|せいぞう}",
+              "発生",
+              "{組織|そしき}"
+            ],
+            "answer": 1,
+            "explanation": "建設 = construction."
+          },
+          {
+            "id": "n3_mock_05-m3-10",
+            "number": 24,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "雨が続いて、川の水が（　）いる。",
+            "options": [
+              "あふられて",
+              "かさねて",
+              "あふれて",
+              "あらわれて"
+            ],
+            "answer": 3,
+            "explanation": "あふれる = overflow."
+          },
+          {
+            "id": "n3_mock_05-m3-11",
+            "number": 25,
+            "type": "vocab_in_context",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "まちがいがないか、最後にもう一度（　）よく見てください。",
+            "options": [
+              "{遠慮|えんりょ}して",
+              "{我慢|がまん}して",
+              "感心して",
+              "注意して"
+            ],
+            "answer": 4,
+            "explanation": "注意する = be careful."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 4,
+        "key": "m4",
+        "type": "paraphrase",
+        "instruction_ja": "＿＿の文に意味が最も近いものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the sentence closest in meaning.",
+        "questions": [
+          {
+            "id": "n3_mock_05-m4-01",
+            "number": 26,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "弟は、ときどきおかしなことを言う。",
+            "options": [
+              "弟は、ときどき変なことを言う。",
+              "弟は、ときどきいやなことを言う。",
+              "弟は、ときどき正しいことを言う。",
+              "弟は、ときどきさびしいことを言う。"
+            ],
+            "answer": 1,
+            "explanation": "おかしな = strange, funny."
+          },
+          {
+            "id": "n3_mock_05-m4-02",
+            "number": 27,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "私は彼女の話を信じている。",
+            "options": [
+              "私は彼女の話をおもしろいと思っている。",
+              "私は彼女の話をよく覚えている。",
+              "私は彼女の話を本当だと思っている。",
+              "私は彼女の話を何度も聞いている。"
+            ],
+            "answer": 3,
+            "explanation": "信じる = believe."
+          },
+          {
+            "id": "n3_mock_05-m4-03",
+            "number": 28,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この部屋は日当たりがいい。",
+            "options": [
+              "この部屋は広くてきれいだ。",
+              "この部屋は太陽の光がよく入る。",
+              "この部屋は風がよく通る。",
+              "この部屋は駅からとても近い。"
+            ],
+            "answer": 2,
+            "explanation": "日当たり = exposure to sunlight."
+          },
+          {
+            "id": "n3_mock_05-m4-04",
+            "number": 29,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "駅でぐうぜん先生に会った。",
+            "options": [
+              "駅で{久|ひさ}しぶりに先生に会った。",
+              "駅で毎朝先生に会った。",
+              "駅で約束どおり先生に会った。",
+              "駅で思いがけず先生に会った。"
+            ],
+            "answer": 4,
+            "explanation": "ぐうぜん = by chance."
+          },
+          {
+            "id": "n3_mock_05-m4-05",
+            "number": 30,
+            "type": "paraphrase",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "単語を暗記した。",
+            "options": [
+              "単語を大きな声で読んだ。",
+              "単語を見なくても言えるように覚えた。",
+              "単語を辞書で一つずつ調べた。",
+              "単語をノートにきれいに写した。"
+            ],
+            "answer": 2,
+            "explanation": "暗記 = memorize."
+          }
+        ]
+      },
+      {
+        "part": "vocab",
+        "mondai": 5,
+        "key": "m5",
+        "type": "usage",
+        "instruction_ja": "つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the sentence that uses the word correctly.",
+        "questions": [
+          {
+            "id": "n3_mock_05-m5-01",
+            "number": 31,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "しまう",
+            "stem": "しまう",
+            "options": [
+              "寒いので、窓をしまってください。",
+              "店は毎晩十時にしまう。",
+              "使い終わったはさみを、引き出しにしまった。",
+              "シャツのボタンをしまってから出かけた。"
+            ],
+            "answer": 3,
+            "explanation": "しまう = put away."
+          },
+          {
+            "id": "n3_mock_05-m5-02",
+            "number": 32,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "盛ん",
+            "stem": "盛ん",
+            "options": [
+              "昨日の雨は{盛|さか}んで、川の水が増えた。",
+              "この{地域|ちいき}は、昔から{農業|のうぎょう}が{盛|さか}んだ。",
+              "彼は{盛|さか}んな時間に起きて、散歩する。",
+              "この{荷物|にもつ}は{盛|さか}んで、一人では運べない。"
+            ],
+            "answer": 2,
+            "explanation": "盛ん = thriving, popular."
+          },
+          {
+            "id": "n3_mock_05-m5-03",
+            "number": 33,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "締め切る",
+            "stem": "締め切る",
+            "options": [
+              "長い会議が、やっと{締め切|しめき}った。",
+              "かばんのふたを、しっかり{締め切|しめき}った。",
+              "ひもを短く{締め切|しめき}って使った。",
+              "{応募|おうぼ}は、昨日で{締め切|しめき}りました。"
+            ],
+            "answer": 4,
+            "explanation": "締め切る = close applications."
+          },
+          {
+            "id": "n3_mock_05-m5-04",
+            "number": 34,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "いつのまにか",
+            "stem": "いつのまにか",
+            "options": [
+              "外を見ると、いつのまにか雪が積もっていた。",
+              "いつのまにか電話をしますから、待っていてください。",
+              "母は、いつのまにか六時に起きる。",
+              "いつのまにか、私を手伝ってください。"
+            ],
+            "answer": 1,
+            "explanation": "いつのまにか = before one knows it."
+          },
+          {
+            "id": "n3_mock_05-m5-05",
+            "number": 35,
+            "type": "usage",
+            "weight": 1,
+            "passage_id": null,
+            "target": "活動",
+            "stem": "活動",
+            "options": [
+              "今日の活動は、晴れときどき雨です。",
+              "このパソコンは古くて、もう活動しない。",
+              "休みの日は、動物を守る活動に参加している。",
+              "エレベーターが活動して、{五階|ごかい}に着いた。"
+            ],
+            "answer": 3,
+            "explanation": "活動 = (organised) activity."
+          }
+        ]
+      },
+      {
+        "part": "grammar",
+        "mondai": 1,
+        "key": "g1",
+        "type": "grammar_fill",
+        "instruction_ja": "つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the grammar expression that best fits the blank.",
+        "questions": [
+          {
+            "id": "n3_mock_05-g1-01",
+            "number": 36,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この薬は、食後に飲む（　）になっています。",
+            "options": [
+              "はず",
+              "こと",
+              "ため",
+              "もの"
+            ],
+            "answer": 2,
+            "explanation": "〜ことになっている = be supposed to."
+          },
+          {
+            "id": "n3_mock_05-g1-02",
+            "number": 37,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "みなさんのおかげで{成功|せいこう}しました。みなさんの{協力|きょうりょく}（　）、うまくいかなかったでしょう。",
+            "options": [
+              "があれば",
+              "がないなら",
+              "がなければ",
+              "があっても"
+            ],
+            "answer": 3,
+            "explanation": "〜がなければ = without."
+          },
+          {
+            "id": "n3_mock_05-g1-03",
+            "number": 38,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "社長は、来週アメリカへ（　）予定です。",
+            "options": [
+              "出発される",
+              "出発しておく",
+              "出発させる",
+              "出発いたす"
+            ],
+            "answer": 1,
+            "explanation": "〜される = respectful form."
+          },
+          {
+            "id": "n3_mock_05-g1-04",
+            "number": 39,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "国の文化（　）、あいさつのしかたも違う。",
+            "options": [
+              "にとって",
+              "にかけて",
+              "において",
+              "によって"
+            ],
+            "answer": 4,
+            "explanation": "〜によって = depending on."
+          },
+          {
+            "id": "n3_mock_05-g1-05",
+            "number": 40,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "一人で全部食べ（　）なんて、すごいですね。",
+            "options": [
+              "だす",
+              "きる",
+              "かける",
+              "あう"
+            ],
+            "answer": 2,
+            "explanation": "〜きる = do completely."
+          },
+          {
+            "id": "n3_mock_05-g1-06",
+            "number": 41,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "暑い日が続いて、野菜の値段が上がる（　）だ。",
+            "options": [
+              "次{第|だい}",
+              "最中",
+              "一方",
+              "限り"
+            ],
+            "answer": 3,
+            "explanation": "〜一方だ = keep on (increasing)."
+          },
+          {
+            "id": "n3_mock_05-g1-07",
+            "number": 42,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "子どもは、遊び（　）いろいろなことを学んでいく。",
+            "options": [
+              "をとおして",
+              "にはんして",
+              "をぬきに",
+              "にかわって"
+            ],
+            "answer": 1,
+            "explanation": "〜をとおして = through."
+          },
+          {
+            "id": "n3_mock_05-g1-08",
+            "number": 43,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "熱があるなら、{無理|むり}を（　）、早く帰ったほうがいいですよ。",
+            "options": [
+              "しなくて",
+              "しなければ",
+              "せずには",
+              "しないで"
+            ],
+            "answer": 4,
+            "explanation": "〜ないで = instead of doing."
+          },
+          {
+            "id": "n3_mock_05-g1-09",
+            "number": 44,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "今朝は{寝坊|ねぼう}して、朝ご飯を食べる（　）ではなかった。",
+            "options": [
+              "ほど",
+              "つもり",
+              "ばかり",
+              "どころ"
+            ],
+            "answer": 4,
+            "explanation": "〜どころではない = no time for."
+          },
+          {
+            "id": "n3_mock_05-g1-10",
+            "number": 45,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "田中さんは、まるで子どもの（　）笑っていた。",
+            "options": [
+              "らしく",
+              "そうに",
+              "ように",
+              "みたく"
+            ],
+            "answer": 3,
+            "explanation": "まるで〜のように = just like."
+          },
+          {
+            "id": "n3_mock_05-g1-11",
+            "number": 46,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "かぎが見つからない。電車の中で（　）かもしれない。",
+            "options": [
+              "落とそう",
+              "落とした",
+              "落とし",
+              "落として"
+            ],
+            "answer": 2,
+            "explanation": "Plain past + かもしれない."
+          },
+          {
+            "id": "n3_mock_05-g1-12",
+            "number": 47,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "健康のことを考えて、父はお酒を（　）ことにした。",
+            "options": [
+              "飲まない",
+              "飲もう",
+              "飲んで",
+              "飲んだ"
+            ],
+            "answer": 1,
+            "explanation": "〜ないことにする = decide not to."
+          },
+          {
+            "id": "n3_mock_05-g1-13",
+            "number": 48,
+            "type": "grammar_fill",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "A「すみません、この資料を一部（　）でしょうか。」B「はい、どうぞ。」",
+            "options": [
+              "さしあげない",
+              "もらわない",
+              "いただけない",
+              "いただかない"
+            ],
+            "answer": 3,
+            "explanation": "〜いただけないでしょうか = could I have."
+          }
+        ]
+      },
+      {
+        "part": "grammar",
+        "mondai": 2,
+        "key": "g2",
+        "type": "sentence_order",
+        "instruction_ja": "つぎの文の ★ に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Choose the phrase that goes in the ★ position.",
+        "questions": [
+          {
+            "id": "n3_mock_05-g2-01",
+            "number": 49,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "私は ＿＿ ＿＿ ＿＿ ★ 思っています。",
+            "options": [
+              "本当に",
+              "会えて",
+              "あなたに",
+              "よかったと"
+            ],
+            "correct_order": [
+              3,
+              2,
+              1,
+              4
+            ],
+            "answer": 4,
+            "correct_sentence": "私はあなたに会えて本当によかったと思っています。",
+            "explanation": "〜てよかった = glad that."
+          },
+          {
+            "id": "n3_mock_05-g2-02",
+            "number": 50,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "この料理は ＿＿ ＿＿ ★ ＿＿ ありません。",
+            "options": [
+              "難しく",
+              "見た目",
+              "作るのが",
+              "ほど"
+            ],
+            "correct_order": [
+              2,
+              4,
+              3,
+              1
+            ],
+            "answer": 3,
+            "correct_sentence": "この料理は見た目ほど作るのが難しくありません。",
+            "explanation": "〜ほど〜ない = not as … as."
+          },
+          {
+            "id": "n3_mock_05-g2-03",
+            "number": 51,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "母は ＿＿ ＿＿ ★ ＿＿ 待っていてくれた。",
+            "options": [
+              "帰っても",
+              "何時に",
+              "寝ないで",
+              "私が"
+            ],
+            "correct_order": [
+              4,
+              2,
+              1,
+              3
+            ],
+            "answer": 1,
+            "correct_sentence": "母は私が何時に帰っても寝ないで待っていてくれた。",
+            "explanation": "何時に〜ても = no matter what time."
+          },
+          {
+            "id": "n3_mock_05-g2-04",
+            "number": 52,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "最近の ＿＿ ＿＿ ★ ＿＿ 言われている。",
+            "options": [
+              "子どもは",
+              "と",
+              "遊ばなくなった",
+              "外で"
+            ],
+            "correct_order": [
+              1,
+              4,
+              3,
+              2
+            ],
+            "answer": 3,
+            "correct_sentence": "最近の子どもは外で遊ばなくなったと言われている。",
+            "explanation": "〜と言われている = it is said."
+          },
+          {
+            "id": "n3_mock_05-g2-05",
+            "number": 53,
+            "type": "sentence_order",
+            "weight": 1,
+            "passage_id": null,
+            "target": null,
+            "stem": "昨日 ＿＿ ★ ＿＿ ＿＿ 忘れてきてしまった。",
+            "options": [
+              "買った",
+              "かさを",
+              "電車に",
+              "ばかりの"
+            ],
+            "correct_order": [
+              1,
+              4,
+              2,
+              3
+            ],
+            "answer": 4,
+            "correct_sentence": "昨日買ったばかりのかさを電車に忘れてきてしまった。",
+            "explanation": "〜たばかりの = just bought."
+          }
+        ]
+      },
+      {
+        "part": "grammar",
+        "mondai": 3,
+        "key": "g3",
+        "type": "passage_cloze",
+        "instruction_ja": "つぎの文章を読んで、文章全体の内容を考えて、[54]から[58]の中に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+        "instruction_en": "Read the passage and choose the best expression for each blank.",
+        "questions": [
+          {
+            "id": "n3_mock_05-g3-01",
+            "number": 54,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_05-p1",
+            "target": null,
+            "stem": "[54]",
+            "options": [
+              "すれば",
+              "したまま",
+              "しては",
+              "しても"
+            ],
+            "answer": 1,
+            "explanation": "どうすれば = how (if one does)."
+          },
+          {
+            "id": "n3_mock_05-g3-02",
+            "number": 55,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_05-p1",
+            "target": null,
+            "stem": "[55]",
+            "options": [
+              "はずもない",
+              "つもりだった",
+              "ことがない",
+              "だけなのだ"
+            ],
+            "answer": 4,
+            "explanation": "Nothing special: he just writes it down."
+          },
+          {
+            "id": "n3_mock_05-g3-03",
+            "number": 56,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_05-p1",
+            "target": null,
+            "stem": "[56]",
+            "options": [
+              "ほど",
+              "なら",
+              "より",
+              "だけ"
+            ],
+            "answer": 3,
+            "explanation": "AよりBのほうが."
+          },
+          {
+            "id": "n3_mock_05-g3-04",
+            "number": 57,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_05-p1",
+            "target": null,
+            "stem": "[57]",
+            "options": [
+              "笑っておいた",
+              "笑ってくれた",
+              "笑ってあげた",
+              "笑わせた"
+            ],
+            "answer": 2,
+            "explanation": "A kind reaction toward me."
+          },
+          {
+            "id": "n3_mock_05-g3-05",
+            "number": 58,
+            "type": "passage_cloze",
+            "weight": 1,
+            "passage_id": "n3_mock_05-p1",
+            "target": null,
+            "stem": "[58]",
+            "options": [
+              "そのうえ",
+              "それ以来",
+              "それとも",
+              "それでも"
+            ],
+            "answer": 2,
+            "explanation": "それ以来 = since then."
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 4,
+        "key": "r4",
+        "type": "reading_short",
+        "instruction_ja": "つぎの(1)から(4)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Read each short text and answer the question.",
+        "questions": [
+          {
+            "id": "n3_mock_05-r4-01",
+            "number": 59,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_05-p2r",
+            "target": null,
+            "stem": "土曜日の午後2時間だけ働ける人は、どうすればよいか。",
+            "options": [
+              "木曜日の夜までに、店長にメールを送る。",
+              "木曜日の夜までに、店長に電話をする。",
+              "土曜日の午後1時に、{直接|ちょくせつ}店に行く。",
+              "川口さんに電話をして、代わると伝える。"
+            ],
+            "answer": 2,
+            "explanation": "「必ず電話でお願いします」とある。"
+          },
+          {
+            "id": "n3_mock_05-r4-02",
+            "number": 60,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_05-p3r",
+            "target": null,
+            "stem": "このお知らせの内容と合っているものはどれか。",
+            "options": [
+              "{三階|さんかい}では、動画だけならとってもよい。",
+              "とった写真を、インターネットにのせてはいけない。",
+              "{一階|いっかい}の作品は、ほかの美術館から借りたものだ。",
+              "{二階|にかい}では、フラッシュを使わなければ写真をとってもよい。"
+            ],
+            "answer": 4,
+            "explanation": "一階と二階は自由だが、フラッシュは禁止。"
+          },
+          {
+            "id": "n3_mock_05-r4-03",
+            "number": 61,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_05-p4r",
+            "target": null,
+            "stem": "「私が運んでいたのは、物ではなく、心配だった」とは、どういう意味か。",
+            "options": [
+              "旅行の間、家のことがずっと気になっていた。",
+              "旅行の間に{荷物|にもつ}がなくなるのではないかと、いつも心配していた。",
+              "不安だったために、必要のない物まで持っていっていた。",
+              "重い{荷物|にもつ}を運ぶと、体の調子が悪くなった。"
+            ],
+            "answer": 3,
+            "explanation": "「〜かもしれない」という不安から荷物を増やしていた。"
+          },
+          {
+            "id": "n3_mock_05-r4-04",
+            "number": 62,
+            "type": "reading_short",
+            "weight": 3,
+            "passage_id": "n3_mock_05-p5r",
+            "target": null,
+            "stem": "三木さんが、今日しなければならないことは何か。",
+            "options": [
+              "打ち合わせの資料を、全員に送る。",
+              "お客様に、打ち合わせの方法を連絡する。",
+              "会社のパソコンを、家に持って帰る。",
+              "打ち合わせの時間を、午後に変える。"
+            ],
+            "answer": 1,
+            "explanation": "「今日帰る前に、全員にメールで送っておいてください」。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 5,
+        "key": "r5",
+        "type": "reading_medium",
+        "instruction_ja": "つぎの(1)と(2)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Read the medium passages and answer the questions.",
+        "questions": [
+          {
+            "id": "n3_mock_05-r5-01",
+            "number": 63,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_05-p6r",
+            "target": null,
+            "stem": "<u>あそこに行くと、かわいそうな子だと思われる</u>とあるが、だれがそう思っていたか。",
+            "options": [
+              "野菜を分けてくれる{農家|のうか}の人",
+              "一人で夕ご飯を食べている子ども",
+              "会を始めた{松田|まつだ}さん",
+              "食堂で料理を作っている近所の人"
+            ],
+            "answer": 2,
+            "explanation": "チラシを見た子どもの言葉。"
+          },
+          {
+            "id": "n3_mock_05-r5-02",
+            "number": 64,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_05-p6r",
+            "target": null,
+            "stem": "会の名前を変えてから、どうなったか。",
+            "options": [
+              "子どもも、お金を払うことになった。",
+              "お年寄りが増えて、子どもが来なくなった。",
+              "いろいろな人が来るようになり、子どもも増えた。",
+              "料理を作ってくれる人が、少なくなった。"
+            ],
+            "answer": 3,
+            "explanation": "お年寄りや母親も来て、「子どもの数も増えた」。"
+          },
+          {
+            "id": "n3_mock_05-r5-03",
+            "number": 65,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_05-p6r",
+            "target": null,
+            "stem": "{松田|まつだ}さんの考えに合っているものはどれか。",
+            "options": [
+              "助ける側と助けられる側を、はっきり分けないほうがよい。",
+              "お年寄りと子どもは、別の日に集まったほうがよい。",
+              "食事よりも、宿題を教えることのほうが大切だ。",
+              "困っている子どもだけが来られる会にしたほうがよい。"
+            ],
+            "answer": 1,
+            "explanation": "最後の松田さんの言葉。"
+          },
+          {
+            "id": "n3_mock_05-r5-04",
+            "number": 66,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_05-p7r",
+            "target": null,
+            "stem": "<u>はじめはそう思っていた</u>とあるが、どう思っていたか。",
+            "options": [
+              "小さな映画館のほうが、家より楽しいと思っていた。",
+              "映画は、友人と一緒に見るべきだと思っていた。",
+              "新しい映画は、つまらないと思っていた。",
+              "映画館まで古い映画を見に行く必要はないと思っていた。"
+            ],
+            "answer": 4,
+            "explanation": "「なぜわざわざ古い映画を見に行くのか」。"
+          },
+          {
+            "id": "n3_mock_05-r5-05",
+            "number": 67,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_05-p7r",
+            "target": null,
+            "stem": "{筆者|ひっしゃ}は、映画館で映画を見て、どんなことを感じたか。",
+            "options": [
+              "途中で止められないので、とても疲れる。",
+              "席が少なくて客もあまりいないので、静かでさびしい。",
+              "画面が大きいので、古い映画でもきれいに見える。",
+              "映画に集中でき、ほかの客と気持ちを分け合える。"
+            ],
+            "answer": 4,
+            "explanation": "映画だけと向き合い、知らない人と一緒に笑ったり泣いたりする。"
+          },
+          {
+            "id": "n3_mock_05-r5-06",
+            "number": 68,
+            "type": "reading_medium",
+            "weight": 4,
+            "passage_id": "n3_mock_05-p7r",
+            "target": null,
+            "stem": "この映画館の主人は、客の感想を何に使っているか。",
+            "options": [
+              "次にどんな映画をやるかを決めること",
+              "席の数を増やすかどうかを決めること",
+              "映画の料金を決めること",
+              "新しい映画を作ること"
+            ],
+            "answer": 1,
+            "explanation": "「客の感想を聞いて、次に何をやるかを決める」。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 6,
+        "key": "r6",
+        "type": "reading_long",
+        "instruction_ja": "つぎの文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Read the long passage and answer the questions.",
+        "questions": [
+          {
+            "id": "n3_mock_05-r6-01",
+            "number": 69,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_05-p8r",
+            "target": null,
+            "stem": "友人の「ニュースを読んでいるみたいだね」という言葉は、どういう意味か。",
+            "options": [
+              "話の内容が難しくて、わかりにくい。",
+              "声が小さくて、よく聞こえない。",
+              "アナウンサーのように、とても{魅力|みりょく}がある。",
+              "まちがいはないが、自然な話し方ではない。"
+            ],
+            "answer": 4,
+            "explanation": "書いた紙を正確に読んでいるだけで、語りかける感じがない。"
+          },
+          {
+            "id": "n3_mock_05-r6-02",
+            "number": 70,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_05-p8r",
+            "target": null,
+            "stem": "<u>頭の中が真っ白になった</u>とあるが、それはなぜか。",
+            "options": [
+              "部長に「失敗するな」と言われたから",
+              "話すことを書いた紙を忘れてきたから",
+              "会の時間に遅れてしまったから",
+              "会場に思ったより人が多かったから"
+            ],
+            "answer": 2,
+            "explanation": "「かばんの中に、あの紙がない」。"
+          },
+          {
+            "id": "n3_mock_05-r6-03",
+            "number": 71,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_05-p8r",
+            "target": null,
+            "stem": "会場の人たちが笑ったのは、「私」が何をしたときか。",
+            "options": [
+              "紙を忘れたことを、正直に話したとき",
+              "だまって紙を探していたとき",
+              "新入社員の名前をまちがえたとき",
+              "用意していた{冗談|じょうだん}を言ったとき"
+            ],
+            "answer": 1,
+            "explanation": "「すみません。…家に忘れました」と言ったとき。"
+          },
+          {
+            "id": "n3_mock_05-r6-04",
+            "number": 72,
+            "type": "reading_long",
+            "weight": 4,
+            "passage_id": "n3_mock_05-p8r",
+            "target": null,
+            "stem": "「私」は、{司会|しかい}の仕事で大切なことは何だと思ったか。",
+            "options": [
+              "用意した言葉を、まちがえずに読むこと",
+              "おもしろい{冗談|じょうだん}を、たくさん言うこと",
+              "その場にいる人たちを見て、話をすること",
+              "{練習|れんしゅう}をしないで、自由に話すこと"
+            ],
+            "answer": 3,
+            "explanation": "「上手に話すことより、そこにいる人と話すこと」。"
+          }
+        ]
+      },
+      {
+        "part": "reading",
+        "mondai": 7,
+        "key": "r7",
+        "type": "info_retrieval",
+        "instruction_ja": "下のページは、わかば{公園|こうえん}で行われるフリーマーケットの、店を出す人への案内です。質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+        "instruction_en": "Use the flea market guide for sellers below to answer the questions.",
+        "questions": [
+          {
+            "id": "n3_mock_05-r7-01",
+            "number": 73,
+            "type": "info_retrieval",
+            "weight": 5,
+            "passage_id": "n3_mock_05-p9r",
+            "target": null,
+            "stem": "市内に住むホセさんは、手作りのアクセサリーを売りたい。16日と17日の両方に参加し、{机|つくえ}は全部で2台、いすは2つ使いたい。ホセさんが払うお金は、全部でいくらか。",
+            "options": [
+              "6,000円",
+              "5,500円",
+              "7,000円",
+              "5,600円"
+            ],
+            "answer": 1,
+            "explanation": "手作りの品物はⒸだけ。(3,000−500)×2日＝5,000円。机は1台ついているので1台借りて300×2日＝600円、いす2つは200×2日＝400円。合計6,000円。"
+          },
+          {
+            "id": "n3_mock_05-r7-02",
+            "number": 74,
+            "type": "info_retrieval",
+            "weight": 5,
+            "passage_id": "n3_mock_05-p9r",
+            "target": null,
+            "stem": "この案内の内容と合っているものはどれか。",
+            "options": [
+              "食べ物を売る人も、市内に住んでいれば割引がある。",
+              "{希望者|きぼうしゃ}が多いと、申し込んでも店を出せないことがある。",
+              "高校生は、{保護者|ほごしゃ}と一緒でも店を出せない。",
+              "どの場所を選んでも、一日中、車を横に置いておける。"
+            ],
+            "answer": 2,
+            "explanation": "「希望者が多い場合は、くじで決めます」。"
+          }
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "id": "n3_mock_05-p1",
+        "kind": "cloze",
+        "title": "名前を呼ぶ",
+        "text": "アルバイト先のコーヒー店の店長は、客の名前を覚えるのがとても上手だ。一度しか来ていない客でも、次に来たときには「山下さん、こんにちは」と声をかける。どう[54]そんなに覚えられるのか、私は不思議だった。\n　ある日、店長に聞いてみた。店長は、特別な才能があるわけではないと言う。客が帰ったあとで、名前と、その日に話したことをノートに書いておく[55]。「犬を{飼|か}っている」「来月、試験」。確かに、名前だけを覚えようとする[56]、その人の話と一緒のほうが忘れにくい。\n　私もまねをしてみることにした。一週間後、「高田さん、試験はどうでしたか」と聞くと、高田さんはおどろいた顔をして、それからとてもうれしそうに[57]。名前を呼ばれるのは、「あなたを覚えていますよ」と言われるのと同じことなのだ。[58]、私のノートは毎日少しずつ増えている。"
+      },
+      {
+        "id": "n3_mock_05-p2r",
+        "kind": "email",
+        "title": "件名：今週の土曜日について",
+        "lead": "これは、アルバイト先の店長から{届|とど}いたメールです。",
+        "text": "みなさん\n\nお疲れさまです。店長の{坂本|さかもと}です。\n土曜日に働く予定だった川口さんが、けがで休むことになりました。代わりに働ける人を探しています。時間は午後1時から6時までですが、1時から3時までだけでもかまいません。いちばん忙しい時間なので、とても助かります。\n働ける人は、木曜日の夜までに、私に電話をください。メールは見るのが遅くなることがあるので、必ず電話でお願いします。"
+      },
+      {
+        "id": "n3_mock_05-p3r",
+        "kind": "notice",
+        "title": "写真をとられる方へ",
+        "lead": "これは、美術館の入口にはってあるお知らせです。",
+        "text": "当館では、{一階|いっかい}と{二階|にかい}の作品は自由に写真をとることができます。ただし、フラッシュは作品をいためるため、使わないでください。\n{三階|さんかい}の{特別展|とくべつてん}の作品は、ほかの美術館からお借りしているものです。写真も動画もとることができません。\nまた、とった写真をインターネットにのせる場合は、ほかのお客様の顔が写っていないか、よくお確かめください。\nご{協力|きょうりょく}をお願いいたします。"
+      },
+      {
+        "id": "n3_mock_05-p4r",
+        "kind": "passage",
+        "title": "軽いかばん",
+        "text": "以前の私は、旅行の{荷物|にもつ}がとても多かった。「雨が降るかもしれない」「寒いかもしれない」と考えて、使うかどうかわからない物をたくさん入れていたからだ。\n去年、{航空会社|こうくうがいしゃ}のまちがいで、私のかばんだけが{届|とど}かなかったことがある。困ったが、必要な物は近くの店で買えたし、服はホテルで洗えば足りた。重い{荷物|にもつ}がないので、駅の{階段|かいだん}も楽に上れた。私が運んでいたのは、物ではなく、心配だったのだと思う。"
+      },
+      {
+        "id": "n3_mock_05-p5r",
+        "kind": "memo",
+        "title": "三木さんへ",
+        "lead": "これは、会社の{課長|かちょう}が部下に書いたメモです。",
+        "text": "明日は台風が近づくので、午後から電車が止まるかもしれません。明日の打ち合わせは、中止ではなく、オンラインで行うことにします。時間は変わらず、午前10時です。\n会社に来る必要はありませんが、資料はまだ会社のパソコンの中にあります。今日帰る前に、全員にメールで送っておいてください。\nお客様には、私から連絡しておきます。\n{課長|かちょう}　小川"
+      },
+      {
+        "id": "n3_mock_05-p6r",
+        "kind": "essay",
+        "title": "月に一度の夕ご飯",
+        "text": "私の町の古い{寺|てら}では、月に一度、だれでも参加できる夕食会が開かれている。大人は三百円、子どもは{無料|むりょう}だ。料理を作るのは近所の人たちで、野菜は{農家|のうか}が分けてくれる。\n　始めたのは、小学校の元教師の{松田|まつだ}さんだ。最初は、親の帰りが遅くて、一人で夕ご飯を食べている子どものための会だった。ところが、チラシに「子どものための食堂」と書いたところ、子どもはあまり来なかった。「<u>あそこに行くと、かわいそうな子だと思われる</u>」と言う子がいたのだ。\n　そこで{松田|まつだ}さんは、「だれでも食堂」と名前を変えた。すると、一人暮らしのお年寄りや、赤ちゃんを連れた母親も来るようになり、子どもの数も増えた。今では、毎回六十人ほどが集まる。\n　食事のあと、お年寄りが子どもに昔の遊びを教えたり、高校生が宿題を見てあげたりしている。「助ける人と助けられる人を、分けないほうがうまくいくんです」と{松田|まつだ}さんは話してくれた。"
+      },
+      {
+        "id": "n3_mock_05-p7r",
+        "kind": "essay",
+        "title": "小さな映画館",
+        "text": "駅の{裏|うら}に、席が四十しかない映画館がある。新しい映画はほとんどやらない。十年前や、五十年前の映画ばかりだ。家で好きなときに映画が見られるこの時代に、なぜわざわざ古い映画を見に行くのか。私も、<u>はじめはそう思っていた</u>。\n　ところが、友人にさそわれて行ってみると、家で見るのとは全く違っていた。暗い部屋で、{携帯電話|けいたいでんわ}も見ず、途中で止めることもできない。二時間、映画だけと向き合う。同じ場面で、知らない人たちと一緒に笑い、だれかが{鼻|はな}をすする音が聞こえて、自分も{泣|な}きそうになる。\n　映画が終わると、主人が入口に立って、一人一人に「どうでしたか」と声をかける。客の感想を聞いて、次に何をやるかを決めるそうだ。「うちは、映画を見る場所というより、映画の話をする場所なんですよ」と主人は言う。\n　便利さでは、家のテレビに勝てない。それでも席がうまるのは、だれかと同じ時間を過ごしたいという気持ちが、私たちの中にあるからだろう。"
+      },
+      {
+        "id": "n3_mock_05-p8r",
+        "kind": "essay",
+        "title": "初めての{司会|しかい}",
+        "lead": "これは、会社員の「私」が書いた{文章|ぶんしょう}です。",
+        "text": "入社して二年目の春、部長から「今度の{歓迎会|かんげいかい}で{司会|しかい}をしてくれないか」と言われた。私は人前で話すのが苦手だ。断ろうとしたが、部長は「失敗してもいいから」と笑って、行ってしまった。\n　それから一週間、私は話すことを全部紙に書き、{鏡|かがみ}の前で何度も{練習|れんしゅう}した。{冗談|じょうだん}まで書いておいた。友人に見てもらうと、「上手だけど、ニュースを読んでいるみたいだね」と言われた。どうすればいいのかわからないまま、当日になった。\n　会場に着いて、私は<u>頭の中が真っ白になった</u>。かばんの中に、あの紙がない。家の{机|つくえ}の上に置いてきてしまったのだ。取りに帰る時間はなかった。私はマイクの前に立ち、しばらくだまっていた。そして、正直に言うことにした。「すみません。一週間かけて用意した紙を、家に忘れました」。\n　すると、会場から大きな笑いが起こった。用意していた{冗談|じょうだん}より、ずっと受けたと思う。だれかが「がんばれ」と言ってくれて、私の{肩|かた}から力が抜けた。その後は、次に話す人の顔を見ながら、思ったことをそのまま話した。言葉につまることもあったが、そのたびにだれかが助けてくれた。\n　帰りに、新入社員の一人が、「私も{緊張|きんちょう}していたんですが、あの一言で楽になりました」と話しかけてきた。{準備|じゅんび}したことは、何も役に立たなかったように見える。でも、一週間{練習|れんしゅう}していたから、紙がなくても会の{順番|じゅんばん}は頭に入っていた。上手に話すことより、そこにいる人と話すこと。それが{司会|しかい}の仕事なのだと、私は初めてわかった。"
+      },
+      {
+        "id": "n3_mock_05-p9r",
+        "kind": "template",
+        "title": "わかば{公園|こうえん}フリーマーケット　店を出す方の{募集|ぼしゅう}",
+        "art": "stall",
+        "artLabel": "わかば{公園|こうえん}",
+        "lead": "市のホームページに出ている案内です。",
+        "text": "日時：5月16日（土）・17日（日）　10:00〜15:00　（一日だけの参加もできます）",
+        "table": {
+          "headers": [
+            "場所の種類",
+            "広さ",
+            "一日の料金",
+            "売ることができる物"
+          ],
+          "rows": [
+            [
+              {
+                "head": "Ⓐ しばふ",
+                "sub": "{屋根|やね}なし"
+              },
+              "2m×2m",
+              {
+                "head": "1,000円"
+              },
+              {
+                "head": "古着・本・おもちゃ",
+                "sub": "食べ物は{不可|ふか}"
+              }
+            ],
+            [
+              {
+                "head": "Ⓑ 広場",
+                "sub": "{屋根|やね}なし・車を横に置けます"
+              },
+              "3m×4m",
+              {
+                "head": "2,500円",
+                "sub": "{駐車料金|ちゅうしゃりょうきん}をふくむ"
+              },
+              {
+                "head": "家具・古着・本など",
+                "sub": "食べ物は{不可|ふか}"
+              }
+            ],
+            [
+              {
+                "head": "Ⓒ テント",
+                "sub": "{屋根|やね}あり・{机|つくえ}1台つき"
+              },
+              "3m×3m",
+              {
+                "head": "3,000円"
+              },
+              {
+                "head": "手作りの品物・古着・本など",
+                "sub": "食べ物は{不可|ふか}"
+              }
+            ],
+            [
+              {
+                "head": "Ⓓ キッチン",
+                "sub": "{屋根|やね}あり・電気と水道あり"
+              },
+              "3m×3m",
+              {
+                "head": "5,000円"
+              },
+              {
+                "head": "食べ物・飲み物",
+                "sub": "{許可証|きょかしょう}が必要"
+              }
+            ]
+          ]
+        },
+        "grid": {
+          "title": "申し込みと注意",
+          "items": [
+            {
+              "title": "① 申し込み",
+              "body": "4月24日（金）までに、市のホームページから申し込んでください。",
+              "note": "※{希望者|きぼうしゃ}が多い場合は、くじで決めます。結果は5月1日にメールで知らせます。"
+            },
+            {
+              "title": "② 料金の割引",
+              "body": "市内に住んでいる方は、一日につき500円引きです。",
+              "note": "※Ⓓは割引がありません。"
+            },
+            {
+              "title": "③ 借りられる物",
+              "body": "{机|つくえ}は1台300円、いすは1つ100円で借りられます（一日）。申し込みのときに数を書いてください。"
+            },
+            {
+              "title": "④ 当日",
+              "body": "{準備|じゅんび}は8:30からできます。車で{荷物|にもつ}を運ぶ方は、9:30までに車を{移動|いどう}してください。",
+              "note": "※Ⓑの方は、車をそのまま置けます。"
+            }
+          ]
+        },
+        "notes": [
+          "※ごみは、{各自|かくじ}で持ち帰ってください。",
+          "※雨の場合は中止です。料金はお返しします。",
+          "※高校生以下の方が店を出すときは、{保護者|ほごしゃ}の同意書が必要です。"
+        ],
+        "footer": "わかば市役所　{公園課|こうえんか}　TEL：049-555-0164（平日 8:30〜17:15）"
+      }
+    ]
   }
 ]

@@ -18,8 +18,8 @@ import {
 } from '../utils/mockEngine.js';
 
 describe('N5 mock dataset', () => {
-  it('has 5 tests worth 120 marks with 67 questions each', () => {
-    expect(tests).toHaveLength(5);
+  it('has 7 tests worth 120 marks with 67 questions each', () => {
+    expect(tests).toHaveLength(7);
     for (const t of tests) {
       const s = summarizeTest(t);
       expect(s.marks).toBe(120);
@@ -48,8 +48,8 @@ describe('N5 mock dataset', () => {
 });
 
 describe('N4 mock dataset', () => {
-  it('has 3 tests worth 120 marks with 57 questions each', () => {
-    expect(n4Tests).toHaveLength(3);
+  it('has 5 tests worth 120 marks with 57 questions each', () => {
+    expect(n4Tests).toHaveLength(5);
     for (const t of n4Tests) {
       const s = summarizeTest(t);
       expect(s.marks).toBe(120);
@@ -105,12 +105,14 @@ describe('N4 mock dataset', () => {
 });
 
 describe('N3 and N2 mock datasets', () => {
-  it('has 1 N3 test worth 120 marks with 74 questions in two timed parts (30 + 70 min)', () => {
-    expect(n3Tests).toHaveLength(1);
-    const s = summarizeTest(n3Tests[0]);
-    expect(s.marks).toBe(120);
-    expect(s.total).toBe(74);
-    expect(s.minutes).toBe(100);
+  it('has 5 N3 tests worth 120 marks with 74 questions in two timed parts (30 + 70 min)', () => {
+    expect(n3Tests).toHaveLength(5);
+    for (const t of n3Tests) {
+      const s = summarizeTest(t);
+      expect(s.marks).toBe(120);
+      expect(s.total).toBe(74);
+      expect(s.minutes).toBe(100);
+    }
     const parts = buildParts(n3Tests[0]);
     expect(parts.map((p) => p.minutes)).toEqual([30, 70]);
     expect(parts[0].mondai.map((m) => m.label)).toEqual(['問題1', '問題2', '問題3', '問題4', '問題5']);
@@ -119,12 +121,14 @@ describe('N3 and N2 mock datasets', () => {
     ]);
   });
 
-  it('has 1 N2 test worth 120 marks with 74 questions in one timed paper (105 min)', () => {
-    expect(n2Tests).toHaveLength(1);
-    const s = summarizeTest(n2Tests[0]);
-    expect(s.marks).toBe(120);
-    expect(s.total).toBe(74);
-    expect(s.minutes).toBe(105);
+  it('has 5 N2 tests worth 120 marks with 74 questions in one timed paper (105 min)', () => {
+    expect(n2Tests).toHaveLength(5);
+    for (const t of n2Tests) {
+      const s = summarizeTest(t);
+      expect(s.marks).toBe(120);
+      expect(s.total).toBe(74);
+      expect(s.minutes).toBe(105);
+    }
     const parts = buildParts(n2Tests[0]);
     expect(parts).toHaveLength(1);
     expect(parts[0].minutes).toBe(105);
@@ -164,6 +168,39 @@ describe('N3 and N2 mock datasets', () => {
       const full = scoreTest(parts, all);
       expect(full.got).toBe(120);
       expect(full.correct).toBe(74);
+    }
+  });
+});
+
+describe('all mock papers', () => {
+  const levels = { N5: tests, N4: n4Tests, N3: n3Tests, N2: n2Tests };
+
+  it('uses unique ids and keeps the same layout for every test of a level', () => {
+    const ids = new Set();
+    const layout = (t) => t.sections.map((s) => [s.key, s.type, s.questions.map((q) => q.weight)]);
+    for (const [level, list] of Object.entries(levels)) {
+      for (const t of list) {
+        expect(t.level).toBe(level);
+        expect(layout(t)).toEqual(layout(list[0]));
+        for (const x of [t, ...t.passages, ...t.sections.flatMap((s) => s.questions)]) {
+          expect(ids.has(x.id), x.id).toBe(false);
+          ids.add(x.id);
+        }
+      }
+    }
+  });
+
+  it('never repeats a question in another test of the same level', () => {
+    for (const list of Object.values(levels)) {
+      const seen = new Set();
+      for (const t of list) {
+        for (const q of t.sections.flatMap((s) => s.questions)) {
+          if (q.type === 'passage_cloze') continue;
+          const key = `${q.stem}|${[...q.options].sort().join('|')}`;
+          expect(seen.has(key), q.id).toBe(false);
+          seen.add(key);
+        }
+      }
     }
   });
 });

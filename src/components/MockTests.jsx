@@ -4,6 +4,7 @@ import { useInert } from '../hooks/useInert.js';
 import { progressTracker } from '../utils/storage.js';
 import classroomArt from '../assets/mock/classroom.webp';
 import { AppHeader, HoldButton } from './SharedControls.jsx';
+import NoticeArt from './MockArt.jsx';
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -199,8 +200,8 @@ function FlowerNoticeArt() {
 }
 
 function PassageArt({ art, label }) {
-  const artwork = art === 'cat' ? <CatNoticeArt /> : art === 'flower' ? <FlowerNoticeArt /> : null;
-  if (!artwork) return null;
+  if (!art) return null;
+  const artwork = art === 'cat' ? <CatNoticeArt /> : art === 'flower' ? <FlowerNoticeArt /> : <NoticeArt name={art} />;
   return (
     <div className="mk-part-box">
       {label && <span className="mk-part-label jp" lang="ja"><Rich text={label} /></span>}
