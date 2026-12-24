@@ -12,6 +12,7 @@ import {
   useAccount,
 } from '../utils/account.js';
 import { Field, PasswordField } from './AuthPage.jsx';
+import { Busy } from './Buttons.jsx';
 import { MochiFace } from './Icons.jsx';
 
 /* The name line at the top of Profile */
@@ -83,7 +84,7 @@ function CardForm({ title, note, action, danger, onSave, onClose, children }) {
       )}
       <div className="ac-acts">
         <button className={`b-btn ${danger ? 'ac-danger' : 'primary'}`} type="submit" disabled={busy}>
-          {busy ? 'One moment…' : action}
+          {busy ? <Busy /> : action}
         </button>
         <button className="b-btn" type="button" onClick={onClose} disabled={busy}>
           Cancel
@@ -191,7 +192,7 @@ export function AccountCard() {
                 setLeaving(false);
               }}
             >
-              {leaving ? 'Logging out…' : 'Log out'}
+              {leaving ? <Busy>Logging out</Busy> : 'Log out'}
             </button>
           </div>
           <p>Logging out saves your progress to your account and removes it from this device.</p>

@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useInert } from '../hooks/useInert.js';
+import { BackButton } from './Buttons.jsx';
 import { AppHeader, SegmentedControl } from './SharedControls.jsx';
-import { ArrowRightIcon, ChevronLeftIcon, RetryIcon, SpeakerIcon } from './Icons.jsx';
+import { ArrowRightIcon, RetryIcon, SpeakerIcon } from './Icons.jsx';
 import { KanaSession } from './KanaSession.jsx';
 import {
   BY_ID,
@@ -499,10 +500,7 @@ export function KanaPage({ active, onGoMenu }) {
     const mode = why(cfg.mode) ? 'mix' : cfg.mode;
     return (
       <section className="b-screen" aria-label={`Lesson ${lesson}`}>
-        <button className="ka-back" onClick={() => setView('path')}>
-          <ChevronLeftIcon />
-          <span>All lessons</span>
-        </button>
+        <BackButton onClick={() => setView('path')}>All lessons</BackButton>
 
         <div className="b-hero ka-lhero">
           <p className="b-kicker">Lesson {lesson}</p>

@@ -10,7 +10,10 @@ import { DeskNavIcon, FlashPicker, BashPicker, JlptHub } from './DeskHub.jsx';
 import { RestDays, WeekDots } from './Streak.jsx';
 import { dayWord, streakNote } from '../utils/streak.js';
 import { AccountName } from './Account.jsx';
-import { ProfileSections, ThemeButton } from './SharedControls.jsx';
+import { SideBar } from './SideBar.jsx';
+import { prefetchOn } from '../utils/prefetch.js';
+import { useAccount } from '../utils/account.js';
+import { ProfileSections } from './SharedControls.jsx';
 import { RoadmapCard } from '../features/roadmap/RoadmapCard.jsx';
 
 
@@ -80,6 +83,8 @@ export function IntroHome({
   const { target: DAILY_GOAL } = useDailyGoal();
   const goalDone = (n) => n >= DAILY_GOAL;
   const greeting = useMemo(() => getGreeting(), []);
+  const firstName = useAccount().name.trim().split(/\s+/)[0];
+  const hello = firstName ? greeting.hero.replace('!', `, ${firstName}-san!`) : greeting.hero;
   const quote = useMemo(() => quoteOfTheDay(), []);
 
   // Recompute live activity whenever this screen comes back
@@ -111,22 +116,7 @@ export function IntroHome({
   const streak = activity.streak;
   const fmt = (n) => n.toLocaleString('en-US');
 
-function isKeyboardFocus(el) {
-  try {
-    return Boolean(el && el.matches(':focus-visible'));
-  } catch {
-    return false;
-  }
-}
-
-  const prefetchHandlers = (mode) => ({
-    onPointerEnter: (e) => {
-      if (e.pointerType === 'mouse') onPrefetch?.(mode);
-    },
-    onFocus: (e) => {
-      if (isKeyboardFocus(e.currentTarget)) onPrefetch?.(mode);
-    },
-  });
+  const prefetchHandlers = (mode) => prefetchOn(onPrefetch, mode);
 
   // Shown in both the desktop and the phone layout
   const weekDots = <WeekDots week={activity.week} restDays={streak.restDays} />;
@@ -159,49 +149,17 @@ function isKeyboardFocus(el) {
     >
       <Petals id="introPetals" className="intro-petals" count={12} />
       <div className="desk" id="desk">
-        <aside className="d-side" inert={touring ? '' : undefined}>
-          <div className="d-logo">
-            <MochiUse />
-            <span className="jp">Mochingo</span>
-          </div>
-          <nav className="d-nav" aria-label="Main">
-            {[
-              { id: 'home', label: 'Home', view: 'home' },
-              { id: 'roadmap', label: 'Roadmap', view: 'roadmap' },
-              { id: 'jlpt', label: 'JLPT', view: 'jlpt' },
-              { id: 'kana', label: 'Kana Bash', mode: 'kana' },
-              { id: 'progress', label: 'Ranked Progress', mode: 'progress' },
-              { id: 'profile', label: 'Profile', view: 'profile' },
-            ].map((n) => {
-              const on =
-                n.view === deskView ||
-                (n.view === 'jlpt' && JLPT_VIEWS.has(deskView));
-              return (
-                <button
-                  key={n.id}
-                  className={`dn${on ? ' on' : ''}`}
-                  aria-current={on ? 'page' : undefined}
-                  {...(n.mode || n.view === 'roadmap' ? prefetchHandlers(n.mode || n.view) : {})}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (n.mode) onStart(n.mode);
-                    else if (n.view === 'roadmap') onOpenRoadmap();
-                    else onDeskView(n.view);
-                  }}
-                >
-                  <DeskNavIcon name={n.id} />
-                  {n.label}
-                </button>
-              );
-            })}
-          </nav>
-          <ThemeButton onToggle={onToggleTheme} showLabels />
-          <p className="d-tag">
-            Learn Japanese,
-            <br />
-            one mochi at a time.
-          </p>
-        </aside>
+        <SideBar
+          current={JLPT_VIEWS.has(deskView) ? 'jlpt' : deskView}
+          inert={touring}
+          onPrefetch={onPrefetch}
+          onToggleTheme={onToggleTheme}
+          onPick={(id) => {
+            if (id === 'kana' || id === 'progress') onStart(id);
+            else if (id === 'roadmap') onOpenRoadmap();
+            else onDeskView(id);
+          }}
+        />
 
         <div className="d-main" id="deskMain" ref={deskMainRef} hidden={onRoadmap}>
           <div className="d-wrap" id="dvHome" hidden={deskView !== 'home'}>
@@ -212,7 +170,7 @@ function isKeyboardFocus(el) {
                   <div className="d-hero-badges">
                     <span className="d-hero-jp jp">{greeting.jp}</span>
                   </div>
-                  <h1 className="jp">{greeting.hero}</h1>
+                  <h1 className="jp">{hello}</h1>
                   <p>{greeting.sub}</p>
                   <div className="d-row">
                     <button
@@ -290,11 +248,24 @@ function isKeyboardFocus(el) {
           {jlptView}
 
           <div className="d-wrap" id="dvProfile" hidden={deskView !== 'profile'}>
-            <div>
-              <h1 className="d-h2" style={{ fontSize: '2.2rem' }}>
-                Profile
-              </h1>
-              <p className="d-sub">Your account, your data and everything about Mochingo.</p>
+            <div className="pf-head">
+              <div>
+                <h1 className="d-h2" style={{ fontSize: '2.2rem' }}>
+                  Profile
+                </h1>
+                <p className="d-sub">Your account, your data and everything about Mochingo.</p>
+              </div>
+              <button
+                className="d-btn"
+                data-v="home"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onDeskView('home');
+                }}
+              >
+                <DeskNavIcon name="home" />
+                Back to home
+              </button>
             </div>
             <section className="panel ab-card ab-me">
               <div className="ab-av" aria-hidden="true">
@@ -310,18 +281,6 @@ function isKeyboardFocus(el) {
               kanjiCountId="daK"
               wrappedInGrid
             />
-            <div>
-              <button
-                className="d-btn"
-                data-v="home"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onDeskView('home');
-                }}
-              >
-                Back to home
-              </button>
-            </div>
           </div>
         </div>
 
@@ -379,9 +338,13 @@ function isKeyboardFocus(el) {
           <section className="m-greet" aria-label="Greeting">
             <div className="m-hill" aria-hidden="true"></div>
             <div className="m-greet-txt">
-              <p className="jp" lang="ja">
-                {greeting.jp}
-              </p>
+              {firstName ? (
+                <p>{hello}</p>
+              ) : (
+                <p className="jp" lang="ja">
+                  {greeting.jp}
+                </p>
+              )}
               <h1>
                 Let’s learn
                 <br />

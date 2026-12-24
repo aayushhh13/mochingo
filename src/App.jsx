@@ -14,6 +14,7 @@ import { runThemeReveal } from './utils/themeReveal.js';
 import { MochiSymbol } from './components/Icons.jsx';
 import { Petals } from './components/Petals.jsx';
 import { IntroHome } from './components/IntroHome.jsx';
+import { SideBar } from './components/SideBar.jsx';
 import { MobileTabBar } from './components/MobileTabBar.jsx';
 import { MochiLoader, PageGate } from './components/Loaders.jsx';
 import { AuthPage } from './components/AuthPage.jsx';
@@ -245,6 +246,9 @@ export default function App() {
     []
   );
 
+  // Desktop: Kana Bash is outside the home shell, so it brings the menu along
+  const sideOn = started && activeMode === 'kana' && !fullPage;
+
   // Sync body classes and dataset.tab with active state
   useEffect(() => {
     const b = document.body;
@@ -261,8 +265,9 @@ export default function App() {
     b.classList.toggle('jlpt-theme', jlptTheme);
     b.classList.toggle('rm-lesson-open', roadLesson);
     b.classList.toggle('touring', touring);
+    b.classList.toggle('side-on', sideOn);
     b.dataset.tab = currentTab || '';
-  }, [introOpen, started, activeMode, currentTab, jlptTheme, roadLesson, touring]);
+  }, [introOpen, started, activeMode, currentTab, jlptTheme, roadLesson, touring, sideOn]);
 
   // Keep the phone status bar the same colour as the top of the page. iOS reads
   // the .top-tint strip, other browsers read the theme-color tags.
@@ -461,6 +466,12 @@ export default function App() {
     [currentTab, deskView, goMenu, openMenu, openRoadmap, showDeskView, start]
   );
 
+  const pickFromSide = (id) => {
+    if (id === 'profile') openMenu({ view: 'profile' });
+    else if (id === activeMode) window.scrollTo({ top: 0, behavior: 'smooth' });
+    else handleSelectTab(id);
+  };
+
   // Intro keyboard shortcuts
   useEffect(() => {
     if (fullPage || touring || !introOpen || deskView === 'roadmap') return;
@@ -643,6 +654,17 @@ export default function App() {
             onGoMenu={goMenu}
           />
         </PageGate>
+      )}
+
+      {sideOn && (
+        <SideBar
+          fixed
+          current={activeMode}
+          inert={touring}
+          onPick={pickFromSide}
+          onPrefetch={prefetchMode}
+          onToggleTheme={toggleTheme}
+        />
       )}
 
       {visitedModes.has('kana') && (

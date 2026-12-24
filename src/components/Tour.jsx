@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { READY, TOUR } from '../utils/tour.js';
+import { BackButton } from './Buttons.jsx';
 import { MochiFace, MochiUse } from './Icons.jsx';
 
 const go = (page) => () => {
@@ -72,9 +73,7 @@ export function TourTip({ index, onStep }) {
           {!stop.play && (
             <>
               {index > 0 && (
-                <button className="state-link" onClick={() => onStep(index - 1)}>
-                  Back
-                </button>
+                <BackButton onClick={() => onStep(index - 1)} />
               )}
               {index < READY && (
                 <button className="state-link" onClick={() => onStep(READY)}>

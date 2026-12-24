@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useInert } from '../../hooks/useInert.js'
+import { BackButton } from '../../components/Buttons.jsx'
 import { AppHeader, HoldButton } from '../../components/SharedControls.jsx'
 import { CloseIcon, MochiUse } from '../../components/Icons.jsx'
 import { Trouble } from '../../components/States.jsx'
@@ -209,7 +210,7 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
         onBack={() => openQuiz(null)} onAgain={() => setMode(null)} onNext={following && (() => openQuiz(following.id))} />
     ) : (
       <div className="mq-view">
-        <button className="d-btn light" onClick={() => openQuiz(null)}>← {level} quizzes</button>
+        <BackButton onClick={() => openQuiz(null)}>{level} quizzes</BackButton>
         <section className="mq-start">
           <h2>{quiz.level} · Quiz {quiz.number}</h2>
           <p className="mq-muted">10 questions, in a new order every attempt.</p>
@@ -232,7 +233,7 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
   } else if (level) {
     body = (
       <div className="mq-view">
-        <button className="d-btn light" onClick={() => setLevel(null)}>← Levels</button>
+        <BackButton onClick={() => setLevel(null)}>Levels</BackButton>
         <h2>{level} quizzes</h2>
         <p className="mq-muted">10 questions each · grammar and vocabulary</p>
         <div className="mq-grid mq-five">

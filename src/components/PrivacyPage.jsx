@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { useInert } from '../hooks/useInert.js';
+import { BackButton } from './Buttons.jsx';
 import { AppHeader } from './SharedControls.jsx';
 
 const CONTACT = 'aayushhsharma13@gmail.com';
@@ -11,11 +12,7 @@ export function PrivacyPage({ active, onBack, backLabel = 'Back to Profile' }) {
   return (
     <main className="app legal" id="pvapp" ref={ref} hidden={!active}>
       <AppHeader logo="守" sub="Privacy policy" />
-      <div>
-        <button className="b-btn" onClick={onBack}>
-          {backLabel}
-        </button>
-      </div>
+      <BackButton onClick={onBack}>{backLabel}</BackButton>
 
       <section className="panel ab-card">
         <h1>Privacy policy</h1>

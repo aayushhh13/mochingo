@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { GOAL_CHOICES, setGoal } from '../utils/dailyGoal.js';
 import { levelLabel, setLevel } from '../utils/level.js';
 import { store } from '../utils/storage.js';
+import { BackButton } from './Buttons.jsx';
 import { MochiUse } from './Icons.jsx';
 
 export const WELCOME_KEY = 'mc:welcomed';
@@ -203,9 +204,7 @@ export function Welcome({ onDone }) {
             </button>
           )}
           {step > 0 && (
-            <button className="state-link" onClick={() => setStep(step - 1)}>
-              Back
-            </button>
+            <BackButton onClick={() => setStep(step - 1)} />
           )}
           {step === 2 && (
             <button className="state-link" onClick={() => finish(null)}>

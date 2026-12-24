@@ -1,0 +1,200 @@
+/* Back button, moving buttons, the play on the start page, and the menu next to Kana Bash.
+   Colours come from the theme variables in index.css. */
+
+/* ---------- back button ---------- */
+.back-btn { flex: none; align-self: flex-start; justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 18px 4px 5px; border-radius: 99px; background: var(--panel-solid); color: var(--ink); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line); font: inherit; font-weight: 900; font-size: .92rem; white-space: nowrap; cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.back-btn i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #ff9a52; color: #3a2013; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+.jlpt-theme .back-btn i { background: var(--jl-maroon); color: var(--jl-ivory); }
+.back-btn svg { width: 19px; height: 19px; }
+.back-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.back-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+@media (hover: hover) {
+  .back-btn:hover { border-color: #ff9a52; }
+  .jlpt-theme .back-btn:hover { border-color: var(--jl-maroon); }
+  .back-btn:hover i { transform: translateX(-3px) scale(1.06); }
+}
+.d-picker .back-btn { margin-bottom: 4px; }
+.wl-top .back-btn { align-self: center; }
+
+/* ---------- Profile: title with Home on the right ---------- */
+.pf-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.pf-head .d-btn svg { width: 19px; height: 19px; }
+
+/* ---------- buttons that move ---------- */
+.d-btn { position: relative; overflow: hidden; }
+.d-btn:active { box-shadow: 0 1px 0 #d9701f; }
+.go-arrow { flex: none; }
+.busy { display: inline-flex; align-items: center; gap: 12px; }
+.busy-dots { display: inline-flex; align-items: flex-end; gap: 5px; height: 20px; }
+.busy-dots i { flex: none; box-sizing: border-box; width: 14px; height: 14px; border-radius: 50% 50% 44% 44%; background: #fff8ee; border: 2px solid #4a2312; }
+.d-btn:has(.busy), .b-btn:has(.busy) { opacity: 1; cursor: progress; }
+.d-btn:has(.busy) { background: #ffc08f; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .d-btn::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: -45%; width: 32%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent); transform: skewX(-18deg); pointer-events: none; }
+  .d-btn:active { transform: translateY(3px) scale(.985); }
+  @media (hover: hover) {
+    .d-btn:not(:disabled):hover { transform: translateY(-2px); }
+    .d-btn:not(:disabled):hover:active { transform: translateY(3px) scale(.985); }
+    .d-btn:not(:disabled):hover::after { left: 115%; transition: left .6s ease-out; }
+    .d-btn:hover .go-arrow { transform: translateX(5px); }
+  }
+  .go-arrow { transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+  .st-call { animation: st-call 3.4s 1.6s ease-in-out infinite; }
+  .st-call:hover, .st-call:active, .st-call:focus-visible { animation: none; }
+  .busy-dots i { animation: busy-hop .66s ease-in-out infinite alternate; }
+  .busy-dots i:nth-child(2) { animation-delay: .16s; }
+  .busy-dots i:nth-child(3) { animation-delay: .32s; }
+  .d-btn:has(.busy)::after { left: -45%; animation: busy-shine 1.5s linear infinite; }
+  .wl-body > * { animation: st-rise .45s both cubic-bezier(.2, .85, .25, 1); }
+  .wl-body > :nth-child(2) { animation-delay: .06s; }
+  .wl-body > :nth-child(3) { animation-delay: .14s; }
+  .wl-body > :nth-child(n+4) { animation-delay: .2s; }
+  .st-points li { transition: transform .25s; }
+  .st-points li:hover { transform: translateX(6px); }
+  .st-points li:hover i { animation: st-wag .5s ease-in-out; }
+}
+@keyframes st-call { 0%, 78%, 100% { transform: none; } 84% { transform: translateY(-5px) scale(1.015); } 90% { transform: none; } 94% { transform: translateY(-2px); } }
+@keyframes busy-hop { from { transform: scale(1.12, .82); transform-origin: 50% 100%; } to { transform: translateY(-8px); transform-origin: 50% 100%; } }
+@keyframes busy-shine { to { left: 115%; } }
+@keyframes st-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes st-wag { 30% { transform: rotate(-9deg) scale(1.08); } 70% { transform: rotate(7deg) scale(1.08); } }
+
+/* ---------- the play on the start page ---------- */
+.wl-say { z-index: 2; animation: wl-pop .35s cubic-bezier(.2, 1.4, .4, 1); }
+.scene { --far: 640px; --base: -84px; --dir: -1; }
+.kx { scale: 1.22; }
+.kx path { fill: none; stroke: #4a2312; stroke-width: 13; stroke-linecap: round; }
+.kx ellipse { fill: #4a2312; }
+.kx circle { stroke: #4a2312; stroke-width: 7; }
+.kx .kx-pupil { stroke: none; transition: transform .2s; }
+.kx text { font-size: 200px; font-weight: 900; stroke: #4a2312; stroke-width: 15; stroke-linejoin: round; paint-order: stroke; }
+.kx-leg { transform-origin: 0 -46px; }
+.kx-top { transform-origin: 0 -46px; }
+.kx-arm.l { transform-origin: -64px -104px; }
+.kx-arm.r { transform-origin: 64px -104px; }
+.kx.pushing .kx-top { transform: rotate(-11deg); }
+.kx.pushing .kx-arm.l { transform: rotate(38deg) scale(1.15); }
+.kx.pushing .kx-arm.r { transform: rotate(-30deg); }
+.kx.pushing .kx-pupil, .kx.peeking.left .kx-pupil { transform: translate(-7px, 1px); }
+.kx.pushed .kx-top { transform: rotate(7deg); }
+.kx.pushed .kx-arm.l { transform: rotate(72deg); }
+.kx.pushed .kx-arm.r { transform: rotate(-72deg); }
+.kx.pushed .kx-pupil { transform: translate(7px, 1px); }
+.kx.shock .kx-top { transform: scaleY(1.1); }
+.kx.shock .kx-arm.l { transform: rotate(96deg); }
+.kx.shock .kx-arm.r { transform: rotate(-96deg); }
+.kx.shock .kx-pupil { transform: translateX(-4px) scale(.6); transform-box: fill-box; transform-origin: center; }
+.kx.peeking.right .kx-pupil { transform: translate(7px, 5px); }
+.kx.peeking.left .kx-pupil { transform: translate(-7px, 5px); }
+.kx.peeking .kx-arm.l { transform: rotate(110deg); }
+.kx.peeking .kx-arm.r { transform: rotate(-110deg); }
+.sc-puff { transform: translateX(20px); }
+.kx.tiptoe .kx-pupil { transform: translateX(calc(var(--dir) * -7px)); }
+.kx.tiptoe .kx-arm.l { transform: rotate(80deg); }
+.kx.tiptoe .kx-arm.r { transform: rotate(-80deg); }
+.kx.frozen .kx-leg.l { transform: rotate(calc(24deg - var(--i) * 10deg)); }
+.kx.frozen .kx-arm.l { transform: rotate(calc(120deg - var(--i) * 60deg)); }
+.kx.frozen .kx-arm.r { transform: rotate(calc(-20deg - var(--i) * 45deg)); }
+.kx.running .kx-arm.l { transform: rotate(125deg); }
+.kx.running .kx-arm.r { transform: rotate(-125deg); }
+.kx.running .kx-pupil { transform: translateX(calc(var(--dir) * 7px)); }
+
+.sc-puff circle { fill: #ffe9cc; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.sc-push.gone .sc-move { transform: translateX(calc(var(--far) * 1.3)); }
+.sc-up.l { --to: translate(104px, 236px) rotate(-17deg); --low: translate(112px, 284px) rotate(-14deg); transform: var(--to); }
+.sc-up.r { --to: translate(630px, 226px) rotate(17deg); --low: translate(622px, 274px) rotate(14deg); transform: var(--to); }
+.sc-peek.again .sc-up { transform: var(--low); }
+.sc-peek.duck .sc-up { transform: translate(370px, 500px) scale(.8); }
+.sc-slot { --x: calc(var(--base) + var(--dir) * var(--n) * 208px); transform: translate(var(--x), 566px); }
+.sc-sneak.one .sc-slot, .sc-sneak.stop-one .sc-slot { transform: translate(calc(var(--x) + var(--dir) * 208px), 566px); }
+.sc-sneak.run .sc-slot { transform: translate(calc(var(--x) + var(--dir) * var(--far) * 1.3), 566px); }
+.sc-huh { font-size: 130px; font-weight: 900; fill: #fff8ee; stroke: #4a2312; stroke-width: 18; stroke-linejoin: round; paint-order: stroke; transform-box: fill-box; transform-origin: 50% 100%; }
+
+.mo-face, .mo-body, .mo-hop { transform-origin: 512px 860px; }
+.mo.right .mo-face { transform: translateX(46px); }
+.mo.left .mo-face { transform: translateX(-46px); }
+.mo.right .mo-body { transform: rotate(3deg); }
+.mo.left .mo-body { transform: rotate(-3deg); }
+.mo-eye { transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .kx-top, .kx-arm { transition: transform .16s; }
+  .kx.pushing .kx-leg, .kx.pushed .kx-leg { animation: kx-step .34s ease-in-out infinite alternate; }
+  .kx.tiptoe .kx-leg { animation: kx-step .22s ease-in-out infinite alternate; }
+  .kx.running .kx-leg, .sc-push.gone .kx-leg { animation: kx-step .1s linear infinite alternate; }
+  .kx .kx-leg.r { animation-direction: alternate-reverse !important; }
+  .kx.pushing, .kx.pushed, .kx.tiptoe { animation: kx-bob .34s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.17s); }
+  .kx.shock { animation: kx-jump .4s ease-out; }
+  .kx.frozen { animation: kx-wobble .5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.2s); }
+  .kx.peeking { animation: kx-bob .6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.3s); }
+
+  .sc-push.in .sc-move { animation: sc-in 3.6s linear both; }
+  .sc-push.gone .sc-move { transition: transform .42s cubic-bezier(.6, 0, .9, .5); }
+  .sc-push.gone .sc-puff circle { animation: sc-puff .8s .08s ease-out both; }
+  .sc-up { transition: transform .5s cubic-bezier(.3, 1.45, .5, 1); }
+  .sc-peek.up .sc-up { animation: sc-up .6s cubic-bezier(.3, 1.45, .5, 1) backwards; }
+  .sc-peek.up .sc-up.r { animation-delay: .35s; }
+  .sc-peek.again .sc-up { transition-duration: .8s; }
+  .sc-peek.duck .sc-up { transition: transform .2s ease-in; }
+  .sc-slot { transition: transform 1.3s linear; }
+  .sc-sneak.one .sc-slot { animation: sc-sneak 1.3s linear backwards; }
+  .sc-sneak.run .sc-slot { transition: transform .75s calc(var(--n) * -.06s) cubic-bezier(.5, 0, .9, .6); }
+  .sc-huh { animation: sc-huh .5s .35s both cubic-bezier(.2, 1.7, .4, 1); }
+
+  .mo-face, .mo-body { transition: transform .32s .1s cubic-bezier(.3, 1.4, .5, 1); }
+  .mo-hop { animation: mo-breathe 1.7s ease-in-out infinite alternate; }
+  .mo-knot { transform-origin: 775px 500px; animation: mo-knot 1.1s ease-in-out infinite alternate; }
+  .mo-eye { animation: mo-blink 4.3s infinite; }
+  .mo.wiggle .mo-body { animation: mo-wiggle .6s ease-in-out; }
+  .mo.laugh .mo-hop { animation: mo-laugh .3s ease-in-out infinite alternate; }
+}
+@keyframes kx-step { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes kx-bob { to { transform: translateY(-9px); } }
+@keyframes kx-jump { 50% { transform: translateY(-46px); } }
+@keyframes kx-wobble { from { transform: rotate(-1.5deg); } to { transform: rotate(2.500deg); } }
+@keyframes sc-in { from { transform: translateX(var(--far)); } }
+@keyframes sc-up { from { transform: translate(370px, 500px) scale(.8); } }
+@keyframes sc-sneak { from { transform: translate(calc(var(--x) + var(--dir) * var(--far)), 566px); } }
+@keyframes sc-puff { 0% { opacity: 0; transform: scale(.2); } 25% { opacity: .95; } 100% { opacity: 0; transform: translateY(-26px) scale(1.5); } }
+@keyframes sc-huh { from { opacity: 0; transform: scale(.2) rotate(-20deg); } }
+@keyframes mo-breathe { to { transform: scale(1.018, .972); } }
+@keyframes mo-knot { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
+@keyframes mo-blink { 0%, 93%, 100% { transform: none; } 96% { transform: scaleY(.08); } }
+@keyframes mo-wiggle { 25% { transform: rotate(-4deg) translateX(-9px); } 60% { transform: rotate(4deg) translateX(9px); } }
+@keyframes mo-laugh { to { transform: translateY(-20px) scale(.985, 1.02); } }
+
+@media (min-width: 2000px) { .scene { --far: 1000px; } }
+@media (min-width: 761px) {
+  .wl-art > .scene { max-width: 306px; } /* leaves room for the others on both sides */
+  .tr-tip { width: min(570px, calc(100vw - 24px)); }
+  .tr-foot { gap: 8px; }
+}
+/* phone: Mochi is on the left, so everybody comes from the right */
+@media (max-width: 760px) { .scene { --far: 1150px; --base: 890px; --dir: 1; }
+  .wl.au .wl-say { margin-bottom: clamp(58px, 9.500vh, 84px); padding-top: 5px; padding-bottom: 5px; } /* room to walk under the bubble */
+}
+
+/* ---------- the menu next to Kana Bash (desktop) ---------- */
+.d-side.fixed { display: none; }
+@media (min-width: 1000px) {
+  body.side-on { padding-left: 272px; }
+  .d-side.fixed { display: flex; position: fixed; z-index: 51; left: 0; top: 0; bottom: 0; width: 272px; overflow-y: auto; }
+  body.touring .d-side.fixed { top: calc(62px + env(safe-area-inset-top)); }
+  body.side-on .tr-tip { left: 272px; }
+  body.side-on .tr-top .au-logo { visibility: hidden; }
+  body.side-on #kaMenuBtn { display: none; } /* the menu has Home */
+}
+
+/* ---------- phone: the JLPT banner ends above the cards ---------- */
+@media (max-width: 999px) {
+  .m-jlpt .d-hub-head { margin-bottom: 0; padding-bottom: 22px; }
+}
+
+/* ---------- desktop: a bigger back button at the top of a page ---------- */
+@media (min-width: 1000px) {
+  .d-picker .back-btn, .ka-app .back-btn, .mq-view .back-btn, .legal .back-btn { gap: 14px; min-height: 60px; padding: 6px 28px 6px 8px; border-width: 3px; box-shadow: 0 5px 0 var(--line); font-size: 1.18rem; }
+  .d-picker .back-btn i, .ka-app .back-btn i, .mq-view .back-btn i, .legal .back-btn i { width: 44px; height: 44px; }
+  .d-picker .back-btn svg, .ka-app .back-btn svg, .mq-view .back-btn svg, .legal .back-btn svg { width: 26px; height: 26px; }
+  .d-picker .back-btn:active, .ka-app .back-btn:active, .mq-view .back-btn:active, .legal .back-btn:active { box-shadow: 0 2px 0 var(--line); }
+}

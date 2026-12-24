@@ -13,7 +13,9 @@ import {
   waitingCode,
 } from '../utils/account.js';
 import { ageGroup } from '../utils/age.js';
-import { MochiFace, MochiUse } from './Icons.jsx';
+import { BackButton, Busy } from './Buttons.jsx';
+import { MochiFace } from './Icons.jsx';
+import { StartScene } from './StartScene.jsx';
 
 export const PASSWORD_MIN = 8;
 const RESEND_AFTER = 60; // seconds; Supabase refuses a new email before that
@@ -210,14 +212,14 @@ export function AuthPage({ view, onView, onDone, onClose }) {
   return (
     <main className="wl au">
       <div className="wl-hero">
-        <div className="wl-art" key={step}>
-          <div className="wl-say">
+        <div className="wl-art">
+          <div className="wl-say" key={step}>
             <b className="jp" lang="ja">
               {word}
             </b>
             <small>{read}</small>
           </div>
-          <MochiUse />
+          <StartScene />
         </div>
       </div>
       <form className="wl-main" onSubmit={submit} onKeyDown={(e) => e.stopPropagation()}>
@@ -226,9 +228,7 @@ export function AuthPage({ view, onView, onDone, onClose }) {
             <MochiFace />
             Mochingo
           </span>
-          <button type="button" className="state-link" onClick={onClose}>
-            Back
-          </button>
+          <BackButton onClick={onClose} />
         </div>
         <div className="wl-body" key={step}>
           {step === 'login' && (
@@ -402,13 +402,13 @@ export function AuthPage({ view, onView, onDone, onClose }) {
             </button>
           ) : (
             <button className="d-btn" type="submit" disabled={busy}>
-              {busy ? 'One moment…' : action}
+              {busy ? <Busy /> : action}
             </button>
           )}
           {step === 'login' && <span className="au-swap">New here? {link('Sign up', wasUnder() ? 'under' : 'signup')}</span>}
           {step === 'signup' && <span className="au-swap">Have an account? {link('Log in', 'login')}</span>}
-          {step === 'parent' && link('Go back', 'signup')}
-          {step === 'forgot' && link('Back to log in', 'login')}
+          {step === 'parent' && <BackButton onClick={() => go('signup')} />}
+          {step === 'forgot' && <BackButton onClick={() => go('login')}>Back to log in</BackButton>}
         </div>
       </form>
     </main>

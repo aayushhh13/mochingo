@@ -1,6 +1,7 @@
 import React, { useId } from 'react';
 import { deckTotals, levelsIn } from '../utils/level.js';
 import { progressTracker } from '../utils/storage.js';
+import { BackButton } from './Buttons.jsx';
 import { MochiUse } from './Icons.jsx';
 import { LevelMenu } from './LevelMenu.jsx';
 import iconVocab from '../assets/icons/mochi-vocab.webp';
@@ -171,9 +172,7 @@ export function JlptHub({ onView, onStart, prefetch, level, vocabKnown, kanjiKno
 function Picker({ title, sub, onView, tiles, onStart, prefetch, three }) {
   return (
     <div className="d-wrap d-picker">
-      <button className="d-link d-back" onClick={go(onView, 'jlpt')}>
-        ← JLPT Practice Hub
-      </button>
+      <BackButton onClick={go(onView, 'jlpt')}>JLPT Practice Hub</BackButton>
       <div className="d-picker-head">
         <h1>{title}</h1>
         <p className="d-sub">{sub}</p>

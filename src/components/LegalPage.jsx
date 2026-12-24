@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { useInert } from '../hooks/useInert.js';
+import { BackButton } from './Buttons.jsx';
 import { AppHeader } from './SharedControls.jsx';
 import { DECK_STATS } from '../data/deckStats.js';
 
@@ -32,11 +33,7 @@ export function LegalPage({ active, onBack, backLabel = 'Back to Profile' }) {
   return (
     <main className="app legal" id="lgapp" ref={ref} hidden={!active}>
       <AppHeader logo="©" sub="Copyright and data sources" />
-      <div>
-        <button className="b-btn" id="legalBack" onClick={onBack}>
-          {backLabel}
-        </button>
-      </div>
+      <BackButton id="legalBack" onClick={onBack}>{backLabel}</BackButton>
 
       <section className="panel ab-card">
         <h1>Copyright and data sources</h1>

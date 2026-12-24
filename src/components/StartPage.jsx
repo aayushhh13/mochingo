@@ -1,7 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { guestProgress, useAccount } from '../utils/account.js';
 import { DeskNavIcon } from './DeskHub.jsx';
-import { MochiFace, MochiUse } from './Icons.jsx';
+import { BackButton, GoArrow } from './Buttons.jsx';
+import { MochiFace } from './Icons.jsx';
+import { StartScene } from './StartScene.jsx';
 
 const go = (page) => () => {
   window.location.hash = page;
@@ -42,14 +44,14 @@ export function StartPage({ view, onNext, onBack }) {
   return (
     <main className="wl au mc-gate">
       <div className="wl-hero">
-        <div className="wl-art" key={view}>
-          <div className={`wl-say${view === 'wall' ? ' long' : ''}`}>
+        <div className="wl-art">
+          <div key={view} className={`wl-say${view === 'wall' ? ' long' : ''}`}>
             <b className="jp" lang="ja">
               {word}
             </b>
             <small>{read}</small>
           </div>
-          <MochiUse />
+          <StartScene />
         </div>
       </div>
       <div className="wl-main">
@@ -69,9 +71,7 @@ export function StartPage({ view, onNext, onBack }) {
             </span>
           )}
           {view === 'ask' && (
-            <button className="state-link" onClick={onBack}>
-              Back
-            </button>
+            <BackButton onClick={onBack} />
           )}
         </div>
         <div className="wl-body" key={view}>
@@ -97,8 +97,9 @@ export function StartPage({ view, onNext, onBack }) {
                 ))}
               </ul>
               <div className="st-acts">
-                <button className="d-btn" onClick={onNext}>
+                <button className="d-btn st-call" onClick={onNext}>
                   Get started
+                  <GoArrow />
                 </button>
               </div>
             </>
