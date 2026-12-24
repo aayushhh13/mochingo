@@ -5,6 +5,9 @@ import { BUMPO_WORDS, FORMS_MAP } from '../data/bumpoData.js';
 import { findKanjiBashWord, countKanjiBashByLevel } from '../utils/kanjiBank.js';
 import { DAY_MS, downloadProgressJson, progressTracker } from '../utils/storage.js';
 import { AppHeader } from './SharedControls.jsx';
+import { EmptyRow, StateMessage } from './States.jsx';
+import { StreakPanel } from './Streak.jsx';
+import { levelLabel, useLevel } from '../utils/level.js';
 import { RANKED_TOTALS } from '../data/rankedTotals.js';
 
 const byVocabId = new Map(CARDS.map((c) => [c.id, c]));
@@ -76,7 +79,8 @@ function RankedCard({ kind, title, jp, noun, totals }) {
   );
 }
 
-export function ProgressPage({ active, onGoMenu }) {
+export function ProgressPage({ active, onGoMenu, onStart }) {
+  const level = useLevel();
   const ref = useRef(null);
   useInert(ref, !active);
   const [, setResetTick] = useState(0);
@@ -89,6 +93,7 @@ export function ProgressPage({ active, onGoMenu }) {
 
   const total = progressTracker.total();
   const streak = progressTracker.streak();
+  const playBash = () => onStart('vbash');
   const days = progressTracker.days(14);
   const maxDay = Math.max(5, ...days.map((d) => d.a));
   const total14 = days.reduce((n, d) => n + d.a, 0);
@@ -199,13 +204,35 @@ export function ProgressPage({ active, onGoMenu }) {
   const handleReset = () => {
     if (
       window.confirm(
-        'Clear all ranked progress on this device, including ranked mock tests and quizzes? Your flashcard "known" marks stay.'
+        'Clear all ranked progress on this device, including ranked mock tests, quizzes and your streak? Your flashcard "known" marks stay.'
       )
     ) {
       progressTracker.reset();
       setResetTick((t) => t + 1);
     }
   };
+
+  // Nothing ranked yet: one clear first step instead of a page of zeros
+  if (!total.a && !recentSessions.length) {
+    return (
+      <main className="app gp" id="prapp" ref={ref} hidden={!active}>
+        <AppHeader logo="進" sub="Ranked Progress" onMenu={onGoMenu} menuBtnId="gpMenuBtn" />
+        <StateMessage
+          title="Your first round goes here"
+          text="Play one round and this page fills up with your scores, your accuracy and the words to review."
+          className="state-card"
+        >
+          <button className="d-btn" onClick={playBash}>
+            Start Vocab Bash {levelLabel(level)}
+          </button>
+          <button className="state-link" onClick={() => onStart('quiz')}>
+            Try a Mochi Quiz
+          </button>
+        </StateMessage>
+        {streak.best > 0 && <StreakPanel />}
+      </main>
+    );
+  }
 
   return (
     <main className="app gp" id="prapp" ref={ref} hidden={!active}>
@@ -216,10 +243,12 @@ export function ProgressPage({ active, onGoMenu }) {
         menuBtnId="gpMenuBtn"
       />
 
+      <StreakPanel />
+
       <section className="gp-hero" aria-label="Summary">
         <div className="gp-stat">
-          <b id="gpStreak">{streak}</b>
-          <span>Day streak</span>
+          <b id="gpToday">{fmt(total.today)}</b>
+          <span>Answers today</span>
         </div>
         <div className="gp-stat">
           <b id="gpAns">{fmt(total.a)}</b>
@@ -361,14 +390,15 @@ export function ProgressPage({ active, onGoMenu }) {
                 </div>
               ))
           ) : (
-            <p className="gp-empty">
-              Nothing is due. Right answers come back after a growing gap and missed words come
-              back soon.
+            <EmptyRow mood="rest" action="Practise anyway" onAction={playBash}>
+              Nothing to review right now. Words come back here when it’s time.
+            </EmptyRow>
+          )}
+          {dueTotal > 0 && (
+            <p className="gp-empty" style={{ marginTop: 8 }}>
+              Start an Endless Bash run and due words are shown first.
             </p>
           )}
-          <p className="gp-empty" style={{ marginTop: 8 }}>
-            Start an Endless Bash run and due words are shown first.
-          </p>
         </div>
       </section>
 
@@ -391,9 +421,9 @@ export function ProgressPage({ active, onGoMenu }) {
               </div>
             ))
           ) : (
-            <p className="gp-empty">
-              Play a bash round and your tricky words will show up here.
-            </p>
+            <EmptyRow action="Play a round" onAction={playBash}>
+              No tricky words so far. The ones you miss will wait here.
+            </EmptyRow>
           )}
         </div>
       </section>
@@ -428,7 +458,9 @@ export function ProgressPage({ active, onGoMenu }) {
               );
             })
           ) : (
-            <p className="gp-empty">Finished rounds will be listed here.</p>
+            <EmptyRow action="Play a round" onAction={playBash}>
+              Your finished rounds will be listed here.
+            </EmptyRow>
           )}
         </div>
       </section>

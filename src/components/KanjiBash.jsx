@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { KANJI_BASH_BANK, byCh } from '../utils/kanjiBank.js';
 import { KAN, kata, norm } from '../utils/japanese.js';
+import { inLevel, levelOptions } from '../utils/level.js';
 import { useInert } from '../hooks/useInert.js';
 import { useBashEngine } from '../hooks/useBashEngine.js';
 import {
@@ -17,7 +18,7 @@ const DEFAULTS = { level: 'all', type: 'all', rounds: 0 };
 const getKanjiBashPool = (cfg) =>
   KANJI_BASH_BANK.filter(
     (e) =>
-      (cfg.level === 'all' || String(e.lvl) === cfg.level) &&
+      inLevel(e.lvl, cfg.level, cfg.scope) &&
       (cfg.type === 'all' || e.kc >= 2)
   );
 
@@ -74,6 +75,7 @@ export function KanjiBash({ active, onGoMenu }) {
   } = engine;
 
   const cur = gameState?.cur || null;
+  const levels = levelOptions(cfg.scope);
 
   const measureCard = useCallback(() => {
     if (cardRef.current?.clientWidth) {
@@ -176,21 +178,17 @@ export function KanjiBash({ active, onGoMenu }) {
             </p>
           </div>
           <section className="panel b-panel" aria-label="Kanji bash settings">
-            <div className="row">
-              <span className="lab">Level</span>
-              <SegmentedControl
-                dataKey="level"
-                value={cfg.level}
-                onChange={(v) => updateCfg('level', v)}
-                options={[
-                  { v: 'all', label: 'All' },
-                  { v: '5', label: 'N5' },
-                  { v: '4', label: 'N4' },
-                  { v: '3', label: 'N3' },
-                  { v: '2', label: 'N2' },
-                ]}
-              />
-            </div>
+            {levels.length > 2 && (
+              <div className="row">
+                <span className="lab">Level</span>
+                <SegmentedControl
+                  dataKey="level"
+                  value={cfg.level}
+                  onChange={(v) => updateCfg('level', v)}
+                  options={levels}
+                />
+              </div>
+            )}
             <div className="row">
               <span className="lab">Words</span>
               <SegmentedControl

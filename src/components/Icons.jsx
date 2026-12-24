@@ -391,3 +391,62 @@ export function ProfileNavIcon() {
     </svg>
   );
 }
+
+export function FlameIcon({ size = 26 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        className="fl-out"
+        d="M12 2C13 6 18 8 18 14a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 2 1 0-3 0-5 1-7Z"
+        fill="#E8742A"
+      />
+      <path className="fl-in" d="M12 12c.5 2 3 3 3 5a3 3 0 0 1-6 0c0-1.5 2-2 3-5Z" fill="#F7C873" />
+    </svg>
+  );
+}
+
+/* Mochi with other faces, for empty and error pages. MochiUse is the normal, happy one. */
+const MOOD_FACES = {
+  sad: (
+    <>
+      <ellipse cx="400" cy="618" rx="36" ry="47" fill="#4A2312" />
+      <circle cx="413" cy="592" r="14" fill="#fff" />
+      <circle cx="389" cy="628" r="6" fill="#fff" />
+      <ellipse cx="624" cy="618" rx="36" ry="47" fill="#4A2312" />
+      <circle cx="637" cy="592" r="14" fill="#fff" />
+      <circle cx="613" cy="628" r="6" fill="#fff" />
+      <path d="M352 562L436 536M672 562L588 536M466 726Q512 690 558 726" fill="none" strokeWidth="18" />
+    </>
+  ),
+  rest: (
+    <path
+      d="M358 612Q400 648 442 612M582 612Q624 648 666 612M474 694Q512 726 550 694"
+      fill="none"
+      strokeWidth="19"
+    />
+  ),
+};
+
+export function MochiFace({ mood }) {
+  if (!MOOD_FACES[mood]) return <MochiUse />;
+  return (
+    <svg viewBox="150 295 800 610" aria-hidden="true">
+      <ellipse cx="512" cy="865" rx="300" ry="36" fill="#4A2312" opacity=".18" />
+      <g stroke="#4A2312" strokeLinejoin="round" strokeLinecap="round">
+        <path
+          d="M512 330C700 330 830 500 836 665C842 810 740 860 512 860S182 810 188 665C194 500 324 330 512 330Z"
+          fill="#FFF8EE"
+          strokeWidth="22"
+        />
+        <path d="M262 462Q512 400 762 462L784 522Q512 462 240 522Z" fill="#fff" strokeWidth="16" />
+        <path d="M770 485L905 430L880 495L920 540L778 515Z" fill="#fff" strokeWidth="16" />
+      </g>
+      <circle cx="512" cy="465" r="27" fill="#E8432E" />
+      <g stroke="#4A2312" strokeWidth="0" strokeLinejoin="round" strokeLinecap="round">
+        {MOOD_FACES[mood]}
+      </g>
+      <ellipse cx="305" cy="690" rx="50" ry="28" fill="#FF9D8F" />
+      <ellipse cx="719" cy="690" rx="50" ry="28" fill="#FF9D8F" />
+    </svg>
+  );
+}

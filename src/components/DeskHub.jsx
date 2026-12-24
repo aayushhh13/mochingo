@@ -1,7 +1,8 @@
 import React, { useId } from 'react';
-import { DECK_STATS } from '../data/deckStats.js';
+import { deckTotals, levelsIn } from '../utils/level.js';
 import { progressTracker } from '../utils/storage.js';
 import { MochiUse } from './Icons.jsx';
+import { LevelMenu } from './LevelMenu.jsx';
 import iconVocab from '../assets/icons/mochi-vocab.webp';
 import iconKanji from '../assets/icons/mochi-kanji.webp';
 import iconVocabBash from '../assets/icons/mochi-vocab-bash.webp';
@@ -76,13 +77,15 @@ const go = (fn, arg) => (e) => {
   fn(arg);
 };
 
-export function JlptHub({ onView, onStart, prefetch, vocabKnown, kanjiKnown }) {
+export function JlptHub({ onView, onStart, prefetch, level, vocabKnown, kanjiKnown }) {
   const progId = useId(); // the hub is in both the desktop and the phone layout
-  const bumpoDone = Math.min(DECK_STATS.bumpo, progressTracker.stats('p').all.items);
+  const deck = deckTotals(level);
+  const bumpo = progressTracker.stats('p').lv;
+  const bumpoDone = Math.min(deck.bumpo, levelsIn(level).reduce((n, l) => n + bumpo[l].items, 0));
   const rows = [
-    { name: 'Vocab', n: vocabKnown, of: DECK_STATS.vocab, note: 'known', tone: 'v' },
-    { name: 'Kanji', n: kanjiKnown, of: DECK_STATS.kanji, note: 'known', tone: 'k' },
-    { name: 'Bumpo', n: bumpoDone, of: DECK_STATS.bumpo, note: 'practised', tone: 'p' },
+    { name: 'Vocab', n: vocabKnown, of: deck.vocab, note: 'known', tone: 'v' },
+    { name: 'Kanji', n: kanjiKnown, of: deck.kanji, note: 'known', tone: 'k' },
+    { name: 'Bumpo', n: bumpoDone, of: deck.bumpo, note: 'practised', tone: 'p' },
   ];
   return (
     <div className="d-wrap">
@@ -90,6 +93,7 @@ export function JlptHub({ onView, onStart, prefetch, vocabKnown, kanjiKnown }) {
         <div>
           <h1>JLPT Practice Hub</h1>
           <p className="d-sub">Choose a practice and go at your own pace.</p>
+          <LevelMenu label="Practice level" />
         </div>
         <MochiUse />
       </header>
@@ -173,6 +177,7 @@ function Picker({ title, sub, onView, tiles, onStart, prefetch, three }) {
       <div className="d-picker-head">
         <h1>{title}</h1>
         <p className="d-sub">{sub}</p>
+        <LevelMenu label="Practice level" />
       </div>
       <div className={`d-picks ${three ? 'three' : 'two'}`}>
         {tiles.map(({ mode, icon, ...t }) => (
@@ -192,6 +197,7 @@ function Picker({ title, sub, onView, tiles, onStart, prefetch, three }) {
 }
 
 export function FlashPicker(props) {
+  const deck = deckTotals(props.level);
   return (
     <Picker
       {...props}
@@ -202,15 +208,15 @@ export function FlashPicker(props) {
           mode: 'vocab',
           icon: iconVocab,
           title: 'Vocab',
-          meta: `${fmt(DECK_STATS.vocab)} words`,
-          desc: 'Flashcards for N5 to N2 with examples, kanji and readings.',
+          meta: `${fmt(deck.vocab)} words`,
+          desc: 'Flashcards with examples, kanji and readings.',
           kbd: '1',
         },
         {
           mode: 'kanji',
           icon: iconKanji,
           title: 'Kanji',
-          meta: `${fmt(DECK_STATS.kanji)} kanji`,
+          meta: `${fmt(deck.kanji)} kanji`,
           desc: 'Meaning, on and kun readings and example words.',
           tone: 'red',
           kbd: '2',
@@ -221,6 +227,7 @@ export function FlashPicker(props) {
 }
 
 export function BashPicker(props) {
+  const deck = deckTotals(props.level);
   return (
     <Picker
       {...props}
@@ -232,7 +239,7 @@ export function BashPicker(props) {
           mode: 'vbash',
           icon: iconVocabBash,
           title: 'Vocab Bash',
-          meta: `${fmt(DECK_STATS.vocab)} words`,
+          meta: `${fmt(deck.vocab)} words`,
           desc: 'Type the reading or the Japanese word.',
           tone: 'amber',
           kbd: '5',
@@ -241,7 +248,7 @@ export function BashPicker(props) {
           mode: 'bash',
           icon: iconKanjiBash,
           title: 'Kanji Bash',
-          meta: `${fmt(DECK_STATS.bash)} words`,
+          meta: `${fmt(deck.bash)} words`,
           desc: 'Type the reading of each kanji word.',
           tone: 'amber',
           kbd: '3',
@@ -250,7 +257,7 @@ export function BashPicker(props) {
           mode: 'bumpo',
           icon: iconBumpoBash,
           title: 'Bumpo Bash',
-          meta: `${fmt(DECK_STATS.bumpo)} words`,
+          meta: `${fmt(deck.bumpo)} words`,
           desc: 'Type the verb or adjective form asked.',
           tone: 'amber',
           kbd: '4',

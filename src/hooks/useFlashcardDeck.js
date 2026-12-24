@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { shuffle } from '../utils/japanese.js';
 import { store as storage } from '../utils/storage.js';
+import { fitScope, useLevel } from '../utils/level.js';
 
 export function useFlashcardDeck({
   active,
@@ -14,11 +15,14 @@ export function useFlashcardDeck({
   onAfterDirectionChange,
   onMarkCard,
 }) {
-  const [settings, setSettings] = useState(() =>
+  const scope = useLevel();
+  const [saved, setSettings] = useState(() =>
     Object.assign({}, defaultSettings, storage.get(settingsKey, {}))
   );
+  // the saved choices, kept inside the level picked in the JLPT menu
+  const settings = useMemo(() => fitScope(saved, scope), [saved, scope]);
   const [queue, setQueue] = useState(() => {
-    const initSettings = Object.assign({}, defaultSettings, storage.get(settingsKey, {}));
+    const initSettings = settings;
     let list = getPool(initSettings);
     if (initSettings.filter === 'learning') list = list.filter((c) => !knownSet.has(c.id));
     if (initSettings.order === 'shuffle') shuffle(list);
@@ -82,6 +86,14 @@ export function useFlashcardDeck({
     },
     [getPool, knownSet, setFlipped]
   );
+
+  // A new level range deals a new set of cards
+  const lastScopeRef = useRef(scope);
+  useEffect(() => {
+    if (lastScopeRef.current === scope) return;
+    lastScopeRef.current = scope;
+    rebuildQueue(settings, knownSet, true);
+  }, [scope, settings, knownSet, rebuildQueue]);
 
   const updateSetting = useCallback(
     (key, value, extraPatch = {}) => {

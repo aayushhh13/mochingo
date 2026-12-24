@@ -1,25 +1,17 @@
 import { useDailyGoal } from '../utils/dailyGoal.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { DECK_STATS } from '../data/deckStats.js';
+import { deckTotals, knownKanji, knownVocab, useLevel } from '../utils/level.js';
 import { progressTracker } from '../utils/storage.js';
 import { quoteOfTheDay } from '../data/quotes.js';
 import { Petals } from './Petals.jsx';
 import iconProfile from '../assets/icons/mochi-profile.webp';
-import { ChevronRightIcon, MochiUse } from './Icons.jsx';
+import { ChevronRightIcon, FlameIcon, MochiUse } from './Icons.jsx';
 import { DeskNavIcon, FlashPicker, BashPicker, JlptHub } from './DeskHub.jsx';
+import { RestDays, WeekDots } from './Streak.jsx';
+import { dayWord, streakNote } from '../utils/streak.js';
 import { ProfileSections, ThemeButton } from './SharedControls.jsx';
 import { RoadmapCard } from '../features/roadmap/RoadmapCard.jsx';
 
-
-const WEEKDAYS = [
-  { short: 'S', full: 'Sunday' },
-  { short: 'M', full: 'Monday' },
-  { short: 'T', full: 'Tuesday' },
-  { short: 'W', full: 'Wednesday' },
-  { short: 'T', full: 'Thursday' },
-  { short: 'F', full: 'Friday' },
-  { short: 'S', full: 'Saturday' },
-];
 
 // The JLPT hub and the pickers opened from it
 const JLPT_VIEWS = new Set(['jlpt', 'flashcards', 'mochibash']);
@@ -60,8 +52,8 @@ export function IntroHome({
   onPrefetch,
   theme,
   onToggleTheme,
-  vocabKnownCount,
-  kanjiKnownCount,
+  vocabKnown,
+  kanjiKnown,
   deskView,
   onDeskView,
   onOpenRoadmap,
@@ -108,8 +100,11 @@ export function IntroHome({
     if (phoneScrollRef.current) phoneScrollRef.current.scrollTop = 0;
   }, [deskView, introOpen]);
 
-  const vk = Math.min(DECK_STATS.vocab, vocabKnownCount);
-  const kk = Math.min(DECK_STATS.kanji, kanjiKnownCount);
+  const level = useLevel();
+  const deck = deckTotals(level);
+  const vk = useMemo(() => Math.min(deckTotals(level).vocab, knownVocab(vocabKnown, level)), [vocabKnown, level]);
+  const kk = useMemo(() => Math.min(deckTotals(level).kanji, knownKanji(kanjiKnown, level)), [kanjiKnown, level]);
+  const streak = activity.streak;
   const fmt = (n) => n.toLocaleString('en-US');
 
 function isKeyboardFocus(el) {
@@ -130,28 +125,7 @@ function isKeyboardFocus(el) {
   });
 
   // Shown in both the desktop and the phone layout
-  const weekDots = (
-    <ol className="d-wk-days">
-      {activity.week.map((day, i) => {
-        const label = WEEKDAYS[day.dow];
-        const done = day.a > 0;
-        return (
-          <li
-            key={day.key}
-            className={`d-wk-day${done ? ' on' : ''}${i === activity.week.length - 1 ? ' today' : ''}`}
-            aria-label={`${label.full}: ${done ? 'practised' : 'no practice'}`}
-          >
-            <span className="dc" aria-hidden="true">
-              {done ? '✓' : ''}
-            </span>
-            <span className="dl" aria-hidden="true">
-              {label.short}
-            </span>
-          </li>
-        );
-      })}
-    </ol>
-  );
+  const weekDots = <WeekDots week={activity.week} restDays={streak.restDays} />;
   const quoteCard = (
     <section className="d-quote" aria-label="Quote of the day">
       <span className="d-q-tag">Quote of the day</span>
@@ -164,11 +138,11 @@ function isKeyboardFocus(el) {
   const hubProps = { onView: onDeskView, onStart, prefetch: prefetchHandlers };
   const jlptView =
     deskView === 'jlpt' ? (
-      <JlptHub {...hubProps} vocabKnown={vk} kanjiKnown={kk} />
+      <JlptHub {...hubProps} level={level} vocabKnown={vk} kanjiKnown={kk} />
     ) : deskView === 'flashcards' ? (
-      <FlashPicker {...hubProps} />
+      <FlashPicker {...hubProps} level={level} />
     ) : deskView === 'mochibash' ? (
-      <BashPicker {...hubProps} />
+      <BashPicker {...hubProps} level={level} />
     ) : null;
 
   return (
@@ -268,7 +242,7 @@ function isKeyboardFocus(el) {
                   <div className="d-wk-top">
                     <h3>This week</h3>
                     <span className="d-wk-count">
-                      🔥 {activity.streak} day{activity.streak === 1 ? '' : 's'} streak
+                      <FlameIcon size={20} /> {dayWord(streak.days)} streak
                     </span>
                   </div>
                   {weekDots}
@@ -292,10 +266,9 @@ function isKeyboardFocus(el) {
                     </button>
                   </div>
                   <p className="d-wk-note">
-                    {activity.today > 0
-                      ? `${fmt(activity.today)} answers today. Keep it going!`
-                      : 'Answer a few questions today to light up the streak.'}
+                    {streakNote(streak)}
                   </p>
+                  <RestDays s={streak} />
                 </section>
 
                 {quoteCard}
@@ -375,15 +348,9 @@ function isKeyboardFocus(el) {
           >
             <img src={iconProfile} alt="" width="56" height="56" decoding="async" />
           </button>
-          <span className="m-streak" role="img" aria-label={`${activity.streak} day streak`}>
-            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 2C13 6 18 8 18 14a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 2 1 0-3 0-5 1-7Z"
-                fill="#E8742A"
-              />
-              <path d="M12 12c.5 2 3 3 3 5a3 3 0 0 1-6 0c0-1.5 2-2 3-5Z" fill="#F7C873" />
-            </svg>
-            <b aria-hidden="true">{activity.streak}</b>
+          <span className={`m-streak${streak.done ? ' lit' : ''}`} role="img" aria-label={`${streak.days} day streak${streak.done ? ', done for today' : ''}`}>
+            <FlameIcon />
+            <b aria-hidden="true">{streak.days}</b>
             <span className="m-streak-l" aria-hidden="true">
               day streak
             </span>
@@ -436,9 +403,7 @@ function isKeyboardFocus(el) {
             <p className="m-sub">
               {goalDone(activity.today)
                 ? 'Goal reached today. Nice work!'
-                : activity.streak > 0
-                ? 'Keep the streak going!'
-                : 'Answer a few to start a streak!'}{' '}
+                : streakNote(streak)}{' '}
               <button className="d-goal-edit" onClick={() => onStart('about')}>
                 Change goal
               </button>
@@ -454,6 +419,7 @@ function isKeyboardFocus(el) {
               <i style={{ width: `${Math.min(100, (activity.today / DAILY_GOAL) * 100)}%` }}></i>
             </div>
             {weekDots}
+            <RestDays s={streak} />
           </section>
 
           <RoadmapCard
@@ -467,12 +433,12 @@ function isKeyboardFocus(el) {
             <h2>Continue Learning</h2>
             <p className="m-cont-sub">Vocab flashcards</p>
             <p className="m-cont-big">
-              {fmt(vk)} <small>/ {fmt(DECK_STATS.vocab)}</small>
+              {fmt(vk)} <small>/ {fmt(deck.vocab)}</small>
             </p>
             <p className="m-cont-lbl">
               words known
               <br />
-              {fmt(kk)} / {fmt(DECK_STATS.kanji)} kanji known
+              {fmt(kk)} / {fmt(deck.kanji)} kanji known
             </p>
             <div className="m-stack" aria-hidden="true">
               <i className="c1"></i>

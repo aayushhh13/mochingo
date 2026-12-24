@@ -26,14 +26,16 @@ export function GoalReminder({ activeMode, onPractise }) {
   if (BUSY.has(activeMode) || !reminderDue(goal, today)) return null;
 
   const left = goal.target - today;
-  const streak = progressTracker.streak();
+  const { days: streak, rest } = progressTracker.streak();
   return (
     <aside className="goal-remind" role="status" aria-live="polite">
       <div>
         <b>{today ? `${left} more to reach today's goal` : `Time to practise: ${goal.target} answers today`}</b>
         <span>
           {streak > 0 && today === 0
-            ? `Your ${streak}-day streak needs an answer today.`
+            ? rest
+              ? `One answer keeps your ${streak}-day streak and saves your rest day.`
+              : `Your ${streak}-day streak needs an answer today.`
             : `${today} of ${goal.target} answers done.`}
         </span>
       </div>

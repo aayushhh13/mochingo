@@ -8,6 +8,10 @@ import { KCARDS } from '../src/data/kanjiData.js';
 import { BUMPO_WORDS } from '../src/data/bumpoData.js';
 import { KANJI_BASH_BANK } from '../src/utils/kanjiBank.js';
 
+const LEVELS = [5, 4, 3, 2];
+const perLevel = (list) =>
+  Object.fromEntries(LEVELS.map((l) => [l, list.filter((x) => x.lvl === l).length]));
+
 const expected = {
   n5: CARDS.filter((c) => c.lvl === 5).length,
   n4: CARDS.filter((c) => c.lvl === 4).length,
@@ -23,6 +27,14 @@ const expected = {
   },
   bash: KANJI_BASH_BANK.length,
   bumpo: BUMPO_WORDS.length,
+  bashByLevel: perLevel(KANJI_BASH_BANK),
+  bumpoByLevel: perLevel(BUMPO_WORDS),
+  // which kanji are in each level, to count known kanji without the full dataset
+  kanjiIn: Object.fromEntries(
+    LEVELS.map((l) => [l, KCARDS.filter((c) => c.lvl === l && c.id.startsWith('k-')).map((c) => c.id.slice(2)).join('')])
+  ),
+  // words whose id starts with a different level than the one they are in now
+  vocabMoved: Object.fromEntries(CARDS.filter((c) => c.id[0] !== String(c.lvl)).map((c) => [c.id, c.lvl])),
 };
 
 const mismatches = [];
@@ -37,6 +49,10 @@ for (const lvl of [5, 4, 3, 2]) {
   if (current !== actual) {
     mismatches.push(`kanjiByLevel[${lvl}]: deckStats=${current}, actual=${actual}`);
   }
+}
+
+for (const key of ['bashByLevel', 'bumpoByLevel', 'kanjiIn', 'vocabMoved']) {
+  if (JSON.stringify(DECK_STATS[key]) !== JSON.stringify(expected[key])) mismatches.push(`${key} is out of date`);
 }
 
 if (process.argv.includes('--write')) {

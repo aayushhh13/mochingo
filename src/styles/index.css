@@ -2046,10 +2046,6 @@
   .mochi-load.page { position: fixed; z-index: 54; animation: sk-in .3s both; }
   .mochi-load svg { width: 150px; height: 116px; animation: mochi-bob .9s infinite alternate cubic-bezier(.4, 0, .6, 1); }
   .mochi-load b { font-size: 2.1rem; font-weight: 900; line-height: 1.3; }
-  .load-fail { min-height: 80svh; text-align: center; align-items: center; justify-content: center; display: flex; flex-direction: column; gap: 12px; }
-  .load-fail svg { width: 150px; height: 116px; }
-  .load-home { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--primary); font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .load-fail p { color: var(--muted); font-weight: 700; }
   @keyframes sk-in { from { opacity: 0; } }
   @keyframes mochi-bob { to { transform: translateY(-14px); } }
   @media (prefers-reduced-motion: no-preference) { .bone { animation: sk-shine 1.3s linear infinite; } }

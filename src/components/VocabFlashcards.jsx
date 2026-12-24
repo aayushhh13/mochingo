@@ -3,6 +3,7 @@ import { CARDS, TAGS } from '../data/vocabData.js';
 import { enSize, jpSize } from '../utils/japanese.js';
 import { canSpeak, speak } from '../utils/speech.js';
 import { progressTracker } from '../utils/storage.js';
+import { inLevel } from '../utils/level.js';
 import { useInert } from '../hooks/useInert.js';
 import { useFlashcardDeck } from '../hooks/useFlashcardDeck.js';
 import {
@@ -29,7 +30,7 @@ const DEFAULTS = {
   ex: true,
 };
 
-const getVocabPool = (s) => CARDS.filter((c) => s.deck === 'all' || String(c.lvl) === s.deck);
+const getVocabPool = (s) => CARDS.filter((c) => inLevel(c.lvl, s.deck, s.scope));
 
 export function VocabFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
   const mainRef = useRef(null);
@@ -181,6 +182,7 @@ export function VocabFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
         id="decks"
         ariaLabel="Choose a deck"
         counts={counts}
+        scope={settings.scope}
         selected={settings.deck}
         onSelect={(d) => updateSetting('deck', d)}
       />
@@ -468,14 +470,22 @@ export function VocabFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
         </div>
 
         <div className="empty" id="empty" hidden={!isEmpty}>
-          <div className="big" aria-hidden="true">
-            🎉
+          <div className="empty-mochi">
+            <MochiUse />
           </div>
           <h2>You know every card here</h2>
-          <p>There is nothing left in this deck. Show all cards to keep reviewing.</p>
+          <p>Nothing is left in this deck. Go through it again, or move to another one.</p>
           <button className="cta" id="showAll" onClick={showAllCards}>
             Show all cards
           </button>
+          {settings.scope < 5 && (
+            <button
+              className="state-link"
+              onClick={() => mainRef.current.querySelector('.deck[aria-selected="false"]')?.focus()}
+            >
+              Choose another deck
+            </button>
+          )}
         </div>
       </section>
 

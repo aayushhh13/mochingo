@@ -9,7 +9,9 @@ import {
   CloseIcon,
   SpeakerIcon,
 } from './Icons.jsx';
+import { LevelMenu } from './LevelMenu.jsx';
 import { canSpeak, speak } from '../utils/speech.js';
+import { levelsIn, sumLevels } from '../utils/level.js';
 import { DECK_STATS } from '../data/deckStats.js';
 import { downloadProgressJson } from '../utils/storage.js';
 
@@ -68,13 +70,13 @@ export function ToggleSwitch({ labelId, dataKey, checked, onToggle }) {
   );
 }
 
-export function DeckTabs({ id, ariaLabel, counts, selected, onSelect }) {
+export function DeckTabs({ id, ariaLabel, counts, scope, selected, onSelect }) {
+  const levels = levelsIn(scope);
+  if (levels.length < 2) return null; // N5 only: there is nothing to choose
+  const pre = id === 'kDecks' ? 'kc' : 'c';
   const tabs = [
-    { key: 'all', label: 'All', countId: id === 'kDecks' ? 'kcAll' : 'cAll', count: counts.all },
-    { key: '5', label: 'N5', countId: id === 'kDecks' ? 'kc5' : 'c5', count: counts[5] },
-    { key: '4', label: 'N4', countId: id === 'kDecks' ? 'kc4' : 'c4', count: counts[4] },
-    { key: '3', label: 'N3', countId: id === 'kDecks' ? 'kc3' : 'c3', count: counts[3] },
-    { key: '2', label: 'N2', countId: id === 'kDecks' ? 'kc2' : 'c2', count: counts[2] },
+    { key: 'all', label: 'All', countId: `${pre}All`, count: sumLevels(counts, scope) },
+    ...levels.map((l) => ({ key: String(l), label: `N${l}`, countId: pre + l, count: counts[l] })),
   ];
   return (
     <nav className="decks" role="tablist" aria-label={ariaLabel} id={id}>
@@ -677,8 +679,12 @@ export function SrsNote({ info }) {
 export function DailyGoalCard() {
   const goal = useDailyGoal();
   return (
-    <section className="panel ab-card" aria-label="Daily goal">
-      <h3>Daily goal</h3>
+    <section className="panel ab-card" aria-label="Level and daily goal">
+      <h3>Level and daily goal</h3>
+      <div className="ab-row">
+        <span>JLPT practice level</span>
+        <LevelMenu label="" />
+      </div>
       <div className="ab-row goal-pick">
         <span>Answers per day</span>
         <SegmentedControl

@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { EmptyRow, Trouble } from './States.jsx';
+import { useLevel } from '../utils/level.js';
 import { useInert } from '../hooks/useInert.js';
 import { progressTracker } from '../utils/storage.js';
 import classroomArt from '../assets/mock/classroom.webp';
@@ -370,6 +372,7 @@ function optionLayout(options) {
 /* ---------- levels / list ---------- */
 
 function LevelPicker({ onPick, tests, active }) {
+  const scope = useLevel();
   return (
     <section className="mk-levels" aria-labelledby="mkLevelsH">
       <div className="mk-lead">
@@ -377,7 +380,7 @@ function LevelPicker({ onPick, tests, active }) {
         <p>Timed practice papers in the real exam layout. Pick a level to see its mock tests.</p>
       </div>
       <div className="mk-level-grid">
-        {LEVELS.map((lv) => {
+        {LEVELS.filter((lv) => Number(lv.id[1]) >= scope).map((lv) => {
           const n = tests ? tests.filter((t) => t.level === lv.id).length : null;
           const count = n === null ? lv.count : `${n} test${n === 1 ? '' : 's'}`;
           return (
@@ -831,7 +834,7 @@ function ResultScreen({ result, onBack, onRetry }) {
         </div>
       </div>
       {shown.length === 0 ? (
-        <p className="mk-empty">{filter === 'wrong' ? 'No mistakes here. Nicely done.' : 'Nothing to show.'}</p>
+        <EmptyRow>{filter === 'wrong' ? 'No mistakes here. Nicely done.' : 'Nothing to show.'}</EmptyRow>
       ) : (
         <ol className="mk-rev">
           {shown.map(({ q, mine }) => {
@@ -881,6 +884,7 @@ export function MockTests({ active, onGoMenu }) {
   const [soonLevel, setSoonLevel] = useState(null);
   const [openId, setOpenId] = useState(null);
   const [tests, setTests] = useState(null);
+  const [failed, setFailed] = useState(false);
   const [attempts, setAttempts] = useState(() => loadAttempts());
   const [exam, setExam] = useState(null);
   const [result, setResult] = useState(null);
@@ -915,7 +919,8 @@ export function MockTests({ active, onGoMenu }) {
       import('../data/mockN2.json'),
     ]).then(
       ([n5, n4, n3, n2]) =>
-        alive && setTests([...n5.default, ...n4.default, ...n3.default, ...n2.default])
+        alive && setTests([...n5.default, ...n4.default, ...n3.default, ...n2.default]),
+      () => alive && setFailed(true)
     );
     return () => {
       alive = false;
@@ -1112,6 +1117,8 @@ export function MockTests({ active, onGoMenu }) {
         <button className="d-btn dark soon-back" onClick={onGoMenu}>Back to home</button>
       </section>
     );
+  } else if (failed) {
+    body = <Trouble name="Mock Tests" plural />;
   } else if (result) {
     body = (
       <ResultScreen

@@ -2,8 +2,10 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useInert } from '../../hooks/useInert.js'
 import { AppHeader, HoldButton } from '../../components/SharedControls.jsx'
 import { CloseIcon, MochiUse } from '../../components/Icons.jsx'
+import { Trouble } from '../../components/States.jsx'
 import { ListLoader } from '../../components/Loaders.jsx'
 import { progressTracker, store } from '../../utils/storage.js'
+import { useLevel } from '../../utils/level.js'
 import './mochiQuiz.css'
 
 const LEVELS = [['N5', 'Beginner'], ['N4', 'Elementary'], ['N3', 'Intermediate'], ['N2', 'Upper intermediate']]
@@ -110,7 +112,7 @@ function Player({ quiz, ranked, active, onBack, onAgain, onDone, onNext, onRunni
       </div>
       <div className="mq-progress"><i style={{ width: `${(picks.length) * 10}%` }} /></div>
       <div key={q.id} className={`mq-sheet ${furigana ? '' : 'mq-no-ruby'}`}>
-        <div className="mq-prompt" lang="ja">（　）に なにを いれますか。</div>
+        <div className="mq-prompt" lang="ja">（{'\u3000'}）に なにを いれますか。</div>
         <p className="mq-question" lang="ja"><Ruby text={q.questionRuby} /></p>
         <div className="mq-options">
           {q.optionsRuby.map((option, i) => {
@@ -142,6 +144,7 @@ function Player({ quiz, ranked, active, onBack, onAgain, onDone, onNext, onRunni
 export function MochiQuiz({ active, onGoMenu, onComplete }) {
   const ref = useRef(null)
   useInert(ref, !active)
+  const scope = useLevel()
   const [quizzes, setQuizzes] = useState(null)
   const [error, setError] = useState(false)
   const [level, setLevel] = useState(null)
@@ -197,7 +200,7 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
   }
 
   let body
-  if (error) body = <p>Could not load the quizzes. Please refresh the page.</p>
+  if (error) body = <Trouble name="Mochi Quiz" />
   else if (!quizzes) body = <ListLoader name="Mochi Quiz" />
   else if (quiz) {
     const following = list[list.indexOf(quiz) + 1]
@@ -252,7 +255,7 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
           <p className="mq-muted">Ten-question grammar and vocabulary quizzes with instant explanations.</p>
         </div>
         <div className="mq-grid">
-          {LEVELS.map(([id, name], i) => {
+          {LEVELS.filter(([id]) => Number(id[1]) >= scope).map(([id, name], i) => {
             const ids = quizzes.filter((x) => x.level === id)
             const tried = ids.filter((x) => best[x.id] !== undefined).length
             return (

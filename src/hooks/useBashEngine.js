@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { store, progressTracker } from '../utils/storage.js';
 import { shuffle, toKana, norm } from '../utils/japanese.js';
+import { fitScope, useLevel } from '../utils/level.js';
 import { reinsertSoon, spreadSameId, srsCounts, srsOrder } from '../utils/srsQueue.js';
 
 export function useBashEngine({
@@ -14,9 +15,12 @@ export function useBashEngine({
   getRecordInfo,
   onSessionLogMeta,
 }) {
-  const [cfg, setCfg] = useState(() =>
+  const scope = useLevel();
+  const [saved, setCfg] = useState(() =>
     Object.assign({}, defaultCfg, store.get(cfgKey, {}))
   );
+  // the saved choices, kept inside the level picked in the JLPT menu
+  const cfg = useMemo(() => fitScope(saved, scope), [saved, scope]);
   const [best, setBest] = useState(() =>
     store.get(bestKey, { correct: 0, streak: 0 })
   );
@@ -61,11 +65,11 @@ export function useBashEngine({
 
   const updateCfg = useCallback(
     (key, value) => {
-      const next = { ...cfg, [key]: value };
+      const next = { ...saved, [key]: value };
       setCfg(next);
       store.set(cfgKey, next);
     },
-    [cfg, cfgKey]
+    [saved, cfgKey]
   );
 
   const logSession = useCallback(

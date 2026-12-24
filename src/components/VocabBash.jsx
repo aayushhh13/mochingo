@@ -3,6 +3,7 @@ import { CARDS } from '../data/vocabData.js';
 import { nv } from '../utils/japanese.js';
 import { progressTracker } from '../utils/storage.js';
 import { acceptedVocabAnswers, hasK, meanOk, PROMPT } from '../utils/vocabBashUtils.js';
+import { inLevel, levelOptions } from '../utils/level.js';
 import { useInert } from '../hooks/useInert.js';
 import { useBashEngine } from '../hooks/useBashEngine.js';
 import {
@@ -25,7 +26,7 @@ const focusOk = (c, focus) => {
 const getVocabBashPairs = (cfg) => {
   const out = [];
   for (const c of CARDS) {
-    if (cfg.level !== 'all' && String(c.lvl) !== cfg.level) continue;
+    if (!inLevel(c.lvl, cfg.level, cfg.scope)) continue;
     if (!focusOk(c, cfg.focus)) continue;
     if (cfg.ask !== 'mean' && hasK(c)) out.push([c, 'r']);
     if (cfg.ask !== 'read' && meanOk(c)) out.push([c, 'm']);
@@ -88,6 +89,7 @@ export function VocabBash({ active, onGoMenu }) {
   } = engine;
 
   const cur = gameState?.cur || null;
+  const levels = levelOptions(cfg.scope);
 
   const measureCard = useCallback(() => {
     if (cardRef.current?.clientWidth) {
@@ -166,21 +168,17 @@ export function VocabBash({ active, onGoMenu }) {
             </p>
           </div>
           <section className="panel b-panel" aria-label="Vocab bash settings">
-            <div className="row">
-              <span className="lab">Level</span>
-              <SegmentedControl
-                dataKey="level"
-                value={cfg.level}
-                onChange={(v) => updateCfg('level', v)}
-                options={[
-                  { v: 'all', label: 'All' },
-                  { v: '5', label: 'N5' },
-                  { v: '4', label: 'N4' },
-                  { v: '3', label: 'N3' },
-                  { v: '2', label: 'N2' },
-                ]}
-              />
-            </div>
+            {levels.length > 2 && (
+              <div className="row">
+                <span className="lab">Level</span>
+                <SegmentedControl
+                  dataKey="level"
+                  value={cfg.level}
+                  onChange={(v) => updateCfg('level', v)}
+                  options={levels}
+                />
+              </div>
+            )}
             <div className="row">
               <span className="lab">Ask me</span>
               <SegmentedControl

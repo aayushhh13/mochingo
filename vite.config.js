@@ -1,13 +1,22 @@
+import { copyFile } from 'node:fs/promises';
 import process from 'node:process';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+
+/* Hosts send 404.html for an unknown address. It is the same app, which then shows its own 404 page. */
+const notFoundPage = () => ({
+  name: 'mochingo-404',
+  apply: 'build',
+  closeBundle: () => copyFile('dist/index.html', 'dist/404.html'),
+});
 
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
   base: command === 'serve' ? '/' : process.env.VITE_BASE || '/mochingo/',
   plugins: [
     react(),
+    notFoundPage(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'pwa-192.png', 'pwa-512.png'],

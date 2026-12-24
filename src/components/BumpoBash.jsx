@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { BB_FORMS, BUMPO_WORDS, FORMS_MAP, formExample } from '../data/bumpoData.js';
 import { norm } from '../utils/japanese.js';
+import { inLevel, levelOptions } from '../utils/level.js';
 import { useInert } from '../hooks/useInert.js';
 import { useBashEngine } from '../hooks/useBashEngine.js';
 import {
@@ -14,16 +15,20 @@ import {
 
 const DEFAULTS = { level: 'all', type: 'all', flv: 'all', form: 'any', rounds: 0 };
 
+/* the single form being practised, unless it is harder than the chosen level */
+const oneForm = (cfg) => (cfg.form !== 'any' && FORMS_MAP.get(cfg.form)?.lvl >= cfg.scope ? cfg.form : 'any');
+
 const getBumpoPairs = (cfg) => {
   const out = [];
+  const form = oneForm(cfg);
   for (const e of BUMPO_WORDS) {
-    if (cfg.level !== 'all' && String(e.lvl) !== cfg.level) continue;
+    if (!inLevel(e.lvl, cfg.level, cfg.scope)) continue;
     if (cfg.type !== 'all' && e.kind !== cfg.type) continue;
     for (const f of BB_FORMS) {
       const k = f[0];
       if (!e.f[k]) continue;
-      if (cfg.flv !== 'all' && String(f[2]) !== cfg.flv) continue;
-      if (cfg.form !== 'any' && cfg.form !== k) continue;
+      if (!inLevel(f[2], cfg.flv, cfg.scope)) continue;
+      if (form !== 'any' && form !== k) continue;
       out.push([e, k]);
     }
   }
@@ -88,6 +93,7 @@ export function BumpoBash({ active, onGoMenu }) {
   } = engine;
 
   const cur = gameState?.cur || null;
+  const levels = levelOptions(cfg.scope);
 
   const measureCard = useCallback(() => {
     if (cardRef.current?.clientWidth) {
@@ -164,21 +170,17 @@ export function BumpoBash({ active, onGoMenu }) {
             </p>
           </div>
           <section className="panel b-panel" aria-label="Bumpo bash settings">
-            <div className="row">
-              <span className="lab">Level</span>
-              <SegmentedControl
-                dataKey="level"
-                value={cfg.level}
-                onChange={(v) => updateCfg('level', v)}
-                options={[
-                  { v: 'all', label: 'All' },
-                  { v: '5', label: 'N5' },
-                  { v: '4', label: 'N4' },
-                  { v: '3', label: 'N3' },
-                  { v: '2', label: 'N2' },
-                ]}
-              />
-            </div>
+            {levels.length > 2 && (
+              <div className="row">
+                <span className="lab">Level</span>
+                <SegmentedControl
+                  dataKey="level"
+                  value={cfg.level}
+                  onChange={(v) => updateCfg('level', v)}
+                  options={levels}
+                />
+              </div>
+            )}
             <div className="row">
               <span className="lab">Words</span>
               <SegmentedControl
@@ -194,32 +196,28 @@ export function BumpoBash({ active, onGoMenu }) {
                 ]}
               />
             </div>
-            <div className="row">
-              <span className="lab">Forms</span>
-              <SegmentedControl
-                dataKey="flv"
-                value={cfg.flv}
-                onChange={(v) => updateCfg('flv', v)}
-                options={[
-                  { v: 'all', label: 'All' },
-                  { v: '5', label: 'N5' },
-                  { v: '4', label: 'N4' },
-                  { v: '3', label: 'N3' },
-                  { v: '2', label: 'N2' },
-                ]}
-              />
-            </div>
+            {levels.length > 2 && (
+              <div className="row">
+                <span className="lab">Forms</span>
+                <SegmentedControl
+                  dataKey="flv"
+                  value={cfg.flv}
+                  onChange={(v) => updateCfg('flv', v)}
+                  options={levels}
+                />
+              </div>
+            )}
             <div className="row">
               <span className="lab">One form</span>
               <select
                 className="b-sel"
                 id="pFormSel"
                 aria-label="Practise one form only"
-                value={cfg.form}
+                value={oneForm(cfg)}
                 onChange={(e) => updateCfg('form', e.target.value)}
               >
                 <option value="any">Any form</option>
-                {BB_FORMS.map((f) => (
+                {BB_FORMS.filter((f) => f[2] >= cfg.scope).map((f) => (
                   <option key={f[0]} value={f[0]}>
                     N{f[2]} · {f[1]}
                   </option>

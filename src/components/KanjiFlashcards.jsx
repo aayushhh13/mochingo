@@ -3,6 +3,7 @@ import { KCARDS } from '../data/kanjiData.js';
 import { enSize, kata } from '../utils/japanese.js';
 import { canSpeak, speak } from '../utils/speech.js';
 import { progressTracker } from '../utils/storage.js';
+import { inLevel, levelsIn } from '../utils/level.js';
 import { useInert } from '../hooks/useInert.js';
 import { useFlashcardDeck } from '../hooks/useFlashcardDeck.js';
 import {
@@ -15,6 +16,7 @@ import {
   CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  MochiUse,
   RetryIcon,
   SpeakerIcon,
 } from './Icons.jsx';
@@ -31,7 +33,7 @@ const DEFAULTS = {
 const getKanjiPool = (s) =>
   KCARDS.filter(
     (c) =>
-      (s.deck === 'all' || String(c.lvl) === s.deck) &&
+      inLevel(c.lvl, s.deck, s.scope) &&
       (s.lesson === 'all' || c.lvl + '-' + c.ln === s.lesson)
   );
 
@@ -116,7 +118,7 @@ export function KanjiFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
   } = deck;
 
   const lessonGroups = useMemo(() => {
-    const levels = settings.deck === 'all' ? [5, 4, 3, 2] : [Number(settings.deck)];
+    const levels = settings.deck === 'all' ? levelsIn(settings.scope) : [Number(settings.deck)];
     return levels.map((L) => {
       const seen = [];
       KCARDS.filter((item) => item.lvl === L).forEach((item) => {
@@ -133,7 +135,7 @@ export function KanjiFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
         }),
       };
     });
-  }, [settings.deck]);
+  }, [settings.deck, settings.scope]);
 
   const validLessonValues = useMemo(() => {
     const vals = new Set(['all']);
@@ -263,6 +265,7 @@ export function KanjiFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
         id="kDecks"
         ariaLabel="Choose a kanji deck"
         counts={counts}
+        scope={settings.scope}
         selected={settings.deck}
         onSelect={(d) => updateSetting('deck', d, { lesson: 'all' })}
       />
@@ -483,14 +486,22 @@ export function KanjiFlashcards({ active, knownSet, onKnownChange, onGoMenu }) {
         </div>
 
         <div className="empty" id="kEmpty" hidden={!isEmpty}>
-          <div className="big" aria-hidden="true">
-            🎉
+          <div className="empty-mochi">
+            <MochiUse />
           </div>
           <h2>You know every kanji here</h2>
-          <p>There is nothing left in this deck. Show all cards to keep reviewing.</p>
+          <p>Nothing is left in this deck. Go through it again, or move to another one.</p>
           <button className="cta" id="kShowAll" onClick={showAllCards}>
             Show all cards
           </button>
+          {settings.scope < 5 && (
+            <button
+              className="state-link"
+              onClick={() => mainRef.current.querySelector('.deck[aria-selected="false"]')?.focus()}
+            >
+              Choose another deck
+            </button>
+          )}
         </div>
       </section>
 

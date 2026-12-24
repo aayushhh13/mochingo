@@ -1,6 +1,8 @@
 import React, { Component, Suspense, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MochiUse } from './Icons.jsx';
+import { isLoadError } from '../utils/loadError.js';
+import { Trouble } from './States.jsx';
 
 const SLOW_AFTER = 2000; // ms: after this the bouncing Mochi takes over from the grey shapes
 
@@ -137,32 +139,31 @@ export function ListLoader({ name, rows }) {
   );
 }
 
-/* Shown when a page's files cannot be fetched, instead of an empty screen */
+/* Shows a message instead of an empty screen when a page cannot load or breaks */
 class LoadGuard extends Component {
-  state = { failed: false };
+  state = { error: null };
 
-  static getDerivedStateFromError() {
-    return { failed: true };
+  static getDerivedStateFromError(error) {
+    return { error };
   }
 
   componentDidCatch(error) {
     console.error(error);
   }
 
+  // A page that crashed gets a fresh start the next time it is opened
+  componentDidUpdate(prev) {
+    if (this.props.active && !prev.active && this.state.error && !isLoadError(this.state.error)) {
+      this.setState({ error: null });
+    }
+  }
+
   render() {
-    if (!this.state.failed) return this.props.children;
+    if (!this.state.error) return this.props.children;
     if (!this.props.active) return null;
     return (
-      <main className="app load-fail" role="alert">
-        <MochiUse />
-        <h2>This page didn’t open</h2>
-        <p>Check your connection, then try again. Your progress is safe.</p>
-        <button className="d-btn" onClick={() => window.location.reload()}>
-          Try again
-        </button>
-        <button className="load-home" onClick={() => (window.location.hash = '')}>
-          Back to Home
-        </button>
+      <main className="app">
+        <Trouble kind={isLoadError(this.state.error) ? 'load' : 'crash'} />
       </main>
     );
   }

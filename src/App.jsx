@@ -8,13 +8,16 @@ import React, {
   useState,
 } from 'react';
 import { flushSync } from 'react-dom';
-import { store } from './utils/storage.js';
+import { isFirstVisit, store } from './utils/storage.js';
 import { runThemeReveal } from './utils/themeReveal.js';
 import { MochiSymbol } from './components/Icons.jsx';
 import { Petals } from './components/Petals.jsx';
 import { IntroHome } from './components/IntroHome.jsx';
 import { MobileTabBar } from './components/MobileTabBar.jsx';
 import { MochiLoader, PageGate } from './components/Loaders.jsx';
+import { NotFound, SaveNotice } from './components/States.jsx';
+import { StreakToast } from './components/Streak.jsx';
+import { Welcome } from './components/Welcome.jsx';
 import { prefetchRoadmap } from './features/roadmap/loadWorld.js';
 
 const modeLoaders = {
@@ -72,8 +75,25 @@ function parseHashView() {
   return URL_VIEWS.has(raw) ? raw : 'home';
 }
 
+// An address that is not a page: a wrong #name, or a wrong path (the host sends 404.html there)
+const BASE = import.meta.env.BASE_URL;
+const PLAIN = new Set(['', 'home', 'profile']);
+const wrongPath = () => ![BASE, BASE.replace(/\/$/, ''), `${BASE}index.html`].includes(window.location.pathname);
+const isMissing = () => {
+  const raw = window.location.hash.replace(/^#\/?/, '').trim();
+  return wrongPath() || !(PLAIN.has(raw) || VALID_MODES.has(raw) || URL_VIEWS.has(raw));
+};
+const leaveMissing = (hash) => {
+  if (wrongPath()) window.location.assign(BASE + hash);
+  else window.location.hash = hash;
+};
+
 export default function App() {
   const [initialMode] = useState(() => parseHashMode());
+  const [missing, setMissing] = useState(isMissing);
+  // The guide is for a new device that opened Home, not one that followed a link to a page
+  const [welcome, setWelcome] = useState(() => !initialMode && parseHashView() === 'home' && isFirstVisit());
+  const fullPage = missing || welcome;
   const [theme, setTheme] = useState(() =>
     document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
   );
@@ -183,7 +203,7 @@ export default function App() {
 
   // Keep the phone status bar the same colour as the top of the page. iOS reads
   // the .top-tint strip, other browsers read the theme-color tags.
-  const topTint = jlptTheme ? 'maroon' : onRoadmap && !roadLesson ? 'sea' : '';
+  const topTint = missing ? '' : welcome ? 'orange' : jlptTheme ? 'maroon' : onRoadmap && !roadLesson ? 'sea' : '';
   useEffect(() => {
     const strip = document.querySelector('.top-tint');
     if (!strip) return;
@@ -301,6 +321,9 @@ export default function App() {
   // Sync browser Back/Forward and manual hash navigation
   useEffect(() => {
     const syncFromUrl = () => {
+      const bad = isMissing();
+      setMissing(bad);
+      if (bad) return;
       const target = parseHashMode();
       if (target) {
         if (target !== activeModeRef.current || !startedRef.current) {
@@ -354,7 +377,7 @@ export default function App() {
 
   // Intro keyboard shortcuts
   useEffect(() => {
-    if (!introOpen || deskView === 'roadmap') return;
+    if (fullPage || !introOpen || deskView === 'roadmap') return;
     const onKeyDown = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (pickerOn) {
@@ -374,7 +397,27 @@ export default function App() {
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [introOpen, deskView, pickerOn, start, introAdvance]);
+  }, [fullPage, introOpen, deskView, pickerOn, start, introAdvance]);
+
+  if (fullPage) {
+    return (
+      <>
+        <MochiSymbol />
+        <div className={`top-tint ${topTint}`} key={topTint} aria-hidden="true" />
+        {missing ? (
+          <NotFound onHome={() => leaveMissing('')} onRoadmap={() => leaveMissing('#roadmap')} />
+        ) : (
+          <Welcome
+            onDone={(mode) => {
+              setWelcome(false);
+              if (mode) start(mode);
+            }}
+          />
+        )}
+        <SaveNotice />
+      </>
+    );
+  }
 
   return (
     <>
@@ -392,8 +435,8 @@ export default function App() {
         onPrefetch={prefetchMode}
         theme={theme}
         onToggleTheme={toggleTheme}
-        vocabKnownCount={vocabKnown.size}
-        kanjiKnownCount={kanjiKnown.size}
+        vocabKnown={vocabKnown}
+        kanjiKnown={kanjiKnown}
         deskView={deskView}
         onDeskView={showDeskView}
         onOpenRoadmap={openRoadmap}
@@ -464,6 +507,7 @@ export default function App() {
         <PageGate active={started && activeMode === 'progress'} shape="progress" name="Ranked Progress">
           <ProgressPage
             active={started && activeMode === 'progress'}
+            onStart={start}
             onGoMenu={goMenu}
           />
         </PageGate>
@@ -504,6 +548,8 @@ export default function App() {
         </PageGate>
       )}
 
+      <StreakToast />
+      <SaveNotice />
       <GoalReminder activeMode={started ? activeMode : null} onPractise={() => start('vbash')} />
 
       <MobileTabBar

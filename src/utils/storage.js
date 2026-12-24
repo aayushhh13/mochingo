@@ -1,4 +1,42 @@
+import { dayKey as dk, newStreak, practise, streakFromDays, streakView, validStreak } from './streak.js';
+
 /* ---------- storage (falls back to memory if the browser blocks it) ---------- */
+let blocked = false; // true once something could not be saved, so the app can say so
+const blockedSubs = new Set();
+const markBlocked = () => {
+  if (blocked) return;
+  blocked = true;
+  blockedSubs.forEach((f) => f());
+};
+export const storageBlocked = {
+  get: () => blocked,
+  subscribe(f) {
+    blockedSubs.add(f);
+    return () => blockedSubs.delete(f);
+  },
+};
+if (typeof window !== 'undefined') {
+  try {
+    localStorage.setItem('mc:test', '1');
+    localStorage.removeItem('mc:test');
+  } catch {
+    blocked = true;
+  }
+}
+
+/* True when this device has no saved Mochingo data at all, apart from the theme */
+export function isFirstVisit() {
+  try {
+    const used = Object.keys(localStorage).some(
+      (k) => /^(mc:|jv|jk|jb|mk:|mochingo)/.test(k) && k !== 'mc:theme' && k !== KEY
+    );
+    // older versions saved an empty progress file on the first visit
+    return !used && !['it', 'fc', 'day', 'rd', 'rk'].some((k) => Object.keys(d[k] || {}).length);
+  } catch {
+    return true;
+  }
+}
+
 export const store = {
   get(k, d) {
     try {
@@ -12,7 +50,7 @@ export const store = {
     try {
       localStorage.setItem(k, JSON.stringify(v));
     } catch {
-      // ignore storage errors (e.g., private browsing quota)
+      markBlocked(); // private window, or the device is full
     }
   },
 };
@@ -77,6 +115,7 @@ export function migrateProgress(raw, now = Date.now()) {
       ses: Array.isArray(raw.ses) ? raw.ses : [],
       ...(Array.isArray(raw.rk) ? { rk: raw.rk } : {}),
       ...(validRoad(raw.rd) ? { rd: raw.rd } : {}),
+      ...(validStreak(raw.st) ? { st: raw.st } : {}),
     };
   }
   if (raw.v === 1) {
@@ -102,6 +141,7 @@ export function migrateProgress(raw, now = Date.now()) {
 function loadProgress() {
   const raw = store.get(KEY, null);
   const migrated = migrateProgress(raw);
+  if (!migrated.st) migrated.st = streakFromDays(migrated.day);
   if (raw && raw.v === 1) {
     store.set(KEY, migrated);
   }
@@ -111,16 +151,17 @@ function loadProgress() {
 let d = loadProgress();
 let timer = 0;
 
-const dk = (t) => {
-  const x = new Date(t || Date.now());
-  return (
-    x.getFullYear() +
-    '-' +
-    String(x.getMonth() + 1).padStart(2, '0') +
-    '-' +
-    String(x.getDate()).padStart(2, '0')
-  );
-};
+const streakSubs = new Set();
+
+/* Every saved answer passes through here once, to keep the streak up to date */
+function touch(now, ranked = false) {
+  const day = dk(now);
+  const before = d.st;
+  d.st = practise(before, day, ranked);
+  if (d.st === before) return;
+  const change = { before, after: d.st, view: streakView(d.st, day) };
+  streakSubs.forEach((f) => f(change));
+}
 
 const flush = () => {
   clearTimeout(timer);
@@ -133,9 +174,11 @@ const later = () => {
 };
 
 if (typeof window !== 'undefined') {
-  window.addEventListener('pagehide', flush);
+  // only when an answer is still waiting to be saved
+  const flushPending = () => timer && flush();
+  window.addEventListener('pagehide', flushPending);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) flush();
+    if (document.hidden) flushPending();
   });
 }
 
@@ -177,6 +220,7 @@ export const progressTracker = {
       s[0]++;
       if (ok) s[1]++;
     }
+    touch(now);
     const keys = Object.keys(d.day);
     if (keys.length > 400) {
       keys.sort();
@@ -245,6 +289,7 @@ export const progressTracker = {
       const y = x[kind] || (x[kind] = [0, 0]);
       y[0] += entry.answered;
       y[1] += entry.correct;
+      touch(now, true);
     }
     d.ses.unshift({ m: kind, t: now, ok: entry.correct, no: entry.total - entry.correct, ms: entry.ms || 0 });
     if (d.ses.length > 40) d.ses.length = 40;
@@ -270,6 +315,7 @@ export const progressTracker = {
     const y = x.r || (x.r = [0, 0]);
     y[0] += answered;
     y[1] += correct;
+    touch(now);
     d.updatedAt = now;
     flush();
   },
@@ -351,20 +397,14 @@ export const progressTracker = {
     return out;
   },
 
-  streak() {
-    const now = new Date();
-    let n = 0;
-    let i = 0;
-    const has = (o) => {
-      const x = d.day[dk(new Date(now.getFullYear(), now.getMonth(), now.getDate() - o).getTime())];
-      return !!x && Object.keys(x).length > 0;
-    };
-    if (!has(0)) i = 1;
-    while (has(i)) {
-      n++;
-      i++;
-    }
-    return n;
+  streak(now = Date.now()) {
+    return streakView(d.st, dk(now));
+  },
+
+  /* calls f({ before, after, view }) when the streak changes */
+  onStreak(f) {
+    streakSubs.add(f);
+    return () => streakSubs.delete(f);
   },
 
   total() {
@@ -397,9 +437,9 @@ export const progressTracker = {
     return JSON.stringify(d);
   },
 
-  /* clears ranked progress; the roadmap trip is kept */
+  /* clears ranked progress and the streak; the roadmap trip is kept */
   reset() {
-    d = { v: 2, updatedAt: Date.now(), it: {}, fc: {}, day: {}, sub: {}, ses: [], ...(d.rd ? { rd: d.rd } : {}) };
+    d = { v: 2, updatedAt: Date.now(), it: {}, fc: {}, day: {}, sub: {}, ses: [], st: newStreak(), ...(d.rd ? { rd: d.rd } : {}) };
     flush();
   },
 };

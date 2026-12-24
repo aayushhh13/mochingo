@@ -9,10 +9,14 @@ import '@fontsource/zen-maru-gothic/500.css';
 import '@fontsource/zen-maru-gothic/700.css';
 import '@fontsource/zen-maru-gothic/900.css';
 import './styles/index.css';
+import './styles/states.css';
 import App from './App.jsx';
+import { AppGuard } from './components/States.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <AppGuard>
+      <App />
+    </AppGuard>
   </StrictMode>
 );
