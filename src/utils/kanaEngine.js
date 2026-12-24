@@ -96,6 +96,10 @@ const boxOf = (id, s, d) => {
 };
 
 export const kana = {
+  /* reads the saved data again after the account changed it */
+  reload() {
+    S = load();
+  },
   cfg: () => S.cfg,
   setCfg(patch) {
     S.cfg = { ...S.cfg, ...patch };

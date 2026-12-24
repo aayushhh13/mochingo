@@ -9,6 +9,7 @@ import { ChevronRightIcon, FlameIcon, MochiUse } from './Icons.jsx';
 import { DeskNavIcon, FlashPicker, BashPicker, JlptHub } from './DeskHub.jsx';
 import { RestDays, WeekDots } from './Streak.jsx';
 import { dayWord, streakNote } from '../utils/streak.js';
+import { AccountName } from './Account.jsx';
 import { ProfileSections, ThemeButton } from './SharedControls.jsx';
 import { RoadmapCard } from '../features/roadmap/RoadmapCard.jsx';
 
@@ -58,6 +59,7 @@ export function IntroHome({
   onDeskView,
   onOpenRoadmap,
   activeTab,
+  loads,
   children,
 }) {
   const deskMainRef = useRef(null);
@@ -83,6 +85,7 @@ export function IntroHome({
   const activity = useMemo(() => {
     void introOpen;
     void deskView;
+    void loads; // progress arrived from the account
     const total = progressTracker.total();
     return {
       streak: progressTracker.streak(),
@@ -91,7 +94,7 @@ export function IntroHome({
       week: progressTracker.days(7),
       road: progressTracker.road(),
     };
-  }, [introOpen, deskView]);
+  }, [introOpen, deskView, loads]);
   const onRoadmap = deskView === 'roadmap';
 
   // Each view starts at the top (the desktop panel and the phone page)
@@ -296,10 +299,7 @@ function isKeyboardFocus(el) {
               <div className="ab-av" aria-hidden="true">
                 <MochiUse />
               </div>
-              <div>
-                <h2 className="jp">Guest learner</h2>
-                <p>Your progress is saved on this device.</p>
-              </div>
+              <AccountName />
             </section>
             <ProfileSections
               theme={theme}

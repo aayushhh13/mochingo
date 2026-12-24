@@ -37,6 +37,13 @@ export function isFirstVisit() {
   }
 }
 
+/* f(key) is called after each save, so an account can pick up the change */
+const saveSubs = new Set();
+export const onSaved = (f) => {
+  saveSubs.add(f);
+  return () => saveSubs.delete(f);
+};
+
 export const store = {
   get(k, d) {
     try {
@@ -52,6 +59,7 @@ export const store = {
     } catch {
       markBlocked(); // private window, or the device is full
     }
+    saveSubs.forEach((f) => f(k));
   },
 };
 
@@ -116,6 +124,7 @@ export function migrateProgress(raw, now = Date.now()) {
       ...(Array.isArray(raw.rk) ? { rk: raw.rk } : {}),
       ...(validRoad(raw.rd) ? { rd: raw.rd } : {}),
       ...(validStreak(raw.st) ? { st: raw.st } : {}),
+      ...(raw.rs > 0 ? { rs: raw.rs } : {}),
     };
   }
   if (raw.v === 1) {
@@ -437,9 +446,22 @@ export const progressTracker = {
     return JSON.stringify(d);
   },
 
-  /* clears ranked progress and the streak; the roadmap trip is kept */
+  /* everything that is saved, for the account */
+  data() {
+    return d;
+  },
+
+  /* puts progress from the account on this device */
+  replace(raw) {
+    d = migrateProgress(raw);
+    if (!d.st) d.st = streakFromDays(d.day);
+    flush();
+  },
+
+  /* clears ranked progress and the streak; the roadmap trip is kept.
+     rs is the time of clearing, so other signed-in devices clear theirs too */
   reset() {
-    d = { v: 2, updatedAt: Date.now(), it: {}, fc: {}, day: {}, sub: {}, ses: [], st: newStreak(), ...(d.rd ? { rd: d.rd } : {}) };
+    d = { v: 2, updatedAt: Date.now(), rs: Date.now(), it: {}, fc: {}, day: {}, sub: {}, ses: [], st: newStreak(), ...(d.rd ? { rd: d.rd } : {}) };
     flush();
   },
 };

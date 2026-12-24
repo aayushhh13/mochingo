@@ -204,7 +204,7 @@ export function ProgressPage({ active, onGoMenu, onStart }) {
   const handleReset = () => {
     if (
       window.confirm(
-        'Clear all ranked progress on this device, including ranked mock tests, quizzes and your streak? Your flashcard "known" marks stay.'
+        'Clear all ranked progress on this device (and in your account, if you are signed in), including ranked mock tests, quizzes and your streak? Your flashcard "known" marks stay.'
       )
     ) {
       progressTracker.reset();

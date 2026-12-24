@@ -195,3 +195,18 @@
 /* the hub banner sizes every svg for its big Mochi, so the menu sets its own */
 .lv-menu .lv-btn svg, .d-hub-head .lv-menu .lv-btn svg { width: 16px; height: 16px; }
 .lv-menu .lv-list svg, .d-hub-head .lv-menu .lv-list svg { width: 18px; height: 18px; }
+
+/* ---------- account ---------- */
+.ac-form { display: flex; flex-direction: column; gap: 8px; }
+.ac-form label { font-weight: 800; font-size: .9rem; }
+.ac-line { display: flex; flex-wrap: wrap; gap: 8px; }
+.ac-line input { flex: 1 1 190px; min-width: 0; min-height: 48px; padding: 0 16px; border-radius: 16px; border: 2px solid var(--line); background: var(--panel-solid); color: var(--ink); font: inherit; font-size: 1rem; font-weight: 700; }
+.ac-line input:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.ac-line .b-btn { flex: 1 0 auto; padding: 0 18px; }
+.ac-box { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; border-radius: 16px; background: var(--primary-soft); }
+.ac-box .state-link { padding: 0; }
+.ac-acts { display: flex; gap: 8px; margin-top: 6px; }
+.ac-acts .b-btn { flex: none; padding: 0 18px; }
+.ac-mail { overflow-wrap: anywhere; min-width: 0; }
+.ab-card .ac-error { color: #b3261e; font-weight: 800; }
+:root[data-theme="dark"] .ab-card .ac-error { color: #ffb4a9; }

@@ -12,6 +12,9 @@ import './styles/index.css';
 import './styles/states.css';
 import App from './App.jsx';
 import { AppGuard } from './components/States.jsx';
+import { startAccount } from './utils/account.js';
+
+startAccount();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -166,7 +166,7 @@ mochingo/
 
 - Mochingo does not require an account to use its study features.
 - Learner progress, known-card selections, preferences, and review state are stored in the browser's local storage on the current device/profile.
-- Progress is **not cloud-synchronised** between browsers or devices. Use the JSON export in the profile/progress area to keep a backup before clearing browser data.
+- Signing in is optional. Learners who sign in with an email link have their progress saved to their account (Supabase) and joined across devices. The tables and access rules are in `supabase/migrations`. Without an account, progress stays on the device, so use the JSON export as a backup before clearing browser data.
 - Words and kana play computer-voice files from `public/audio`, downloaded on first tap and then cached. Bumpo Bash, and any word without a file, uses the browser's Web Speech API, whose quality depends on the device.
 - The PWA configuration registers an automatically updated service worker and caches static application assets and font files. Offline behaviour depends on the assets having been cached by the browser; the first visit still requires a network connection.
 

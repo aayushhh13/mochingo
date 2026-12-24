@@ -15,6 +15,7 @@ import { Petals } from './components/Petals.jsx';
 import { IntroHome } from './components/IntroHome.jsx';
 import { MobileTabBar } from './components/MobileTabBar.jsx';
 import { MochiLoader, PageGate } from './components/Loaders.jsx';
+import { onProgressLoaded, setBusy } from './utils/account.js';
 import { NotFound, SaveNotice } from './components/States.jsx';
 import { StreakToast } from './components/Streak.jsx';
 import { Welcome } from './components/Welcome.jsx';
@@ -67,6 +68,7 @@ function parseHashMode() {
 // Screens that live inside the home shell and have their own URL,
 // so the browser Back button and a refresh keep you on them.
 const HUB_VIEWS = new Set(['jlpt', 'flashcards', 'mochibash']);
+const CALM_MODES = new Set(['about', 'legal', 'progress']);
 const URL_VIEWS = new Set([...HUB_VIEWS, 'roadmap']);
 
 function parseHashView() {
@@ -182,6 +184,24 @@ export default function App() {
   const jlptTheme = currentTab === 'home' && HUB_VIEWS.has(deskView);
   const onRoadmap = introOpen && deskView === 'roadmap';
   if (onRoadmap && !roadVisited) setRoadVisited(true);
+
+  // Progress from the account never changes under an open round, test or lesson
+  const inRound = onRoadmap || (started && !CALM_MODES.has(activeMode));
+  useEffect(() => setBusy(inRound), [inRound]);
+
+  // When it does change, pages that are out of sight are closed so they open with the new progress
+  const [loads, setLoads] = useState(0);
+  useEffect(
+    () =>
+      onProgressLoaded(() => {
+        setVocabKnown(new Set(store.get('jv:known', [])));
+        setKanjiKnown(new Set(store.get('jk:known', [])));
+        setVisitedModes((prev) => new Set([...prev].filter((m) => m === activeModeRef.current)));
+        setRoadVisited(false);
+        setLoads((n) => n + 1);
+      }),
+    []
+  );
 
   // Sync body classes and dataset.tab with active state
   useEffect(() => {
@@ -441,6 +461,7 @@ export default function App() {
         onDeskView={showDeskView}
         onOpenRoadmap={openRoadmap}
         activeTab={activeTab}
+        loads={loads}
       >
         {roadVisited && (
           <PageGate

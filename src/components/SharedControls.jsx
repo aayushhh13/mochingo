@@ -9,6 +9,7 @@ import {
   CloseIcon,
   SpeakerIcon,
 } from './Icons.jsx';
+import { AccountCard } from './Account.jsx';
 import { LevelMenu } from './LevelMenu.jsx';
 import { canSpeak, speak } from '../utils/speech.js';
 import { levelsIn, sumLevels } from '../utils/level.js';
@@ -542,21 +543,7 @@ export function ProfileSections({
   const themeLabel = theme === 'dark' ? 'Use light' : 'Use dark';
   const cards = (
     <>
-      <section className="panel ab-card" aria-label="Account">
-        <h3>Account</h3>
-        <div className="ab-row">
-          <span>Sign in or create an account</span>
-          <span className="d-pill">Soon</span>
-        </div>
-        <div className="ab-row">
-          <span>Sync progress across devices</span>
-          <span className="d-pill">Soon</span>
-        </div>
-        <div className="ab-row">
-          <span>Premium and subscription</span>
-          <span className="d-pill">Soon</span>
-        </div>
-      </section>
+      <AccountCard />
       <DailyGoalCard />
       <section className="panel ab-card" aria-label="Appearance and data">
         <h3>App and data</h3>
