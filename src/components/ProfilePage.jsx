@@ -4,7 +4,7 @@ import { AccountName } from './Account.jsx';
 import { AppHeader, ProfileSections } from './SharedControls.jsx';
 import iconProfile from '../assets/icons/mochi-profile.webp';
 
-export function ProfilePage({ active, theme, onToggleTheme, onOpenLegal }) {
+export function ProfilePage({ active, theme, onToggleTheme }) {
   const ref = useRef(null);
   useInert(ref, !active);
 
@@ -20,9 +20,7 @@ export function ProfilePage({ active, theme, onToggleTheme, onOpenLegal }) {
       <ProfileSections
         theme={theme}
         onToggleTheme={onToggleTheme}
-        onOpenLegal={onOpenLegal}
         themeBtnId="abTheme"
-        exportBtnId="abExport"
         vocabCountId="abV"
         kanjiCountId="abK"
       />

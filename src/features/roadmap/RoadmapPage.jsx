@@ -81,7 +81,7 @@ function Ticket({ city, road }) {
   );
 }
 
-function MapPanel({ sel, road, onSelect, onGo }) {
+function MapPanel({ sel, road, tour, onSelect, onGo }) {
   const { name, kanji, goal } = CITIES[sel];
   const n = doneIn(road, sel);
   const done = n >= CITY_DONE;
@@ -115,7 +115,9 @@ function MapPanel({ sel, road, onSelect, onGo }) {
         </button>
       </div>
       <button className="rm-btn wide" onClick={onGo}>
-        {done
+        {tour
+          ? `Start ${name}`
+          : done
           ? `Visit ${name} again`
           : here
             ? `${n ? 'Continue in' : 'Start'} ${name}`
@@ -149,7 +151,7 @@ function MapPanel({ sel, road, onSelect, onGo }) {
 
 /* ---------- side panel: one circle ---------- */
 
-function CirclePanel({ city, circle, road, onCircle, onLesson, onGo, goRef }) {
+function CirclePanel({ city, circle, road, tour, onCircle, onLesson, onGo, goRef }) {
   const { name, circles } = CITIES[city];
   const n = doneIn(road, city);
   const review = circle === REVIEW;
@@ -208,7 +210,9 @@ function CirclePanel({ city, circle, road, onCircle, onLesson, onGo, goRef }) {
         </>
       )}
       <button ref={goRef} className="rm-btn wide" disabled={locked && !peek} onClick={() => onGo(leave)}>
-        {peek
+        {tour
+          ? 'Start lesson 1'
+          : peek
           ? 'Back to the map'
           : leave
             ? `Take the ${vehicle(city + 1)} to ${CITIES[city + 1].name}`
@@ -253,11 +257,13 @@ function DevMenu({ road, onJump }) {
 }
 
 /* ---------- the page ----------
-   trip: { to: 'map' | 'city' }, a new object every time the roadmap is opened from outside */
-export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen }) {
+   trip: { to: 'map' | 'city' }, a new object every time the roadmap is opened from outside
+   tour: the stop of the visitor's tour, or null. It always plays the very first lesson.
+   onTourPlace(map, city or lesson) follows the visitor, onTourDone() runs after the lesson */
+export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, onTourPlace, onTourDone }) {
   const [road, setRoad] = useState(() => progressTracker.road());
   const [view, setView] = useState(null); // 'map' or 'city', null until the first one is ready
-  const [sel, setSel] = useState(road.at);
+  const [sel, setSel] = useState(tour ? 0 : road.at);
   const [city, setCity] = useState(road.at);
   const [circle, setCircle] = useState(0);
   const [riding, setRiding] = useState(false);
@@ -306,6 +312,15 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen }) {
     onLessonOpen(active && Boolean(lesson));
   }, [active, lesson, onLessonOpen]);
 
+  const spot = lesson ? 'lesson' : view === 'city' ? 'city' : 'map';
+  useEffect(() => {
+    if (tour) onTourPlace(spot);
+  }, [tour, spot, onTourPlace]);
+  // On phones the ticket is folded away, so the tour opens it
+  useEffect(() => {
+    if (tour) setOpen(tour === 'ticket');
+  }, [tour]);
+
   const save = (next) => {
     progressTracker.setRoad(next);
     setRoad(next);
@@ -330,7 +345,7 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen }) {
 
   const enterCity = (c) =>
     swap(CITIES[c].kanji, `Arriving in ${CITIES[c].name}`, () => {
-      const n = doneIn(progressTracker.road(), c);
+      const n = tour ? 0 : doneIn(progressTracker.road(), c);
       setView('city');
       setCity(c);
       setCircle(circleOf(n));
@@ -355,7 +370,7 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen }) {
     swap('日本', 'Unfolding the map', () => {
       const { at, n } = progressTracker.road();
       setView('map');
-      setSel(n >= CITY_DONE ? Math.min(LAST, at + 1) : at);
+      setSel(tour ? 0 : n >= CITY_DONE ? Math.min(LAST, at + 1) : at);
       setRiding(false);
       setOpen(false);
       world.current?.showMap(at);
@@ -392,14 +407,15 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen }) {
 
   const goMap = () => {
     if (busy.current || riding) return;
-    const next = sel === road.at + 1 && road.n >= CITY_DONE;
+    const next = !tour && sel === road.at + 1 && road.n >= CITY_DONE;
     if (next) rideOn();
     else enterCity(sel);
   };
 
   const goCircle = (leave) => {
     if (busy.current) return;
-    if (city > road.at) openMap();
+    if (tour) setLesson({ city: 0, circle: 0, lesson: 0 });
+    else if (city > road.at) openMap();
     else if (leave) openMap(true);
     else {
       const n = doneIn(road, city);
@@ -424,6 +440,7 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen }) {
   };
 
   const finishLesson = (another) => {
+    if (tour) return onTourDone();
     if (another) setLesson({ ...lesson, lesson: lesson.lesson + 1 });
     else closeLesson();
     if (isNew) advance({ at: road.at, n: road.n + 1 });
@@ -443,6 +460,7 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen }) {
   const n = doneIn(road, city);
   const stamps = road.at + (road.n >= CITY_DONE ? 1 : 0);
   const covered = !active || Boolean(lesson);
+  const still = covered || Boolean(tour); // on the tour there is one place to go
 
   return (
     <div className={`rm${flat ? ' flat' : ''}`} ref={rootRef} hidden={!active}>
@@ -450,7 +468,7 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen }) {
         className={`rm-pins${riding ? ' riding' : ''}`}
         ref={pinsRef}
         hidden={flat}
-        inert={covered ? '' : undefined}
+        inert={still ? '' : undefined}
       >
         {view === 'map' &&
           CITIES.map((c, i) => {
@@ -548,15 +566,16 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen }) {
           ) : (
             <>
               {onMap ? (
-                <MapPanel sel={sel} road={road} onSelect={setSel} onGo={goMap} />
+                <MapPanel sel={sel} road={road} tour={tour} onSelect={setSel} onGo={goMap} />
               ) : (
                 <CirclePanel
                   city={city}
                   circle={circle}
                   road={road}
+                  tour={tour}
                   goRef={goRef}
                   onCircle={walkTo}
-                  onLesson={(i) => !busy.current && setLesson({ city, circle, lesson: i })}
+                  onLesson={(i) => !busy.current && setLesson({ city, circle, lesson: tour ? 0 : i })}
                   onGo={goCircle}
                 />
               )}
@@ -578,6 +597,7 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen }) {
           key={`${lesson.city}-${lesson.circle}-${lesson.lesson}`}
           {...lesson}
           isNew={isNew}
+          tour={Boolean(tour)}
           doneBefore={clamp(doneIn(road, lesson.city) - lesson.circle * LESSONS, 0, LESSONS)}
           onClose={closeLesson}
           onDone={saveLesson}

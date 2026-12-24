@@ -9,12 +9,11 @@ import {
   CloseIcon,
   SpeakerIcon,
 } from './Icons.jsx';
-import { AccountCard } from './Account.jsx';
+import { AccountCard, PrivacyCard } from './Account.jsx';
 import { LevelMenu } from './LevelMenu.jsx';
 import { canSpeak, speak } from '../utils/speech.js';
 import { levelsIn, sumLevels } from '../utils/level.js';
 import { DECK_STATS } from '../data/deckStats.js';
-import { downloadProgressJson } from '../utils/storage.js';
 
 export function ThemeButton({ onToggle, showLabels = false }) {
   return (
@@ -533,9 +532,7 @@ export function BashResultScreen({
 export function ProfileSections({
   theme,
   onToggleTheme,
-  onOpenLegal,
   themeBtnId,
-  exportBtnId,
   vocabCountId,
   kanjiCountId,
   wrappedInGrid = false,
@@ -545,8 +542,8 @@ export function ProfileSections({
     <>
       <AccountCard />
       <DailyGoalCard />
-      <section className="panel ab-card" aria-label="Appearance and data">
-        <h3>App and data</h3>
+      <section className="panel ab-card" aria-label="Appearance">
+        <h3>Appearance</h3>
         <div className="ab-row">
           <span>Dark mode</span>
           <button
@@ -560,24 +557,8 @@ export function ProfileSections({
             {themeLabel}
           </button>
         </div>
-        <div className="ab-row">
-          <span>Download my Bash progress</span>
-          <button
-            className="b-btn"
-            id={exportBtnId}
-            onClick={(e) => {
-              e.stopPropagation();
-              downloadProgressJson();
-            }}
-          >
-            Download
-          </button>
-        </div>
-        <div className="ab-row">
-          <span>Privacy and data controls</span>
-          <span className="d-pill">Soon</span>
-        </div>
       </section>
+      <PrivacyCard />
       <section
         className="panel ab-card"
         style={wrappedInGrid ? { gridColumn: '1/-1' } : undefined}
@@ -608,30 +589,6 @@ export function ProfileSections({
       <section
         className="panel ab-card"
         style={wrappedInGrid ? { gridColumn: '1/-1' } : undefined}
-        aria-label="Copyright and data sources"
-      >
-        <h3>Copyright and data sources</h3>
-        <p>
-          Built on work by Jonathan Waller, hanabira.org and EDRDG, edited and extended by Mochingo.
-          Many examples were written with AI help, so please report anything that looks wrong.
-        </p>
-        <div className="ab-row">
-          <span>Credits, licences and permissions</span>
-          <button
-            className="b-btn"
-            data-open="legal"
-            onClick={(e) => {
-              e.stopPropagation();
-              onOpenLegal();
-            }}
-          >
-            Open
-          </button>
-        </div>
-      </section>
-      <section
-        className="panel ab-card"
-        style={wrappedInGrid ? { gridColumn: '1/-1' } : undefined}
         aria-label="Dataset version"
       >
         <h3>Mochingo — Update 0.22</h3>
@@ -640,6 +597,11 @@ export function ProfileSections({
           the Mochingo dataset up to Update 0.22. Roadmap lessons are samples for now.
         </p>
       </section>
+      <nav className="ab-legal" aria-label="Legal">
+        <a href="#privacy">Privacy policy</a>
+        <a href="#legal">Copyright and data sources</a>
+        <a href="#terms">Terms of use</a>
+      </nav>
     </>
   );
 

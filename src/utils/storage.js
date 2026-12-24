@@ -25,13 +25,21 @@ if (typeof window !== 'undefined') {
 }
 
 /* True when this device has no saved Mochingo data at all, apart from the theme */
+export const hasProgress = () => ['it', 'fc', 'day', 'rd', 'rk'].some((k) => Object.keys(d[k] || {}).length);
+
+/* True for someone new, also after the one lesson of the tour */
+export function isNewcomer({ it, fc, rk, rd } = d) {
+  const none = [it, fc, rk].every((x) => !Object.keys(x || {}).length);
+  return none && !rd?.at && (rd?.n || 0) <= 1;
+}
+
 export function isFirstVisit() {
   try {
     const used = Object.keys(localStorage).some(
       (k) => /^(mc:|jv|jk|jb|mk:|mochingo)/.test(k) && k !== 'mc:theme' && k !== KEY
     );
     // older versions saved an empty progress file on the first visit
-    return !used && !['it', 'fc', 'day', 'rd', 'rk'].some((k) => Object.keys(d[k] || {}).length);
+    return !used && !hasProgress();
   } catch {
     return true;
   }
@@ -466,11 +474,11 @@ export const progressTracker = {
   },
 };
 
-export function downloadProgressJson() {
-  const blob = new Blob([progressTracker.exportJson()], { type: 'application/json' });
+export function downloadJson(name, text) {
+  const blob = new Blob([text], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'mochingo-progress.json';
+  a.download = name;
   document.body.appendChild(a);
   a.click();
   setTimeout(() => {
@@ -478,3 +486,5 @@ export function downloadProgressJson() {
     a.remove();
   }, 500);
 }
+
+export const downloadProgressJson = () => downloadJson('mochingo-progress.json', progressTracker.exportJson());

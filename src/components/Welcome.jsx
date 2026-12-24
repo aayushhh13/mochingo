@@ -60,7 +60,7 @@ function Choices({ name, className, items, value, onChange }) {
   );
 }
 
-/* First visit: pick a level, pick a goal, start. onDone gets the page to open, or null for Home. */
+/* First steps after signing up: pick a level, pick a goal, start. onDone gets the page to open, or null for Home. */
 export function Welcome({ onDone }) {
   const [step, setStep] = useState(0);
   const [lv, setLv] = useState(DEFAULT_LEVEL);

@@ -481,7 +481,7 @@ function Finish({ city, circle, done }) {
 
 /* isNew: this lesson moves the trip forward. doneBefore: lessons finished in this circle.
    onDone saves the lesson as soon as it ends; onFinish(another) leaves the end screen. */
-export function LessonPlayer({ city, circle, lesson, isNew, doneBefore, onClose, onDone, onFinish }) {
+export function LessonPlayer({ city, circle, lesson, isNew, tour, doneBefore, onClose, onDone, onFinish }) {
   const review = circle === REVIEW;
   const names = review ? REVIEW_STEPS : LESSON_STEPS;
   const steps = useMemo(
@@ -603,6 +603,10 @@ export function LessonPlayer({ city, circle, lesson, isNew, doneBefore, onClose,
           {!finished ? (
             <button ref={nextRef} className="rm-btn" disabled={!foot.ready} onClick={foot.action || next}>
               {foot.label || 'Continue'}
+            </button>
+          ) : tour ? (
+            <button ref={nextRef} className="rm-btn" onClick={() => onFinish(false)}>
+              Save my progress
             </button>
           ) : isNew && !review && !circleDone ? (
             <>

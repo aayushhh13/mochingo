@@ -25,7 +25,7 @@ function Ext({ href, children }) {
   );
 }
 
-export function LegalPage({ active, onBack }) {
+export function LegalPage({ active, onBack, backLabel = 'Back to Profile' }) {
   const ref = useRef(null);
   useInert(ref, !active);
 
@@ -34,7 +34,7 @@ export function LegalPage({ active, onBack }) {
       <AppHeader logo="©" sub="Copyright and data sources" />
       <div>
         <button className="b-btn" id="legalBack" onClick={onBack}>
-          Back to Profile
+          {backLabel}
         </button>
       </div>
 

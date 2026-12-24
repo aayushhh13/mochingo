@@ -164,9 +164,9 @@ mochingo/
 
 ## Data, Privacy, and Offline Behaviour
 
-- Mochingo does not require an account to use its study features.
+- Mochingo needs an account after a short tour. A visitor sees the intro page, may skip logging in, is shown the main pages, and plays the first Roadmap lesson. Then they have to sign up or log in to go on. The tour starts over when the site is opened again. The Terms, Privacy and Copyright pages are always open. Accounts are for ages 13 and over, and learners under 18 need a parent or guardian's permission. A build without the two `VITE_SUPABASE_…` settings has no login and opens directly.
 - Learner progress, known-card selections, preferences, and review state are stored in the browser's local storage on the current device/profile.
-- Signing in is optional. Learners who sign in with an email link have their progress saved to their account (Supabase) and joined across devices. The tables and access rules are in `supabase/migrations`. Without an account, progress stays on the device, so use the JSON export as a backup before clearing browser data.
+- Learners sign up with an email address and password. Their progress is saved to their account (Supabase) and joined across devices, and a signed-in device keeps working offline. The tables and access rules are in `supabase/migrations`, and the emails with codes are in `supabase/templates`.
 - Words and kana play computer-voice files from `public/audio`, downloaded on first tap and then cached. Bumpo Bash, and any word without a file, uses the browser's Web Speech API, whose quality depends on the device.
 - The PWA configuration registers an automatically updated service worker and caches static application assets and font files. Offline behaviour depends on the assets having been cached by the browser; the first visit still requires a network connection.
 

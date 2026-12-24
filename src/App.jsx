@@ -1,5 +1,6 @@
 import { GoalReminder } from './components/GoalReminder.jsx';
 import React, {
+  Suspense,
   lazy,
   useCallback,
   useEffect,
@@ -8,17 +9,22 @@ import React, {
   useState,
 } from 'react';
 import { flushSync } from 'react-dom';
-import { isFirstVisit, store } from './utils/storage.js';
+import { isFirstVisit, isNewcomer, store } from './utils/storage.js';
 import { runThemeReveal } from './utils/themeReveal.js';
 import { MochiSymbol } from './components/Icons.jsx';
 import { Petals } from './components/Petals.jsx';
 import { IntroHome } from './components/IntroHome.jsx';
 import { MobileTabBar } from './components/MobileTabBar.jsx';
 import { MochiLoader, PageGate } from './components/Loaders.jsx';
-import { onProgressLoaded, setBusy } from './utils/account.js';
+import { AuthPage } from './components/AuthPage.jsx';
+import { HelloToast } from './components/Account.jsx';
+import { accountsOn, onProgressLoaded, setBusy, useAccount } from './utils/account.js';
 import { NotFound, SaveNotice } from './components/States.jsx';
 import { StreakToast } from './components/Streak.jsx';
-import { Welcome } from './components/Welcome.jsx';
+import { StartPage } from './components/StartPage.jsx';
+import { TourTip, TourTop } from './components/Tour.jsx';
+import { TOUR, stopAt } from './utils/tour.js';
+import { WELCOME_KEY, Welcome } from './components/Welcome.jsx';
 import { prefetchRoadmap } from './features/roadmap/loadWorld.js';
 
 const modeLoaders = {
@@ -31,6 +37,8 @@ const modeLoaders = {
   kana: () => import('./components/KanaPage.jsx'),
   about: () => import('./components/ProfilePage.jsx'),
   legal: () => import('./components/LegalPage.jsx'),
+  privacy: () => import('./components/PrivacyPage.jsx'),
+  terms: () => import('./components/TermsPage.jsx'),
   quiz: () => import('./features/mochi-quiz/MochiQuiz.jsx'),
   mock: () => import('./components/MockTests.jsx'),
 };
@@ -53,11 +61,17 @@ const ProgressPage = lazy(() => modeLoaders.progress().then((m) => ({ default: m
 const KanaPage = lazy(() => modeLoaders.kana().then((m) => ({ default: m.KanaPage })));
 const ProfilePage = lazy(() => modeLoaders.about().then((m) => ({ default: m.ProfilePage })));
 const LegalPage = lazy(() => modeLoaders.legal().then((m) => ({ default: m.LegalPage })));
+const PrivacyPage = lazy(() => modeLoaders.privacy().then((m) => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => modeLoaders.terms().then((m) => ({ default: m.TermsPage })));
 const MockTests = lazy(() => modeLoaders.mock().then((m) => ({ default: m.MockTests })));
 const MochiQuiz = lazy(() => modeLoaders.quiz().then((m) => ({ default: m.MochiQuiz })));
 
-const TABPAGES = new Set(['progress', 'kana', 'about', 'legal', 'quiz', 'mock']);
+const TABPAGES = new Set(['progress', 'kana', 'about', 'legal', 'privacy', 'terms', 'quiz', 'mock']);
 const VALID_MODES = new Set(Object.keys(modeLoaders));
+
+// The only pages that open without logging in: people read them before they sign up
+const PUBLIC_PAGES = { legal: LegalPage, privacy: PrivacyPage, terms: TermsPage };
+const GUIDE = 'mc:guide'; // the guide is open, also after a reload
 
 function parseHashMode() {
   if (typeof window === 'undefined') return null;
@@ -68,7 +82,7 @@ function parseHashMode() {
 // Screens that live inside the home shell and have their own URL,
 // so the browser Back button and a refresh keep you on them.
 const HUB_VIEWS = new Set(['jlpt', 'flashcards', 'mochibash']);
-const CALM_MODES = new Set(['about', 'legal', 'progress']);
+const CALM_MODES = new Set(['about', 'legal', 'privacy', 'terms', 'progress']);
 const URL_VIEWS = new Set([...HUB_VIEWS, 'roadmap']);
 
 function parseHashView() {
@@ -80,10 +94,17 @@ function parseHashView() {
 // An address that is not a page: a wrong #name, or a wrong path (the host sends 404.html there)
 const BASE = import.meta.env.BASE_URL;
 const PLAIN = new Set(['', 'home', 'profile']);
+
+// Sign up and log in fill the screen, like the first-visit guide
+const AUTH_VIEWS = new Set(accountsOn ? ['login', 'signup', 'forgot'] : []);
+const parseAuth = () => {
+  const raw = window.location.hash.replace(/^#\/?/, '').trim();
+  return AUTH_VIEWS.has(raw) ? raw : null;
+};
 const wrongPath = () => ![BASE, BASE.replace(/\/$/, ''), `${BASE}index.html`].includes(window.location.pathname);
 const isMissing = () => {
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
-  return wrongPath() || !(PLAIN.has(raw) || VALID_MODES.has(raw) || URL_VIEWS.has(raw));
+  return wrongPath() || !(PLAIN.has(raw) || AUTH_VIEWS.has(raw) || VALID_MODES.has(raw) || URL_VIEWS.has(raw));
 };
 const leaveMissing = (hash) => {
   if (wrongPath()) window.location.assign(BASE + hash);
@@ -93,9 +114,24 @@ const leaveMissing = (hash) => {
 export default function App() {
   const [initialMode] = useState(() => parseHashMode());
   const [missing, setMissing] = useState(isMissing);
-  // The guide is for a new device that opened Home, not one that followed a link to a page
-  const [welcome, setWelcome] = useState(() => !initialMode && parseHashView() === 'home' && isFirstVisit());
-  const fullPage = missing || welcome;
+  // The guide comes after signing up. Without accounts (a local build), it is for a new device that opened Home.
+  const [guide, setGuide] = useState(() =>
+    accountsOn ? Boolean(store.get(GUIDE, 0)) : !initialMode && parseHashView() === 'home' && isFirstVisit()
+  );
+  const showGuide = (on) => {
+    store.set(GUIDE, on ? 1 : 0);
+    setGuide(on);
+  };
+  const signedIn = useAccount().status !== 'out';
+  const [authHash, setAuthHash] = useState(parseAuth);
+  const locked = accountsOn && !signedIn;
+  // Before signing up: intro, ask (skippable), tour, then wall. Opening the site again starts over.
+  const [guest, setGuest] = useState('intro');
+  const [tourStep, setTourStep] = useState(0);
+  const [place, setPlace] = useState('map'); // where the visitor is on the roadmap: map, city or lesson
+  const [tourNav, setTourNav] = useState(0); // goes up when the browser moved away from the tour's page
+  const authView = locked ? authHash : null;
+  const welcome = guide && !locked;
   const [theme, setTheme] = useState(() =>
     document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
   );
@@ -116,6 +152,12 @@ export default function App() {
   const [currentTab, setCurrentTab] = useState(() =>
     initialMode ? (TABPAGES.has(initialMode) ? initialMode : '') : 'home'
   );
+
+  const PublicPage = locked && !authView && started ? PUBLIC_PAGES[activeMode] : null;
+  const touring = locked && guest === 'tour' && !authView && !PublicPage && !missing;
+  const stop = stopAt(tourStep, place);
+  const showOnly = touring && !TOUR[stop].play;
+  const fullPage = missing || (locked && !touring) || welcome;
 
   const [vocabKnown, setVocabKnown] = useState(() => new Set(store.get('jv:known', [])));
   const [kanjiKnown, setKanjiKnown] = useState(() => new Set(store.get('jk:known', [])));
@@ -176,7 +218,7 @@ export default function App() {
         : 'home'
       : ['kana', 'progress', 'about'].includes(currentTab)
       ? currentTab
-      : currentTab === 'legal'
+      : PUBLIC_PAGES[currentTab]
       ? 'about'
       : 'jlpt';
 
@@ -186,7 +228,7 @@ export default function App() {
   if (onRoadmap && !roadVisited) setRoadVisited(true);
 
   // Progress from the account never changes under an open round, test or lesson
-  const inRound = onRoadmap || (started && !CALM_MODES.has(activeMode));
+  const inRound = !fullPage && (onRoadmap || (started && !CALM_MODES.has(activeMode)));
   useEffect(() => setBusy(inRound), [inRound]);
 
   // When it does change, pages that are out of sight are closed so they open with the new progress
@@ -218,12 +260,13 @@ export default function App() {
     b.classList.toggle('gmode', started && activeMode === 'progress');
     b.classList.toggle('jlpt-theme', jlptTheme);
     b.classList.toggle('rm-lesson-open', roadLesson);
+    b.classList.toggle('touring', touring);
     b.dataset.tab = currentTab || '';
-  }, [introOpen, started, activeMode, currentTab, jlptTheme, roadLesson]);
+  }, [introOpen, started, activeMode, currentTab, jlptTheme, roadLesson, touring]);
 
   // Keep the phone status bar the same colour as the top of the page. iOS reads
   // the .top-tint strip, other browsers read the theme-color tags.
-  const topTint = missing ? '' : welcome ? 'orange' : jlptTheme ? 'maroon' : onRoadmap && !roadLesson ? 'sea' : '';
+  const topTint = missing || PublicPage || touring ? '' : welcome || locked ? 'orange' : jlptTheme ? 'maroon' : onRoadmap && !roadLesson ? 'sea' : '';
   useEffect(() => {
     const strip = document.querySelector('.top-tint');
     if (!strip) return;
@@ -338,13 +381,36 @@ export default function App() {
     openMenu({ pushHistory: true });
   }, [openMenu]);
 
+  // The tour opens its pages without touching the address bar
+  const inTour = useRef(false);
+  inTour.current = locked && guest === 'tour';
+  const tourPage = touring ? TOUR[tourStep].page : null;
+  useEffect(() => {
+    if (!tourPage) return;
+    if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    const quiet = { pushHistory: false };
+    if (tourPage === 'roadmap') {
+      openMenu({ ...quiet, view: 'roadmap' });
+      setTrip({ to: 'map' });
+    } else if (tourPage === 'jlpt') openMenu({ ...quiet, view: 'jlpt' });
+    else if (tourPage === 'kana') activateMode('kana', quiet);
+    else if (window.matchMedia('(min-width: 1000px)').matches) openMenu({ ...quiet, view: 'profile' });
+    else activateMode('about', quiet);
+  }, [tourPage, tourNav, activateMode, openMenu]);
+
   // Sync browser Back/Forward and manual hash navigation
   useEffect(() => {
     const syncFromUrl = () => {
       const bad = isMissing();
       setMissing(bad);
-      if (bad) return;
+      const auth = bad ? null : parseAuth();
+      setAuthHash(auth);
+      if (bad || auth) return;
       const target = parseHashMode();
+      if (inTour.current && !PUBLIC_PAGES[target]) {
+        setTourNav((n) => n + 1);
+        return;
+      }
       if (target) {
         if (target !== activeModeRef.current || !startedRef.current) {
           activateMode(target, { pushHistory: false });
@@ -397,7 +463,7 @@ export default function App() {
 
   // Intro keyboard shortcuts
   useEffect(() => {
-    if (fullPage || !introOpen || deskView === 'roadmap') return;
+    if (fullPage || touring || !introOpen || deskView === 'roadmap') return;
     const onKeyDown = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (pickerOn) {
@@ -417,7 +483,7 @@ export default function App() {
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [fullPage, introOpen, deskView, pickerOn, start, introAdvance]);
+  }, [fullPage, touring, introOpen, deskView, pickerOn, start, introAdvance]);
 
   if (fullPage) {
     return (
@@ -426,15 +492,53 @@ export default function App() {
         <div className={`top-tint ${topTint}`} key={topTint} aria-hidden="true" />
         {missing ? (
           <NotFound onHome={() => leaveMissing('')} onRoadmap={() => leaveMissing('#roadmap')} />
+        ) : authView ? (
+          <AuthPage
+            view={authView}
+            onView={(v) => {
+              window.history.replaceState(null, '', `#${v}`);
+              setAuthHash(v);
+            }}
+            onDone={(how) => {
+              // after a login, the level and goal come with the account
+              showGuide(how === 'signup' && !store.get(WELCOME_KEY, 0) && isNewcomer());
+              setGuest('intro');
+              window.location.hash = '';
+            }}
+            onClose={() => {
+              window.location.hash = '';
+            }}
+          />
+        ) : PublicPage ? (
+          <Suspense fallback={null}>
+            <PublicPage
+              active
+              backLabel="Back to start"
+              onBack={() => {
+                window.location.hash = '';
+              }}
+            />
+          </Suspense>
+        ) : locked ? (
+          <StartPage
+            view={guest}
+            onBack={() => setGuest('intro')}
+            onNext={() => {
+              setTourStep(0);
+              setPlace('map');
+              setGuest(guest === 'intro' ? 'ask' : 'tour');
+            }}
+          />
         ) : (
           <Welcome
             onDone={(mode) => {
-              setWelcome(false);
+              showGuide(false);
               if (mode) start(mode);
             }}
           />
         )}
         <SaveNotice />
+        <HelloToast />
       </>
     );
   }
@@ -445,6 +549,9 @@ export default function App() {
       {/* A new key gives iOS a fresh element to read when the colour changes. */}
       <div className={`top-tint ${topTint}`} key={`${topTint}-${theme}-${activeMode}`} aria-hidden="true" />
       <Petals id="petals" className="petals" count={9} />
+      {touring && <TourTop />}
+      {touring && <TourTip index={stop} onStep={setTourStep} />}
+      <div className="mc-pages" inert={showOnly ? '' : undefined}>
 
       <IntroHome
         introOpen={introOpen}
@@ -462,6 +569,7 @@ export default function App() {
         onOpenRoadmap={openRoadmap}
         activeTab={activeTab}
         loads={loads}
+        touring={touring}
       >
         {roadVisited && (
           <PageGate
@@ -479,6 +587,9 @@ export default function App() {
               trip={trip}
               onHome={goHomeView}
               onLessonOpen={setRoadLesson}
+              tour={touring ? TOUR[stop].id : null}
+              onTourPlace={setPlace}
+              onTourDone={() => setGuest('wall')}
             />
           </PageGate>
         )}
@@ -558,7 +669,6 @@ export default function App() {
             active={started && activeMode === 'about'}
             theme={theme}
             onToggleTheme={toggleTheme}
-            onOpenLegal={() => start('legal')}
           />
         </PageGate>
       )}
@@ -569,15 +679,28 @@ export default function App() {
         </PageGate>
       )}
 
-      <StreakToast />
-      <SaveNotice />
-      <GoalReminder activeMode={started ? activeMode : null} onPractise={() => start('vbash')} />
+      {visitedModes.has('privacy') && (
+        <PageGate active={started && activeMode === 'privacy'} shape="list" name="Privacy">
+          <PrivacyPage active={started && activeMode === 'privacy'} onBack={backToProfile} />
+        </PageGate>
+      )}
 
-      <MobileTabBar
-        currentTab={activeTab}
-        onSelectTab={handleSelectTab}
-        onPrefetch={prefetchMode}
-      />
+      {visitedModes.has('terms') && (
+        <PageGate active={started && activeMode === 'terms'} shape="list" name="Terms of use">
+          <TermsPage active={started && activeMode === 'terms'} onBack={backToProfile} />
+        </PageGate>
+      )}
+
+      </div>
+
+      <StreakToast />
+      <HelloToast />
+      <SaveNotice />
+      {!touring && <GoalReminder activeMode={started ? activeMode : null} onPractise={() => start('vbash')} />}
+
+      <div className="mc-pages" inert={touring ? '' : undefined}>
+        <MobileTabBar currentTab={activeTab} onSelectTab={handleSelectTab} onPrefetch={prefetchMode} />
+      </div>
     </>
   );
 }

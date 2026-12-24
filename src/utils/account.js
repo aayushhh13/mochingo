@@ -1,23 +1,24 @@
-/* The optional account: sign-in by email link, and saving progress to it in the background.
-   The app works fully without one, and the Supabase code is only downloaded when it is needed. */
+/* The account: email and password, codes by email, and saving progress to it in the background.
+   Every page except the legal ones needs it. A signed-in device keeps working offline, and the
+   Supabase code is only downloaded when it is needed. */
 import { useSyncExternalStore } from 'react';
-import { onSaved, store } from './storage.js';
+import { downloadJson, hasProgress, onSaved, store } from './storage.js';
 import { syncOnce } from './sync.js';
 import { SYNCED_KEYS, local } from './syncLocal.js';
 
 const URL_ = import.meta.env.VITE_SUPABASE_URL;
 const KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const SESSION = 'mc:auth'; // written by Supabase
-const ASKED = 'mc:signin'; // the email address that asked for a link on this device
+const CODE = 'mc:code';
 export const accountsOn = Boolean(URL_ && KEY);
 
 const SAVE_AFTER = 15_000; // several answers go in one save
 const CHECK_AFTER = 60_000; // coming back to the app looks for changes at most this often
 
 /* ---------- state for the page ---------- */
-// status: out, sending, sent, confirm (a link this device did not ask for), working, in
-// save: saving, saved, error
-let state = { status: 'out', email: '', name: '', save: 'saving', error: '' };
+// status: out, in, leaving. save: saving, saved, error. notice: something to tell the learner.
+// hello: { id, text }, a short greeting after signing in
+let state = { status: 'out', email: '', name: '', save: 'saving', notice: '', hello: null };
 const subs = new Set();
 const set = (patch) => {
   state = { ...state, ...patch };
@@ -43,7 +44,6 @@ function client() {
   clientPromise ||= import('@supabase/supabase-js').then(
     ({ createClient }) =>
       createClient(URL_, KEY, {
-        // implicit: the link also works when the email is opened on another device
         auth: { flowType: 'implicit', detectSessionInUrl: false, storageKey: SESSION },
       }),
     (e) => {
@@ -132,7 +132,7 @@ export function saveNow() {
     } catch {
       dirty = true;
       // the server ended the session; progress stays on this device
-      if (!hasSession()) set({ status: 'out', error: 'You were signed out. Sign in again to keep saving.' });
+      if (!hasSession()) set({ status: 'out', notice: 'You were logged out. Log in again to keep saving.' });
       else if (state.status === 'in') set({ save: 'error' });
       return false;
     } finally {
@@ -158,86 +158,189 @@ export function setBusy(now) {
   }
 }
 
-/* ---------- signing in and out ---------- */
-const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
-
-/* The email address inside a sign-in link. Only used to show it; the server checks the link itself. */
-function emailIn(token) {
-  try {
-    const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-    return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(part), (c) => c.charCodeAt(0)))).email || '';
-  } catch {
-    return '';
-  }
-}
-
+/* ---------- signing up and in ---------- */
 export function sayError(e) {
-  if (e?.code === 'email_address_not_authorized') return 'Sign-in emails are not open to everyone yet.';
-  if (e?.code === 'email_address_invalid' || e?.code === 'validation_failed') return 'Check the email address and try again.';
-  if (e?.code === 'over_email_send_rate_limit' || e?.status === 429) return 'Too many emails were sent. Wait a while and try again.';
+  const known = {
+    wrong_password: 'That is not your current password.',
+    invalid_credentials: 'Wrong email or password. Try again, or use “Forgot password?”.',
+    user_already_exists: 'There is already an account with this email. Log in instead.',
+    email_exists: 'There is already an account with this email. Log in instead.',
+    otp_expired: 'That code is wrong or has expired. Check it, or ask for a new one.',
+    weak_password: 'That password is too easy to guess. Make it longer, or mix in numbers and symbols.',
+    same_password: 'That is already your password. Choose a different one.',
+    email_address_not_authorized: 'We can’t send email to this address yet.',
+    email_address_invalid: 'Check the email address and try again.',
+    validation_failed: 'Check what you typed and try again.',
+    signup_disabled: 'New accounts are closed right now. Please try again later.',
+    over_email_send_rate_limit: 'Too many emails were sent. Wait a few minutes, then try again.',
+    over_request_rate_limit: 'Too many tries. Wait a few minutes, then try again.',
+  };
+  if (known[e?.code]) return known[e.code];
+  if (e?.status === 429) return known.over_request_rate_limit;
   if (e?.name === 'AuthRetryableFetchError' || e instanceof TypeError) return 'No connection. Check your internet and try again.';
   return 'That didn’t work. Please try again.';
 }
 
-export async function sendLink(email) {
-  const to = email.trim();
-  set({ status: 'sending', email: to, error: '' });
-  try {
-    const sb = await client();
-    ok(
-      await sb.auth.signInWithOtp({
-        email: to,
-        options: { emailRedirectTo: window.location.origin + import.meta.env.BASE_URL },
-      })
-    );
-    store.set(ASKED, to);
-    set({ status: 'sent' });
-  } catch (e) {
-    set({ status: 'out', error: sayError(e) });
-  }
+/* The code we are waiting for: { kind: 'signup' or 'recovery', email, at }. It is kept on the device
+   because a phone may close the app while the learner is reading the email. */
+const CODE_LIFE = 3_600_000;
+export function waitingCode() {
+  const c = store.get(CODE, null);
+  return c?.email && Date.now() - c.at < CODE_LIFE ? c : null;
 }
+export const helloSeen = () => set({ hello: null });
 
-export const startOver = () => {
-  link = null;
-  set({ status: 'out', error: '' });
-  if (hasSession()) resume(); // the link was refused, but someone is signed in here
-};
+const awaitCode = (kind, email) => store.set(CODE, { kind, email, at: Date.now() });
+export const forgetCode = () => store.set(CODE, null);
 
-function signedIn(user) {
-  set({ status: 'in', email: user.email || '', error: '' });
+function signedIn(user, hello) {
+  const name = user.user_metadata?.full_name || '';
+  set({ status: 'in', email: user.email || '', name, notice: '', ...(hello ? { hello: { id: Date.now(), text: hello } } : {}) });
   return saveNow();
 }
 
-let link = null;
-export async function openLink() {
-  const tokens = link;
-  if (!tokens) return;
-  link = null;
-  set({ status: 'working', error: '' });
-  try {
-    const sb = await client();
-    const { user } = ok(await sb.auth.setSession(tokens));
-    store.set(ASKED, '');
-    await signedIn(user);
-  } catch (e) {
-    set({ status: 'out', error: e?.status === 403 || e?.status === 401 ? 'That link has expired. Ask for a new one.' : sayError(e) });
+let chosen = ''; // the password typed at sign-up, until the code is confirmed
+
+/* Progress made before accounts were needed, which the next sign-in takes over */
+export const guestProgress = () => hasProgress() && !local.meta().uid;
+
+export async function signUp({ name, email, password, group }) {
+  const sb = await client();
+  const to = email.trim();
+  // the database notes the time of each of these; the birth date is never sent
+  const data = { full_name: name.trim(), terms: true, [group === 'teen' ? 'guardian' : 'adult']: true };
+  const { user, session } = ok(
+    await sb.auth.signUp({ email: to, password, options: { data } })
+  );
+  // for an address that already has an account, Supabase answers with a user without identities
+  if (user && !user.identities?.length) throw { code: 'user_already_exists' };
+  if (session) return void signedIn(user, 'Your account is ready.');
+  chosen = password;
+  awaitCode('signup', to);
+}
+
+/* Resolves to 'in', or to 'password' when a new password must be chosen next */
+export async function confirmCode(token) {
+  const { kind, email } = waitingCode() || {};
+  if (!email) throw { code: 'otp_expired' };
+  const sb = await client();
+  const { user } = ok(await sb.auth.verifyOtp({ email, token, type: kind === 'signup' ? 'email' : 'recovery' }));
+  forgetCode();
+  if (kind === 'recovery') return 'password';
+  if (chosen) {
+    // Signing up twice before confirming keeps the first password, so set the one typed last.
+    // An error here means that it is already the same.
+    await sb.auth.updateUser({ password: chosen });
+    chosen = '';
   }
+  signedIn(user, 'Your account is ready.');
+  return 'in';
+}
+
+export async function sendCodeAgain() {
+  const { kind, email } = waitingCode() || {};
+  if (!email) throw { code: 'otp_expired' };
+  const sb = await client();
+  ok(kind === 'signup' ? await sb.auth.resend({ type: 'signup', email }) : await sb.auth.resetPasswordForEmail(email));
+  awaitCode(kind, email);
+}
+
+/* Resolves to 'in', or to 'code' when the email address was never confirmed */
+export async function logIn({ email, password }) {
+  const sb = await client();
+  const to = email.trim();
+  const { data, error } = await sb.auth.signInWithPassword({ email: to, password });
+  if (error?.code === 'email_not_confirmed') {
+    awaitCode('signup', to);
+    await sb.auth.resend({ type: 'signup', email: to }).catch(() => {}); // a code sent a moment ago still works
+    return 'code';
+  }
+  if (error) throw error;
+  signedIn(data.user, 'Welcome back!');
+  return 'in';
+}
+
+export async function askReset(email) {
+  const sb = await client();
+  const to = email.trim();
+  ok(await sb.auth.resetPasswordForEmail(to));
+  awaitCode('recovery', to);
+}
+
+export async function saveNewPassword(password) {
+  const sb = await client();
+  const { user } = ok(await sb.auth.updateUser({ password }));
+  await sb.auth.signOut({ scope: 'others' }).catch(() => {}); // someone else may know the old password
+  signedIn(user, 'Your new password is saved.');
+}
+
+/* ---------- changing the account ---------- */
+async function checkPassword(sb, password) {
+  const { error } = await sb.auth.signInWithPassword({ email: state.email, password });
+  if (error) throw error.code === 'invalid_credentials' ? { code: 'wrong_password' } : error;
+}
+
+export async function changePassword(current, next) {
+  const sb = await client();
+  await checkPassword(sb, current);
+  ok(await sb.auth.updateUser({ password: next }));
+  await sb.auth.signOut({ scope: 'others' }).catch(() => {});
+}
+
+export async function rename(name) {
+  const sb = await client();
+  const { session } = ok(await sb.auth.getSession());
+  ok(await sb.from('profiles').update({ display_name: name.trim() }).eq('user_id', session.user.id));
+  set({ name: name.trim() });
+}
+
+/* Deletes the login and everything saved for it, then clears this device. There is no way back. */
+export async function deleteAccount(password) {
+  const sb = await client();
+  await checkPassword(sb, password);
+  if (running) await running;
+  clearTimeout(timer);
+  timer = 0;
+  const before = state;
+  set({ status: 'leaving' }); // stops background saving
+  const { error } = await sb.rpc('delete_my_account');
+  if (error) {
+    set({ status: before.status });
+    throw error;
+  }
+  await leave(sb, 'Your account and its data are deleted.');
+}
+
+async function leave(sb, notice = '') {
+  set({ status: 'out', email: '', name: '', notice, hello: null });
+  await sb.auth.signOut({ scope: 'local' }).catch(() => {});
+  try {
+    localStorage.removeItem(SESSION); // also when the server no longer knows this login
+  } catch {
+    // storage is blocked, so nothing was kept
+  }
+  quietLocal.wipe();
+  appliedSubs.forEach((f) => f());
+}
+
+/* Everything Mochingo has saved for this learner, as a file */
+export function downloadMyData() {
+  const { data, level, goal } = local.read();
+  const account = state.status === 'in' ? { email: state.email, name: state.name } : null;
+  const file = { app: 'Mochingo', saved: new Date().toISOString(), account, level, daily_goal: goal, progress: data };
+  downloadJson('mochingo-my-data.json', JSON.stringify(file, null, 2));
 }
 
 /* Saves, then takes this learner's progress off the device. Stops if it could not be saved. */
 export async function signOut() {
-  set({ error: '' });
+  set({ notice: '' });
   if (running) await running;
   if (!(await saveNow())) {
     if (state.status === 'in')
-      set({ error: 'Your latest progress isn’t saved yet, so you’re still signed in. Check your internet and try again.' });
+      set({ notice: 'Your latest progress isn’t saved yet, so you’re still logged in. Check your internet and try again.' });
     return;
   }
-  const sb = await client();
-  set({ status: 'out', email: '', name: '' });
-  await sb.auth.signOut({ scope: 'local' }).catch(() => {});
-  quietLocal.wipe();
-  appliedSubs.forEach((f) => f());
+  await leave(await client());
 }
 
 const hasSession = () => Boolean(store.get(SESSION, null)?.user);
@@ -248,28 +351,23 @@ async function resume() {
 }
 
 /* ---------- start ---------- */
-/* Runs before the first page is drawn: a sign-in link arrives as #access_token=..., which must
-   leave the address bar at once and must not be taken for a page name. */
+/* Runs before the first page is drawn. Our emails have a code, not a link. If a link from an older
+   email is opened anyway, its tokens leave the address bar unused, so nobody can be signed in to
+   someone else's account by a link. */
 export function startAccount() {
   if (!accountsOn) return;
   const q = new URLSearchParams(window.location.hash.slice(1));
-  const failed = q.has('error_code') || q.has('error_description');
-  if (q.has('access_token') || failed) {
-    window.history.replaceState(null, '', `${window.location.pathname}#about`);
-    if (failed) {
-      state = { ...state, error: 'That link has expired or was already used. Ask for a new one.' };
-    } else {
-      link = { access_token: q.get('access_token'), refresh_token: q.get('refresh_token') || '' };
-      const email = emailIn(link.access_token);
-      const asked = store.get(ASKED, '');
-      // A link nobody asked for here could belong to someone else, so check before joining progress
-      const known = asked && same(asked, email);
-      state = { ...state, status: known ? 'working' : 'confirm', email };
-      if (known) openLink();
-    }
+  if (q.has('access_token') || q.has('error_code') || q.has('error_description')) {
+    window.history.replaceState(null, '', `${window.location.pathname}#login`);
+    const notice =
+      q.get('type') === 'signup'
+        ? 'Your email is confirmed. Log in with your password.'
+        : 'That link can’t be used here. Log in, or use “Forgot password?” to get a code.';
+    state = { ...state, notice };
   }
-  if (hasSession() && !link && state.status !== 'working') {
-    state = { ...state, status: 'in', email: store.get(SESSION, null).user.email || '' };
+  if (hasSession()) {
+    const { user } = store.get(SESSION, null);
+    state = { ...state, status: 'in', email: user.email || '', name: user.user_metadata?.full_name || '' };
     setTimeout(resume, 1200); // let the first page load first
   }
 

@@ -60,6 +60,7 @@ export function IntroHome({
   onOpenRoadmap,
   activeTab,
   loads,
+  touring,
   children,
 }) {
   const deskMainRef = useRef(null);
@@ -158,7 +159,7 @@ function isKeyboardFocus(el) {
     >
       <Petals id="introPetals" className="intro-petals" count={12} />
       <div className="desk" id="desk">
-        <aside className="d-side">
+        <aside className="d-side" inert={touring ? '' : undefined}>
           <div className="d-logo">
             <MochiUse />
             <span className="jp">Mochingo</span>
@@ -304,9 +305,7 @@ function isKeyboardFocus(el) {
             <ProfileSections
               theme={theme}
               onToggleTheme={onToggleTheme}
-              onOpenLegal={() => onStart('legal')}
               themeBtnId="dabTheme"
-              exportBtnId="dabExport"
               vocabCountId="daV"
               kanjiCountId="daK"
               wrappedInGrid
