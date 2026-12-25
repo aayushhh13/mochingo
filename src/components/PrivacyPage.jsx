@@ -58,7 +58,7 @@ export function PrivacyPage({ active, onBack, backLabel = 'Back to Profile' }) {
             <b>Supabase</b> stores accounts and progress for us. Its rules let you read and change only your own.
           </li>
           <li>
-            <b>Our email provider</b> delivers the codes.
+            <b>Resend</b> is our email provider. It delivers the codes, so it sees your email address.
           </li>
           <li>
             <b>Cloudflare Turnstile</b> checks that a person, not a robot, is signing up or logging in. For that, it sees

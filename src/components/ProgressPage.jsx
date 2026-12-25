@@ -474,7 +474,7 @@ export function ProgressPage({ active, onGoMenu, onStart }) {
         </button>
       </div>
       <p className="gp-note">
-        Progress is saved on this device only. Download a copy before clearing your browser data.
+        Your progress is saved to your account. You can also download a copy to keep.
       </p>
     </main>
   );
