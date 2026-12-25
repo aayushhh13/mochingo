@@ -12,6 +12,7 @@ import {
   useAccount,
   waitingCode,
 } from '../utils/account.js';
+import { loadCaptcha } from '../utils/captcha.js';
 import { ageGroup } from '../utils/age.js';
 import { BackButton, Busy } from './Buttons.jsx';
 import { MochiFace } from './Icons.jsx';
@@ -107,6 +108,10 @@ export function AuthPage({ view, onView, onDone, onClose }) {
   const [sent, setSent] = useState(false);
   const title = useRef(null);
   const put = (key) => (e) => setF({ ...f, [key]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
+
+  useEffect(() => {
+    loadCaptcha().catch(() => {}); // the form says so if it is still missing later
+  }, []);
 
   useEffect(() => {
     title.current?.focus({ preventScroll: true });

@@ -18,7 +18,7 @@ export function PrivacyPage({ active, onBack, backLabel = 'Back to Profile' }) {
         <h1>Privacy policy</h1>
         <p>
           Mochingo keeps only what it needs to save your progress. There are no ads and no tracking, and we don’t sell
-          your data. Last updated 24 December 2026.
+          your data. Last updated 25 December 2026.
         </p>
       </section>
 
@@ -59,6 +59,10 @@ export function PrivacyPage({ active, onBack, backLabel = 'Back to Profile' }) {
           </li>
           <li>
             <b>Our email provider</b> delivers the codes.
+          </li>
+          <li>
+            <b>Cloudflare Turnstile</b> checks that a person, not a robot, is signing up or logging in. For that, it sees
+            things like your IP address and details about your browser.
           </li>
           <li>
             <b>GitHub Pages</b> delivers the app, and can see the IP address that asks for it.

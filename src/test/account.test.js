@@ -17,6 +17,7 @@ describe('accounts', () => {
   it('explain each problem, and never show a raw error', () => {
     expect(sayError({ code: 'invalid_credentials' })).toMatch(/Wrong email or password/);
     expect(sayError({ code: 'wrong_password' })).toMatch(/current password/);
+    for (const code of ['captcha_failed', 'captcha_cancelled', 'captcha_blocked']) expect(sayError({ code })).not.toMatch(/didn’t work/);
     expect(sayError({ status: 429 })).toMatch(/Too many/);
     expect(sayError(new TypeError('Failed to fetch'))).toMatch(/No connection/);
     expect(sayError(new Error('duplicate key value violates...'))).toBe('That didn’t work. Please try again.');

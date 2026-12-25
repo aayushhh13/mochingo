@@ -2,6 +2,7 @@
    Every page except the legal ones needs it. A signed-in device keeps working offline, and the
    Supabase code is only downloaded when it is needed. */
 import { useSyncExternalStore } from 'react';
+import { captchaAnswer } from './captcha.js';
 import { downloadJson, hasProgress, onSaved, store } from './storage.js';
 import { syncOnce } from './sync.js';
 import { SYNCED_KEYS, local } from './syncLocal.js';
@@ -53,6 +54,9 @@ function client() {
   );
   return clientPromise;
 }
+
+/* Supabase refuses these requests without a new answer from the “are you a person?” check */
+const person = async (more) => ({ ...more, captchaToken: await captchaAnswer() });
 
 const ok = ({ data, error }) => {
   if (error) throw error;
@@ -171,6 +175,9 @@ export function sayError(e) {
     email_address_not_authorized: 'We can’t send email to this address yet.',
     email_address_invalid: 'Check the email address and try again.',
     validation_failed: 'Check what you typed and try again.',
+    captcha_failed: 'We couldn’t check that you’re a person. Please try again.',
+    captcha_cancelled: 'Finish the quick check to go on.',
+    captcha_blocked: 'The security check didn’t load. Check your internet, or turn off your ad blocker for Mochingo, and try again.',
     signup_disabled: 'New accounts are closed right now. Please try again later.',
     over_email_send_rate_limit: 'Too many emails were sent. Wait a few minutes, then try again.',
     over_request_rate_limit: 'Too many tries. Wait a few minutes, then try again.',
@@ -210,7 +217,7 @@ export async function signUp({ name, email, password, group }) {
   // the database notes the time of each of these; the birth date is never sent
   const data = { full_name: name.trim(), terms: true, [group === 'teen' ? 'guardian' : 'adult']: true };
   const { user, session } = ok(
-    await sb.auth.signUp({ email: to, password, options: { data } })
+    await sb.auth.signUp({ email: to, password, options: await person({ data }) })
   );
   // for an address that already has an account, Supabase answers with a user without identities
   if (user && !user.identities?.length) throw { code: 'user_already_exists' };
@@ -241,7 +248,12 @@ export async function sendCodeAgain() {
   const { kind, email } = waitingCode() || {};
   if (!email) throw { code: 'otp_expired' };
   const sb = await client();
-  ok(kind === 'signup' ? await sb.auth.resend({ type: 'signup', email }) : await sb.auth.resetPasswordForEmail(email));
+  const options = await person();
+  ok(
+    kind === 'signup'
+      ? await sb.auth.resend({ type: 'signup', email, options })
+      : await sb.auth.resetPasswordForEmail(email, options)
+  );
   awaitCode(kind, email);
 }
 
@@ -249,10 +261,12 @@ export async function sendCodeAgain() {
 export async function logIn({ email, password }) {
   const sb = await client();
   const to = email.trim();
-  const { data, error } = await sb.auth.signInWithPassword({ email: to, password });
+  const { data, error } = await sb.auth.signInWithPassword({ email: to, password, options: await person() });
   if (error?.code === 'email_not_confirmed') {
     awaitCode('signup', to);
-    await sb.auth.resend({ type: 'signup', email: to }).catch(() => {}); // a code sent a moment ago still works
+    await person()
+      .then((options) => sb.auth.resend({ type: 'signup', email: to, options }))
+      .catch(() => {}); // a code sent a moment ago still works
     return 'code';
   }
   if (error) throw error;
@@ -263,7 +277,7 @@ export async function logIn({ email, password }) {
 export async function askReset(email) {
   const sb = await client();
   const to = email.trim();
-  ok(await sb.auth.resetPasswordForEmail(to));
+  ok(await sb.auth.resetPasswordForEmail(to, await person()));
   awaitCode('recovery', to);
 }
 
@@ -276,7 +290,7 @@ export async function saveNewPassword(password) {
 
 /* ---------- changing the account ---------- */
 async function checkPassword(sb, password) {
-  const { error } = await sb.auth.signInWithPassword({ email: state.email, password });
+  const { error } = await sb.auth.signInWithPassword({ email: state.email, password, options: await person() });
   if (error) throw error.code === 'invalid_credentials' ? { code: 'wrong_password' } : error;
 }
 
