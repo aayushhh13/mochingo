@@ -9,7 +9,7 @@ import React, {
   useState,
 } from 'react';
 import { flushSync } from 'react-dom';
-import { isFirstVisit, isNewcomer, store } from './utils/storage.js';
+import { isFirstVisit, isNewcomer, progressTracker, store } from './utils/storage.js';
 import { runThemeReveal } from './utils/themeReveal.js';
 import { MochiSymbol } from './components/Icons.jsx';
 import { Petals } from './components/Petals.jsx';
@@ -150,6 +150,7 @@ export default function App() {
   const [trip, setTrip] = useState({ to: 'map' });
   const [roadVisited, setRoadVisited] = useState(false);
   const [roadLesson, setRoadLesson] = useState(false);
+  const [kanaTask, setKanaTask] = useState(null); // the roadmap's kana lesson, which happens on Learn Kana
   const [currentTab, setCurrentTab] = useState(() =>
     initialMode ? (TABPAGES.has(initialMode) ? initialMode : '') : 'home'
   );
@@ -372,13 +373,28 @@ export default function App() {
   }, []);
 
   const openRoadmap = useCallback(
-    (to = 'map') => {
+    (to = 'map', city) => {
       if (!introOpen) openMenu({ pushHistory: false, view: 'roadmap' });
-      setTrip({ to });
+      setTrip({ to, city });
       showDeskView('roadmap');
     },
     [introOpen, openMenu, showDeskView]
   );
+
+  /* A kana lesson of the roadmap: do it on Learn Kana, then come back to the same city */
+  const openKana = useCallback(
+    (task) => {
+      setKanaTask(task);
+      start('kana');
+    },
+    [start]
+  );
+  const kanaDone = useCallback(({ city, n }) => {
+    const road = progressTracker.road();
+    if (road.at === city && road.n === n) progressTracker.setRoad({ at: city, n: n + 1 });
+  }, []);
+  const kanaBack = useCallback(({ city }) => openRoadmap('city', city), [openRoadmap]);
+  if (kanaTask && activeMode !== 'kana') setKanaTask(null);
 
   const goHomeView = useCallback(() => showDeskView('home'), [showDeskView]);
 
@@ -597,6 +613,7 @@ export default function App() {
               dark={theme === 'dark'}
               trip={trip}
               onHome={goHomeView}
+              onKana={openKana}
               onLessonOpen={setRoadLesson}
               tour={touring ? TOUR[stop].id : null}
               onTourPlace={setPlace}
@@ -669,7 +686,7 @@ export default function App() {
 
       {visitedModes.has('kana') && (
         <PageGate active={started && activeMode === 'kana'} shape="list" name="Learn Kana">
-          <KanaPage active={started && activeMode === 'kana'} onGoMenu={goMenu} />
+          <KanaPage active={started && activeMode === 'kana'} task={kanaTask} onTaskDone={kanaDone} onTaskBack={kanaBack} />
         </PageGate>
       )}
 

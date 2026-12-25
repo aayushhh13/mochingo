@@ -1,27 +1,17 @@
-/* The road trip: 24 cities from north to south. Each city has six stops, each stop has three
-   short lessons, and the seventh stop is the city review.
+/* The road trip: 24 cities from north to south. Each city teaches six topics. How they are
+   shared out over its ten stops is in path.js.
 
-   stops   [title, what it teaches]
+   topics  [title, what it teaches]
    quests  [building, title, souvenir, shop sign, figure on the roof]: small extras inside the
            shops, never needed to move on. The building is a stall, house, tower, station, light
            (house), mark (the landmark itself) or the number of a certain house.
    look    theme: colours of the town · shape: the stepping stones · mark: the landmark
    mo      where the landmark stands on the map: [dx, dz, size] */
 
-export const CIRCLES = 6;
-export const LESSONS = 3; // at each stop
-export const REVIEW = CIRCLES;
-export const CITY_LESSONS = CIRCLES * LESSONS; // 18
-export const CITY_DONE = CITY_LESSONS + 1;
-/* The side quests open one by one, when Mochi reaches the first, third and fifth stop */
-export const QUEST_AT = [0, 2, 4];
-export const questOpen = (done, i) => done >= QUEST_AT[i] * LESSONS;
-export const WORDS = 48; // new words in each city
-
-const city = (name, kanji, lon, lat, theme, shape, mark, mo, goal, letters, stops, quests) => ({
-  name, kanji, lon, lat, theme, shape, mark, mo, goal, letters, words: WORDS, quests,
-  circles: stops.map((s) => s[0]),
-  points: stops.map((s) => s[1]),
+const city = (name, kanji, lon, lat, theme, shape, mark, mo, goal, letters, topics, quests) => ({
+  name, kanji, lon, lat, theme, shape, mark, mo, goal, letters, quests,
+  circles: topics.map((s) => s[0]),
+  points: topics.map((s) => s[1]),
 });
 
 export const CITIES = [
@@ -98,9 +88,3 @@ export const CITIES = [
     [['It looks tasty', '〜そう'], ['I heard that', '〜そうです'], ['If you push this', '〜と'], ['Do your best', '〜てください、〜て'], ['Small talk', 'Everything so far'], ['One whole day', 'Trip finished!']],
     [['stall', 'Night market', 'Shisa lion', '市場', 'lion'], [3, 'The sanshin player', 'Sanshin', '三線', 'sanshin'], ['house', 'Glass workshop', 'Ryukyu glass', 'ガラス', 'vase']]),
 ];
-
-/* Progress is { at, n }: the city Mochi is in, and what is finished there (0 to CITY_DONE).
-   Every earlier city is finished. */
-export const doneIn = (road, c) => (c < road.at ? CITY_DONE : c === road.at ? road.n : 0);
-
-export const circleOf = (done) => Math.min(REVIEW, Math.floor(done / LESSONS));

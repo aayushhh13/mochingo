@@ -1,21 +1,11 @@
-/* The roadmap: a map of Japan with 24 cities. Each city is a town with seven stops on a
-   dotted line. Six stops hold three lessons each, and the seventh is the city review. */
+/* The roadmap: a map of Japan with 24 cities. Each city is a town with ten stops on a
+   dotted line, and each stop holds four or five short lessons (see data/path.js). */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { MochiLoader } from '../../components/Loaders.jsx';
 import { progressTracker } from '../../utils/storage.js';
-import {
-  CIRCLES,
-  CITIES,
-  CITY_DONE,
-  CITY_LESSONS,
-  LESSONS,
-  QUEST_AT,
-  REVIEW,
-  circleOf,
-  questOpen,
-  doneIn
-} from './data/cities.js';
-import { KINDS, lessonTitle } from './data/lessons.js';
+import { CITIES } from './data/cities.js';
+import { kanaFor } from './data/letters.js';
+import { QUEST_AT, REVIEW, STOPS, cityDone, cityLength, doneAt, doneIn, questOpen, stopAt, stopOfTopic, stopsOf } from './data/path.js';
 import { LessonPlayer } from './LessonPlayer.jsx';
 import { loadWorld } from './loadWorld.js';
 import { MochiMemo } from './Memo.jsx';
@@ -29,7 +19,6 @@ import './extras.css';
 const LAST = CITIES.length - 1;
 const LEFT_LABELS = new Set(['Kushiro', 'Hakodate', 'Akita', 'Niigata', 'Kanazawa', 'Kyoto', 'Fukuoka', 'Kagoshima']); // names that fit better on the left
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 const vehicle = (city) => (city === LAST ? 'ferry' : 'train'); // the way into a city
 
 /* ---------- side panel: the map ---------- */
@@ -38,8 +27,8 @@ function Ticket({ city, road }) {
   const { name, kanji, goal, circles, points, letters } = CITIES[city];
   const [open, setOpen] = useState(false);
   const from = CITIES[city - 1];
-  const done = doneIn(road, city) >= CITY_DONE;
-  const next = city === road.at + 1 && road.n >= CITY_DONE;
+  const done = cityDone(road, city);
+  const next = city === road.at + 1 && cityDone(road, road.at);
   return (
     <article className={`rm-ticket${done ? ' used' : ''}`}>
       <div className="hd">
@@ -66,7 +55,7 @@ function Ticket({ city, road }) {
           <ol>
             {circles.map((title, k) => (
               <li key={title}>
-                <i>{k + 1}</i>
+                <i>{stopOfTopic(k) + 1}</i>
                 <span>
                   {title}
                   <small lang="ja">{points[k]}</small>
@@ -75,7 +64,7 @@ function Ticket({ city, road }) {
             ))}
           </ol>
           <p>
-            New words · {letters}
+            Practice at every third stop · {letters}
           </p>
         </div>
       </div>
@@ -90,9 +79,9 @@ function Ticket({ city, road }) {
 function MapPanel({ sel, road, tour, onSelect, onGo }) {
   const { name, kanji, goal } = CITIES[sel];
   const n = doneIn(road, sel);
-  const done = n >= CITY_DONE;
+  const done = cityDone(road, sel);
   const here = sel === road.at;
-  const next = sel === road.at + 1 && road.n >= CITY_DONE;
+  const next = sel === road.at + 1 && cityDone(road, road.at);
   return (
     <>
       <div className="rm-pager">
@@ -104,7 +93,7 @@ function MapPanel({ sel, road, tour, onSelect, onGo }) {
             {name} <Ja>{kanji}</Ja>
           </h3>
           <span className="rm-sub">
-            {done ? 'Stamp earned' : here ? (circleOf(n) === REVIEW ? 'City review left' : `Stop ${circleOf(n) + 1} of ${CIRCLES}`) : goal}
+            {done ? 'Stamp earned' : here ? (stopAt(sel, n) === REVIEW ? 'City review left' : `Stop ${stopAt(sel, n) + 1} of ${STOPS}`) : goal}
           </span>
         </div>
         <button className="rm-round" aria-label="Next city" disabled={sel === LAST} onClick={() => onSelect(sel + 1)}>
@@ -130,18 +119,19 @@ function MapPanel({ sel, road, tour, onSelect, onGo }) {
   );
 }
 
-/* ---------- side panel: one circle ---------- */
+/* ---------- side panel: one stop ---------- */
 
 function CirclePanel({ city, circle, road, tour, onCircle, onLesson, onGo, onQuest, goRef }) {
-  const { name, circles, quests } = CITIES[city];
+  const { name, quests } = CITIES[city];
+  const { title, lessons, topic } = stopsOf(city)[circle];
   const gifts = progressTracker.gifts();
   const n = doneIn(road, city);
   const review = circle === REVIEW;
   const peek = city > road.at;
-  const locked = peek || n < circle * LESSONS;
-  const full = review ? n >= CITY_DONE : n >= (circle + 1) * LESSONS;
-  const done = clamp(n - circle * LESSONS, 0, LESSONS);
-  const leave = n >= CITY_DONE && review && city === road.at && road.at < LAST;
+  const locked = peek || stopAt(city, n) < circle;
+  const done = doneAt(city, circle, n);
+  const full = done === lessons.length;
+  const leave = full && review && city === road.at && road.at < LAST;
   return (
     <>
       <div className="rm-pager">
@@ -153,7 +143,7 @@ function CirclePanel({ city, circle, road, tour, onCircle, onLesson, onGo, onQue
         >
           <Icon name="back" />
         </button>
-        <p className="rm-sub">{review ? `Last stop in ${name}` : `Stop ${circle + 1} of ${CIRCLES}`}</p>
+        <p className="rm-sub">{review ? `Last stop in ${name}` : `Stop ${circle + 1} of ${STOPS}`}</p>
         <button
           className="rm-round"
           aria-label="Next stop"
@@ -163,34 +153,32 @@ function CirclePanel({ city, circle, road, tour, onCircle, onLesson, onGo, onQue
           <Icon name="next" />
         </button>
       </div>
-      <h2>{review ? 'City review' : circles[circle]}</h2>
-      {review ? (
+      <h2>{title}</h2>
+      {topic === undefined && (
         <p className="rm-sub">
-          Questions from across the city. Finish it to earn the {name} station stamp
-          {city < LAST ? ' and your next ticket' : ''}.
+          {review
+            ? `Finish it to earn the ${name} station stamp${city < LAST ? ' and your next ticket' : ''}.`
+            : 'Nothing new here. Mochi asks for what you find hard.'}
         </p>
-      ) : (
-        <>
-          <Bars count={LESSONS} done={done} label={`${done} of ${LESSONS} lessons done`} />
-          <ol className="rm-lessons more">
-            {Array.from({ length: LESSONS }, (_, i) => {
-              const state = i < done ? 'd' : i === done && !locked ? 'n' : '';
-              return (
-                <li key={i}>
-                  <button className={state} disabled={!state} onClick={() => onLesson(i)}>
-                    <i>{state === 'd' ? '✓' : i + 1}</i>
-                    <span>
-                      {KINDS[i]}
-                      <em lang={i === 1 ? 'ja' : undefined}>{lessonTitle(city, circle, i)}</em>
-                    </span>
-                    {state && <small>{state === 'n' ? 'Start' : 'Again'}</small>}
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </>
       )}
+      <Bars count={lessons.length} done={done} label={`${done} of ${lessons.length} lessons done`} />
+      <ol className="rm-lessons more">
+        {lessons.map((l, i) => {
+          const state = i < done ? 'd' : i === done && !locked ? 'n' : '';
+          return (
+            <li key={l.name}>
+              <button className={state} disabled={!state} onClick={() => onLesson(i)}>
+                <i>{state === 'd' ? '✓' : i + 1}</i>
+                <span>
+                  {l.name}
+                  <em lang={l.ja ? 'ja' : undefined}>{l.about}</em>
+                </span>
+                {state && <small>{state === 'n' ? 'Start' : 'Again'}</small>}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
       <button ref={goRef} className="rm-btn wide" disabled={locked && !peek} onClick={() => onGo(leave)}>
         {tour
           ? 'Start lesson 1'
@@ -200,13 +188,9 @@ function CirclePanel({ city, circle, road, tour, onCircle, onLesson, onGo, onQue
             ? `Take the ${vehicle(city + 1)} to ${CITIES[city + 1].name}`
             : locked
               ? `Finish stop ${circle} first`
-              : review
-                ? full
-                  ? 'Do the review again'
-                  : 'Start the review'
-                : full
-                  ? 'Practise again'
-                  : `Start lesson ${done + 1}`}
+              : full
+                ? 'Practise again'
+                : `Start lesson ${done + 1}`}
       </button>
       {peek ? (
         <p className="rm-sub">You’re just looking. Lessons open when Mochi arrives here.</p>
@@ -215,7 +199,7 @@ function CirclePanel({ city, circle, road, tour, onCircle, onLesson, onGo, onQue
           <h3>Side quests</h3>
           {quests.map(([, title, gift], i) => {
             const got = gifts.includes(city * 3 + i);
-            const here = questOpen(n, i);
+            const here = got || questOpen(city, n, i);
             return (
               <button key={title} disabled={!here} onClick={() => onQuest(i)}>
                 <Souvenir name={gift} kanji={CITIES[city].kanji} n={city} />
@@ -245,13 +229,13 @@ function DevMenu({ road, onJump }) {
     <details className="rm-dev" ref={ref}>
       <summary>Dev shortcuts</summary>
       <div>
-        <button onClick={jump({ at, n: Math.min(CITY_DONE, n + 1) })}>Finish one lesson</button>
+        <button onClick={jump({ at, n: Math.min(cityLength(at), n + 1) })}>Finish one lesson</button>
         <button
-          onClick={jump({ at, n: n >= CITY_LESSONS ? CITY_DONE : (Math.floor(n / LESSONS) + 1) * LESSONS })}
+          onClick={jump({ at, n: stopsOf(at)[stopAt(at, n) + 1]?.start ?? cityLength(at) })}
         >
           Finish this stop
         </button>
-        <button onClick={jump({ at, n: CITY_DONE })}>Finish this city</button>
+        <button onClick={jump({ at, n: cityLength(at) })}>Finish this city</button>
         <button onClick={jump({ at: 0, n: 0 })}>Start again from Wakkanai</button>
       </div>
     </details>
@@ -259,10 +243,11 @@ function DevMenu({ road, onJump }) {
 }
 
 /* ---------- the page ----------
-   trip: { to: 'map' | 'city' }, a new object every time the roadmap is opened from outside
+   trip: { to: 'map' | 'city', city }, a new object every time the roadmap is opened from outside
+   onKana(task) opens Learn Kana for a kana lesson
    tour: the stop of the visitor's tour, or null. It always plays the very first lesson.
    onTourPlace(map, city or lesson) follows the visitor, onTourDone() runs after the lesson */
-export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, onTourPlace, onTourDone }) {
+export function RoadmapPage({ active, dark, trip, onHome, onKana, onLessonOpen, tour, onTourPlace, onTourDone }) {
   const [road, setRoad] = useState(() => progressTracker.road());
   const [view, setView] = useState(null); // 'map' or 'city', null until the first one is ready
   const [sel, setSel] = useState(tour ? 0 : road.at);
@@ -333,7 +318,9 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
     world.current?.focus(i);
   };
 
+  const shown = useRef(road.n); // the lesson count the town is painted with
   const save = (next) => {
+    shown.current = next.n;
     progressTracker.setRoad(next);
     setRoad(next);
   };
@@ -358,9 +345,10 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
   const enterCity = (c) =>
     swap(CITIES[c].kanji, `Arriving in ${CITIES[c].name}`, () => {
       const n = tour ? 0 : doneIn(progressTracker.road(), c);
+      shown.current = progressTracker.road().n;
       setView('city');
       setCity(c);
-      setCircle(circleOf(n));
+      setCircle(stopAt(c, n));
       setRiding(false);
       setOpen(false);
       world.current?.showTown(c, n);
@@ -383,7 +371,7 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
       const { at, n } = progressTracker.road();
       setView('map');
       setFar(false);
-      setSel(tour ? 0 : n >= CITY_DONE ? Math.min(LAST, at + 1) : at);
+      setSel(tour ? 0 : cityDone({ at, n }, at) ? Math.min(LAST, at + 1) : at);
       setRiding(false);
       setOpen(false);
       world.current?.showMap(at);
@@ -396,14 +384,25 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
     setLesson(null);
     const now = progressTracker.road();
     setRoad(now);
+    const to = trip.city ?? now.at;
     if (trip.to === 'city') {
-      if (view !== 'city' || city !== now.at) enterCity(now.at);
-      else if (now.n !== road.n) advance(now);
+      if (view !== 'city' || city !== to) enterCity(to);
+      else if (to === now.at && now.n !== shown.current) advance(now);
     } else if (view !== 'map') openMap();
   };
   useEffect(() => {
     travel.current();
   }, [trip]);
+  // Back from Learn Kana with the browser's Back button: its lesson may be finished by now
+  const comeBack = useRef(null);
+  comeBack.current = () => {
+    const now = progressTracker.road();
+    if (view !== 'city' || city !== now.at) setRoad(now);
+    else if (now.n !== shown.current) advance(now);
+  };
+  useEffect(() => {
+    if (active) comeBack.current();
+  }, [active]);
 
   const walkTo = (next) => {
     if (busy.current || next === circle) return;
@@ -411,29 +410,36 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
     world.current?.walkTo(next);
   };
 
-  /* Move the trip forward, and let Mochi follow the dots when a circle is finished */
+  /* Move the trip forward, and let Mochi follow the dots when a stop is finished */
   const advance = (next) => {
     save(next);
     world.current?.paintTown(next.n);
-    walkTo(circleOf(next.n));
+    walkTo(stopAt(next.at, next.n));
   };
 
   const goMap = () => {
     if (busy.current || riding) return;
-    const next = !tour && sel === road.at + 1 && road.n >= CITY_DONE;
+    const next = !tour && sel === road.at + 1 && cityDone(road, road.at);
     if (next) rideOn();
     else enterCity(sel);
   };
 
+  /* A kana lesson happens on the Learn Kana page */
+  const openLesson = (l) => {
+    const { lessons, round, start } = stopsOf(l.city)[l.stop];
+    if (lessons[l.lesson].kind !== 'kana') return setLesson(l);
+    setLesson(null);
+    return onKana({ city: l.city, name: CITIES[l.city].name, n: start + l.lesson, ...kanaFor(l.city, round) });
+  };
+
   const goCircle = (leave) => {
     if (busy.current) return;
-    if (tour) setLesson({ city: 0, circle: 0, lesson: 0 });
+    if (tour) setLesson({ city: 0, stop: 0, lesson: 0 });
     else if (city > road.at) openMap();
     else if (leave) openMap(true);
     else {
-      const n = doneIn(road, city);
-      const first = circle === REVIEW || n >= (circle + 1) * LESSONS ? 0 : n % LESSONS;
-      setLesson({ city, circle, lesson: first });
+      const done = doneAt(city, circle, doneIn(road, city));
+      openLesson({ city, stop: circle, lesson: done === stopsOf(city)[circle].lessons.length ? 0 : done });
     }
   };
 
@@ -445,7 +451,7 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
   const isNew =
     Boolean(lesson) &&
     lesson.city === road.at &&
-    road.n === (lesson.circle === REVIEW ? CITY_LESSONS : lesson.circle * LESSONS + lesson.lesson);
+    road.n === stopsOf(lesson.city)[lesson.stop].start + lesson.lesson;
 
   // Saved at once, so closing the app on the end screen loses nothing
   const saveLesson = () => {
@@ -454,9 +460,10 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
 
   const finishLesson = (another) => {
     if (tour) return onTourDone();
-    if (another) setLesson({ ...lesson, lesson: lesson.lesson + 1 });
-    else closeLesson();
     if (isNew) advance({ at: road.at, n: road.n + 1 });
+    if (another) openLesson({ ...lesson, lesson: lesson.lesson + 1 });
+    else closeLesson();
+    return undefined;
   };
 
   const jump = (next) => {
@@ -473,7 +480,7 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
   const place = CITIES[city];
   const n = doneIn(road, city);
   const gifts = progressTracker.gifts();
-  const stamps = road.at + (road.n >= CITY_DONE ? 1 : 0);
+  const stamps = road.at + (cityDone(road, road.at) ? 1 : 0);
   const covered = !active || Boolean(lesson) || quest !== null || memo;
   const still = covered || Boolean(tour); // on the tour there is one place to go
 
@@ -487,7 +494,7 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
       >
         {view === 'map' &&
           CITIES.map((c, i) => {
-            const got = doneIn(road, i) >= CITY_DONE;
+            const got = cityDone(road, i);
             return (
               <button
                 key={c.name}
@@ -502,7 +509,7 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
             );
           })}
         {view === 'city' &&
-          [...place.circles, 'City review'].map((title, i) => (
+          stopsOf(city).map(({ title }, i) => (
             <button
               key={title}
               className="rm-circle"
@@ -521,7 +528,7 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
                 key={title}
                 className={`rm-quest${got ? ' got' : ''}`}
                 style={{ '--i': i }}
-                hidden={city > road.at || !questOpen(n, i)}
+                hidden={city > road.at || !(got || questOpen(city, n, i))}
                 aria-label={`Side quest: ${title}${got ? ', done' : ''}`}
                 onClick={() => setQuest(i)}
               >
@@ -557,11 +564,11 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
             <small>
               {onMap
                 ? `${stamps} of ${CITIES.length} stamps`
-                : n >= CITY_DONE
+                : cityDone(road, city)
                   ? 'Finished, stamp earned'
                   : city > road.at
                     ? 'Just looking around'
-                    : `${circleOf(n)} of ${CIRCLES} stops done`}
+                    : `${stopAt(city, n)} of ${STOPS} stops done`}
             </small>
           </div>
           <div className="rm-tools">
@@ -632,16 +639,14 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
                   tour={tour}
                   goRef={goRef}
                   onCircle={walkTo}
-                  onLesson={(i) => !busy.current && setLesson({ city, circle, lesson: tour ? 0 : i })}
+                  onLesson={(i) => !busy.current && openLesson({ city, stop: circle, lesson: tour ? 0 : i })}
                   onGo={goCircle}
                   onQuest={setQuest}
                 />
               )}
-              {(onMap || circle !== REVIEW) && (
-                <button className="rm-btn alt rm-fold" aria-expanded={open} onClick={() => setOpen(!open)}>
-                  {open ? 'Hide' : 'Show'} {onMap ? 'ticket' : 'lessons and quests'}
-                </button>
-              )}
+              <button className="rm-btn alt rm-fold" aria-expanded={open} onClick={() => setOpen(!open)}>
+                {open ? 'Hide' : 'Show'} {onMap ? 'ticket' : 'lessons and quests'}
+              </button>
               {flat && (
                 <p className="rm-sub">The 3D picture can’t be shown right now. Your lessons still work.</p>
               )}
@@ -652,11 +657,11 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
 
       {lesson && (
         <LessonPlayer
-          key={`${lesson.city}-${lesson.circle}-${lesson.lesson}`}
+          key={`${lesson.city}-${lesson.stop}-${lesson.lesson}`}
           {...lesson}
           isNew={isNew}
           tour={Boolean(tour)}
-          doneBefore={clamp(doneIn(road, lesson.city) - lesson.circle * LESSONS, 0, LESSONS)}
+          doneBefore={doneAt(lesson.city, lesson.stop, doneIn(road, lesson.city))}
           onClose={closeLesson}
           onDone={saveLesson}
           onFinish={finishLesson}

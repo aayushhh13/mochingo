@@ -1,4 +1,4 @@
-/* The letters to trace: hiragana in cities 1 to 3, katakana in 4 to 6, and one kanji at each stop from city 7 on */
+/* The letters to trace: hiragana in cities 1 to 3, katakana in 4 to 6, and six kanji in each city from 7 on */
 const HIRA = ['あいうえおかきくけこさしすせそ', 'たちつてとなにぬねのはひふへほ', 'まみむめもやゆよらりるれろわをん'];
 const kata = (s) => s.replace(/[ぁ-ん]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 96));
 const KANA = [...HIRA, ...HIRA.map(kata)];
@@ -25,16 +25,35 @@ const KANJI = `一 いち one 二 に two 三 さん three 人 ひと person 大
   .split('\n')
   .map((row) => row.split(' '));
 
-/* Kana are shared out over the stops, half in the first lesson and half in the third.
-   A kanji is traced in both. Gives [letter, reading, meaning] rows. */
-export function lettersFor(city, stop, lesson) {
-  if (city >= KANA.length) {
-    const [c, r, m] = KANJI[city - KANA.length].slice(stop * 3, stop * 3 + 3);
-    return [[c, r, m.replaceAll('_', ' ')]];
-  }
-  const all = [...KANA[city]];
-  const from = (s) => Math.ceil((s * all.length) / 6);
-  const here = all.slice(from(stop), from(stop + 1));
-  const half = Math.ceil(here.length / 2);
-  return (lesson === 2 ? here.slice(half) : here.slice(0, half)).map((c) => [c]);
+const part = (list, round) => list.slice(Math.floor((round * list.length) / 3), Math.floor(((round + 1) * list.length) / 3));
+
+/* What is traced at the practice stops of a city (round 0, 1 and 2): five kana, or two kanji.
+   Gives [letter, reading, meaning] rows. */
+export function lettersFor(city, round) {
+  if (city < KANA.length) return part([...KANA[city]], round).map((c) => [c]);
+  return part(KANJI[city - KANA.length].reduce((out, x, i) => (i % 3 ? out.at(-1).push(x) : out.push([x]), out), []), round).map(([c, r, m]) => [
+    c,
+    r,
+    m.replaceAll('_', ' '),
+  ]);
+}
+
+/* What the kana lesson of a practice stop asks for on the Learn Kana page: the letters just
+   traced, then letters with marks (が) and pairs (きゃ), and after those whatever is shaky.
+   { s: 'h' or 'k', part: which table, letters: the ones to practise, or null for any } */
+const EXTRA = [
+  ['marks', 'がぎぐげござじずぜぞだぢづでど'],
+  ['marks', 'ばびぶべぼぱぴぷぺぽ'],
+  ['pairs', 'きゃ きゅ きょ しゃ しゅ しょ ちゃ ちゅ ちょ にゃ にゅ にょ'],
+  ['pairs', 'ひゃ ひゅ ひょ みゃ みゅ みょ りゃ りゅ りょ'],
+  ['pairs', 'ぎゃ ぎゅ ぎょ じゃ じゅ じょ びゃ びゅ びょ ぴゃ ぴゅ ぴょ'],
+];
+export function kanaFor(city, round) {
+  if (city < KANA.length) return { s: city < 3 ? 'h' : 'k', part: 'main', letters: part([...KANA[city]], round) };
+  const i = (city - KANA.length) * 3 + round;
+  const s = i % 2 ? 'k' : 'h';
+  const extra = EXTRA[Math.floor(i / 2)];
+  if (!extra) return { s, part: ['main', 'marks', 'pairs'][Math.floor(i / 2) % 3], letters: null };
+  const letters = extra[1].includes(' ') ? extra[1].split(' ') : [...extra[1]];
+  return { s, part: extra[0], letters: s === 'k' ? letters.map(kata) : letters };
 }

@@ -2,7 +2,7 @@
    At the last three the visitor plays, and the roadmap itself says which one it is at.
    Nothing about the tour is saved, so opening Mochingo again starts it from the beginning. */
 export const TOUR = [
-  { id: 'trip', page: 'roadmap', title: 'This is your roadmap', text: 'Travel through 24 cities in Japan. Every stop on the way holds three short lessons.' },
+  { id: 'trip', page: 'roadmap', title: 'This is your roadmap', text: 'Travel through 24 cities in Japan. Every stop on the way holds four or five short lessons.' },
   { id: 'jlpt', page: 'jlpt', title: 'Practise for the JLPT', text: 'Flashcards, Mochi Bash, quizzes and mock tests for N5 to N2 are all here.' },
   { id: 'kana', page: 'kana', title: 'New to Japanese?', text: 'Learn to read hiragana and katakana in Learn Kana.' },
   { id: 'profile', page: 'profile', title: 'Make it yours', text: 'Set your level and daily goal here, or switch to dark mode.' },

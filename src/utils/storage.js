@@ -1,3 +1,4 @@
+import { dayOf, learn } from './memory.js';
 import { cleanRoad } from './road.js';
 import { dayKey as dk, newStreak, practise, streakFromDays, streakView, validStreak } from './streak.js';
 
@@ -312,13 +313,13 @@ export const progressTracker = {
     flush();
   },
 
-  /* the roadmap: the city Mochi is in, and what is finished there (see features/roadmap/data/cities.js) */
+  /* the roadmap: the city Mochi is in, and what is finished there (see features/roadmap/data/path.js) */
   road() {
     return { at: d.rd?.at || 0, n: d.rd?.n || 0 };
   },
 
   setRoad(road, now = Date.now()) {
-    d.rd = { v: 2, at: road.at, n: road.n, q: d.rd?.q || [] };
+    d.rd = { v: 3, at: road.at, n: road.n, q: d.rd?.q || [], m: d.rd?.m || {} };
     d.updatedAt = now;
     flush();
   },
@@ -330,7 +331,22 @@ export const progressTracker = {
 
   addGift(city, quest, now = Date.now()) {
     const { at, n } = progressTracker.road();
-    d.rd = cleanRoad({ v: 2, at, n, q: [...progressTracker.gifts(), city * 3 + quest] });
+    d.rd = cleanRoad({ v: 3, at, n, q: [...progressTracker.gifts(), city * 3 + quest], m: d.rd?.m });
+    d.updatedAt = now;
+    flush();
+  },
+
+  /* how well each word and grammar point of the roadmap is remembered (see memory.js) */
+  memory() {
+    return d.rd?.m || {};
+  },
+
+  /* results: { item: true when every answer about it was right the first time } */
+  recMemory(results, now = Date.now()) {
+    const { at, n } = progressTracker.road();
+    const m = { ...progressTracker.memory() };
+    for (const [k, ok] of Object.entries(results)) m[k] = learn(m[k], ok, dayOf(now));
+    d.rd = { v: 3, at, n, q: progressTracker.gifts(), m };
     d.updatedAt = now;
     flush();
   },

@@ -32,7 +32,7 @@ The experience is designed to feel approachable without compromising on substanc
 | **Bumpo Bash** | Grammar (文法・ぶんぽう) and conjugation drills covering verb, adjective, and noun forms across the supported JLPT levels. |
 | **Kana Bash** | A progressive Hiragana and Katakana learning path, character chart, lesson practice, and a daily spaced-review queue. Supports Hiragana, Katakana, or both. |
 | **JLPT Mock Tests** | Timed practice papers covering kanji, vocabulary, grammar, and reading, with scoring, flagged-question review, explanations, and best-attempt tracking. |
-| **Roadmap** | A 3D trip across Japan in 12 cities. Each city has 9 circles of 6 short lessons that mix listening, reading, building, speaking, and writing, then a city review and a station stamp. Lessons currently use sample content. |
+| **Roadmap** | A 3D trip across Japan in 24 cities. Each city has 10 stops of 4 or 5 short lessons. Six stops teach something new, three are practice with a kana lesson, and the last is a city review for the station stamp. Each city also has 3 side quests. Mochingo remembers how well each word and grammar point is known and brings weak ones back sooner. |
 | **My Progress** | Daily goals, answer accuracy, a 14-day activity chart, streaks, mastery insights, weak areas, recent sessions, and JSON export. |
 
 ### Designed for focused study

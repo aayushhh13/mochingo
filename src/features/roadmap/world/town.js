@@ -1,8 +1,10 @@
 /* Builds the town of one city: streets, houses, ten circles and the dots between them. */
 import * as T from 'three';
-import { CITIES, CITY_DONE, CITY_LESSONS, LESSONS, QUEST_AT, REVIEW } from '../data/cities.js';
+import { CITIES } from '../data/cities.js';
+import { REVIEW, cityLength, doneAt, stopAt, stopsOf } from '../data/path.js';
 import { LANDMARK, TOWN_SIZE } from './marks.js';
 import { PLAN } from './plans.js';
+import { RAIL as ZR, RW, segd, streets, toBox } from './streets.js';
 import { emblem, lighthouse } from './shops.js';
 import {
   Bag,
@@ -40,123 +42,6 @@ import {
 } from './art.js';
 import { cl, fall, groundMat, mx, sheet, water } from './ground.js';
 
-/* ---------- roads ---------- */
-/* three street plans, each also used as a mirror image. r: road, h: [kind, x, street z] with s station, m landmark, t stall, w tower */
-const LAY = [
-  {
-    r: [
-      [-12.4, -15],
-      [12.6, -15],
-      [12.6, -0.6],
-      [-12.4, -0.6],
-      [-12.4, 14],
-      [8.6, 14],
-    ],
-    c: 4,
-    h: [
-      ['s', -12.4, -15],
-      [0, -5.4, -15],
-      [1, 3.6, -15],
-      ['w', 11.4, -15.6],
-      [2, 5.6, -0.6],
-      ['t', -1.2, -0.6],
-      [3, -6.9, -0.6],
-      [4, -5.6, 14],
-      ['t', 1, 14],
-      ['m', 8.6, 14],
-    ],
-  },
-  {
-    r: [
-      [-13, -15],
-      [-1, -15],
-      [-1, -3],
-      [13, -3],
-      [13, 14],
-      [-7.6, 14],
-    ],
-    c: 4,
-    h: [
-      ['s', -13, -15],
-      [1, -6.4, -15],
-      ['w', 5, -13.4],
-      [3, 8, -3],
-      [0, -8.2, -0.3],
-      ['t', -13.8, 1.2],
-      [2, 6.4, 14],
-      ['t', 0.4, 14],
-      ['m', -7.6, 14],
-      [4, 15.8, -14.5],
-    ],
-    x: [
-      [
-        [-8.2, -0.2],
-        [-3.5, -0.2],
-        [-1, -3],
-      ],
-      [
-        [15.8, -14.5],
-        [13, -3],
-      ],
-    ],
-  },
-  {
-    r: [
-      [-12.6, -15],
-      [4, -15],
-      [13.4, -14.6],
-      [13.6, -8.5],
-      [3, -5.5],
-      [-5, -1],
-      [-13, -0.4],
-      [-13, 14],
-      [8.6, 14],
-    ],
-    c: 4.5,
-    h: [
-      ['s', -12.6, -15],
-      [0, -5.2, -15],
-      [1, 3.4, -15],
-      [2, 11.2, -15],
-      [3, -7.6, -0.9],
-      ['t', 2.6, 4.2],
-      ['t', 10, 4.2],
-      [4, -4.4, 14],
-      ['m', 8.6, 14],
-    ],
-    x: [
-      [
-        [11, 4.6],
-        [2.6, 4.6],
-        [-4, -1.4],
-      ],
-    ],
-  },
-];
-function round(p, r) {
-  const o = [p[0]];
-  for (let i = 1; i < p.length - 1; i++) {
-    const [a, b, c] = [p[i - 1], p[i], p[i + 1]],
-      u = Math.hypot(a[0] - b[0], a[1] - b[1]),
-      v = Math.hypot(c[0] - b[0], c[1] - b[1]),
-      e = Math.min(r, u * 0.48, v * 0.48),
-      s = [b[0] + ((a[0] - b[0]) / u) * e, b[1] + ((a[1] - b[1]) / u) * e],
-      t = [b[0] + ((c[0] - b[0]) / v) * e, b[1] + ((c[1] - b[1]) / v) * e];
-    for (let j = 0; j <= 8; j++) {
-      const k = j / 8;
-      o.push([0, 1].map((q) => (1 - k) ** 2 * s[q] + 2 * k * (1 - k) * b[q] + k * k * t[q]));
-    }
-  }
-  o.push(p.at(-1));
-  return o;
-}
-const segd = (x, z, a, b) => {
-  const u = b[0] - a[0],
-    v = b[1] - a[1],
-    t = clamp(((x - a[0]) * u + (z - a[1]) * v) / (u * u + v * v || 1));
-  return Math.hypot(x - a[0] - u * t, z - a[1] - v * t);
-};
-const ZR = -24.6;
 const TINT = {
   snow: ['#f4f9ff', '#dfeaf6', '#e8ebf2', '#dcd9e2'],
   fall: ['#c9c04f', '#a3a83f', '#ecd7a0', '#ecd9bb'],
@@ -195,7 +80,7 @@ const outline = (shape, R) =>
     return [Math.cos(a) * r, Math.sin(a) * r];
   });
 const SPAN = 1.32; // the picture covers this many times the radius
-function face(x, k, st, n, shape) {
+function face(x, k, st, n, shape, count) {
   const rv = k === REVIEW,
     path = (R) => {
       x.beginPath();
@@ -226,9 +111,9 @@ function face(x, k, st, n, shape) {
     x.textBaseline = 'middle';
     x.fillText(rv ? '★' : k + 1, 128, rv ? 132 : 120);
     if (!rv)
-      for (let i = 0; i < LESSONS; i++) {
+      for (let i = 0; i < count; i++) {
         x.beginPath();
-        x.arc(128 + (i - (LESSONS - 1) / 2) * 24, 172, 8.5, 0, 7);
+        x.arc(128 + (i - (count - 1) / 2) * 22, 172, 8, 0, 7);
         x.fillStyle = i < n ? COLR.on : '#fffaf0';
         x.fill();
         x.lineWidth = 4;
@@ -268,91 +153,25 @@ function stone(shape, R, gold) {
   }
   return [top, side];
 }
-/* ---------- where the side quests live ----------
-   Each quest gets a building that fits it, spread along the road in the order they open. The
-   building is marked with its sign and figure: [kind, x, z, { sign, art }] */
-function settle(quests, lots, big, where, at) {
-  const num = (l) => typeof l[0] === 'number',
-    fits = ([k]) => (l) =>
-      k === 'stall' ? l[0] === 't' || (l[0] === 'w' && !big)
-      : k === 'station' ? l[0] === 's'
-      : k === 'mark' ? l[0] === 'm'
-      : k === 'tower' ? l[0] === 'w' || (num(l) && !lots.some((o) => o[0] === 'w'))
-      : num(l),
-    goal = QUEST_AT.map((i) => (at[i] + at[i + 1]) / 2),
-    lists = quests.map((q) => lots.filter(fits(q)));
-  let best = 1e9,
-    pick = null;
-  for (const a of lists[0])
-    for (const b of lists[1])
-      for (const c of lists[2]) {
-        if (a === b || b === c || a === c) continue;
-        const cost = [a, b, c].reduce((n, l, i) => n + Math.abs(where(l) - goal[i]) ** 1.5, 0);
-        if (cost < best) [best, pick] = [cost, [a, b, c]];
-      }
-  pick.forEach((l, i) => {
-    const [k, , , text, art] = quests[i];
-    if (typeof k === 'number' && l[0] !== k) {
-      const twin = lots.find((o) => o[0] === k);
-      if (twin) twin[0] = l[0]; // the two houses change places
-      l[0] = k;
-    }
-    if (k === 'tower') l[0] = 'w';
-    if (k === 'light') l[0] = 'l';
-    if (k === 'stall') l[0] = 't';
-    l[3] = { text, art };
-  });
-  return pick;
-}
 /* ---------- a town ---------- */
 function town(c) {
   const s = CITIES[c],
     th = s.theme,
-    own = PLAN[s.name],
-    mir = !own && c % 6 > 2 ? -1 : 1,
-    lay = own || LAY[c % 3],
-    wet = lay.pond !== false,
+    lay = streets(c),
+    { mir, wet, big, road: rp, on, at, length: LEN, placed, homes } = lay,
     snow = th === 'snow',
-    big = ['Tokyo', 'Osaka', 'Fukuoka', 'Nagoya', 'Sapporo'].includes(s.name),
+    count = cityLength(c),
+    plan = stopsOf(c),
     o = new T.Group(),
     B = new Bag(c + 3),
     K = kit(B),
     r = seed(c * 97 + 13),
     foot = [],
-    f1 = (p) => [p[0] * mir, p[1]];
-  const rp = round(lay.r, lay.c).map(f1),
-    L2 = [0];
-  for (let i = 1; i < rp.length; i++)
-    L2.push(L2[i - 1] + Math.hypot(rp[i][0] - rp[i - 1][0], rp[i][1] - rp[i - 1][1]));
-  const LEN = L2.at(-1);
-  const on = (t) => {
-    let i = 1;
-    while (i < rp.length - 1 && L2[i] < t) i++;
-    const k = clamp((t - L2[i - 1]) / (L2[i] - L2[i - 1])),
-      a = rp[i - 1],
-      b = rp[i];
-    return [mix(a[0], b[0], k), mix(a[1], b[1], k), Math.atan2(b[0] - a[0], b[1] - a[1])];
-  };
-  const at = [...Array(REVIEW + 1)].map((_, i) => 1.8 + ((LEN - 1.8) * i) / REVIEW),
-    RW = 1.95;
-  const lots = lay.h.map(([k, x, z]) => [k, x * mir, z]),
-    homes = settle(s.quests, lots, big, (l) => {
-      let best = 1e9,
-        t = 0;
-      for (let i = 1; i < rp.length; i++) {
-        const d = Math.hypot(rp[i][0] - l[1], rp[i][1] - l[2]);
-        if (d < best) [best, t] = [d, L2[i]];
-      }
-      return t;
-    }, at),
+    shade = [],
+    walls = placed.map((b) => b.box),
     paths = [
-      ...(lay.x || []).map((p) => round(p, 1.5).map(f1)),
-      ...lots
-        .filter((l) => l[0] !== 't' && l[0] !== 'w')
-        .map(([, x, z]) => [
-          [x, z],
-          [x, z - 3],
-        ]),
+      ...lay.side,
+      ...lay.doors,
       [
         [5.2 * mir, 14],
         [5.2 * mir, 27],
@@ -405,7 +224,7 @@ function town(c) {
     return mix(-1.7, 0, sm(-1.5, 0.7, l)) + (l > 0.3 ? hill(x, z) : 0) + sm(1.7, 1, Math.abs(z - ZR)) * 0.35;
   };
   const free = (x, z, q) =>
-    roadD(x, z) > q * 0.5 && foot.every((f) => Math.hypot(f[0] - x, f[1] - z) > f[2] + q);
+    roadD(x, z) > q * 0.5 && walls.every((w) => toBox(x, z, w) > q * 0.7) && foot.every((f) => Math.hypot(f[0] - x, f[1] - z) > f[2] + q);
   const add = (x, z, q, s2, f) => {
       foot.push([x, z, q]);
       f(K.at(x, H(x, z) * (q > 1.7 ? 0 : 1), z, 0, s2 || 1));
@@ -413,21 +232,24 @@ function town(c) {
     prop = (x, z, q, f) => {
       if (land(x, z) > 0.6 && free(x, z, q)) add(x, z, q, 1, f);
     };
-  /* buildings first, then the small things around them */
-  for (const [k, x, z, shop] of lots) {
-    if (k === 's') add(x, z - 4.6, 3, 0.88, (q) => station(q, s.kanji, s.name, snow));
-    else if (k === 'm') add(x, z - 5.7, 4.2, TOWN_SIZE[s.mark] || 0.84, (q) => LANDMARK[s.mark](q, snow));
-    else if (k === 'l') add(x, z - 5.2, 2.6, 1, (q) => lighthouse(q, snow));
+  /* buildings first, then the small things around them. Their place comes from streets.js, and
+     their soft shadow on the ground is a circle as wide as they are. */
+  for (const { kind: k, x, z, box, shop } of placed) {
+    const put2 = (s2, f) => {
+      shade.push([(box[0] + box[1]) / 2, (box[2] + box[3]) / 2, Math.max(box[1] - box[0], box[3] - box[2]) / 2]);
+      f(K.at(x, 0, z, 0, s2));
+    };
+    if (k === 's') put2(0.88, (q) => station(q, s.kanji, s.name, snow));
+    else if (k === 'm') put2(TOWN_SIZE[s.mark] || 0.84, (q) => LANDMARK[s.mark](q, snow));
+    else if (k === 'l') put2(1, (q) => lighthouse(q, snow));
     else if (k === 't')
-      add(x, z - 3.9, 2.3, 0.9, (q) => {
-        stall(q, ['#e2452f', '#2f8f86', '#3b7fb8'][c % 3], snow);
+      put2(0.9, (q) => {
+        stall(q, ['#e2452f', '#2f8f86', '#3b7fb8', '#f0a93c'][(c + ((x + 40) | 0)) % 4], snow);
         if (shop) emblem(q, shop, 2.42, 0.95, snow);
       });
-    else if (k === 'w') {
-      if (big) add(x, z - 5.2, 2.4, 0.86, (q) => tower(q, 9.5, '#dfe6ee', 'ホテル'));
-      else add(x, z - 4.6, 2.3, 0.9, (q) => stall(q, '#f0a93c', snow));
-    } else
-      add(x, z - 4.95, 3.7, k === 3 ? 0.8 : 0.88, (q) => {
+    else if (k === 'w') put2(0.86, (q) => tower(q, 9.5, '#dfe6ee', 'ホテル'));
+    else
+      put2(k === 3 ? 0.8 : 0.88, (q) => {
         house(
           q,
           k,
@@ -456,11 +278,12 @@ function town(c) {
       pot(k, 0.4, 0.1, '#f2c14e');
     },
   ];
-  lots.forEach(([k, x, z], i) => {
-    if (k === 't' || k === 'w') return;
-    prop(x - 3.5, z - 2.55, 0.7, (q) => lamp(q, 0, 0));
-    prop(x + 3.5, z - 2.7, 0.85, bits[(i + c) % 7]);
-    prop(x + 4.6, z - 2.8, 0.75, bits[(i + c + 3) % 7]);
+  placed.forEach(({ kind: k, box }, i) => {
+    if (k === 't') return;
+    const front = box[3] - 0.4;
+    prop(box[0] - 0.7, front, 0.6, (q) => lamp(q, 0, 0));
+    prop(box[1] + 0.9, front, 0.8, bits[(i + c) % 7]);
+    prop(box[1] + 2.1, front - 0.1, 0.75, bits[(i + c + 3) % 7]);
   });
   for (let i = 0; i < REVIEW; i++) {
     const [x, z, a] = on((at[i] + at[i + 1]) / 2);
@@ -479,7 +302,9 @@ function town(c) {
       [-17, -22.4],
       [-1, -22.4],
       [15, -22.4],
-    ].filter((p) => land(...p) > 0.4);
+    ]
+      .map(([x, z]) => [[0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5].map((d) => x + d).find((q) => walls.every((w) => toBox(q, z, w) > 0.45)) ?? x, z])
+      .filter((p) => land(...p) > 0.4);
     P.forEach(([x, z]) => add(x, z, 0.5, 1, (k) => pole(k, 0, 0)));
     for (let i = 1; i < P.length; i++)
       for (const q of [-0.6, 0.6]) {
@@ -496,7 +321,7 @@ function town(c) {
   }
   for (let i = 0; i < 112; i++) K.box('wood', '#8f6f55', -56 + i, 0.3, ZR, 0.36, 0.12, 2.1);
   for (const q of [-0.62, 0.62]) K.box('paint', '#aab2ba', 0, 0.4, ZR + q, 112, 0.13, 0.12);
-  lay.extra?.(K, H, (x, z, q) => foot.push([x, z, q]));
+  PLAN[s.name]?.extra(K, H, (x, z, q) => foot.push([x, z, q]), (x, z, q) => roadD(x, z) > q && walls.every((w) => toBox(x, z, w) > q));
   if (wet) {
     const k = K.at(px0, 0, pz0),
       N = 10,
@@ -570,11 +395,12 @@ function town(c) {
     land(x, z) > q + 0.2 &&
     roadD(x, z) > q &&
     Math.abs(z - ZR) > 2.6 &&
+    walls.every((w) => toBox(x, z, w) > q * 0.85) &&
     foot.every((f) => Math.hypot(f[0] - x, (f[1] - z) * 1.05) > f[2] + q);
   const hides = (x, z) =>
     roadD(x, z - 1.6) < 0.4 ||
     roadD(x, z - 3) < 0.4 ||
-    lots.some((l) => Math.abs(l[1] - x) < 3.8 && z > l[2] - 2 && z < l[2] + 6);
+    placed.some((b) => x > b.box[0] - 0.4 && x < b.box[1] + 0.4 && z > b.box[3] && z < b.box[3] + 7);
   let n = 0;
   for (let t = 0; t < 7000 && n < (small ? 90 : 150); t++) {
     const x = (r() - 0.5) * (small ? 56 : 100),
@@ -622,7 +448,7 @@ function town(c) {
     const [, ax] = mk(w, h);
     ax.fillStyle = '#fff';
     ax.fillRect(0, 0, w, h);
-    for (const [x, z, R] of foot) {
+    for (const [x, z, R] of [...shade, ...foot]) {
       const X = (x - GX) * q,
         Y = (z - GZ + 0.1) * q,
         k = R * 1.25 * q,
@@ -664,10 +490,9 @@ function town(c) {
     }),
   );
   o.add(fall(th));
-  /* the ten circles and the dotted line between them */
+  /* the ten stops and the dotted line between them */
   const stops = at.map((t, i) => {
-    const [x, z] = on(t),
-      R = i === REVIEW ? 2.15 : 1.86,
+    const [x, z, R] = lay.stops[i],
       g2 = new T.Group(),
       [cv, cx] = mk(256, 256),
       tx = new T.CanvasTexture(cv);
@@ -707,32 +532,22 @@ function town(c) {
   o.add(beam);
   let leg = 0;
   const paint = (done) => {
-    leg = Math.min(REVIEW - 1, Math.floor(done / LESSONS));
+    const now = done < 0 ? -1 : stopAt(c, done); // -1: a picture without progress
+    leg = clamp(now, 0, REVIEW - 1);
     stops.forEach((q, i) => {
-      const n2 = i === REVIEW ? (done > CITY_LESSONS ? 1 : 0) : clamp(done - i * LESSONS, 0, LESSONS),
-        full = i === REVIEW ? n2 === 1 : n2 === LESSONS,
-        st = full ? 'done' : done >= i * LESSONS ? 'now' : 'far';
-      face(q.cx, i, st, n2, s.shape);
+      const size = plan[i].lessons.length,
+        n2 = doneAt(c, i, done),
+        st = n2 === size ? 'done' : i <= now ? 'now' : 'far';
+      face(q.cx, i, st, n2, s.shape, size);
       q.tx.needsUpdate = true;
       q.g.scale.y = st === 'far' ? 0.55 : 1;
     });
-    dl.forEach((d, i) =>
-      dots.setColorAt(
-        i,
-        new T.Color(
-          done >= (d[0] + 1) * LESSONS
-            ? '#ff8a34'
-            : d[0] === leg
-              ? '#ffffff'
-              : '#c4a88a',
-        ),
-      ),
-    );
+    dl.forEach((d, i) => dots.setColorAt(i, new T.Color(d[0] < now ? '#ff8a34' : d[0] === leg ? '#ffffff' : '#c4a88a')));
     dots.instanceColor.needsUpdate = true;
-    const k = stops[clamp(Math.floor(done / LESSONS), 0, REVIEW)];
+    const k = stops[clamp(now, 0, REVIEW)];
     beam.position.x = k.x;
     beam.position.z = k.z;
-    beam.visible = done >= 0 && done < CITY_DONE;
+    beam.visible = done >= 0 && done < count;
     beam.userData.R = k.R;
   };
   /* things that move */
@@ -764,7 +579,7 @@ function town(c) {
      and back down the other side. Two friends on one loop always stay half a loop apart. */
   const LANE = 1.02,
     clear = ([x, z]) => stops.every((q) => Math.hypot(q.x - x, q.z - z) > q.R + 0.6);
-  const loops = (small ? [0, 2, 4] : [0, 1, 3, 4]).map((g2, n) => {
+  const loops = (small ? [0, 3, 6] : [0, 2, 4, 6, 8]).map((g2, n) => {
     const mid = (at[g2] + at[g2 + 1]) / 2,
       bend = (v) => Math.sign(v) * Math.sqrt(Math.abs(v)),
       path = (half) =>
@@ -775,8 +590,8 @@ function town(c) {
           return [x + Math.cos(b) * e, z - Math.sin(b) * e];
         }),
       D = [0];
-    let half = (at[1] - at[0]) / 2 - 2.5;
-    while (half > 1.4 && !path(half).every(clear)) half -= 0.2; // never over a stepping stone
+    let half = (at[1] - at[0]) / 2 - 2.2;
+    while (half > 1.1 && !path(half).every(clear)) half -= 0.2; // never over a stepping stone
     const P = path(half);
     for (let i = 1; i < P.length; i++) D.push(D[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
     const len = D.at(-1),
@@ -811,8 +626,8 @@ function town(c) {
   });
   const T0 = c * 7;
   /* the side quests stand over their buildings */
-  const TALL = { t: 4.5, w: 6, l: 7.9, s: 4.3, m: 5.2 },
-    spots = homes.map((l) => [l[1], TALL[l[0]] ?? 5.4, l[2] - (l[0] === 'm' ? 5 : 3.4)]);
+  const TALL = { t: 4.5, w: 9.4, l: 7.9, s: 4.3, m: 5.2 },
+    spots = homes.map((b) => [b.x, TALL[b.kind] ?? 5.4, b.z + 0.7]);
   return {
     o,
     on,

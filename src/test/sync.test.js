@@ -215,7 +215,7 @@ describe('merge rules', () => {
     expect(canonical(mergeAll(y, x))).toBe(canonical(m));
     expect(canonical(mergeAll(m, y))).toBe(canonical(m));
     expect(m.best_scores.bash).toEqual({ correct: 9, streak: 6 });
-    expect(m.roadmap).toEqual({ v: 2, at: 1, n: 0, q: [] });
+    expect(m.roadmap).toEqual({ v: 3, at: 1, n: 0, q: [], m: {} });
     expect(m.sessions).toHaveLength(2);
     expect(m.days[D(0)]).toEqual({ v: [3, 2], k: [1, 1] });
   });

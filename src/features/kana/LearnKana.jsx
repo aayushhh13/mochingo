@@ -1,5 +1,9 @@
-/* Learn Kana: a table of all letters, a window about the one you tapped, and two kinds of
-   practice. Nothing is locked, and the app picks which letters come next. */
+/* Learn Kana: a table of all letters, a window about the one you tapped, and one Practice button.
+   Nothing is locked, and the app picks which letters come next. Sounds are only played in the
+   table: practice is about reading, so it is silent.
+
+   task: a kana lesson of the roadmap, { name, s, part, letters }. The page then opens at those
+   letters, and one finished round of them finishes the lesson. */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { MochiUse } from '../../components/Icons.jsx';
 import { useInert } from '../../hooks/useInert.js';
@@ -33,8 +37,45 @@ function pickRound(cells, s) {
   return shuffle([...open.slice(0, fresh.length ? 6 : ROUND), ...fresh, ...open.slice(6), ...full].slice(0, ROUND));
 }
 
-function Practice({ kind, cells, s, onClose }) {
-  const [queue, setQueue] = useState(() => pickRound(cells, s));
+const KINDS = [
+  { id: 'cards', name: 'Flashcards', text: 'Remember the sound', show: ['あ', 'a'] },
+  { id: 'type', name: 'Typing', text: 'Type the sound', show: ['か', 'ka'] },
+  { id: 'both', name: 'Both', text: 'Flashcards first, then typing', show: ['あ', 'ka'] },
+];
+
+/* The question after pressing Practice */
+function Chooser({ letters, onPick, onClose }) {
+  const first = useRef(null);
+  useEffect(() => first.current?.focus({ preventScroll: true }), []);
+  return (
+    <section className="lk-play" role="dialog" aria-modal="true" aria-label="Choose your practice" onKeyDown={(e) => e.key === 'Escape' && onClose()}>
+      <header>
+        <button className="rm-round" aria-label="Back to the table" onClick={onClose}><Icon name="close" /></button>
+      </header>
+      <div className="lk-ask">
+        <MochiUse />
+        <h2>How do you want to practise?</h2>
+        <p>{letters ? <>Your letters: <span className="jp" lang="ja">{letters.join(' ')}</span></> : 'Ten letters, picked for you.'}</p>
+        <div>
+          {KINDS.map((k, i) => (
+            <button key={k.id} ref={i ? null : first} onClick={() => onPick(k.id)}>
+              <span aria-hidden="true"><b className="jp">{k.show[0]}</b><i>{k.show[1]}</i></span>
+              <b>{k.name}</b>
+              <small>{k.text}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Practice({ kind, cells, s, backTo, onEnd, onClose }) {
+  const [queue, setQueue] = useState(() => {
+    const round = pickRound(cells, s);
+    const ask = (cards) => round.map((c) => ({ c, cards }));
+    return kind === 'both' ? [...ask(true), ...ask(false)] : ask(kind === 'cards');
+  });
   const [total] = useState(queue.length);
   const [i, setI] = useState(0);
   const [shown, setShown] = useState(false); // the back of the card, or the answer
@@ -44,8 +85,11 @@ function Practice({ kind, cells, s, onClose }) {
   const main = useRef(null);
   const timer = useRef(0);
   const count = useRef({ ok: 0, no: 0 });
-  const c = queue[i];
-  const cards = kind === 'cards';
+  const { c, cards } = queue[i] || {};
+  const over = !c;
+  useEffect(() => {
+    if (over) onEnd?.();
+  }, [over, onEnd]);
   useEffect(() => {
     main.current?.focus({ preventScroll: true });
   }, [i]);
@@ -71,13 +115,10 @@ function Practice({ kind, cells, s, onClose }) {
     count.current[good ? 'ok' : 'no']++;
     if (i < total) {
       if (good) setRight((n) => n + 1);
-      else setQueue((q) => [...q, c]);
+      else setQueue((q) => [...q, { c, cards }]);
     }
   };
-  const flip = () => {
-    if (!shown) playKana(c, s);
-    setShown(!shown);
-  };
+  const flip = () => setShown(!shown);
   const check = (e) => {
     e.preventDefault();
     if (ok === false) return next();
@@ -85,14 +126,13 @@ function Practice({ kind, cells, s, onClose }) {
     const good = checkTyped({ accepted: [c.romaji, ...(c.alt_romaji || []), ...(c.id === 'n' ? ['nn'] : [])] }, text);
     mark(good);
     setOk(good);
-    playKana(c, s);
     if (good) timer.current = setTimeout(next, 800);
     return undefined;
   };
   const word = c && wordOf(c, s);
 
   return (
-    <section className="lk-play" role="dialog" aria-modal="true" aria-label={cards ? 'Flashcards' : 'Typing'} onKeyDown={(e) => e.key === 'Escape' && onClose()}>
+    <section className="lk-play" role="dialog" aria-modal="true" aria-label={KINDS.find((k) => k.id === kind).name} onKeyDown={(e) => e.key === 'Escape' && onClose()}>
       <header>
         <button className="rm-round" aria-label="Stop practising" onClick={onClose}><Icon name="close" /></button>
         <div className="lk-line" role="progressbar" aria-label="Round" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={i}><i style={{ width: `${(i / queue.length) * 100}%` }} /></div>
@@ -103,15 +143,15 @@ function Practice({ kind, cells, s, onClose }) {
           <MochiUse />
           <h2>{right} of {total} right</h2>
           <p>{right === total ? 'Every one of them!' : 'The ones you missed will come back next time.'}</p>
-          <button className="rm-btn wide" ref={main} onClick={onClose}>Back to the table</button>
+          <button className="rm-btn wide" ref={main} onClick={onClose}>{backTo ? `Back to ${backTo}` : 'Back to the table'}</button>
         </div>
       ) : cards ? (
         <div className="lk-one" key={i}>
           <h2>{shown ? 'Did you know it?' : 'What sound is this?'}</h2>
-          <button className={`lk-card${shown ? ' turned' : ''}`} ref={main} onClick={flip} aria-label={shown ? `${glyph(c, s)} is ${c.romaji}` : `${glyph(c, s)}. Turn the card`}>
+          <button className={`lk-card${shown ? ' turned' : ''}`} ref={main} onClick={flip} aria-label={shown ? `${glyph(c, s)} is ${c.romaji}` : `${glyph(c, s)}. Flip the card`}>
             <span className="in" key={shown ? 'b' : 'f'}>
               {shown ? <b>{c.romaji}</b> : <b className="jp" lang="ja">{glyph(c, s)}</b>}
-              {!shown ? <small>Tap to turn</small> : word && <small><span className="jp" lang="ja">{word.word}</span> {word.reading}, {word.meaning}</small>}
+              {!shown ? <small>Tap to flip</small> : word && <small><span className="jp" lang="ja">{word.word}</span> {word.reading}, {word.meaning}</small>}
             </span>
           </button>
           <div className="lk-pair">
@@ -138,15 +178,29 @@ function Practice({ kind, cells, s, onClose }) {
   );
 }
 
-export function LearnKana({ active }) {
+export function LearnKana({ active, task, onTaskDone, onTaskBack }) {
   const ref = useRef(null);
   useInert(ref, !active);
   const [s, setS] = useState(() => (store.get('mc:lk', 'h') === 'k' ? 'k' : 'h'));
   const [part, setPart] = useState('main');
   const [sel, setSel] = useState('a');
-  const [play, setPlay] = useState(null); // 'cards' or 'type'
+  const [play, setPlay] = useState(null); // 'ask', or the kind of practice
+  const [ended, setPassed] = useState(false); // the roadmap's lesson is finished
+  const passed = Boolean(task) && ended;
   const { cells } = PARTS.find((p) => p.id === part);
   const list = cells.filter(Boolean);
+  // a lesson from the roadmap opens its own letters, once
+  const [opened, setOpened] = useState(null);
+  if (task && task !== opened) {
+    const its = PARTS.find((p) => p.id === task.part).cells.filter(Boolean);
+    setOpened(task);
+    setPassed(false);
+    setPlay(null);
+    setS(task.s);
+    setPart(task.part);
+    setSel((its.find((x) => task.letters?.includes(glyph(x, task.s))) || its[0]).id);
+  }
+  const wanted = task?.letters && task.s === s && task.part === part ? list.filter((x) => task.letters.includes(glyph(x, s))) : null;
   const c = list.find((x) => x.id === sel) || list[0];
   const word = wordOf(c, s);
   const twin = s === 'h' ? 'k' : 'h';
@@ -159,6 +213,15 @@ export function LearnKana({ active }) {
     playKana(x, s);
   };
   const close = useCallback(() => setPlay(null), []);
+  const back = () => {
+    setPlay(null);
+    onTaskBack(task);
+  };
+  const finish = useCallback(() => {
+    if (!task) return;
+    setPassed(true);
+    onTaskDone(task);
+  }, [task, onTaskDone]);
   useEffect(() => {
     if (active) window.scrollTo(0, 0);
   }, [active]);
@@ -177,6 +240,24 @@ export function LearnKana({ active }) {
             ))}
           </div>
         </header>
+        {task && (
+          <section className="lk-task" aria-label="Your kana lesson">
+            <MochiUse />
+            <p>
+              <b>{passed ? 'Kana lesson finished!' : `Kana lesson from ${task.name}`}</b>
+              {passed ? (
+                'Keep practising, or go on with your trip.'
+              ) : task.letters ? (
+                <>
+                  Tap <span className="jp" lang="ja">{task.letters.join(' ')}</span> to hear them, then press Practice.
+                </>
+              ) : (
+                'Press Practice. Mochi picks the letters you find hard.'
+              )}
+            </p>
+            <button className={`rm-btn${passed ? '' : ' alt'}`} onClick={back}>Back to {task.name}</button>
+          </section>
+        )}
         <div className="lk-main">
           <section aria-label="All letters">
             <div className="lk-parts" role="group" aria-label="Kind of letters">
@@ -189,7 +270,7 @@ export function LearnKana({ active }) {
                 if (!x) return <span key={k} className="lk-box none" aria-hidden="true" />;
                 const n = level(x, s);
                 return (
-                  <button key={x.id} className={`lk-box${n >= FULL ? ' full' : ''}`} aria-pressed={x === c} aria-label={`${glyph(x, s)}, ${x.romaji}${n >= FULL ? ', learned' : ''}`} onClick={() => choose(x)}>
+                  <button key={x.id} className={`lk-box${n >= FULL ? ' full' : ''}${wanted?.includes(x) ? ' want' : ''}`} aria-pressed={x === c} aria-label={`${glyph(x, s)}, ${x.romaji}${n >= FULL ? ', learned' : ''}`} onClick={() => choose(x)}>
                     <b className="jp" lang="ja">{glyph(x, s)}</b>
                     <small>{x.romaji}</small>
                     <i aria-hidden="true"><i style={{ width: `${(n / FULL) * 100}%` }} /></i>
@@ -240,16 +321,18 @@ export function LearnKana({ active }) {
               </dl>
             </section>
             <section className="lk-practice" aria-label="Practice">
-              <h2>Practice</h2>
-              <p>Ten letters, picked for you.</p>
-              <button className="rm-btn wide" onClick={() => setPlay('cards')}>Flashcards</button>
-              <button className="rm-btn alt wide" onClick={() => setPlay('type')}>Typing</button>
+              <h2>Can you read them?</h2>
+              <p>{wanted ? 'The letters of your lesson.' : 'Ten letters, picked for you.'}</p>
+              <button className="rm-btn wide" onClick={() => setPlay('ask')}>Practice</button>
               <MochiUse />
             </section>
           </aside>
         </div>
       </div>
-      {play && <Practice kind={play} s={s} cells={list} onClose={close} />}
+      {play === 'ask' && <Chooser letters={wanted?.map((x) => glyph(x, s))} onPick={setPlay} onClose={close} />}
+      {play && play !== 'ask' && (
+        <Practice kind={play} s={s} cells={wanted || list} backTo={passed ? task?.name : null} onEnd={task && task.s === s && task.part === part ? finish : undefined} onClose={passed ? back : close} />
+      )}
     </main>
   );
 }

@@ -1,6 +1,6 @@
 /* Small pictures shared by the roadmap screens */
 import React from 'react';
-import { CITIES, LESSONS } from './data/cities.js';
+import { CITIES } from './data/cities.js';
 
 const PATHS = {
   back: 'M15 5l-7 7 7 7',
@@ -29,7 +29,7 @@ export const Ja = ({ children }) => (
   </span>
 );
 
-/* Six short bars, one for each lesson or step */
+/* Short bars, one for each lesson */
 export function Bars({ count, done, label }) {
   return (
     <div className="rm-bars" role="img" aria-label={label}>
@@ -40,24 +40,21 @@ export function Bars({ count, done, label }) {
   );
 }
 
-/* The circle around Mochi at the end of a lesson */
-export function LessonRing({ done }) {
+/* The circle around Mochi at the end of a lesson: one arc for each lesson of the stop */
+export function LessonRing({ done, count }) {
+  const step = 360 / count;
+  const arc = ((step - 21) / 360) * 2 * Math.PI * 50;
   return (
-    <svg
-      className="rm-ring"
-      viewBox="0 0 120 120"
-      role="img"
-      aria-label={`${done} of ${LESSONS} lessons done`}
-    >
-      {Array.from({ length: LESSONS }, (_, i) => (
+    <svg className="rm-ring" viewBox="0 0 120 120" role="img" aria-label={`${done} of ${count} lessons done`}>
+      {Array.from({ length: count }, (_, i) => (
         <circle
           key={i}
           cx="60"
           cy="60"
           r="50"
           className={i < done ? 'on' : ''}
-          strokeDasharray="86 228.2"
-          transform={`rotate(${i * 120 - 81} 60 60)`}
+          strokeDasharray={`${arc} 400`}
+          transform={`rotate(${i * step - 90 + 10.5} 60 60)`}
         />
       ))}
       <svg x="27" y="35" width="66" height="50" viewBox="0 0 800 610">

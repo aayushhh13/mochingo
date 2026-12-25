@@ -2,34 +2,9 @@
    In lesson texts, {は|wa} gives a reading by hand (particles), and spaces separate words. */
 import React, { useSyncExternalStore } from 'react';
 import { store } from '../../utils/storage.js';
+import { split } from './romaji-text.js';
 
-const ROWS = {
-  a: 'あいうえお', k: 'かきくけこ', s: 'さしすせそ', t: 'たちつてと', n: 'なにぬねの', h: 'はひふへほ', m: 'まみむめも',
-  r: 'らりるれろ', g: 'がぎぐげご', z: 'ざじずぜぞ', d: 'だぢづでど', b: 'ばびぶべぼ', p: 'ぱぴぷぺぽ',
-};
-const MAP = { や: 'ya', ゆ: 'yu', よ: 'yo', わ: 'wa', を: 'o', ん: 'n', ぁ: 'a', ぃ: 'i', ぅ: 'u', ぇ: 'e', ぉ: 'o' };
-for (const [c, row] of Object.entries(ROWS)) [...row].forEach((k, i) => (MAP[k] = (c === 'a' ? '' : c) + 'aiueo'[i]));
-Object.assign(MAP, { し: 'shi', ち: 'chi', つ: 'tsu', ふ: 'fu', じ: 'ji', ぢ: 'ji', づ: 'zu' });
-const SMALL = { ゃ: 'a', ゅ: 'u', ょ: 'o' };
-const hira = (c) => (c >= 'ァ' && c <= 'ヶ' ? String.fromCharCode(c.charCodeAt(0) - 96) : c);
-
-/* 'きって' -> [['き','ki'],['っ','t'],['て','te']] */
-export function split(text) {
-  const out = [];
-  const chars = [...text];
-  for (let i = 0; i < chars.length; i++) {
-    const c = hira(chars[i]);
-    const next = SMALL[hira(chars[i + 1] || '')];
-    const base = MAP[c];
-    if (base && next) {
-      const stem = base.slice(0, -1);
-      out.push([chars[i] + chars[++i], (/^(sh|ch|j)$/.test(stem) ? stem : stem + 'y') + next]);
-    } else if (c === 'っ') out.push([chars[i], (MAP[hira(chars[i + 1] || '')] || '')[0] || '']);
-    else if (c === 'ー') out.push([chars[i], out.length ? out.at(-1)[1].slice(-1) : '']);
-    else out.push([chars[i], base || '']);
-  }
-  return out;
-}
+export { split };
 const TOKEN = /\{([^|}]+)\|([^}]+)\}/g;
 export const plain = (text) => text.replace(TOKEN, '$1');
 
@@ -50,6 +25,7 @@ export const useRomaji = () =>
       subs.add(f);
       return () => subs.delete(f);
     },
+    romaji.get,
     romaji.get
   );
 
@@ -70,16 +46,36 @@ export function J({ children: text, always }) {
       parts[i - 1] = [parts[i - 1][0] + parts[i][0], ''];
       parts.splice(i, 1);
     }
+  // a line only breaks at a space, never inside a word
+  const words = [[]];
+  for (const [k, r] of parts) {
+    const gap = r ? -1 : k.search(/\s/);
+    if (gap < 0) words.at(-1).push([k, r]);
+    else {
+      if (gap) words.at(-1).push([k.slice(0, gap), '']);
+      words.push(k.slice(gap), []);
+    }
+  }
   return (
     <span className="rj">
-      {parts.map(([k, r], i) =>
-        r ? (
-          <ruby key={i}>
-            {k}
-            <rt aria-hidden="true">{r}</rt>
-          </ruby>
+      {words.map((word, i) =>
+        typeof word === 'string' ? (
+          <span key={i}>{word}</span>
         ) : (
-          <span key={i}>{k}</span>
+          word.length > 0 && (
+            <span key={i} className="rj-w">
+              {word.map(([k, r], j) =>
+                r ? (
+                  <ruby key={j}>
+                    {k}
+                    <rt aria-hidden="true">{r}</rt>
+                  </ruby>
+                ) : (
+                  <span key={j}>{k}</span>
+                )
+              )}
+            </span>
+          )
         )
       )}
     </span>

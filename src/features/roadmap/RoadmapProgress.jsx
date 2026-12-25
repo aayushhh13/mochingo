@@ -3,8 +3,10 @@ import React, { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { speak } from '../../utils/speech.js';
 import { progressTracker } from '../../utils/storage.js';
-import { CIRCLES, CITIES, CITY_DONE, LESSONS, circleOf, doneIn } from './data/cities.js';
-import { wordsFor } from './data/lessons.js';
+import { dayOf, isWeak } from '../../utils/memory.js';
+import { CITIES } from './data/cities.js';
+import { STOPS, cityDone, stopAt } from './data/path.js';
+import { byNeed, taughtOn } from './data/practice.js';
 import { MochiMemo } from './Memo.jsx';
 import { Icon, Ja } from './parts.jsx';
 import { Souvenir } from './QuestArt.jsx';
@@ -15,14 +17,6 @@ import './extras.css';
 const PAGE = 24;
 const fmt = (n) => n.toLocaleString('en-US');
 
-/* The words of the finished and started stops of one city. A word met twice is listed once. */
-const wordsOf = (city, stops) =>
-  Array.from({ length: stops }, (_, s) => wordsFor(city, s)).flat().map(([ja, en, kanji]) => ({ ja, en, kanji, city }));
-const once = (words) => {
-  const seen = new Set();
-  return words.filter((w) => !seen.has(w.ja + w.kanji) && seen.add(w.ja + w.kanji));
-};
-
 export function RoadmapProgress({ onStart }) {
   const road = progressTracker.road();
   const [find, setFind] = useState('');
@@ -30,12 +24,16 @@ export function RoadmapProgress({ onStart }) {
   const [show, setShow] = useState(PAGE);
   const [memo, setMemo] = useState(false);
   const { at, n } = road;
-  const words = useMemo(
-    () => once(CITIES.flatMap((_, c) => wordsOf(c, Math.min(CIRCLES, Math.ceil(doneIn({ at, n }, c) / LESSONS))))),
-    [at, n]
-  );
-  const notes = CITIES.reduce((sum, _, c) => sum + Math.min(CIRCLES, Math.floor((doneIn(road, c) + 1) / LESSONS)), 0);
-  const stamps = at + (n >= CITY_DONE ? 1 : 0);
+  const { words, notes: known } = useMemo(() => {
+    const taught = taughtOn({ at, n });
+    return { notes: taught.notes, words: taught.words.map(({ word: [ja, en, kanji], key, city }) => ({ ja, en, kanji, key, city })) };
+  }, [at, n]);
+  const notes = known.length;
+  const stamps = at + (cityDone(road, at) ? 1 : 0);
+  const memory = progressTracker.memory();
+  const hard = (items) => byNeed(items.filter((x) => isWeak(memory[x.key])), memory, dayOf());
+  const weakWords = hard(words).slice(0, 8);
+  const weakNotes = hard(known).slice(0, 3);
   const gifts = progressTracker.gifts();
   const shelf = [...new Set([...gifts, at * 3, at * 3 + 1, at * 3 + 2])]; // everything found, and what this city still has
   const text = find.trim().toLowerCase();
@@ -51,12 +49,12 @@ export function RoadmapProgress({ onStart }) {
             {here.name} <Ja>{here.kanji}</Ja>
           </h3>
           <span>
-            City {at + 1} of {CITIES.length}, stop {Math.min(circleOf(n) + 1, CIRCLES)} of {CIRCLES}
+            City {at + 1} of {CITIES.length}, stop {stopAt(at, n) + 1} of {STOPS}
           </span>
         </div>
         <ol className="rp-line" aria-label={`${stamps} of ${CITIES.length} cities finished`}>
           {CITIES.map((c, i) => (
-            <li key={c.name} className={doneIn(road, i) >= CITY_DONE ? 'on' : i === at ? 'now' : ''} title={c.name}>
+            <li key={c.name} className={cityDone(road, i) ? 'on' : i === at ? 'now' : ''} title={c.name}>
               {i === at && (
                 <svg viewBox="0 0 800 610" aria-hidden="true">
                   <use href="#mochi" width="800" height="610" />
@@ -74,6 +72,29 @@ export function RoadmapProgress({ onStart }) {
           The roadmap is made for beginners. Finish it and you will know basic, everyday Japanese. To pass a JLPT exam, study the JLPT section too: that is where the full list of words, kanji and grammar is covered.
         </p>
       </section>
+
+      {(weakWords.length > 0 || weakNotes.length > 0) && (
+        <section className="panel rp-weak" aria-label="Your weak spots">
+          <div className="gp-h">
+            <h3>Your weak spots</h3>
+            <span>Mochi brings these back in your next lessons</span>
+          </div>
+          <ul>
+            {weakNotes.map((x) => (
+              <li key={x.key}>
+                <b lang="ja" className="jp">{CITIES[x.city].points[x.topic]}</b>
+                <small>Grammar</small>
+              </li>
+            ))}
+            {weakWords.map((w) => (
+              <li key={w.key}>
+                <b lang="ja" className="jp">{plain(w.ja)}</b>
+                <small>{w.en}</small>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="panel rp-words" aria-label="Your words">
         <div className="gp-h">
@@ -112,7 +133,7 @@ export function RoadmapProgress({ onStart }) {
             ))}
           </ul>
         ) : (
-          <p className="gp-empty">{words.length ? 'No word matches that.' : 'Your first eight words arrive with the first lesson.'}</p>
+          <p className="gp-empty">{words.length ? 'No word matches that.' : 'Your first words arrive with the first lesson.'}</p>
         )}
         {list.length > show && (
           <button className="rp-more" onClick={() => setShow(show + PAGE * 2)}>
@@ -129,7 +150,7 @@ export function RoadmapProgress({ onStart }) {
           </div>
           <div className="rm-stamps">
             {CITIES.map((c, i) => {
-              const got = doneIn(road, i) >= CITY_DONE;
+              const got = cityDone(road, i);
               return (
                 <span key={c.name} className={got ? 'got' : ''} style={{ '--i': (i * 7) % 11 }} lang="ja" role="img" aria-label={`${c.name}: ${got ? 'stamp earned' : 'no stamp yet'}`}>
                   {got ? c.kanji : i + 1}

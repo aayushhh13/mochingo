@@ -1,18 +1,20 @@
 /* The roadmap on the Home screen: a picture of the city you are in, and how far you are */
 import React from 'react';
-import { CIRCLES, CITIES, CITY_DONE, LESSONS, REVIEW, circleOf } from './data/cities.js';
+import { CITIES } from './data/cities.js';
+import { REVIEW, STOPS, cityDone, doneAt, stopAt, stopsOf } from './data/path.js';
 
 export const PICTURES = Object.values(
   import.meta.glob('../../assets/roadmap/city-*.webp', { eager: true, query: '?url', import: 'default' })
 );
 
 export function RoadmapCard({ id, road, onOpen, prefetch }) {
-  const { name, kanji, goal, circles } = CITIES[road.at];
-  const finished = road.n >= CITY_DONE;
+  const { name, kanji, goal } = CITIES[road.at];
+  const finished = cityDone(road, road.at);
   const tripDone = finished && road.at === CITIES.length - 1;
-  const circle = circleOf(road.n);
-  const left = LESSONS - (road.n % LESSONS);
-  const passed = finished ? CIRCLES + 1 : circle;
+  const stop = stopAt(road.at, road.n);
+  const { title, lessons } = stopsOf(road.at)[stop];
+  const left = lessons.length - doneAt(road.at, stop, road.n);
+  const passed = finished ? STOPS : stop;
   const main = finished ? 'map' : 'city';
   return (
     <section className="d-trip" aria-labelledby={id}>
@@ -37,12 +39,12 @@ export function RoadmapCard({ id, road, onOpen, prefetch }) {
             ? 'You finished the whole trip!'
             : finished
               ? 'You earned this city’s stamp.'
-              : circle === REVIEW
+              : stop === REVIEW
                 ? 'Only the city review is left.'
-                : `You’re at stop ${circle + 1}, “${circles[circle]}”, with ${left} ${left === 1 ? 'lesson' : 'lessons'} to go.`}
+                : `You’re at stop ${stop + 1}, “${title}”, with ${left} ${left === 1 ? 'lesson' : 'lessons'} to go.`}
         </p>
-        <div className="d-dots" role="img" aria-label={`${passed} of ${CIRCLES + 1} stops done`}>
-          {Array.from({ length: CIRCLES + 1 }, (_, i) => (
+        <div className="d-dots" role="img" aria-label={`${passed} of ${STOPS} stops done`}>
+          {Array.from({ length: STOPS }, (_, i) => (
             <i key={i} className={i < passed ? 'on' : i === passed ? 'now' : ''} />
           ))}
         </div>

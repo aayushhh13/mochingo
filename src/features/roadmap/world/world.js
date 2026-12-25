@@ -2,7 +2,8 @@
    Japan or one town. React tells it what to show, and it moves the camera, Mochi,
    the train and the round buttons (pins) that lie on top of the picture. */
 import * as T from 'three';
-import { CITIES, circleOf } from '../data/cities.js';
+import { CITIES } from '../data/cities.js';
+import { cityLength, stopAt } from '../data/path.js';
 import { M, PI, SHD, U, blob, clamp, mix, mochi, small, train } from './art.js';
 import { LEGS, PT, japan } from './japan.js';
 import { town } from './town.js';
@@ -583,10 +584,10 @@ export function createWorld() {
       }
       place = 'town';
       walk = ride = null;
-      circle = circleOf(done);
+      circle = stopAt(city, done);
       here.paint(done);
       pinAt = [...here.stops.map((stop) => [stop.x, 0.3, stop.z]), ...here.spots];
-      canvas.setAttribute('aria-label', `Town of ${CITIES[city].name} with seven stops`);
+      canvas.setAttribute('aria-label', `Town of ${CITIES[city].name} with ten stops`);
       arrive();
     },
 
@@ -655,14 +656,17 @@ export function createWorld() {
       calls: renderer.info.render.calls,
     }),
 
-    /* Draws one town as a still picture, without progress or Mochi. The pictures in
-       src/assets/roadmap were made with this. */
+    /* Draws one town as a still picture: every stop finished, and Mochi on the last one. The
+       pictures in src/assets/roadmap were made with this. Make them again when a town changes. */
     async picture(city, w, h, from = {}) {
       this.setRunning(false);
-      this.showTown(city, 0);
-      here.paint(-1);
-      townMochi.visible = townMochi.sh.visible = false;
+      this.showTown(city, cityLength(city));
       here.step(4 + city, 0);
+      const end = here.stops[circle];
+      townMochi.position.x = end.x;
+      townMochi.position.z = end.z;
+      townMochi.rotation.y = 0.12;
+      hop(townMochi, 0.5, false, 0.3 * end.g.scale.y);
       renderer.setPixelRatio(1);
       renderer.setSize(w, h, false);
       width = w;
@@ -670,11 +674,10 @@ export function createWorld() {
       box = [0, 0, w, h];
       view = null;
       camera.aspect = w / h;
-      Object.assign(cam, { x: 0, z: -1, span: 33, el: 44 }, from);
+      Object.assign(cam, { x: end.x * 0.72, z: end.z - 4.4, span: 20, el: 46 }, from);
       paintLight();
       draw();
       const blobOut = await new Promise((done) => canvas.toBlob(done, 'image/webp', 0.8));
-      townMochi.visible = townMochi.sh.visible = true;
       width = 0;
       return blobOut;
     },
