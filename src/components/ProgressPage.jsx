@@ -3,11 +3,13 @@ import { useInert } from '../hooks/useInert.js';
 import { CARDS } from '../data/vocabData.js';
 import { BUMPO_WORDS, FORMS_MAP } from '../data/bumpoData.js';
 import { findKanjiBashWord, countKanjiBashByLevel } from '../utils/kanjiBank.js';
-import { DAY_MS, downloadProgressJson, progressTracker } from '../utils/storage.js';
+import { DAY_MS, downloadProgressJson, progressTracker, store } from '../utils/storage.js';
+import { DeskNavIcon } from './DeskHub.jsx';
 import { AppHeader } from './SharedControls.jsx';
 import { EmptyRow, StateMessage } from './States.jsx';
 import { StreakPanel } from './Streak.jsx';
 import { levelLabel, useLevel } from '../utils/level.js';
+import { RoadmapProgress } from '../features/roadmap/RoadmapProgress.jsx';
 import { RANKED_TOTALS } from '../data/rankedTotals.js';
 
 const byVocabId = new Map(CARDS.map((c) => [c.id, c]));
@@ -79,6 +81,61 @@ function RankedCard({ kind, title, jp, noun, totals }) {
   );
 }
 
+/* Every ranked practice in one place, for one JLPT level at a time */
+function RankedTracker({ modes, onStart }) {
+  const level = useLevel();
+  const [lv, setLv] = useState(() => +level || 5);
+  const exam = (kind, title, jp, noun, go) => {
+    const rows = progressTracker.ranked(kind).filter((r) => r.lvl === `N${lv}`);
+    const done = new Set(rows.map((r) => r.id)).size;
+    const all = RANKED_TOTALS[kind][lv];
+    return { title, jp, go, note: `${done} of ${all} ${noun}`, part: pct(done, all), score: rows.length ? Math.round(rows.reduce((n, r) => n + (r.got / r.max) * 100, 0) / rows.length) + '%' : '–' };
+  };
+  const list = [
+    exam('m', 'Mock Tests', '✓', 'tests', 'mock'),
+    exam('q', 'Mochi Quiz', '?', 'quizzes', 'quiz'),
+    ...modes.map(({ mode, title, jp, pool }) => {
+      const o = progressTracker.stats(mode).lv[lv];
+      const all = pool(lv);
+      return { title, jp, go: { v: 'vbash', k: 'bash', p: 'bumpo' }[mode], note: `${fmt(o.items)} of ${fmt(all)} tried`, part: pct(o.items, all), score: accStr(o) };
+    }),
+  ];
+  return (
+    <section className="panel gp-card rm-look" aria-label="Ranked tracker">
+      <div className="gp-h">
+        <h3>Ranked tracker</h3>
+        <div className="rt-lv" role="group" aria-label="JLPT level">
+          {[5, 4, 3, 2].map((n) => (
+            <button key={n} aria-pressed={lv === n} onClick={() => setLv(n)}>
+              N{n}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div>
+        {list.map((r) => (
+          <div className="rt-row" key={r.title}>
+            <span className="gp-ico jp" aria-hidden="true">
+              {r.jp}
+            </span>
+            <span>
+              {r.title}
+              <small>{r.note}</small>
+            </span>
+            <span className="rt-bar" aria-hidden="true">
+              <i style={{ width: `${r.part}%` }} />
+            </span>
+            <b className="num">{r.score}</b>
+            <button onClick={() => onStart(r.go)} aria-label={`Play ${r.title}`}>
+              Play
+            </button>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function ProgressPage({ active, onGoMenu, onStart }) {
   const level = useLevel();
   const ref = useRef(null);
@@ -90,6 +147,25 @@ export function ProgressPage({ active, onGoMenu, onStart }) {
       window.scrollTo(0, 0);
     }
   }, [active]);
+
+  const [tab, setTab] = useState(() => store.get('mc:prtab', 'jlpt'));
+  const pick = (v) => {
+    store.set('mc:prtab', v);
+    setTab(v);
+  };
+  const tabs = (
+    <div className="pr-tabs" role="tablist" aria-label="My Progress">
+      {[
+        ['jlpt', 'JLPT Progress'],
+        ['road', 'Roadmap Progress'],
+      ].map(([v, label]) => (
+        <button key={v} role="tab" aria-selected={tab === v} onClick={() => pick(v)}>
+          <DeskNavIcon name={v === 'road' ? 'roadmap' : 'jlpt'} />
+          {label}
+        </button>
+      ))}
+    </div>
+  );
 
   const total = progressTracker.total();
   const streak = progressTracker.streak();
@@ -212,11 +288,21 @@ export function ProgressPage({ active, onGoMenu, onStart }) {
     }
   };
 
+  if (tab === 'road')
+    return (
+      <main className="app gp" id="prapp" ref={ref} hidden={!active}>
+        <AppHeader logo="進" sub="My Progress" onMenu={onGoMenu} menuBtnId="gpMenuBtn" />
+        {tabs}
+        <RoadmapProgress onStart={onStart} />
+      </main>
+    );
+
   // Nothing ranked yet: one clear first step instead of a page of zeros
   if (!total.a && !recentSessions.length) {
     return (
       <main className="app gp" id="prapp" ref={ref} hidden={!active}>
-        <AppHeader logo="進" sub="Ranked Progress" onMenu={onGoMenu} menuBtnId="gpMenuBtn" />
+        <AppHeader logo="進" sub="My Progress" onMenu={onGoMenu} menuBtnId="gpMenuBtn" />
+        {tabs}
         <StateMessage
           title="Your first round goes here"
           text="Play one round and this page fills up with your scores, your accuracy and the words to review."
@@ -238,12 +324,15 @@ export function ProgressPage({ active, onGoMenu, onStart }) {
     <main className="app gp" id="prapp" ref={ref} hidden={!active}>
       <AppHeader
         logo="進"
-        sub="Ranked Progress"
+        sub="My Progress"
         onMenu={onGoMenu}
         menuBtnId="gpMenuBtn"
       />
+      {tabs}
 
       <StreakPanel />
+
+      <RankedTracker modes={bashModes} onStart={onStart} />
 
       <section className="gp-hero" aria-label="Summary">
         <div className="gp-stat">

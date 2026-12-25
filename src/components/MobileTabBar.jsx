@@ -13,8 +13,8 @@ function isKeyboardFocus(el) {
 const MORE_ITEMS = [
   {
     tab: 'progress',
-    title: 'Ranked Progress',
-    sub: 'Mochi Bash, Mochi Quiz and Mock Tests',
+    title: 'My Progress',
+    sub: 'JLPT practice, your trip and your words',
     bg: '#F7D9D9',
     fg: '#B03A3A',
     icon: (
@@ -124,7 +124,7 @@ export function MobileTabBar({ currentTab, onSelectTab, onPrefetch }) {
         </button>
         <button
           data-tab="kana"
-          aria-label="Kana Bash, hiragana and katakana practice"
+          aria-label="Learn Kana, hiragana and katakana practice"
           aria-current={currentTab === 'kana' ? 'page' : undefined}
           {...prefetchHandlers('kana')}
           onClick={(e) => {

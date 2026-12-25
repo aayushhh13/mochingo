@@ -1,5 +1,6 @@
 /* Joins the progress on this device with the progress in the account. Pure functions.
    Every rule gives the same answer whichever device runs it, so two devices always settle. */
+import { mergeRoad } from './road.js';
 import { dayKey, newStreak, streakFromDays, validStreak } from './streak.js';
 
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
@@ -122,7 +123,7 @@ export function mergeAll(here, there, base = {}) {
       st: mergeStreaks([keep('here') && here.streak?.st, keep('there') && there.streak?.st], days),
       rs,
     },
-    roadmap: get('roadmap', (a, b) => better(obj(a), obj(b), (r) => [num(r.at), num(r.n)])),
+    roadmap: get('roadmap', mergeRoad),
     known_vocab: get('known_vocab', (a, b) => mergeKnown(a, b, base.known_vocab)),
     known_kanji: get('known_kanji', (a, b) => mergeKnown(a, b, base.known_kanji)),
     kana: get('kana', mergeKana),

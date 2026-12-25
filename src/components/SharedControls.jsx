@@ -594,7 +594,7 @@ export function ProfileSections({
         <h3>Mochingo — Update 0.22</h3>
         <p>
           <b>Dataset coverage:</b> All vocabulary, Kanji, grammar, mock tests and quizzes included in
-          the Mochingo dataset up to Update 0.22. Roadmap lessons are samples for now.
+          the Mochingo dataset up to Update 0.22. Roadmap lessons are written for Mochingo and teach basic, everyday Japanese.
         </p>
       </section>
       <nav className="ab-legal" aria-label="Legal">

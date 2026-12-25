@@ -492,7 +492,7 @@ function TestCard({ test, summary, best, rankedBest, open, onToggle, onStart }) 
                 Practice only
               </button>
               <p>
-                Practice only does not affect Ranked Progress. Both are timed and cannot be paused
+                Practice only does not affect My Progress. Both are timed and cannot be paused
                 {isSingle ? '.' : ', and each part locks when you hand it in.'} Question order changes every attempt.
               </p>
             </div>
@@ -801,7 +801,7 @@ function ResultScreen({ result, onBack, onRetry }) {
           <p>{pct}% of the marks. {score.correct} of {score.total} questions correct.</p>
           <p>
             <span className={`m-badge ${result.ranked ? 'rank' : 'soft'}`}>
-              {result.ranked ? 'Ranked · saved to Ranked Progress' : 'Practice only · not saved to Ranked Progress'}
+              {result.ranked ? 'Ranked · saved to My Progress' : 'Practice only · not saved to My Progress'}
             </span>
           </p>
           <div className="mk-res-act">

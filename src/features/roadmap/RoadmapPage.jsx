@@ -1,5 +1,5 @@
-/* The roadmap: a map of Japan with twelve cities. Each city is a town with ten circles
-   on a dotted line, and each circle holds six lessons (the tenth is the city review). */
+/* The roadmap: a map of Japan with 24 cities. Each city is a town with seven stops on a
+   dotted line. Six stops hold three lessons each, and the seventh is the city review. */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { MochiLoader } from '../../components/Loaders.jsx';
 import { progressTracker } from '../../utils/storage.js';
@@ -9,18 +9,25 @@ import {
   CITY_DONE,
   CITY_LESSONS,
   LESSONS,
+  QUEST_AT,
   REVIEW,
   circleOf,
+  questOpen,
   doneIn
 } from './data/cities.js';
-import { lessonTitle } from './data/lessons.js';
+import { KINDS, lessonTitle } from './data/lessons.js';
 import { LessonPlayer } from './LessonPlayer.jsx';
 import { loadWorld } from './loadWorld.js';
+import { MochiMemo } from './Memo.jsx';
 import { Bars, Icon, Ja } from './parts.jsx';
+import { PICTURES } from './RoadmapCard.jsx';
+import { Quest } from './Quest.jsx';
+import { Souvenir } from './QuestArt.jsx';
 import './roadmap.css';
+import './extras.css';
 
 const LAST = CITIES.length - 1;
-const LEFT_LABELS = new Set([2, 6, 9, 10]); // cities whose name fits better on the left
+const LEFT_LABELS = new Set(['Kushiro', 'Hakodate', 'Akita', 'Niigata', 'Kanazawa', 'Kyoto', 'Fukuoka', 'Kagoshima']); // names that fit better on the left
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 const vehicle = (city) => (city === LAST ? 'ferry' : 'train'); // the way into a city
@@ -28,24 +35,18 @@ const vehicle = (city) => (city === LAST ? 'ferry' : 'train'); // the way into a
 /* ---------- side panel: the map ---------- */
 
 function Ticket({ city, road }) {
-  const { name, kanji, goal, circles, words } = CITIES[city];
+  const { name, kanji, goal, circles, points, letters } = CITIES[city];
+  const [open, setOpen] = useState(false);
   const from = CITIES[city - 1];
   const done = doneIn(road, city) >= CITY_DONE;
   const next = city === road.at + 1 && road.n >= CITY_DONE;
   return (
-    <article className={`rm-ticket more${done ? ' used' : ''}`}>
+    <article className={`rm-ticket${done ? ' used' : ''}`}>
       <div className="hd">
-        <span>
-          {done
-            ? 'Used ticket'
-            : city === road.at
-              ? 'You are here'
-              : next
-                ? 'Next stop ticket'
-                : 'Later ticket'}
-        </span>
+        <span>{done ? 'Used ticket' : city === road.at ? 'You are here' : next ? 'Next stop' : 'Later ticket'}</span>
         <Ja>乗車券</Ja>
       </div>
+      <img src={PICTURES[city]} alt="" width="800" height="640" decoding="async" />
       <div className="go">
         <div>
           <b lang="ja">{from ? from.kanji : '出発'}</b>
@@ -60,23 +61,28 @@ function Ticket({ city, road }) {
         </div>
       </div>
       <p>{goal}</p>
-      <ol>
-        {circles.map((title, i) => (
-          <li key={title}>
-            <i>{i + 1}</i>
-            {title}
-          </li>
-        ))}
-        <li className="rv">
-          <i>★</i>City review and station stamp
-        </li>
-      </ol>
-      <div className="ft">
-        <span>
-          {CITY_LESSONS} lessons, {words} new words
-        </span>
-        <span>No. {String(city + 1).padStart(2, '0')}</span>
+      <div className="rm-cover" inert={open ? undefined : ''}>
+        <div>
+          <ol>
+            {circles.map((title, k) => (
+              <li key={title}>
+                <i>{k + 1}</i>
+                <span>
+                  {title}
+                  <small lang="ja">{points[k]}</small>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p>
+            New words · {letters}
+          </p>
+        </div>
       </div>
+      <button className="ft" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span>{open ? 'Hide the list' : 'What this city covers'}</span>
+        <span className="no">No. {String(city + 1).padStart(2, '0')}</span>
+      </button>
     </article>
   );
 }
@@ -89,13 +95,8 @@ function MapPanel({ sel, road, tour, onSelect, onGo }) {
   const next = sel === road.at + 1 && road.n >= CITY_DONE;
   return (
     <>
-      <Ticket city={sel} road={road} />
       <div className="rm-pager">
-        <button
-          className="rm-round"
-          aria-label="Previous city"
-          onClick={() => onSelect((sel + LAST) % CITIES.length)}
-        >
+        <button className="rm-round" aria-label="Previous city" disabled={!sel} onClick={() => onSelect(sel - 1)}>
           <Icon name="back" />
         </button>
         <div>
@@ -103,56 +104,37 @@ function MapPanel({ sel, road, tour, onSelect, onGo }) {
             {name} <Ja>{kanji}</Ja>
           </h3>
           <span className="rm-sub">
-            {done ? 'Stamp earned' : here ? `Circle ${circleOf(n) + 1} of 10` : goal}
+            {done ? 'Stamp earned' : here ? (circleOf(n) === REVIEW ? 'City review left' : `Stop ${circleOf(n) + 1} of ${CIRCLES}`) : goal}
           </span>
         </div>
-        <button
-          className="rm-round"
-          aria-label="Next city"
-          onClick={() => onSelect((sel + 1) % CITIES.length)}
-        >
+        <button className="rm-round" aria-label="Next city" disabled={sel === LAST} onClick={() => onSelect(sel + 1)}>
           <Icon name="next" />
         </button>
+      </div>
+      <div className="more">
+        <Ticket key={sel} city={sel} road={road} />
       </div>
       <button className="rm-btn wide" onClick={onGo}>
         {tour
           ? `Start ${name}`
           : done
-          ? `Visit ${name} again`
-          : here
-            ? `${n ? 'Continue in' : 'Start'} ${name}`
-            : next
-              ? `Take the ${vehicle(sel)} to ${name}`
-              : `Peek at ${name}`}
+            ? `Visit ${name} again`
+            : here
+              ? `${n ? 'Continue in' : 'Start'} ${name}`
+              : next
+                ? `Take the ${vehicle(sel)} to ${name}`
+                : `Peek at ${name}`}
       </button>
-      {sel > road.at && !next && (
-        <p className="rm-sub">Opens after the {CITIES[sel - 1].name} city review.</p>
-      )}
-      <div className="rm-stamps more" role="group" aria-label="Station stamps">
-        {CITIES.map((c, i) => {
-          const got = doneIn(road, i) >= CITY_DONE;
-          return (
-            <span
-              key={c.name}
-              className={got ? 'got' : ''}
-              style={{ '--i': i % 11 }}
-              lang="ja"
-              role="img"
-              aria-label={`${c.name}: ${got ? 'stamp earned' : 'no stamp yet'}`}
-            >
-              {got ? c.kanji : i + 1}
-            </span>
-          );
-        })}
-      </div>
+      {sel > road.at && !next && <p className="rm-sub">Opens after the {CITIES[sel - 1].name} city review.</p>}
     </>
   );
 }
 
 /* ---------- side panel: one circle ---------- */
 
-function CirclePanel({ city, circle, road, tour, onCircle, onLesson, onGo, goRef }) {
-  const { name, circles } = CITIES[city];
+function CirclePanel({ city, circle, road, tour, onCircle, onLesson, onGo, onQuest, goRef }) {
+  const { name, circles, quests } = CITIES[city];
+  const gifts = progressTracker.gifts();
   const n = doneIn(road, city);
   const review = circle === REVIEW;
   const peek = city > road.at;
@@ -165,16 +147,16 @@ function CirclePanel({ city, circle, road, tour, onCircle, onLesson, onGo, goRef
       <div className="rm-pager">
         <button
           className="rm-round"
-          aria-label="Previous circle"
+          aria-label="Previous stop"
           disabled={!circle}
           onClick={() => onCircle(circle - 1)}
         >
           <Icon name="back" />
         </button>
-        <p className="rm-sub">{review ? `Last stop in ${name}` : `Circle ${circle + 1} of ${CIRCLES}`}</p>
+        <p className="rm-sub">{review ? `Last stop in ${name}` : `Stop ${circle + 1} of ${CIRCLES}`}</p>
         <button
           className="rm-round"
-          aria-label="Next circle"
+          aria-label="Next stop"
           disabled={review}
           onClick={() => onCircle(circle + 1)}
         >
@@ -197,16 +179,16 @@ function CirclePanel({ city, circle, road, tour, onCircle, onLesson, onGo, goRef
                 <li key={i}>
                   <button className={state} disabled={!state} onClick={() => onLesson(i)}>
                     <i>{state === 'd' ? '✓' : i + 1}</i>
-                    <span>{lessonTitle(city, circle, i)}</span>
+                    <span>
+                      {KINDS[i]}
+                      <em lang={i === 1 ? 'ja' : undefined}>{lessonTitle(city, circle, i)}</em>
+                    </span>
                     {state && <small>{state === 'n' ? 'Start' : 'Again'}</small>}
                   </button>
                 </li>
               );
             })}
           </ol>
-          <p className="rm-mix more">
-            <b>Every lesson mixes it all:</b> meet, listen, read, build, say, write, use.
-          </p>
         </>
       )}
       <button ref={goRef} className="rm-btn wide" disabled={locked && !peek} onClick={() => onGo(leave)}>
@@ -217,7 +199,7 @@ function CirclePanel({ city, circle, road, tour, onCircle, onLesson, onGo, goRef
           : leave
             ? `Take the ${vehicle(city + 1)} to ${CITIES[city + 1].name}`
             : locked
-              ? `Finish circle ${circle} first`
+              ? `Finish stop ${circle} first`
               : review
                 ? full
                   ? 'Do the review again'
@@ -226,7 +208,27 @@ function CirclePanel({ city, circle, road, tour, onCircle, onLesson, onGo, goRef
                   ? 'Practise again'
                   : `Start lesson ${done + 1}`}
       </button>
-      {peek && <p className="rm-sub">You’re just looking. Lessons open when Mochi arrives here.</p>}
+      {peek ? (
+        <p className="rm-sub">You’re just looking. Lessons open when Mochi arrives here.</p>
+      ) : (
+        <div className="rm-side more">
+          <h3>Side quests</h3>
+          {quests.map(([, title, gift], i) => {
+            const got = gifts.includes(city * 3 + i);
+            const here = questOpen(n, i);
+            return (
+              <button key={title} disabled={!here} onClick={() => onQuest(i)}>
+                <Souvenir name={gift} kanji={CITIES[city].kanji} n={city} />
+                <span>
+                  {title}
+                  <small>{got ? `Souvenir: ${gift}` : here ? 'Open now, one minute' : `Opens at stop ${QUEST_AT[i] + 1}`}</small>
+                </span>
+                {got && <b aria-hidden="true">✓</b>}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </>
   );
 }
@@ -247,7 +249,7 @@ function DevMenu({ road, onJump }) {
         <button
           onClick={jump({ at, n: n >= CITY_LESSONS ? CITY_DONE : (Math.floor(n / LESSONS) + 1) * LESSONS })}
         >
-          Finish this circle
+          Finish this stop
         </button>
         <button onClick={jump({ at, n: CITY_DONE })}>Finish this city</button>
         <button onClick={jump({ at: 0, n: 0 })}>Start again from Wakkanai</button>
@@ -268,7 +270,11 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
   const [circle, setCircle] = useState(0);
   const [riding, setRiding] = useState(false);
   const [open, setOpen] = useState(false); // phones: the long part of the panel
+  const [tuck, setTuck] = useState(false); // the panel is pushed away to the right
   const [lesson, setLesson] = useState(null);
+  const [quest, setQuest] = useState(null); // the shop Mochi is in
+  const [memo, setMemo] = useState(false);
+  const [far, setFar] = useState(false); // all of Japan in view
   const [flat, setFlat] = useState(false); // no 3D on this device
   const [veil, setVeil] = useState({ title: '日本', note: 'Unfolding the map', on: true });
 
@@ -306,11 +312,11 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
     world.current?.setDark(dark);
   }, [dark, view]);
   useEffect(() => {
-    world.current?.setRunning(active && !lesson && Boolean(view));
-  }, [active, lesson, view]);
+    world.current?.setRunning(active && !lesson && quest === null && !memo && Boolean(view));
+  }, [active, lesson, quest, memo, view]);
   useEffect(() => {
-    onLessonOpen(active && Boolean(lesson));
-  }, [active, lesson, onLessonOpen]);
+    onLessonOpen(active && (Boolean(lesson) || quest !== null || memo));
+  }, [active, lesson, quest, memo, onLessonOpen]);
 
   const spot = lesson ? 'lesson' : view === 'city' ? 'city' : 'map';
   useEffect(() => {
@@ -320,6 +326,12 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
   useEffect(() => {
     if (tour) setOpen(tour === 'ticket');
   }, [tour]);
+
+  const pick = (i) => {
+    setSel(i);
+    setFar(false);
+    world.current?.focus(i);
+  };
 
   const save = (next) => {
     progressTracker.setRoad(next);
@@ -370,6 +382,7 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
     swap('日本', 'Unfolding the map', () => {
       const { at, n } = progressTracker.road();
       setView('map');
+      setFar(false);
       setSel(tour ? 0 : n >= CITY_DONE ? Math.min(LAST, at + 1) : at);
       setRiding(false);
       setOpen(false);
@@ -456,10 +469,12 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
   };
 
   const onMap = view !== 'city';
+  const tucked = tuck && !tour;
   const place = CITIES[city];
   const n = doneIn(road, city);
+  const gifts = progressTracker.gifts();
   const stamps = road.at + (road.n >= CITY_DONE ? 1 : 0);
-  const covered = !active || Boolean(lesson);
+  const covered = !active || Boolean(lesson) || quest !== null || memo;
   const still = covered || Boolean(tour); // on the tour there is one place to go
 
   return (
@@ -476,10 +491,10 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
             return (
               <button
                 key={c.name}
-                className={`rm-city ${LEFT_LABELS.has(i) ? 'l' : 'r'}${got ? ' got' : ''}${i === road.at && !riding ? ' me' : ''}`}
+                className={`rm-city ${LEFT_LABELS.has(c.name) ? 'l' : 'r'}${got ? ' got' : ''}${i === road.at && !riding ? ' me' : ''}`}
                 aria-pressed={i === sel}
                 aria-label={`City ${i + 1}: ${c.name}`}
-                onClick={() => !riding && setSel(i)}
+                onClick={() => !riding && pick(i)}
               >
                 <i>{got ? '✓' : i + 1}</i>
                 <span>{c.name}</span>
@@ -492,15 +507,32 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
               key={title}
               className="rm-circle"
               aria-pressed={i === circle}
-              aria-label={i === REVIEW ? title : `Circle ${i + 1}: ${title}`}
+              aria-label={i === REVIEW ? title : `Stop ${i + 1}: ${title}`}
               onClick={() => walkTo(i)}
             >
               <span>{title}</span>
             </button>
           ))}
+        {view === 'city' &&
+          place.quests.map(([, title], i) => {
+            const got = gifts.includes(city * 3 + i);
+            return (
+              <button
+                key={title}
+                className={`rm-quest${got ? ' got' : ''}`}
+                style={{ '--i': i }}
+                hidden={city > road.at || !questOpen(n, i)}
+                aria-label={`Side quest: ${title}${got ? ', done' : ''}`}
+                onClick={() => setQuest(i)}
+              >
+                <i>{got ? '✓' : '!'}</i>
+                <span>{title}</span>
+              </button>
+            );
+          })}
       </div>
 
-      <div className="rm-ui" inert={covered ? '' : undefined}>
+      <div className={`rm-ui${tucked ? ' tucked' : ''}`} inert={covered ? '' : undefined}>
         <div className="rm-hud">
           <button
             className="rm-round"
@@ -514,7 +546,7 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
             <h1>
               {onMap ? (
                 <>
-                  Your trip<span className="rm-wide"> across Japan</span>
+                  Your trip
                 </>
               ) : (
                 <>
@@ -529,11 +561,30 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
                   ? 'Finished, stamp earned'
                   : city > road.at
                     ? 'Just looking around'
-                    : `${circleOf(n)} of ${CIRCLES} circles done`}
+                    : `${circleOf(n)} of ${CIRCLES} stops done`}
             </small>
           </div>
           <div className="rm-tools">
             {import.meta.env.DEV && <DevMenu road={road} onJump={jump} />}
+            <button className="rm-round rm-memo" aria-label="Mochi Memo, your grammar notes" onClick={() => setMemo(true)}>
+              <Icon name="memo" />
+              <span className="rm-wide">Mochi Memo</span>
+            </button>
+            {!flat && onMap && (
+              <button
+                className="rm-round"
+                aria-label={far ? 'Back to Mochi' : 'See the whole map'}
+                aria-pressed={far}
+                disabled={riding}
+                onClick={() => {
+                  if (far) return pick(road.at);
+                  setFar(true);
+                  world.current?.showAll(true);
+                }}
+              >
+                <Icon name={far ? 'pin' : 'map'} />
+              </button>
+            )}
             {!flat && (
               <>
                 <button
@@ -555,7 +606,13 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
           </div>
         </div>
         <div className="rm-stage" ref={stageRef} />
-        <section className={`rm-panel${open ? ' open' : ''}`} aria-label={onMap ? 'City' : 'Circle'}>
+        {!tour && (
+          <button className="rm-tuck" aria-expanded={!tucked} aria-label={`${tucked ? 'Show' : 'Hide'} the ${onMap ? 'ticket' : 'lessons'}`} onClick={() => setTuck(!tuck)}>
+            <Icon name={tucked ? 'back' : 'next'} />
+            {tucked && <span>{onMap ? 'Ticket' : 'Lessons'}</span>}
+          </button>
+        )}
+        <section className={`rm-panel${open ? ' open' : ''}`} aria-label={onMap ? 'City' : 'Stop'} inert={tucked ? '' : undefined}>
           {riding ? (
             <>
               <h2>Next stop, {CITIES[sel].name}</h2>
@@ -566,7 +623,7 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
           ) : (
             <>
               {onMap ? (
-                <MapPanel sel={sel} road={road} tour={tour} onSelect={setSel} onGo={goMap} />
+                <MapPanel sel={sel} road={road} tour={tour} onSelect={pick} onGo={goMap} />
               ) : (
                 <CirclePanel
                   city={city}
@@ -577,11 +634,12 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
                   onCircle={walkTo}
                   onLesson={(i) => !busy.current && setLesson({ city, circle, lesson: tour ? 0 : i })}
                   onGo={goCircle}
+                  onQuest={setQuest}
                 />
               )}
               {(onMap || circle !== REVIEW) && (
                 <button className="rm-btn alt rm-fold" aria-expanded={open} onClick={() => setOpen(!open)}>
-                  {open ? 'Hide' : 'Show'} {onMap ? 'ticket' : 'lessons'}
+                  {open ? 'Hide' : 'Show'} {onMap ? 'ticket' : 'lessons and quests'}
                 </button>
               )}
               {flat && (
@@ -604,6 +662,8 @@ export function RoadmapPage({ active, dark, trip, onHome, onLessonOpen, tour, on
           onFinish={finishLesson}
         />
       )}
+      {quest !== null && <Quest city={city} index={quest} onClose={() => setQuest(null)} />}
+      {memo && <MochiMemo road={road} onClose={() => setMemo(false)} />}
       <MochiLoader title={veil.title} note={veil.note} off={!veil.on} />
     </div>
   );

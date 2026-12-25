@@ -4,7 +4,6 @@ import { CITIES } from '../data/cities.js';
 import {
   Bag,
   M,
-  MARK,
   PI,
   clamp,
   fbm,
@@ -20,6 +19,7 @@ import {
   tex,
   train,
 } from './art.js';
+import { LANDMARK } from './marks.js';
 import { cl, groundMat, mx, sheet, water } from './ground.js';
 
 const X = (l) => (l - 128.1) * 38.4,
@@ -54,27 +54,22 @@ const smooth = (s) => {
       .join('') + 'Z'
   );
 };
+/* The map is this much bigger than the first one; houses, trees and landmarks keep their size */
+const S = 1.8,
+  F = S * 0.82,
+  LAST_LEG = CITIES.length - 2;
 const BEND = [
-  [-14, 0],
-  [-22, 4],
-  [10, 0],
-  [-26, 0],
-  [10, 14],
-  [0, -34],
-  [-8, 4],
-  [10, 6],
-  [-10, -26],
-  [-6, -12],
-  [-40, 0],
+  [8, 0], [14, -8], [0, 16], [-22, 4], [12, 0], [-14, 0], [0, 10], [12, 4], [0, 14], [10, -8], [12, 4], [0, -14],
+  [-6, 2], [0, 8], [-8, 0], [6, 0], [6, 0], [0, 10], [0, -8], [-4, 0], [0, 12], [-10, 0], [-34, 0],
 ];
 
 /* ---------- Japan ---------- */
-const mp = (x, y) => [(x - 350) * 0.05, (y - 425) * 0.05],
+const mp = (x, y) => [(x - 350) * 0.05 * S, (y - 425) * 0.05 * S],
   PT = CITIES.map((s) => mp(X(s.lon), Y(s.lat)));
 const LEGS = CITIES.slice(1).map((_, i) => {
   const a = PT[i],
     b = PT[i + 1],
-    m = [(a[0] + b[0]) / 2 + BEND[i][0] * 0.05, (a[1] + b[1]) / 2 + BEND[i][1] * 0.05],
+    m = [(a[0] + b[0]) / 2 + BEND[i][0] * 0.05 * S, (a[1] + b[1]) / 2 + BEND[i][1] * 0.05 * S],
     r = [];
   for (let k = 0; k <= 60; k++) {
     const t = k / 60;
@@ -84,15 +79,15 @@ const LEGS = CITIES.slice(1).map((_, i) => {
 });
 function japan() {
   const o = new T.Group(),
-    W = 420,
-    D = 490,
-    q = 9,
+    W = 610,
+    D = 710,
+    q = 7,
     x0 = -W / 2 / q,
     z0 = -D / 2 / q,
     [, x] = mk(W, D);
-  x.setTransform(q * 0.05, 0, 0, q * 0.05, W / 2 - 350 * 0.05 * q, D / 2 - 425 * 0.05 * q);
+  x.setTransform(q * 0.05 * S, 0, 0, q * 0.05 * S, W / 2 - 350 * 0.05 * S * q, D / 2 - 425 * 0.05 * S * q);
   const path = new Path2D(Object.values(COAST).map(smooth).join(''));
-  x.lineWidth = 9;
+  x.lineWidth = 6;
   x.lineJoin = 'round';
   x.fill(path);
   x.stroke(path);
@@ -169,12 +164,12 @@ function japan() {
     }
   const pk = [
     [138.73, 35.42, 3.5, 1.55, 1],
-    [142.86, 43.6, 2.2, 2],
-    [143.3, 42.75, 1.8, 1.4],
-    [144.2, 43.55, 1.4, 1.1],
+    [143.15, 44.0, 2, 1.3],
+    [142.75, 43.35, 1.6, 0.9],
+    [144.5, 43.75, 1.3, 0.9],
     [137.75, 36.1, 2.4, 1.5],
-    [138.3, 36.75, 2.1, 1.4],
-    [137.4, 35.55, 1.4, 1.1],
+    [138.75, 37.05, 1.7, 1],
+    [137.45, 35.85, 1.4, 0.9],
     [139.5, 37.6, 1.9, 1.4],
     [139.9, 38.7, 1.6, 1.1],
     [139.9, 39.7, 1.5, 1],
@@ -187,7 +182,7 @@ function japan() {
     [131.35, 32.6, 1.6, 1],
     [130.85, 31.9, 1.2, 0.9],
     [135.9, 34, 1.3, 0.9],
-  ].map(([a, b, h, r, f]) => [...mp(X(a), Y(b)), h, r, f]);
+  ].map(([a, b, h, r, f]) => [...mp(X(a), Y(b)), h * 1.25, r * F, f]);
   const hh = new Float32Array(W * D);
   for (let j = 0; j < D; j++)
     for (let i = 0; i < W; i++) {
@@ -219,7 +214,9 @@ function japan() {
       hh[p] = h;
     }
   const H = bil(hh),
-    zone = (X, Z) => {
+    zone = (X0, Z0) => {
+      const X = X0 / S,
+        Z = Z0 / S;
       const z = Z + (noise(X * 0.8, Z * 0.8) - 0.5) * 1.6;
       return z < -10.4
         ? 'snow'
@@ -234,7 +231,7 @@ function japan() {
                 : 'green';
     };
   o.H = H;
-  const w = small ? 520 : 720,
+  const w = small ? 760 : 1100,
     h = Math.round((w * D) / W),
     a = new Uint8Array(w * h * 4),
     sand = cl('#f8e6b4'),
@@ -263,13 +260,13 @@ function japan() {
           y = H(X, Z);
         k = mx(z[0], z[1], sm(0.42, 0.52, n3));
         const sl = Math.abs(H(X + 0.09, Z) - H(X - 0.09, Z)) + Math.abs(H(X, Z + 0.09) - H(X, Z - 0.09));
-        if (Z > -10.6) k = mx(k, mx(rock, rock2, 0.35), sm(0.2, 0.3, sl) * sm(0.45, 0.8, y));
+        if (Z > -10.6 * S) k = mx(k, mx(rock, rock2, 0.35), sm(0.2, 0.3, sl) * sm(0.45, 0.8, y));
         const f = Math.hypot(X - pk[0][0], Z - pk[0][1]);
-        if (f < 1.45 && y > 0.95) k = mx(k, cl('#7488b5'), 0.8);
+        if (f < 1.45 * F && y > 1.1) k = mx(k, cl('#7488b5'), 0.8);
         k = mx(
           k,
           white,
-          sm(f < 1.4 ? 2.05 : 1.5, f < 1.4 ? 2.3 : 1.85, y + (n - 0.5) * 0.2) * (Z > 4 && f > 1.4 ? 0 : 1),
+          sm(f < 1.4 * F ? 2.6 : 1.8, f < 1.4 * F ? 2.9 : 2.25, y + (n - 0.5) * 0.2) * (Z > 4 * S && f > 1.4 * F ? 0 : 1),
         );
         k = mx(sand, k, sm(0.12, 0.32, l + (n - 0.5) * 0.06));
         if (l < 0) k = mx([120, 170, 160], sand, sm(-0.5, 0, l));
@@ -284,8 +281,8 @@ function japan() {
       z0,
       W / q,
       D / q,
-      small ? 190 : 260,
-      small ? 220 : 300,
+      small ? 240 : 380,
+      small ? 280 : 440,
       (X, Z) => H(X, Z) * 1.1 - 0.08,
       groundMat(a, w, h, [W / q, D / q]),
     ),
@@ -305,7 +302,7 @@ function japan() {
   const r = seed(77),
     G = {},
     used = [];
-  for (let t = 0, n = 0; t < 26000 && n < (small ? 460 : 860); t++) {
+  for (let t = 0, n = 0; t < 60000 && n < (small ? 1000 : 2100); t++) {
     const X = x0 + (r() * W) / q,
       Z = z0 + (r() * D) / q;
     if (land(X, Z) < 0.34) continue;
@@ -315,11 +312,11 @@ function japan() {
     if (
       rl[(((Z - z0) * q) | 0) * W + (((X - x0) * q) | 0)] < 0.5 ||
       used.some((p) => Math.hypot(p[0] - X, p[1] - Z) < 0.27) ||
-      Math.hypot(X - pk[0][0], Z - pk[0][1]) < 1.5 ||
+      Math.hypot(X - pk[0][0], Z - pk[0][1]) < 1.5 * F ||
       PT.some((p) => Math.hypot(p[0] - X, p[1] - Z) < 1.05)
     )
       continue;
-    if (MK.some((m) => Math.hypot(m[1] - X, m[2] - Z) < m[3] * 4.3)) continue;
+    if (MK.some((m) => Math.hypot(m[1] - X, m[2] - Z) < m[3] * 4.6)) continue;
     (G['mini-' + z] = G['mini-' + z] || []).push([X, y - 0.03, Z, 0.5 + r() * 0.28, r() * 6]);
     used.push([X, Z]);
     n++;
@@ -328,9 +325,10 @@ function japan() {
   /* landmarks and little houses */
   const B = new Bag(6),
     K = kit(B);
-  for (const [i, X, Z, s2] of MK) {
-    const y = Math.max(i === 9 ? -0.02 : 0.06, HH(X, Z) - 0.02);
-    if (i !== 9 && HH(X, Z) < 0.1) {
+  for (const [i, X, Z, s2, snow] of MK) {
+    const wet = i === 'torii',
+      y = Math.max(wet ? -0.02 : 0.06, HH(X, Z) - 0.02);
+    if (!wet && HH(X, Z) < 0.1) {
       K.lathe(
         'stone',
         '#b3a78f',
@@ -347,34 +345,35 @@ function japan() {
         24,
       );
     }
-    MARK[i](K.at(X, y + 0.02, Z, 0, s2), i < 3);
+    LANDMARK[i](K.at(X, y + 0.02, Z, 0, s2), snow);
   }
   PT.forEach(([a, b], i) => {
+    const big = ['Tokyo', 'Osaka', 'Fukuoka', 'Nagoya', 'Sapporo'].includes(CITIES[i].name);
     let n = 0;
-    for (let t = 0; t < 120 && n < (i === 5 || i === 8 ? 15 : 9); t++) {
+    for (let t = 0; t < 260 && n < (big ? 26 : 15); t++) {
       const an = r() * 6.3,
-        d = 0.42 + r() * 0.75,
+        d = 0.5 + r() * (big ? 1.5 : 1.15),
         X = a + Math.cos(an) * d,
         Z = b + Math.sin(an) * d;
       if (
         land(X, Z) < 0.25 ||
         HH(X, Z) > 0.75 ||
-        rl[(((Z - z0) * q) | 0) * W + (((X - x0) * q) | 0)] < 0.3 ||
-        used.some((u) => Math.hypot(u[0] - X, u[1] - Z) < 0.27) ||
+        rl[(((Z - z0) * q) | 0) * W + (((X - x0) * q) | 0)] < 0.42 ||
+        used.some((u) => Math.hypot(u[0] - X, u[1] - Z) < 0.42) ||
         MK.some((m) => Math.hypot(m[1] - X, m[2] - Z) < m[3] * 3.2)
       )
         continue;
       used.push([X, Z]);
       n++;
-      const k = K.at(X, HH(X, Z) - 0.02, Z, r() * 0.8 - 0.4, 0.1);
-      const tall = (i === 5 || i === 8 || i === 10) && r() < 0.4;
+      const k = K.at(X, HH(X, Z) - 0.02, Z, r() * 0.8 - 0.4, 0.15);
+      const tall = big && r() < 0.42;
       if (tall) k.box('glass', '#d6dbe0', 0, 0, 0, 1.7, 3 + r() * 3, 1.7);
       else {
         k.box('plaster', '#f3e6cf', 0, 0, 0, 2.3, 1.3, 1.8, [0, 0, 0], 0.05);
         const rf = ['#e2654a', '#4f8fc0', '#7a7f95', '#f08a4a'][(r() * 4) | 0];
         for (const e of [-1, 1])
           k.box('tile', rf, 0, 1.55, e * 0.55, 2.7, 0.14, 1.45, [e * 0.72, 0, 0], 0.03);
-        if (i < 3)
+        if (CITIES[i].theme === 'snow')
           for (const e of [-1, 1])
             k.box('plaster', '#fff', 0, 1.72, e * 0.5, 2.6, 0.12, 1.1, [e * 0.72, 0, 0], 0.03);
       }
@@ -389,7 +388,7 @@ function japan() {
     for (let n = 0; n < 3; n++)
       for (let j = 1; j < y.length - 1; j++) y[j] = Math.max(y[j], (y[j - 1] + y[j + 1]) / 2);
     l.forEach((p, j) => (p[2] = y[j]));
-    if (i === 10) {
+    if (i === LAST_LEG) {
       for (let j = 2; j < 58; j += 3) {
         const p = l[j];
         k.box(
@@ -470,10 +469,14 @@ function japan() {
     [6, 17.5, 4.5],
     [-24, -17, 5],
     [24, 6, 5.5],
-    [-7, -18, 4],
+    [2, -18, 4],
     [30, -13, 6],
-  ].map(([X, Z, s2], i) => {
-    const cb = new Bag(i + 1),
+    [-30, 4, 6],
+    [20, 24, 6],
+    [-8, -8, 5],
+  ].map(([X, Z0, s2], i) => {
+    const Z = Z0 * S,
+      cb = new Bag(i + 1),
       ck = kit(cb),
       cr = seed(i * 31 + 7);
     for (let j = 0; j < 14; j++) {
@@ -492,7 +495,7 @@ function japan() {
     }
     const c = cb.build();
     c.children[0].castShadow = c.children[0].receiveShadow = false;
-    c.position.set(X, 3.2, Z);
+    c.position.set(X, 4.4, Z);
     o.add(c);
     const sh = new T.Mesh(
       new T.PlaneGeometry(s2 * 0.95, s2 * 0.5).rotateX(-PI / 2),
@@ -535,7 +538,12 @@ function japan() {
     [8.6, 2.6, 2.2],
     [-15.6, 11, 1.2],
     [7, 9.5, 4],
-  ].map(([X, Z, a]) => {
+    [13, -10, 1],
+    [2, -14, 3],
+    [-6, 12, 2],
+  ].map(([X0, Z0, a]) => {
+    const X = X0 * S,
+      Z = Z0 * S;
     const b = train(0, true);
     b.scale.setScalar(0.2);
     o.add(b);
@@ -543,10 +551,10 @@ function japan() {
   });
   o.step = (t) => {
     for (const [c, s2, X] of cs) {
-      const x = ((((X + t * 0.16 + 34) % 68) + 68) % 68) - 34;
+      const x = ((((X + t * 0.16 + 48) % 96) + 96) % 96) - 48;
       c.position.x = x;
       s2.position.x = x + 1.6;
-      const f = clamp((34 - Math.abs(x)) / 5);
+      const f = clamp((48 - Math.abs(x)) / 6);
       c.scale.setScalar(Math.max(0.001, sm(0, 1, f)));
       s2.material.opacity = 0.16 * f;
     }
@@ -567,21 +575,7 @@ function japan() {
   };
   return o;
 }
-/* landmark number, x, z, size on the map */
-const at2 = (i, dx, dz, s) => [i, PT[i][0] + dx, PT[i][1] + dz, s];
-const MK = [
-  at2(0, 1.25, 1.7, 0.17),
-  at2(1, 2.2, -1.0, 0.3),
-  at2(2, -1.5, -0.7, 0.22),
-  at2(3, 1.65, 1.0, 0.27),
-  at2(4, -1.75, 0.1, 0.21),
-  at2(5, 1.15, 1.15, 0.21),
-  at2(6, 0.75, -1.5, 0.26),
-  at2(7, -1.6, -0.55, 0.2),
-  at2(8, 0.6, 2.05, 0.25),
-  at2(9, -1.3, -1.9, 0.3),
-  at2(10, 1.05, 1.75, 0.26),
-  at2(11, 2.0, -0.5, 0.3),
-];
+/* landmark, x, z, size on the map */
+const MK = CITIES.map((c, i) => [c.mark, PT[i][0] + c.mo[0], PT[i][1] + c.mo[1], c.mo[2] * 1.35, c.theme === 'snow']);
 
 export { LEGS, PT, japan };

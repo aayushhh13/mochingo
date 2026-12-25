@@ -74,7 +74,7 @@ function Player({ quiz, ranked, active, onBack, onAgain, onDone, onNext, onRunni
         <div className="mq-result">
           <p className="mq-muted">{quiz.level} · Quiz {quiz.number} complete</p>
           <div className="mq-ring" style={{ '--pct': score * 10 }}><strong>{score}/10</strong></div>
-          <p><span className={`m-badge ${ranked ? 'rank' : 'soft'}`}>{ranked ? 'Ranked · saved to Ranked Progress' : 'Practice only · not saved to Ranked Progress'}</span></p>
+          <p><span className={`m-badge ${ranked ? 'rank' : 'soft'}`}>{ranked ? 'Ranked · saved to My Progress' : 'Practice only · not saved to My Progress'}</span></p>
           <div className="mq-actions">
             <button className="d-btn light" onClick={onBack}>All quizzes</button>
             <button className="d-btn light" onClick={onAgain}>Try again</button>
@@ -226,7 +226,7 @@ export function MochiQuiz({ active, onGoMenu, onComplete }) {
             />
             <button className="d-btn light" onClick={() => setMode('practice')}>Practice only</button>
           </div>
-          <p className="mq-muted mq-note">Practice only does not affect Ranked Progress.</p>
+          <p className="mq-muted mq-note">Practice only does not affect My Progress.</p>
         </section>
       </div>
     )

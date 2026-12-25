@@ -7,12 +7,13 @@ import { M, PI, SHD, U, blob, clamp, mix, mochi, small, train } from './art.js';
 import { LEGS, PT, japan } from './japan.js';
 import { town } from './town.js';
 
-const FERRY_LEG = CITIES.length - 2; // the last leg crosses the sea
+const FERRY_LEG = CITIES.length - 2;
+const REACH = [40, 47]; // how far the map can be dragged // the last leg crosses the sea
 const isPhone = () => window.innerWidth < 1000;
 
 /* Signs are painted on the models, so the letters must be ready before the first town. */
 const SIGN_TEXT =
-  '市場学校音楽道美茶書駅ホテル本屋薬局カフェラーメン守礼之邦〒｜' + CITIES.map((c) => c.kanji).join('');
+  '新宿渋谷上野銀座池袋品川市場学校音楽道美茶書駅ホテル本屋薬局カフェラーメン守礼之邦〒｜' + CITIES.map((c) => c.kanji + c.quests.map((q) => q[3]).join('')).join('');
 
 export function loadSignFonts() {
   const late = new Promise((done) => setTimeout(done, 2500)); // a slow font must not stop the trip
@@ -122,6 +123,8 @@ export function createWorld() {
   let here = null; // the town that is built now
   let hereCity = -1;
   let circle = 0;
+  let focus = 0; // the city the map looks at
+  let lit = null; // where the shadows were drawn last
   let walk = null;
   let ride = null;
   let dark = false;
@@ -130,6 +133,7 @@ export function createWorld() {
   let width = 1;
   let height = 1;
   let box = [0, 0, 1, 1]; // the part of the picture that no panel covers
+  let view = null; // the same, but it glides there when a panel comes or goes
   let host = null;
   let stage = null;
   let pins = null;
@@ -141,6 +145,8 @@ export function createWorld() {
   let frames = 0;
   const cam = { x: 0, z: 0, span: 34, el: 53 };
   const camTo = { ...cam };
+  const speed = { x: 0, z: 0, span: 0, el: 0 };
+  let pace = 0.38; // roughly how many seconds the camera needs
   const point = new T.Vector3();
 
   const scene = () => (place === 'town' ? townScene : mapScene);
@@ -164,7 +170,8 @@ export function createWorld() {
     const back = dark ? (inTown ? '#1c2a50' : '#133a5c') : snow ? '#e4f1fa' : inTown ? '#bfe6f2' : '#36a5d3';
     scene().background = new T.Color(back);
     scene().fog = inTown ? new T.Fog(back, 70, 150) : null;
-    const reach = inTown ? 31 : 25;
+    lit = null;
+    const reach = inTown ? 31 : 30;
     Object.assign(sun.shadow.camera, {
       left: -reach,
       right: reach,
@@ -193,24 +200,20 @@ export function createWorld() {
       renderer.setPixelRatio(sharpness);
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
+      view = null;
     }
     box = [s.left - h.left, s.top - h.top, s.width, Math.max(230, s.height)];
-    camera.setViewOffset(
-      width,
-      height,
-      width / 2 - box[0] - box[2] / 2,
-      height / 2 - box[1] - box[3] / 2,
-      width,
-      height
-    );
+    if (!view || calm || !running) view = [...box];
     look();
     if (place && !running) draw();
   }
 
   function aim() {
     const onMap = place === 'map';
+    const [left, top, wide, tall] = view || box;
+    camera.setViewOffset(width, height, width / 2 - left - wide / 2, height / 2 - top - tall / 2, width, height);
     const slim = onMap && box[2] < 560 && !ride ? 1.1 : 1;
-    const w = Math.min(box[2], box[3] * (onMap ? 1 : 1.05));
+    const w = Math.min(wide, tall * (onMap ? 1 : 1.05));
     const d = (height * cam.span * slim) / (w * 2 * Math.tan((camera.fov * PI) / 360));
     const e = (cam.el * PI) / 180;
     camera.position.set(cam.x, Math.sin(e) * d, cam.z + Math.cos(e) * d);
@@ -229,16 +232,18 @@ export function createWorld() {
   function look() {
     if (place === 'map') {
       if (ride) return;
-      const phone = isPhone();
+      const span = (isPhone() ? 16 : 21) * zoom;
+      const whole = clamp((span - 30) / 34); // far away: look at all of Japan
+      const [x, z] = PT[focus];
       Object.assign(camTo, {
-        x: (phone ? -0.1 : -1.3) + pan[0],
-        z: 0.2 + pan[1],
-        span: (phone ? 34 : 36) * zoom,
-        el: 53,
+        x: clamp(mix(x, 0, whole) + pan[0], -REACH[0], REACH[0]),
+        z: clamp(mix(z, 0, whole) + pan[1], -REACH[1], REACH[1]),
+        span,
+        el: mix(47, 56, clamp((span - 20) / 40)),
       });
     } else if (place === 'town') {
       const at = walk ? here.on(walk.s) : [here.stops[circle].x, here.stops[circle].z];
-      const span = (isPhone() ? 20 : 27) * zoom;
+      const span = (isPhone() ? 20 : 31) * zoom;
       const near = clamp((36 - span) / 14);
       Object.assign(camTo, {
         x: at[0] * mix(0.1, 0.85, near) + pan[0],
@@ -250,6 +255,7 @@ export function createWorld() {
   }
 
   function placePins() {
+    if (pins) pins.dataset.far = place === 'map' && cam.span > 36;
     if (!pins || pins.children.length !== pinAt.length) return;
     for (let i = 0; i < pinAt.length; i++) {
       point.set(...pinAt[i]).project(camera);
@@ -317,7 +323,7 @@ export function createWorld() {
     mapMochi.scale.setScalar(0.36);
     mapMochi.sh.visible = false;
     turn(mapMochi, p[3] * 0.5, dt);
-    Object.assign(camTo, { x: p[0] * 0.8, z: p[2] * 0.8, span: k < 0.86 ? 19 : 15, el: 50 });
+    Object.assign(camTo, { x: p[0], z: p[2], span: k < 0.86 ? 19 : 15, el: 48 });
     if (k >= 1) {
       const { onArrive } = ride;
       ride = null;
@@ -344,8 +350,25 @@ export function createWorld() {
     look();
   }
 
+  /* The map is bigger than one shadow picture, so the light follows the camera. Drawing the
+     shadows costs time: once before zooming out, once after zooming in, never on the way. */
+  function moveSun() {
+    if (place !== 'map') return;
+    if (lit && camTo.span < cam.span * 0.97) return;
+    const at = camTo.span > cam.span * 1.03 ? camTo : cam;
+    const reach = clamp(at.span * 0.72 + 6, 18, 60);
+    if (lit && Math.hypot(lit[0] - at.x, lit[1] - at.z) < reach * 0.16 && Math.abs(lit[2] - reach) < reach * 0.25) return;
+    lit = [at.x, at.z, reach];
+    Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 5, far: 190 });
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.position.set(at.x - 42, 70, at.z + 31);
+    sun.target.position.set(at.x, 0, at.z);
+    renderer.shadowMap.needsUpdate = true;
+  }
+
   function draw() {
     aim();
+    moveSun();
     renderer.render(scene(), camera);
     placePins();
   }
@@ -355,7 +378,7 @@ export function createWorld() {
     const raw = (now - last) / 1000;
     last = now;
     if (!place) return;
-    const dt = Math.min(raw, 0.05);
+    const dt = clamp(raw, 0, 0.05); // the first frame after a long load can start in the past
     if (!calm) U.t.value += dt;
     const t = U.t.value;
 
@@ -370,7 +393,7 @@ export function createWorld() {
       }
     }
 
-    (place === 'map' ? map : here).step(t, calm ? 0 : dt);
+    (place === 'map' ? map : here).step(t, calm ? 0 : dt, walk && townMochi.position);
     if (place === 'map') {
       if (ride) stepRide(t, dt);
       else {
@@ -387,14 +410,37 @@ export function createWorld() {
         turn(townMochi, 0.12, dt, 5);
       }
     }
-    const ease = calm ? 1 : 1 - Math.exp(-dt * 3);
-    for (const key in cam) cam[key] += (camTo[key] - cam[key]) * ease;
+    glide(dt);
     draw();
+  }
+
+  /* The camera starts softly and stops softly, like a spring that never swings past its goal.
+     The span is measured in powers, so zooming feels equally fast near and far. */
+  function glide(dt) {
+    if (calm) {
+      Object.assign(cam, camTo);
+      return;
+    }
+    const w = 2 / pace;
+    const k = Math.exp(-w * dt);
+    for (const key in cam) {
+      const power = key === 'span';
+      const now = power ? Math.log(cam.span) : cam[key];
+      const goal = power ? Math.log(camTo.span) : camTo[key];
+      const gap = now - goal;
+      const push = (speed[key] + w * gap) * dt;
+      speed[key] = (speed[key] - w * push) * k;
+      const next = goal + (gap + push) * k;
+      cam[key] = power ? Math.exp(next) : next;
+    }
+    const step = 1 - Math.exp(-dt * 6);
+    view = view.map((v, i) => v + (box[i] - v) * step);
   }
 
   /* ---------- touch and mouse: drag to look around, pinch or scroll to zoom ---------- */
   function zoomTo(value) {
-    zoom = place === 'map' ? clamp(value, 0.4, 1) : clamp(value, 0.55, 1.4);
+    pace = 0.32;
+    zoom = place === 'map' ? clamp(value, 0.6, 4.4) : clamp(value, 0.55, 1.4);
     look();
   }
   {
@@ -418,12 +464,13 @@ export function createWorld() {
       if (fingers.size === 1) {
         const unit = cam.span / Math.min(box[2], box[3]);
         pan = [
-          clamp(pan[0] - (to[0] - from[0]) * unit, -24, 24),
-          clamp(pan[1] - (to[1] - from[1]) * unit * 1.4, -24, 24),
+          clamp(pan[0] - (to[0] - from[0]) * unit, ...(place === 'map' ? [-80, 80] : [-24, 24])),
+          clamp(pan[1] - (to[1] - from[1]) * unit * 1.4, ...(place === 'map' ? [-95, 95] : [-24, 24])),
         ];
         look();
         cam.x = camTo.x;
         cam.z = camTo.z;
+        speed.x = speed.z = 0;
       }
       fingers.set(e.pointerId, to);
       if (fingers.size === 2) {
@@ -437,7 +484,8 @@ export function createWorld() {
       'wheel',
       (e) => {
         e.preventDefault();
-        zoomTo(zoom * (1 + Math.sign(e.deltaY) * 0.1));
+        const turn = clamp(e.deltaY * (e.deltaMode ? 33 : 1), -120, 120);
+        zoomTo(zoom * Math.exp(turn * 0.0014));
       },
       { passive: false }
     );
@@ -452,6 +500,8 @@ export function createWorld() {
   function arrive(startSpan) {
     zoom = 1;
     pan = [0, 0];
+    pace = 0.5;
+    Object.assign(speed, { x: 0, z: 0, span: 0, el: 0 });
     scene().add(lights);
     paintLight();
     layout();
@@ -509,6 +559,7 @@ export function createWorld() {
       }
       place = 'map';
       walk = ride = null;
+      focus = at;
       const [x, z] = PT[at];
       mapMochi.floor = map.HH(x, z) + 0.12;
       mapMochi.position.set(x, mapMochi.floor, z);
@@ -516,8 +567,8 @@ export function createWorld() {
       for (const g of [...cars, ferry]) g.visible = false;
       map.legs.forEach((g, i) => g.bed?.color.set(i < at ? '#ff8a34' : '#fbeedb'));
       pinAt = PT.map(([px, pz]) => [px, map.HH(px, pz) + 0.12, pz]);
-      canvas.setAttribute('aria-label', 'Map of Japan with twelve cities');
-      arrive(29);
+      canvas.setAttribute('aria-label', 'Map of Japan with 24 cities');
+      arrive(40);
     },
 
     showTown(city, done) {
@@ -534,8 +585,8 @@ export function createWorld() {
       walk = ride = null;
       circle = circleOf(done);
       here.paint(done);
-      pinAt = here.stops.map((stop) => [stop.x, 0.3, stop.z]);
-      canvas.setAttribute('aria-label', `Town of ${CITIES[city].name} with ten lesson circles`);
+      pinAt = [...here.stops.map((stop) => [stop.x, 0.3, stop.z]), ...here.spots];
+      canvas.setAttribute('aria-label', `Town of ${CITIES[city].name} with seven stops`);
       arrive();
     },
 
@@ -547,6 +598,7 @@ export function createWorld() {
 
     walkTo(next, onArrive) {
       if (place !== 'town') return;
+      pace = 0.38;
       const from = walk ? walk.s : here.at[circle];
       const to = here.at[next];
       circle = next;
@@ -562,15 +614,31 @@ export function createWorld() {
         onArrive?.();
         return;
       }
+      pace = 0.38;
       const line = LEGS[leg];
       let length = 0;
       for (let k = 1; k < line.length; k++) {
         length += Math.hypot(line[k][0] - line[k - 1][0], line[k][1] - line[k - 1][1]);
       }
       const bySea = leg === FERRY_LEG;
-      ride = { leg, t: 0, seconds: bySea ? 6 : 5, length, onArrive };
+      ride = { leg, t: 0, seconds: bySea ? 7 : 5.5, length, onArrive };
       if (bySea) ferry.visible = true;
       else cars[0].visible = true;
+    },
+
+    /* Look at one city, or at all of Japan */
+    focus(i) {
+      focus = i;
+      pace = cam.span > 34 ? 0.7 : 0.48;
+      pan = [0, 0];
+      zoom = Math.min(zoom, 1);
+      look();
+    },
+    showAll(on) {
+      pace = 0.7;
+      pan = [0, 0];
+      zoom = on ? 66 / (isPhone() ? 16 : 21) : 1;
+      look();
     },
 
     zoomBy(factor) {
@@ -581,6 +649,7 @@ export function createWorld() {
     info: () => ({
       place,
       sharpness,
+      span: cam.span,
       slow,
       triangles: renderer.info.render.triangles,
       calls: renderer.info.render.calls,
@@ -588,7 +657,7 @@ export function createWorld() {
 
     /* Draws one town as a still picture, without progress or Mochi. The pictures in
        src/assets/roadmap were made with this. */
-    async picture(city, w, h, view = {}) {
+    async picture(city, w, h, from = {}) {
       this.setRunning(false);
       this.showTown(city, 0);
       here.paint(-1);
@@ -599,9 +668,9 @@ export function createWorld() {
       width = w;
       height = h;
       box = [0, 0, w, h];
+      view = null;
       camera.aspect = w / h;
-      camera.clearViewOffset();
-      Object.assign(cam, { x: 0, z: -1, span: 33, el: 44 }, view);
+      Object.assign(cam, { x: 0, z: -1, span: 33, el: 44 }, from);
       paintLight();
       draw();
       const blobOut = await new Promise((done) => canvas.toBlob(done, 'image/webp', 0.8));

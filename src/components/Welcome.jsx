@@ -69,7 +69,7 @@ export function Welcome({ onDone }) {
   const title = useRef(null);
   const firstStep = useRef(true);
   const level = LEVELS[lv];
-  const first = level.id === 'new' ? { name: 'Kana Bash', mode: 'kana' } : { name: 'Vocab Bash', mode: 'vbash' };
+  const first = level.id === 'new' ? { name: 'Learn Kana', mode: 'kana' } : { name: 'Vocab Bash', mode: 'vbash' };
 
   useEffect(() => {
     if (firstStep.current) firstStep.current = false;
@@ -169,7 +169,7 @@ export function Welcome({ onDone }) {
                   ),
                 }))}
               />
-              <p className="wl-note">Mochi Bash, Kana Bash, ranked tests and Roadmap lessons all count.</p>
+              <p className="wl-note">Mochi Bash, Learn Kana, ranked tests and Roadmap lessons all count.</p>
             </>
           )}
           {step === 2 && (

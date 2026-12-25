@@ -1,3 +1,4 @@
+import { cleanRoad } from './road.js';
 import { dayKey as dk, newStreak, practise, streakFromDays, streakView, validStreak } from './streak.js';
 
 /* ---------- storage (falls back to memory if the browser blocks it) ---------- */
@@ -112,15 +113,12 @@ function estimateSrsFromBox(r) {
   };
 }
 
-// 12 cities, and 55 steps in each (54 lessons and the city review)
-const validRoad = (r) =>
-  Boolean(r) && Number.isInteger(r.at) && Number.isInteger(r.n) && r.at >= 0 && r.at < 12 && r.n >= 0 && r.n <= 55;
-
 export function migrateProgress(raw, now = Date.now()) {
   if (!raw || typeof raw !== 'object' || !raw.it) {
     return { v: 2, updatedAt: now, it: {}, fc: {}, day: {}, sub: {}, ses: [] };
   }
   if (raw.v === 2) {
+    const rd = cleanRoad(raw.rd);
     return {
       v: 2,
       updatedAt: raw.updatedAt || now,
@@ -130,7 +128,7 @@ export function migrateProgress(raw, now = Date.now()) {
       sub: raw.sub || {},
       ses: Array.isArray(raw.ses) ? raw.ses : [],
       ...(Array.isArray(raw.rk) ? { rk: raw.rk } : {}),
-      ...(validRoad(raw.rd) ? { rd: raw.rd } : {}),
+      ...(rd ? { rd } : {}),
       ...(validStreak(raw.st) ? { st: raw.st } : {}),
       ...(raw.rs > 0 ? { rs: raw.rs } : {}),
     };
@@ -316,11 +314,23 @@ export const progressTracker = {
 
   /* the roadmap: the city Mochi is in, and what is finished there (see features/roadmap/data/cities.js) */
   road() {
-    return d.rd || { at: 0, n: 0 };
+    return { at: d.rd?.at || 0, n: d.rd?.n || 0 };
   },
 
   setRoad(road, now = Date.now()) {
-    d.rd = { at: road.at, n: road.n };
+    d.rd = { v: 2, at: road.at, n: road.n, q: d.rd?.q || [] };
+    d.updatedAt = now;
+    flush();
+  },
+
+  /* souvenirs from the side quests, as city * 3 + quest */
+  gifts() {
+    return d.rd?.q || [];
+  },
+
+  addGift(city, quest, now = Date.now()) {
+    const { at, n } = progressTracker.road();
+    d.rd = cleanRoad({ v: 2, at, n, q: [...progressTracker.gifts(), city * 3 + quest] });
     d.updatedAt = now;
     flush();
   },

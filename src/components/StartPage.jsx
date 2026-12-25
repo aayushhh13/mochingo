@@ -12,7 +12,7 @@ const go = (page) => () => {
 const POINTS = [
   { icon: 'roadmap', name: 'Roadmap', note: 'Travel across Japan, one short lesson at a time' },
   { icon: 'jlpt', name: 'JLPT practice', note: 'Flashcards, quizzes and mock tests for N5 to N2' },
-  { icon: 'kana', name: 'Kana Bash', note: 'Learn to read hiragana and katakana' },
+  { icon: 'kana', name: 'Learn Kana', note: 'Learn to read hiragana and katakana' },
 ];
 
 const HERO = {

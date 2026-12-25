@@ -1,16 +1,22 @@
-/* One lesson: seven short steps that mix every skill. The city review uses the same
-   steps, with one question from eight of the nine circles. */
+/* One lesson. Each stop has three: new words, one grammar point, and a short chat. */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MochiUse } from '../../components/Icons.jsx';
 import { hasJapaneseVoice, speak, stopSpeaking } from '../../utils/speech.js';
 import { progressTracker } from '../../utils/storage.js';
 import { CIRCLES, CITIES, LESSONS, REVIEW } from './data/cities.js';
-import { lessonContent, lessonTitle } from './data/lessons.js';
-import { traceResult } from './trace.js';
+import { KINDS, lessonContent, lessonTitle } from './data/lessons.js';
+import { Kana } from '../../components/StartScene.jsx';
+import { NotePage } from './Memo.jsx';
+import { TracePad } from './TracePad.jsx';
+import { J, RomajiSwitch, plain, split } from './romaji.jsx';
 import { Icon, LessonRing, Stamp } from './parts.jsx';
 
-const LESSON_STEPS = ['Meet', 'Listen', 'Read', 'Build', 'Say', 'Write', 'Use'];
-const REVIEW_STEPS = ['Listen', 'Read', 'Use', 'Build', 'Listen', 'Read', 'Build', 'Use'];
+const LESSON_STEPS = [
+  ['Flashcards', 'Match', 'Listen', 'Write'],
+  ['Mochi Memo', 'Fill the gap', 'Build', 'Say it'],
+  ['Listen', 'Chat', 'Build', 'Write'],
+];
+const REVIEW_STEPS = ['Match', 'Listen', 'Fill the gap', 'Build', 'Chat', 'Listen'];
 const CHEERS = ['Yatta!', 'That’s it!', 'Nice one!', 'Perfect!'];
 const cheer = () => CHEERS[Math.floor(Math.random() * CHEERS.length)];
 
@@ -23,9 +29,8 @@ function shuffle(list) {
   return out;
 }
 
-const sayWord = ([kana, , kanji]) => speak(kana, kanji || '', { recorded: kanji !== undefined });
-const sayLine = (text) => speak(text, '', { recorded: false });
-const canHearWord = (word) => word[2] !== undefined || hasJapaneseVoice();
+const sayWord = ([kana, , kanji]) => speak(plain(kana), kanji || '', { recorded: kanji !== undefined });
+const sayLine = (text) => speak(plain(text), '', { recorded: false });
 
 function SpeakButton({ onPlay, small, label = 'Play the sound' }) {
   const [on, setOn] = useState(false);
@@ -75,7 +80,7 @@ function Choices({ options, right, two, ja = true, onRight, onWrong }) {
               }
             }}
           >
-            {value}
+            {ja ? <J>{value}</J> : value}
           </button>
         );
       })}
@@ -86,74 +91,137 @@ function Choices({ options, right, two, ja = true, onRight, onWrong }) {
 /* ---------- the steps ----------
    Each gets the lesson content and `foot`, which sets the message and the button below. */
 
-function Meet({ content, foot, onNext }) {
+/* Flashcards: look, guess, flip */
+function Cards({ content, foot, onNext }) {
   const [k, setK] = useState(0);
-  const [seen, setSeen] = useState(1);
+  const [flip, setFlip] = useState(false);
   const word = content.words[k];
   const last = content.words.length - 1;
   useEffect(() => {
-    if (k < last) {
+    if (!flip) foot({ message: 'What does it mean? Tap the card.' });
+    else
       foot({
         ready: true,
-        label: 'Next word',
+        label: k < last ? 'Next card' : 'Continue',
+        message: k < last ? `${last - k} more` : 'All eight done',
         action: () => {
+          if (k === last) return onNext();
+          setFlip(false);
           setK(k + 1);
-          setSeen((n) => Math.max(n, k + 2));
-        }
+        },
       });
-    } else foot({ ready: true, message: `${last + 1} new words`, action: onNext });
-  }, [k, last, foot, onNext]);
+  }, [k, last, flip, foot, onNext]);
   return (
     <>
-      <h2>Meet the words</h2>
-      <div className="rm-card">
-        <p className="rm-jp xl" lang="ja">
-          {word[0]}
-        </p>
-        <p className="rm-en">{word[1]}</p>
+      <h2>New words</h2>
+      <button
+        key={k}
+        className={`lf${flip ? ' flip' : ''}`}
+        aria-label={flip ? word[1] : `${plain(word[0])}. Tap to see the meaning`}
+        onClick={() => {
+          setFlip(!flip);
+          if (!flip) sayWord(word);
+        }}
+      >
+        <span className="lf-in">
+          <span className="lf-side" lang="ja">
+            <span className="rm-jp xl">
+              <J>{word[0]}</J>
+            </span>
+            {word[2] && <small className="jp">{word[2]}</small>}
+          </span>
+          <span className="lf-side back">
+            <b>{word[1]}</b>
+            <span className="rm-jp md" lang="ja">
+              <J>{word[0]}</J>
+            </span>
+          </span>
+        </span>
+      </button>
+      <div className="lf-row">
+        <div className="rm-bars" aria-hidden="true">
+          {content.words.map((w, i) => (
+            <i key={w[0]} className={i <= k ? 'on' : ''} />
+          ))}
+        </div>
         <SpeakButton small onPlay={() => sayWord(word)} />
       </div>
-      <div className="rm-words">
-        {content.words.map((w, i) => (
-          <button
-            key={w[0]}
-            className={i < seen ? 'on' : ''}
-            aria-label={`Word ${i + 1}`}
-            aria-current={i === k}
-            onClick={() => {
-              setK(i);
-              setSeen((n) => Math.max(n, i + 1));
-            }}
-          />
+    </>
+  );
+}
+
+function Match({ content, foot, onAnswer }) {
+  const [words] = useState(() => shuffle(content.words).slice(0, 4));
+  const [sides] = useState(() => [shuffle(words), shuffle(words)]);
+  const [pick, setPick] = useState(null); // [side, word]
+  const [done, setDone] = useState([]);
+  const [bad, setBad] = useState(null);
+  useEffect(() => foot({ message: 'Tap a word, then its meaning.' }), [foot]);
+  const tap = (side, w) => {
+    if (side === 0) sayWord(w);
+    if (!pick || pick[0] === side) return setPick([side, w]);
+    setPick(null);
+    if (pick[1] !== w) {
+      onAnswer(false);
+      setBad(w[0] + pick[1][0]);
+      setTimeout(() => setBad(null), 400);
+      return foot({ tone: 'bad', message: 'Not a pair. Try again.' });
+    }
+    onAnswer(true);
+    const all = [...done, w];
+    setDone(all);
+    foot(all.length === words.length ? { ready: true, tone: 'good', message: cheer() } : { message: `${words.length - all.length} to go` });
+  };
+  return (
+    <>
+      <h2>Match the pairs</h2>
+      <div className="lm">
+        {sides.map((list, side) => (
+          <div key={side} className="rm-op">
+            {list.map((w) => (
+              <button
+                key={w[0]}
+                lang={side ? undefined : 'ja'}
+                disabled={done.includes(w)}
+                aria-pressed={pick?.[0] === side && pick[1] === w}
+                className={done.includes(w) ? 'ok' : bad?.includes(w[0]) ? 'no' : ''}
+                onClick={() => tap(side, w)}
+              >
+                {side ? w[1] : <J>{w[0]}</J>}
+              </button>
+            ))}
+          </div>
         ))}
       </div>
     </>
   );
 }
 
-function Listen({ content, turn, foot, onAnswer }) {
-  const word = content.words[turn % content.words.length];
-  const [shown, setShown] = useState(() => !canHearWord(word));
+function Listen({ content, foot, onAnswer }) {
+  const [ja, en, wrong] = content.listen;
+  const { word } = content;
+  const [shown, setShown] = useState(() => !word && !hasJapaneseVoice());
+  const play = useCallback(() => (word ? sayWord(word) : sayLine(ja)), [word, ja]);
   useEffect(() => {
-    const t = setTimeout(() => sayWord(word), 350);
+    const t = setTimeout(play, 350);
     return () => clearTimeout(t);
-  }, [word]);
+  }, [play]);
   return (
     <>
       <h2>What did you hear?</h2>
-      <SpeakButton onPlay={() => sayWord(word)} />
+      <SpeakButton onPlay={play} />
       {shown ? (
         <p className="rm-jp md" lang="ja">
-          {word[0]}
+          <J>{ja}</J>
         </p>
       ) : (
         <button className="rm-link" onClick={() => setShown(true)}>
-          Can’t listen now? Show the word
+          Can’t listen now? Show the words
         </button>
       )}
       <Choices
-        options={content.words.map((w) => w[1])}
-        right={word[1]}
+        options={[en, ...wrong]}
+        right={en}
         two
         ja={false}
         onRight={(first) => {
@@ -167,25 +235,34 @@ function Listen({ content, turn, foot, onAnswer }) {
   );
 }
 
+function Explain({ content, foot }) {
+  useEffect(() => foot({ ready: true, message: 'Saved in your Mochi Memo.' }), [foot]);
+  return (
+    <>
+      <h2>Mochi’s note</h2>
+      <NotePage note={content.note} />
+    </>
+  );
+}
+
 function Read({ content, foot, onAnswer }) {
   const [filled, setFilled] = useState(false);
-  const { sentence, gap } = content;
+  const [a, answer, b, en, wrong] = content.fill;
   return (
     <>
       <h2>Fill the gap</h2>
       <div className="rm-card">
         <p className="rm-jp" lang="ja">
-          {sentence[0]} <span className="rm-gap">{filled ? gap[0] : '\u00a0'}</span>{' '}
-          {sentence.slice(2).join(' ')}
+          <J>{a}</J> <span className="rm-gap">{filled ? <J>{answer}</J> : '\u00a0'}</span> <J>{b}</J>
         </p>
-        <p className="rm-en">{content.meaning}</p>
+        <p className="rm-en">{en}</p>
       </div>
       <Choices
-        options={gap}
-        right={gap[0]}
+        options={[answer, ...wrong]}
+        right={answer}
         onRight={(first) => {
           setFilled(true);
-          sayLine(sentence.join(' '));
+          sayLine(`${a} ${answer} ${b}`);
           onAnswer(first);
           foot({ ready: true, tone: 'good', message: cheer() });
         }}
@@ -196,7 +273,7 @@ function Read({ content, foot, onAnswer }) {
 }
 
 function Build({ content, foot, onAnswer }) {
-  const { sentence } = content;
+  const [sentence, en] = content.build;
   const [pool] = useState(() => {
     const p = shuffle(sentence);
     if (p.join() === sentence.join()) p.push(p.shift());
@@ -205,7 +282,6 @@ function Build({ content, foot, onAnswer }) {
   const [picked, setPicked] = useState([]);
   const slipped = useRef(false);
   const right = picked.length === pool.length && picked.map((i) => pool[i]).join() === sentence.join();
-
   const change = (next) => {
     setPicked(next);
     if (next.length < pool.length) foot({ message: 'Tap the pieces in order.' });
@@ -219,20 +295,14 @@ function Build({ content, foot, onAnswer }) {
     }
   };
   useEffect(() => foot({ message: 'Tap the pieces in order.' }), [foot]);
-
   return (
     <>
       <h2>Build the sentence</h2>
-      <p>{content.meaning}</p>
+      <p className="rm-en">{en}</p>
       <div className="rm-tiles top" lang="ja" role="group" aria-label="Your sentence">
         {picked.map((i, at) => (
-          <button
-            key={i}
-            className={right ? 'ok' : ''}
-            disabled={right}
-            onClick={() => change(picked.filter((_, n) => n !== at))}
-          >
-            {pool[i]}
+          <button key={i} className={right ? 'ok' : ''} disabled={right} onClick={() => change(picked.filter((_, n) => n !== at))}>
+            <J>{pool[i]}</J>
           </button>
         ))}
       </div>
@@ -240,7 +310,7 @@ function Build({ content, foot, onAnswer }) {
         {pool.map((piece, i) =>
           picked.includes(i) ? null : (
             <button key={i} onClick={() => change([...picked, i])}>
-              {piece}
+              <J>{piece}</J>
             </button>
           )
         )}
@@ -251,7 +321,8 @@ function Build({ content, foot, onAnswer }) {
 
 function Say({ content, foot }) {
   const [state, setState] = useState('wait');
-  const line = content.sentence.join(' ');
+  const [pieces, en] = content.build;
+  const line = pieces.join(' ');
   useEffect(() => {
     if (state !== 'now') return undefined;
     const t = setTimeout(() => {
@@ -265,15 +336,12 @@ function Say({ content, foot }) {
       <h2>Say it out loud</h2>
       <div className="rm-card">
         <p className="rm-jp" lang="ja">
-          {line}
+          <J>{line}</J>
         </p>
-        <p className="rm-en">{content.meaning}</p>
+        <p className="rm-en">{en}</p>
         <SpeakButton small onPlay={() => sayLine(line)} />
       </div>
-      <button
-        className={`rm-spk${state === 'now' ? ' on' : ''}`}
-        aria-label="Start your turn to speak"
-        disabled={state === 'now'}
+      <button className={`rm-spk${state === 'now' ? ' on' : ''}`} aria-label="Start your turn to speak" disabled={state === 'now'}
         onClick={() => {
           stopSpeaking();
           setState('now');
@@ -281,175 +349,98 @@ function Say({ content, foot }) {
       >
         <Icon name="mic" />
       </button>
-      <p role="status">
-        {state === 'wait'
-          ? 'Tap, then say it'
-          : state === 'now'
-            ? 'Your turn. Say it now!'
-            : 'Want one more go? Tap again.'}
-      </p>
+      <p role="status">{state === 'wait' ? 'Tap, then say it' : state === 'now' ? 'Your turn. Say it now!' : 'Want one more go? Tap again.'}</p>
     </>
   );
 }
 
-const PAD = 560;
-
-function Write({ content, foot }) {
-  const padRef = useRef(null);
-  const inkRef = useRef(null);
-  const [passed, setPassed] = useState(false);
-  const drawing = useRef(null);
-
-  const clear = useCallback(() => {
-    const g = padRef.current.getContext('2d');
-    const dark = document.documentElement.dataset.theme === 'dark';
-    g.clearRect(0, 0, PAD, PAD);
-    g.strokeStyle = dark ? '#5f422c' : '#f0dccb';
-    g.lineWidth = 4;
-    g.setLineDash([14, 14]);
-    g.beginPath();
-    g.moveTo(PAD / 2, 30);
-    g.lineTo(PAD / 2, PAD - 30);
-    g.moveTo(30, PAD / 2);
-    g.lineTo(PAD - 30, PAD / 2);
-    g.stroke();
-    g.setLineDash([]);
-    g.fillStyle = dark ? '#6d4a31' : '#f3d9c2';
-    drawGlyph(g, content.write);
-    if (!inkRef.current) {
-      inkRef.current = document.createElement('canvas');
-      inkRef.current.width = inkRef.current.height = PAD;
-    }
-    inkRef.current.getContext('2d', { willReadFrequently: true }).clearRect(0, 0, PAD, PAD);
-    setPassed(false);
-  }, [content.write]);
-
+/* A chat with one of the kana people */
+function Chat({ content, foot, onAnswer }) {
+  const { talk } = content;
+  const [at, setAt] = useState(1); // the line that waits for an answer
+  const over = at >= talk.length;
+  const line = talk[at - 1].ja;
   useEffect(() => {
-    let alive = true;
-    clear();
-    foot({ message: 'Trace over the pale shape.' });
-    document.fonts
-      .load(GLYPH_FONT, content.write)
-      .then(() => alive && !drawing.current && clear())
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-  }, [clear, foot, content.write]);
-
-  const at = (e) => {
-    const r = padRef.current.getBoundingClientRect();
-    return [((e.clientX - r.left) * PAD) / r.width, ((e.clientY - r.top) * PAD) / r.height];
-  };
-  const stroke = (canvas, from, to, color) => {
-    const g = canvas.getContext('2d');
-    g.strokeStyle = color;
-    g.lineWidth = 38;
-    g.lineCap = 'round';
-    g.beginPath();
-    g.moveTo(...from);
-    g.lineTo(...to);
-    g.stroke();
-  };
-  const move = (to) => {
-    stroke(padRef.current, drawing.current, to, '#ff8a34');
-    stroke(inkRef.current, drawing.current, to, '#000');
-    drawing.current = to;
-  };
-  const lift = () => {
-    if (!drawing.current) return;
-    drawing.current = null;
-    if (passed) return;
-    const result = traceResult(inkRef.current, (g) => drawGlyph(g, content.write), PAD);
-    if (result === 'good') {
-      setPassed(true);
-      foot({ ready: true, tone: 'good', message: 'Lovely writing!' });
-    } else if (result === 'messy')
-      foot({ tone: 'bad', message: 'Stay on the pale shape. Tap Clear to try again.' });
-    else foot({ message: 'Good. Keep tracing the rest.' });
-  };
-
-  return (
-    <>
-      <h2>Trace it with your finger</h2>
-      <canvas
-        ref={padRef}
-        className="rm-pad"
-        width={PAD}
-        height={PAD}
-        role="img"
-        aria-label={`Writing pad for ${content.write}`}
-        onPointerDown={(e) => {
-          e.currentTarget.setPointerCapture(e.pointerId);
-          drawing.current = at(e);
-          move(drawing.current);
-        }}
-        onPointerMove={(e) => drawing.current && move(at(e))}
-        onPointerUp={lift}
-        onPointerCancel={lift}
-      />
-      <div className="rm-row">
-        <button
-          className="rm-btn alt"
-          onClick={() => {
-            clear();
-            foot({ message: 'Trace over the pale shape.' });
-          }}
-        >
-          Clear
-        </button>
-        {!passed && (
-          <button
-            className="rm-link"
-            onClick={() => foot({ ready: true, message: 'You can come back to this one.' })}
-          >
-            Skip writing
-          </button>
-        )}
-      </div>
-    </>
-  );
-}
-
-const GLYPH_FONT = `700 ${PAD * 0.75}px "Zen Maru Gothic"`;
-
-function drawGlyph(g, char) {
-  g.font = `${GLYPH_FONT}, sans-serif`;
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.fillText(char, PAD / 2, PAD / 2 + 20);
-}
-
-function Use({ content, foot, onAnswer }) {
-  const [ja, en] = content.question;
-  useEffect(() => {
-    const t = setTimeout(() => sayLine(ja), 350);
+    foot(over ? { ready: true, tone: 'good', message: 'You had a chat in Japanese!' } : { message: 'What do you say?' });
+    if (over || !line) return undefined;
+    const t = setTimeout(() => sayLine(line), 350);
     return () => clearTimeout(t);
-  }, [ja]);
+  }, [over, line, foot]);
   return (
     <>
-      <h2>Your turn to answer</h2>
-      <div className="rm-ask">
-        <span className="rm-jp md" lang="ja">
-          {ja}
-        </span>
-        <small>{en}</small>
+      <h2>Your turn to talk</h2>
+      <div className="lc">
+        <svg viewBox="-140 -275 280 285" aria-hidden="true">
+          <Kana ch={talk[0].who} pose="" />
+        </svg>
+        <div className="lc-lines">
+          {talk.slice(0, at).map((l, i) => {
+            const mine = Boolean(l.ask);
+            return (
+              <p key={i} className={mine ? 'me' : ''} lang="ja">
+                <span className="rm-jp md">
+                  <J>{mine ? l.ask[0] : l.ja}</J>
+                </span>
+                {!mine && <small lang="en">{l.en}</small>}
+              </p>
+            );
+          })}
+        </div>
       </div>
-      <Choices
-        options={content.replies}
-        right={content.replies[0]}
-        onRight={(first) => {
-          sayLine(content.replies[0]);
-          onAnswer(first);
-          foot({ ready: true, tone: 'good', message: cheer() });
-        }}
-        onWrong={() => foot({ tone: 'bad', message: 'Not quite. Try another one.' })}
-      />
+      {!over && (
+        <>
+          <p className="rm-sub">{talk[at].en}</p>
+          <Choices
+            key={at}
+            options={talk[at].ask}
+            right={talk[at].ask[0]}
+            onRight={(first) => {
+              sayLine(talk[at].ask[0]);
+              onAnswer(first);
+              setTimeout(() => setAt(at + 2 > talk.length ? talk.length : at + 2), 900);
+            }}
+            onWrong={() => foot({ tone: 'bad', message: 'Not quite. Try another one.' })}
+          />
+        </>
+      )}
     </>
   );
 }
 
-const STEP_VIEWS = { Meet, Listen, Read, Build, Say, Write, Use };
+function Write({ content, foot, onNext }) {
+  const [k, setK] = useState(0);
+  const [letter, reading, meaning] = content.letters[k];
+  const more = k < content.letters.length - 1;
+  // a stop can have two letters: the button then goes to the second one first
+  const footer = useCallback(
+    (f) => foot({ ...f, label: more ? 'Next letter' : 'Continue', action: () => (more ? setK((n) => n + 1) : onNext()) }),
+    [foot, more, onNext]
+  );
+  return (
+    <>
+      <h2>
+        Trace{' '}
+        <span className="jp" lang="ja">
+          <J always>{reading ? `{${letter}|${split(reading).map((x) => x[1]).join('')}}` : letter}</J>
+        </span>
+      </h2>
+      {meaning && <p className="rm-en">{meaning}</p>}
+      <TracePad key={letter} letter={letter} foot={footer} />
+    </>
+  );
+}
+
+const STEP_VIEWS = {
+  Flashcards: Cards,
+  Match,
+  Listen,
+  Write,
+  'Mochi Memo': Explain,
+  'Fill the gap': Read,
+  Build,
+  'Say it': Say,
+  Chat,
+};
 
 /* ---------- the end of the lesson ---------- */
 
@@ -459,7 +450,7 @@ function Finish({ city, circle, done }) {
       <>
         <Stamp city={city} />
         <h2>You earned the {CITIES[city].name} stamp</h2>
-        <p>{CITIES[city].goal}: you can do it now.</p>
+        <p>Goal reached: {CITIES[city].goal}</p>
       </>
     );
   }
@@ -470,10 +461,10 @@ function Finish({ city, circle, done }) {
       <h2>{left ? 'Lesson complete' : `“${CITIES[city].circles[circle]}” is complete`}</h2>
       <p>
         {left
-          ? `${left} more ${left === 1 ? 'lesson' : 'lessons'} in this circle.`
+          ? `${left} more ${left === 1 ? 'lesson' : 'lessons'} at this stop.`
           : circle === CIRCLES - 1
             ? 'Only the city review is left. Mochi is ready.'
-            : 'Mochi can hop along the dots to the next circle.'}
+            : 'Mochi can hop along the dots to the next stop.'}
       </p>
     </>
   );
@@ -483,12 +474,12 @@ function Finish({ city, circle, done }) {
    onDone saves the lesson as soon as it ends; onFinish(another) leaves the end screen. */
 export function LessonPlayer({ city, circle, lesson, isNew, tour, doneBefore, onClose, onDone, onFinish }) {
   const review = circle === REVIEW;
-  const names = review ? REVIEW_STEPS : LESSON_STEPS;
+  const names = review ? REVIEW_STEPS : LESSON_STEPS[lesson];
   const steps = useMemo(
     () =>
       names.map((name, i) => ({
         name,
-        content: lessonContent(city, review ? i : circle, review ? 0 : lesson)
+        content: lessonContent(city, review ? i : circle, review ? 3 : lesson),
       })),
     [names, city, circle, lesson, review]
   );
@@ -561,10 +552,9 @@ export function LessonPlayer({ city, circle, lesson, isNew, tour, doneBefore, on
               ) : (
                 <>
                   <span className="rm-wide">{CITIES[city].circles[circle]}: </span>
-                  {lessonTitle(city, circle, lesson)}
+                  {KINDS[lesson]}
                 </>
               )}
-              {!review && steps[0].content.sample && <em className="rm-sample">Sample</em>}
             </span>
             <span>{finished ? 'Done' : review ? `${i + 1} of ${steps.length}` : step.name}</span>
           </div>
@@ -574,6 +564,7 @@ export function LessonPlayer({ city, circle, lesson, isNew, tour, doneBefore, on
             ))}
           </div>
         </div>
+        <RomajiSwitch />
       </header>
       <div className="rm-body">
         <div key={i}>

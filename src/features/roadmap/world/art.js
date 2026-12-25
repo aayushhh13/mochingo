@@ -692,7 +692,7 @@ const bench = (k, x, z, c) => {
   k.box('wood', LT, x, 0.4, z, 1.7, 0.1, 0.62);
   if (c) k.box('cloth', c, x, 0.49, z, 1.2, 0.04, 0.68);
 };
-function house(k, kind, roof, snow) {
+function house(k, kind, roof, snow, shop) {
   const w = [6, 6.6, 6, 5.6, 5.8][kind],
     d = 4.1,
     h = 2.7,
@@ -754,7 +754,7 @@ function house(k, kind, roof, snow) {
       crate(b, x, f + 1.05, c, 0, -0.02);
     });
     for (const x of [-2, -0.7, 0.7, 2]) lantern(b, x, h - 1.28, f + 1.35, 0.8);
-    b.board('市場', 0, h + 0.05, f + 0.62, 2.3, 0.85, '#f6e7c5', '#3a2013');
+    if (!shop) b.board('市場', 0, h + 0.05, f + 0.62, 2.3, 0.85, '#f6e7c5', '#3a2013');
   } else {
     const s = w / 3;
     if (kind !== 4) for (const x of [-s, s]) win(b, x, 0.95, f, s - 0.55, 1.15, 5);
@@ -773,13 +773,13 @@ function house(k, kind, roof, snow) {
         0.01,
       );
     for (const y of [0.55, 1, 1.45]) b.box('wood', MD, 0, y, f + 0.07, s - 0.3, 0.04, 0.05, [0, 0, 0], 0.01);
-    const n = ['', '学', '茶', '音', '書'][kind],
+    const n = shop ? '' : ['', '学', '茶', '音', '書'][kind],
       c = ['', '#2f5a86', '#b83a2c', '#5d3f7a', '#2e3338'][kind];
     for (let i = 0; i < 3; i++)
       b.flag(i === 1 ? n : '', -0.55 + i * 0.55, 2.02, f + 0.98, 0.53, 0.72, c, '#fff', true, 1);
   }
   if (kind === 1) {
-    b.board('学校', -w / 3, 2.62, f + 1.0, 1.6, 0.62, '#f6e7c5', '#3a2013');
+    if (!shop) b.board('学校', -w / 3, 2.62, f + 1.0, 1.6, 0.62, '#f6e7c5', '#3a2013');
     const t = b.at(0, h + 1.25, 0.2);
     t.box('plaster', wall, 0, 0, 0, 1.7, 1.9, 1.7);
     for (const a of [-1, 1])
@@ -861,7 +861,7 @@ function house(k, kind, roof, snow) {
         0.01,
       );
     for (let i = 0; i < 6; i++) lantern(b, -w / 2 + 0.45 + (i * (w - 0.9)) / 5, h - 1.05, f + 1.12, 0.85);
-    b.board('音楽', -w / 3, h + 0.2, f + 0.95, 1.6, 0.62, '#5d3f7a', '#fff4d6');
+    if (!shop) b.board('音楽', -w / 3, h + 0.2, f + 0.95, 1.6, 0.62, '#5d3f7a', '#fff4d6');
     const X = w / 2 + 0.75,
       Z = f + 1.2;
     for (const s of [-1, 1]) k.beam('wood', DK, [X + s * 0.42, 0, Z], [X + s * 0.42, 1.1, Z], 0.1);
@@ -2034,6 +2034,10 @@ function train(n = 3, boat) {
 }
 
 export {
+  hip,
+  gable,
+  win,
+  lantern,
   V,
   PI,
   clamp,

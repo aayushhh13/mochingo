@@ -38,10 +38,39 @@ const KANA = {
   さ: { fill: '#ffb3c0', eyes: [-24, 26, -128] },
   く: { fill: '#8fd6c2', eyes: [-26, 20, -124], hand: 'translate(-34 34)' },
   ら: { fill: '#ffd257', eyes: [-24, 26, -108] },
+  // shopkeepers and friends on the roadmap
+  ぺ: { fill: '#8fd6c2', eyes: [-30, 10, -152] },
+  ほ: { fill: '#ffb3c0', eyes: [-26, 22, -122] },
+  つ: { fill: '#9ec9ef', eyes: [-30, 18, -176] },
+  け: { fill: '#ffd257', eyes: [-26, 22, -122] },
+  ば: { fill: '#c3a6e6', eyes: [-26, 22, -122] },
+  ゆ: { fill: '#f0647c', eyes: [-26, 22, -122] },
+  と: { fill: '#a5cf6a', eyes: [-26, 22, -122] },
+  い: { fill: '#ff9a52', eyes: [-26, 22, -122] },
+  れ: { fill: '#8fd6c2', eyes: [-26, 22, -122] },
+  り: { fill: '#ffb3c0', eyes: [-26, 22, -122] },
+  ね: { fill: '#9ec9ef', eyes: [-26, 22, -122] },
+  き: { fill: '#ffd257', eyes: [-26, 22, -122] },
+  ま: { fill: '#c3a6e6', eyes: [-26, 22, -122] },
+  わ: { fill: '#f0647c', eyes: [-26, 22, -122] },
+  て: { fill: '#a5cf6a', eyes: [-26, 22, -122] },
+  だ: { fill: '#ff9a52', eyes: [-26, 22, -122] },
+  が: { fill: '#8fd6c2', eyes: [-26, 22, -122] },
+  す: { fill: '#ffb3c0', eyes: [-26, 22, -122] },
+  そ: { fill: '#9ec9ef', eyes: [-26, 22, -122] },
+  も: { fill: '#ffd257', eyes: [-26, 22, -122] },
+  で: { fill: '#c3a6e6', eyes: [-26, 22, -122] },
+  し: { fill: '#f0647c', eyes: [-26, 22, -122] },
+  た: { fill: '#a5cf6a', eyes: [-26, 22, -122] },
+  う: { fill: '#ff9a52', eyes: [-26, 22, -122] },
+  み: { fill: '#8fd6c2', eyes: [-26, 22, -122] },
+  は: { fill: '#ffb3c0', eyes: [-26, 22, -122] },
+  こ: { fill: '#9ec9ef', eyes: [-26, 22, -122] },
 };
+export const FACES = Object.keys(KANA).join('');
 
 /* One hiragana with eyes, hands and legs. It stands on (0, 0). */
-function Kana({ ch, pose, i = 0 }) {
+export function Kana({ ch, pose, i = 0 }) {
   const { fill, eyes, hand } = KANA[ch];
   const [a, b, y] = eyes;
   return (

@@ -1,9 +1,11 @@
 /* Builds the town of one city: streets, houses, ten circles and the dots between them. */
 import * as T from 'three';
-import { CITIES } from '../data/cities.js';
+import { CITIES, CITY_DONE, CITY_LESSONS, LESSONS, QUEST_AT, REVIEW } from '../data/cities.js';
+import { LANDMARK, TOWN_SIZE } from './marks.js';
+import { PLAN } from './plans.js';
+import { emblem, lighthouse } from './shops.js';
 import {
   Bag,
-  MARK,
   PI,
   PLANT,
   barrel,
@@ -154,8 +156,7 @@ const segd = (x, z, a, b) => {
     t = clamp(((x - a[0]) * u + (z - a[1]) * v) / (u * u + v * v || 1));
   return Math.hypot(x - a[0] - u * t, z - a[1] - v * t);
 };
-const ZR = -24.6,
-  SCL = [0.86, 0.8, 0.92, 0.95, 0.8, 0.66, 0.98, 0.66, 0.76, 0.94, 0.86, 0.92];
+const ZR = -24.6;
 const TINT = {
   snow: ['#f4f9ff', '#dfeaf6', '#e8ebf2', '#dcd9e2'],
   fall: ['#c9c04f', '#a3a83f', '#ecd7a0', '#ecd9bb'],
@@ -169,53 +170,150 @@ const ROOFS = [
   ['#58a591', '#d9775a', '#5f93b8', '#8288a0', '#c98a4b'],
 ];
 const COLR = { on: '#ff8a34', off: '#e9d9c3', ink: '#4a2312' };
-function face(x, k, st, n) {
+/* The outline of a stepping stone, seen from above: distance from the middle for each angle */
+const block = (n, w, h) => (a) => 1 / (Math.abs(Math.cos(a) / w) ** n + Math.abs(Math.sin(a) / h) ** n) ** (1 / n);
+const SHAPE = {
+  circle: () => 1,
+  square: block(9, 0.94, 0.94),
+  wide: block(9, 1.16, 0.84),
+  koban: block(2, 1.18, 0.88),
+  lantern: block(3.2, 0.96, 1.02),
+  hex: (a) => Math.cos(PI / 6) / Math.cos((((a % (PI / 3)) + PI / 3) % (PI / 3)) - PI / 6) / 0.93,
+  star: (a) => 0.92 + 0.17 * Math.cos(5 * (a - PI / 2)),
+  flower: (a) => 0.84 + 0.22 * Math.abs(Math.cos(2.5 * (a - PI / 2))),
+  maple: (a) => 0.78 + 0.32 * Math.abs(Math.cos(2.5 * (a - PI / 2))) ** 1.6,
+  snow: (a) => 0.95 + 0.13 * Math.cos(6 * (a - PI / 2)),
+  apple: (a) => 1.02 - 0.22 * Math.exp(-(((a - PI / 2) / 0.3) ** 2)) - 0.06 * Math.exp(-(((a + PI / 2) / 0.3) ** 2)),
+  leaf: (a) => block(1.55, 1.28, 0.92)(a - 0.45),
+  paw: () => 0.92,
+  stone: (a) => 0.98 + 0.06 * Math.sin(3 * a + 1) + 0.05 * Math.sin(5 * a),
+};
+const outline = (shape, R) =>
+  Array.from({ length: 72 }, (_, i) => {
+    const a = (i / 72) * PI * 2 - PI,
+      r = SHAPE[shape](a) * R;
+    return [Math.cos(a) * r, Math.sin(a) * r];
+  });
+const SPAN = 1.32; // the picture covers this many times the radius
+function face(x, k, st, n, shape) {
+  const rv = k === REVIEW,
+    path = (R) => {
+      x.beginPath();
+      outline(shape, (128 / SPAN) * R).forEach(([a, b], i) => x[i ? 'lineTo' : 'moveTo'](128 + a, 128 - b));
+      x.closePath();
+    };
   x.clearRect(0, 0, 256, 256);
-  x.fillStyle = '#fffaf0';
-  x.beginPath();
-  x.arc(128, 128, 126, 0, 7);
+  x.fillStyle = st === 'done' ? COLR.on : rv ? '#f2c14e' : COLR.off;
+  x.fillRect(0, 0, 256, 256);
+  path(0.86);
+  x.fillStyle = st === 'done' ? '#ff9a52' : st === 'now' ? '#ffd257' : rv ? '#fbe3a4' : '#f7ecdc';
   x.fill();
-  const rv = k === 9;
-  x.lineWidth = 25;
-  x.lineCap = 'butt';
-  const q = rv ? 1 : 6;
-  for (let i = 0; i < q; i++) {
-    const a = -PI / 2 + (i * PI * 2) / q,
-      g2 = rv ? 0 : 0.09;
-    x.strokeStyle = i < n ? COLR.on : rv ? '#f2c14e' : COLR.off;
-    x.beginPath();
-    x.arc(128, 128, 108, a + g2, a + (PI * 2) / q - g2);
-    x.stroke();
-  }
-  x.fillStyle = st === 'done' ? '#ff9a52' : st === 'now' ? '#ffd257' : rv ? '#fbe3a4' : '#f1e5d3';
-  x.beginPath();
-  x.arc(128, 128, 86, 0, 7);
-  x.fill();
-  x.fillStyle = st === 'far' && !rv ? '#8d735f' : COLR.ink;
-  x.strokeStyle = x.fillStyle;
+  x.lineWidth = 5;
+  x.strokeStyle = st === 'far' && !rv ? '#fffaf0' : '#fff';
+  x.stroke();
+  x.fillStyle = x.strokeStyle = st === 'far' && !rv ? '#8d735f' : COLR.ink;
   if (st === 'done') {
-    x.lineWidth = 20;
+    x.lineWidth = 19;
     x.lineCap = x.lineJoin = 'round';
     x.beginPath();
-    x.moveTo(90, 130);
-    x.lineTo(118, 158);
-    x.lineTo(168, 100);
+    x.moveTo(96, 130);
+    x.lineTo(120, 153);
+    x.lineTo(162, 104);
     x.stroke();
   } else {
-    x.font = '900 112px Nunito,sans-serif';
+    x.font = '900 82px Nunito,sans-serif';
     x.textAlign = 'center';
     x.textBaseline = 'middle';
-    x.fillText(k + 1, 128, 136);
+    x.fillText(rv ? '★' : k + 1, 128, rv ? 132 : 120);
+    if (!rv)
+      for (let i = 0; i < LESSONS; i++) {
+        x.beginPath();
+        x.arc(128 + (i - (LESSONS - 1) / 2) * 24, 172, 8.5, 0, 7);
+        x.fillStyle = i < n ? COLR.on : '#fffaf0';
+        x.fill();
+        x.lineWidth = 4;
+        x.strokeStyle = st === 'far' ? '#c9b39d' : COLR.ink;
+        x.stroke();
+      }
   }
+}
+function stone(shape, R, gold) {
+  const flat = new T.Shape(outline(shape, R).map(([a, b]) => new T.Vector2(a, b))),
+    rim = new T.Shape(outline(shape, R + 0.14).map(([a, b]) => new T.Vector2(a, b))),
+    top = new T.ShapeGeometry(flat).rotateX(-PI / 2),
+    p = top.attributes.position,
+    uv = top.attributes.uv;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, 0.5 + p.getX(i) / (2 * SPAN * R), 0.5 - p.getZ(i) / (2 * SPAN * R));
+  const side = new T.Group(),
+    slab = (s, h, y, c) => {
+      const m = new T.Mesh(new T.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }).rotateX(-PI / 2), new T.MeshLambertMaterial({ color: c }));
+      m.position.y = y;
+      m.receiveShadow = true;
+      side.add(m);
+    };
+  slab(flat, 0.28, 0, gold ? '#e2a23a' : '#d9b98f');
+  slab(rim, 0.09, -0.04, '#8a5f3c');
+  if (shape === 'paw')
+    [-0.95, -0.33, 0.33, 0.95].forEach((a, i) => {
+      const m = new T.Mesh(new T.CylinderGeometry(R * 0.23, R * 0.25, 0.22, 18), new T.MeshLambertMaterial({ color: '#d9b98f' }));
+      m.position.set(Math.sin(a) * R * 1.18, 0.1, -Math.cos(a) * R * (i % 3 ? 1.16 : 1.1));
+      side.add(m);
+    });
+  if (shape === 'apple') {
+    const m = new T.Mesh(new T.SphereGeometry(0.34, 12, 8), new T.MeshLambertMaterial({ color: '#6cb844' }));
+    m.scale.set(1.3, 0.35, 0.6);
+    m.position.set(0.3, 0.2, -R * 1.02);
+    m.rotation.y = 0.5;
+    side.add(m);
+  }
+  return [top, side];
+}
+/* ---------- where the side quests live ----------
+   Each quest gets a building that fits it, spread along the road in the order they open. The
+   building is marked with its sign and figure: [kind, x, z, { sign, art }] */
+function settle(quests, lots, big, where, at) {
+  const num = (l) => typeof l[0] === 'number',
+    fits = ([k]) => (l) =>
+      k === 'stall' ? l[0] === 't' || (l[0] === 'w' && !big)
+      : k === 'station' ? l[0] === 's'
+      : k === 'mark' ? l[0] === 'm'
+      : k === 'tower' ? l[0] === 'w' || (num(l) && !lots.some((o) => o[0] === 'w'))
+      : num(l),
+    goal = QUEST_AT.map((i) => (at[i] + at[i + 1]) / 2),
+    lists = quests.map((q) => lots.filter(fits(q)));
+  let best = 1e9,
+    pick = null;
+  for (const a of lists[0])
+    for (const b of lists[1])
+      for (const c of lists[2]) {
+        if (a === b || b === c || a === c) continue;
+        const cost = [a, b, c].reduce((n, l, i) => n + Math.abs(where(l) - goal[i]) ** 1.5, 0);
+        if (cost < best) [best, pick] = [cost, [a, b, c]];
+      }
+  pick.forEach((l, i) => {
+    const [k, , , text, art] = quests[i];
+    if (typeof k === 'number' && l[0] !== k) {
+      const twin = lots.find((o) => o[0] === k);
+      if (twin) twin[0] = l[0]; // the two houses change places
+      l[0] = k;
+    }
+    if (k === 'tower') l[0] = 'w';
+    if (k === 'light') l[0] = 'l';
+    if (k === 'stall') l[0] = 't';
+    l[3] = { text, art };
+  });
+  return pick;
 }
 /* ---------- a town ---------- */
 function town(c) {
   const s = CITIES[c],
     th = s.theme,
-    mir = c % 6 > 2 ? -1 : 1,
-    lay = LAY[c % 3],
+    own = PLAN[s.name],
+    mir = !own && c % 6 > 2 ? -1 : 1,
+    lay = own || LAY[c % 3],
+    wet = lay.pond !== false,
     snow = th === 'snow',
-    big = [5, 8, 10].includes(c),
+    big = ['Tokyo', 'Osaka', 'Fukuoka', 'Nagoya', 'Sapporo'].includes(s.name),
     o = new T.Group(),
     B = new Bag(c + 3),
     K = kit(B),
@@ -235,9 +333,18 @@ function town(c) {
       b = rp[i];
     return [mix(a[0], b[0], k), mix(a[1], b[1], k), Math.atan2(b[0] - a[0], b[1] - a[1])];
   };
-  const at = [...Array(10)].map((_, i) => 1.6 + ((LEN - 1.6) * i) / 9),
+  const at = [...Array(REVIEW + 1)].map((_, i) => 1.8 + ((LEN - 1.8) * i) / REVIEW),
     RW = 1.95;
   const lots = lay.h.map(([k, x, z]) => [k, x * mir, z]),
+    homes = settle(s.quests, lots, big, (l) => {
+      let best = 1e9,
+        t = 0;
+      for (let i = 1; i < rp.length; i++) {
+        const d = Math.hypot(rp[i][0] - l[1], rp[i][1] - l[2]);
+        if (d < best) [best, t] = [d, L2[i]];
+      }
+      return t;
+    }, at),
     paths = [
       ...(lay.x || []).map((p) => round(p, 1.5).map(f1)),
       ...lots
@@ -285,9 +392,9 @@ function town(c) {
   const land = (x, z) => {
     const w = (noise(x * 0.28 + c, z * 0.28) - 0.5) * 2,
       m = x * mir,
-      side = m + 18.6 + w,
+      side = lay.dry ? 9 : m + 18.6 + w,
       bot = 25.4 - z + w,
-      pond = (Math.hypot((x - px0) / 4.3, (z - pz0) / 1.8) - 1) * 2 + w * 0.2;
+      pond = !wet ? 9 : (Math.hypot((x - px0) / 4.3, (z - pz0) / 1.8) - 1) * 2 + w * 0.2;
     return Math.max(Math.min(side, bot, pond), 2 - Math.abs(z - ZR) * 0.9);
   };
   const hill = (x, z) =>
@@ -307,23 +414,29 @@ function town(c) {
       if (land(x, z) > 0.6 && free(x, z, q)) add(x, z, q, 1, f);
     };
   /* buildings first, then the small things around them */
-  for (const [k, x, z] of lots) {
+  for (const [k, x, z, shop] of lots) {
     if (k === 's') add(x, z - 4.6, 3, 0.88, (q) => station(q, s.kanji, s.name, snow));
-    else if (k === 'm') add(x, z - 5.5, 4.2, SCL[c], (q) => MARK[c](q, snow));
+    else if (k === 'm') add(x, z - 5.7, 4.2, TOWN_SIZE[s.mark] || 0.84, (q) => LANDMARK[s.mark](q, snow));
+    else if (k === 'l') add(x, z - 5.2, 2.6, 1, (q) => lighthouse(q, snow));
     else if (k === 't')
-      add(x, z - 3.9, 2.3, 0.9, (q) => stall(q, ['#e2452f', '#2f8f86', '#3b7fb8'][c % 3], snow));
+      add(x, z - 3.9, 2.3, 0.9, (q) => {
+        stall(q, ['#e2452f', '#2f8f86', '#3b7fb8'][c % 3], snow);
+        if (shop) emblem(q, shop, 2.42, 0.95, snow);
+      });
     else if (k === 'w') {
       if (big) add(x, z - 5.2, 2.4, 0.86, (q) => tower(q, 9.5, '#dfe6ee', 'ホテル'));
       else add(x, z - 4.6, 2.3, 0.9, (q) => stall(q, '#f0a93c', snow));
     } else
-      add(x, z - 4.95, 3.7, k === 3 ? 0.8 : 0.88, (q) =>
+      add(x, z - 4.95, 3.7, k === 3 ? 0.8 : 0.88, (q) => {
         house(
           q,
           k,
           th === 'palm' ? ['#e08a62', '#d67c55', '#e6946b', '#db8259', '#d67c55'][k] : ROOFS[c % 3][k],
           snow,
-        ),
-      );
+          shop && shop.text,
+        );
+        if (shop) emblem(q, shop, 3.08, 2.75, snow);
+      });
   }
   const bits = [
     (k) => post(k, 0, 0),
@@ -349,7 +462,7 @@ function town(c) {
     prop(x + 3.5, z - 2.7, 0.85, bits[(i + c) % 7]);
     prop(x + 4.6, z - 2.8, 0.75, bits[(i + c + 3) % 7]);
   });
-  for (let i = 0; i < 9; i += 2) {
+  for (let i = 0; i < REVIEW; i++) {
     const [x, z, a] = on((at[i] + at[i + 1]) / 2);
     const sd2 = Math.sin(a) > 0 ? 1 : -1;
     prop(x + Math.cos(a) * 3 * sd2, z - Math.sin(a) * 3 * sd2, 0.7, (q) => lamp(q, 0, 0));
@@ -383,7 +496,8 @@ function town(c) {
   }
   for (let i = 0; i < 112; i++) K.box('wood', '#8f6f55', -56 + i, 0.3, ZR, 0.36, 0.12, 2.1);
   for (const q of [-0.62, 0.62]) K.box('paint', '#aab2ba', 0, 0.4, ZR + q, 112, 0.13, 0.12);
-  {
+  lay.extra?.(K, H, (x, z, q) => foot.push([x, z, q]));
+  if (wet) {
     const k = K.at(px0, 0, pz0),
       N = 10,
       y = (t) => -0.1 + 1.25 * Math.sin(t * PI);
@@ -408,7 +522,7 @@ function town(c) {
     for (const z of [24.8, 26.4, 28])
       for (const e of [-0.8, 0.8]) K.cyl('wood', '#7d5638', 5.2 * mir + e, -1.6, z, 0.13, 0.13, 2.1, 7);
   }
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < (lay.dry ? 0 : 26); i++) {
     const z = -18 + i * 1.4,
       x = -16.7 * mir + (noise(z * 0.35, c) - 0.5);
     if (roadD(x, z) < 0.5) continue;
@@ -553,23 +667,16 @@ function town(c) {
   /* the ten circles and the dotted line between them */
   const stops = at.map((t, i) => {
     const [x, z] = on(t),
-      R = i === 9 ? 2 : 1.72,
+      R = i === REVIEW ? 2.15 : 1.86,
       g2 = new T.Group(),
       [cv, cx] = mk(256, 256),
       tx = new T.CanvasTexture(cv);
     tx.colorSpace = T.SRGBColorSpace;
     tx.anisotropy = 8;
-    const top = new T.Mesh(
-      new T.CircleGeometry(R, 40).rotateX(-PI / 2),
-      new T.MeshLambertMaterial({ map: tx }),
-    );
+    const [tg, e] = stone(s.shape, R, i === REVIEW),
+      top = new T.Mesh(tg, new T.MeshLambertMaterial({ map: tx }));
     top.position.y = 0.29;
     top.receiveShadow = true;
-    const b = new Bag(1),
-      k = kit(b);
-    k.cyl('paint', i === 9 ? '#e2a23a' : '#d9b98f', 0, -0.05, 0, R + 0.02, R + 0.14, 0.33, 40);
-    k.cyl('paint', '#8a5f3c', 0, -0.06, 0, R + 0.2, R + 0.2, 0.1, 40);
-    const e = b.build();
     g2.add(top, e);
     const bl = blob(R * 2.9);
     bl.position.y = 0.03;
@@ -580,7 +687,7 @@ function town(c) {
   });
   const dg = new T.CylinderGeometry(0.24, 0.27, 0.12, 12),
     dl = [];
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < REVIEW; i++) {
     const a = at[i] + stops[i].R + 0.5,
       b = at[i + 1] - stops[i + 1].R - 0.5,
       m = Math.max(2, Math.round((b - a) / 0.92));
@@ -600,12 +707,12 @@ function town(c) {
   o.add(beam);
   let leg = 0;
   const paint = (done) => {
-    leg = Math.min(8, Math.floor(done / 6));
+    leg = Math.min(REVIEW - 1, Math.floor(done / LESSONS));
     stops.forEach((q, i) => {
-      const n2 = i === 9 ? (done > 54 ? 1 : 0) : clamp(done - i * 6, 0, 6),
-        full = i === 9 ? n2 === 1 : n2 === 6,
-        st = full ? 'done' : done >= i * 6 ? 'now' : 'far';
-      face(q.cx, i, st, n2);
+      const n2 = i === REVIEW ? (done > CITY_LESSONS ? 1 : 0) : clamp(done - i * LESSONS, 0, LESSONS),
+        full = i === REVIEW ? n2 === 1 : n2 === LESSONS,
+        st = full ? 'done' : done >= i * LESSONS ? 'now' : 'far';
+      face(q.cx, i, st, n2, s.shape);
       q.tx.needsUpdate = true;
       q.g.scale.y = st === 'far' ? 0.55 : 1;
     });
@@ -613,7 +720,7 @@ function town(c) {
       dots.setColorAt(
         i,
         new T.Color(
-          d[0] < Math.floor(done / 6) && done >= (d[0] + 1) * 6
+          done >= (d[0] + 1) * LESSONS
             ? '#ff8a34'
             : d[0] === leg
               ? '#ffffff'
@@ -622,10 +729,10 @@ function town(c) {
       ),
     );
     dots.instanceColor.needsUpdate = true;
-    const k = stops[clamp(Math.floor(done / 6), 0, 9)];
+    const k = stops[clamp(Math.floor(done / LESSONS), 0, REVIEW)];
     beam.position.x = k.x;
     beam.position.z = k.z;
-    beam.visible = done >= 0 && done < 55;
+    beam.visible = done >= 0 && done < CITY_DONE;
     beam.userData.R = k.R;
   };
   /* things that move */
@@ -653,36 +760,71 @@ function town(c) {
     o.add(b);
     return b;
   });
-  const ppl = [
+  /* People stroll around the dots between two stops: up one side of the road, a short rest,
+     and back down the other side. Two friends on one loop always stay half a loop apart. */
+  const LANE = 1.02,
+    clear = ([x, z]) => stops.every((q) => Math.hypot(q.x - x, q.z - z) > q.R + 0.6);
+  const loops = (small ? [0, 2, 4] : [0, 1, 3, 4]).map((g2, n) => {
+    const mid = (at[g2] + at[g2 + 1]) / 2,
+      bend = (v) => Math.sign(v) * Math.sqrt(Math.abs(v)),
+      path = (half) =>
+        Array.from({ length: 121 }, (_, i) => {
+          const a = (i / 120) * PI * 2,
+            [x, z, b] = on(mid + half * bend(Math.cos(a))),
+            e = LANE * bend(Math.sin(a));
+          return [x + Math.cos(b) * e, z - Math.sin(b) * e];
+        }),
+      D = [0];
+    let half = (at[1] - at[0]) / 2 - 2.5;
+    while (half > 1.4 && !path(half).every(clear)) half -= 0.2; // never over a stepping stone
+    const P = path(half);
+    for (let i = 1; i < P.length; i++) D.push(D[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+    const len = D.at(-1),
+      find = (d) => {
+        d = ((d % len) + len) % len;
+        let i = 1;
+        while (i < 120 && D[i] < d) i++;
+        const k = (d - D[i - 1]) / (D[i] - D[i - 1] || 1);
+        return [mix(P[i - 1][0], P[i][0], k), mix(P[i - 1][1], P[i][1], k), i - 1 + k];
+      },
+      /* the same place, but right at the edge of the road */
+      edge = (i) => {
+        const a = (i / 120) * PI * 2,
+          [x, z, b] = on(mid + half * bend(Math.cos(a))),
+          e = Math.sin(a) >= 0 ? 1.8 : -1.8;
+        return [x + Math.cos(b) * e, z - Math.sin(b) * e];
+      };
+    return { marks: [on(mid - half), on(mid), on(mid + half)], edge, find, len, time: n * 3.1, back: 0, who: n % 2 || small ? [0] : [0, 0.5], dir: n % 2 ? -1 : 1 };
+  });
+  const LOOKS = [
     ['#e2452f', '#2b1c16'],
     ['#3b7fb8', '#4a2f20'],
     ['#f0b43c', '#2b1c16'],
     ['#8a6bb0', '#9a9490'],
     ['#2f9a86', '#3a241a'],
     ['#f08fae', '#2b1c16'],
-  ]
-    .slice(0, small ? 4 : 6)
-    .map(([a, b], i, l) => {
-      const g2 = folk(a, b, i);
-      g2.scale.setScalar(0.98 + hash(i, 2) * 0.12);
-      return {
-        g: g2,
-        s: mv(g2, 1.15),
-        p: (LEN * (i + 0.4)) / l.length,
-        v: (0.55 + hash(i, 5) * 0.5) * (i % 2 ? 1 : -1),
-        w: 0,
-      };
-    });
+  ];
+  const ppl = loops.flatMap((l) => l.who.map((part) => ({ l, part }))).map((q, i) => {
+    const g2 = folk(...LOOKS[i % 6], i);
+    g2.scale.setScalar(0.98 + hash(i, 2) * 0.12);
+    return { ...q, g: g2, s: mv(g2, 1.15), new: true };
+  });
   const T0 = c * 7;
+  /* the side quests stand over their buildings */
+  const TALL = { t: 4.5, w: 6, l: 7.9, s: 4.3, m: 5.2 },
+    spots = homes.map((l) => [l[1], TALL[l[0]] ?? 5.4, l[2] - (l[0] === 'm' ? 5 : 3.4)]);
   return {
     o,
     on,
     at,
     stops,
+    spots,
+    people: ppl.map((q) => q.g.position),
+    blocks: foot,
     mir,
     LEN,
     paint,
-    step(t, dt) {
+    step(t, dt, guest) {
       const X = (((t + T0) * 7.5) % 150) - 70;
       tr.position.set(X, 0.5, ZR);
       ts.position.set(X - (small ? 4.3 : 6.4), 0.6, ZR + 0.35);
@@ -702,25 +844,40 @@ function town(c) {
         );
       });
       dots.instanceMatrix.needsUpdate = true;
+      /* half a loop: a rest of 1.6 seconds, then a walk that starts and stops softly */
+      for (const l of loops) {
+        const near = guest && l.marks.some((m) => Math.hypot(guest.x - m[0], guest.z - m[1]) < 5.6);
+        l.back += clamp((near ? 1 : 0) - l.back, -dt, dt * 1.8); // make room for Mochi
+        if (l.back < 0.05) l.time += dt;
+      }
       for (const q of ppl) {
-        q.w -= dt;
-        if (q.w < 0 && hash(Math.floor(t * 3), q.p) < 0.006) q.w = 2 + hash(q.p, 3) * 3;
-        if (q.w <= 0) q.p += q.v * dt;
-        if (q.p < 0.5 || q.p > LEN - 3) {
-          q.v *= -1;
-          q.p = clamp(q.p, 0.5, LEN - 3);
+        const { l } = q,
+          walk = l.len / 2 / 1.05,
+          turn = 1.6 + walk,
+          n = Math.floor(l.time / turn),
+          u = Math.max(0, l.time - n * turn - 1.6) / walk,
+          soft = 0.12,
+          e = u < soft ? (u * u) / (2 * soft) : u > 1 - soft ? 1 - soft - ((1 - u) * (1 - u)) / (2 * soft) : u - soft / 2,
+          d = l.dir * l.len * (n / 2 + e / (1 - soft) / 2 + q.part),
+          [x, z, place] = l.find(d),
+          [x2, z2] = l.find(d + 0.35 * l.dir),
+          on2 = u > 0 && u < 1 && l.back < 0.05 ? Math.min(1, u * 9, (1 - u) * 9) : 0;
+        let X2 = x,
+          Z2 = z;
+        if (l.back > 0) {
+          const [ex, ez] = l.edge(place),
+            k = l.back * l.back * (3 - 2 * l.back);
+          X2 = mix(x, ex, k);
+          Z2 = mix(z, ez, k);
         }
-        const [x, z, a] = on(q.p),
-          d = q.v > 0 ? 1 : -1,
-          e = 2.35 * d,
-          X2 = x + Math.cos(a) * e,
-          Z2 = z - Math.sin(a) * e;
-        q.g.position.set(X2, q.w <= 0 ? Math.abs(Math.sin(t * 7 + q.p)) * 0.07 : 0, Z2);
+        const foot2 = d * 3.4;
+        q.g.position.set(X2, Math.abs(Math.sin(foot2)) * 0.06 * on2, Z2);
         q.s.position.set(X2, 0.06, Z2);
-        const ta = q.w > 0 ? 0 : a + (d < 0 ? PI : 0);
-        let df = ((((ta - q.g.rotation.y + PI) % (2 * PI)) + 2 * PI) % (2 * PI)) - PI;
-        q.g.rotation.y += df * Math.min(1, dt * 7);
-        q.g.rotation.z = q.w <= 0 ? Math.sin(t * 7 + q.p) * 0.05 : 0;
+        const ta = Math.atan2(x2 - x, z2 - z),
+          df = ((((ta - q.g.rotation.y + PI) % (2 * PI)) + 2 * PI) % (2 * PI)) - PI;
+        q.g.rotation.y += q.new ? df : df * (1 - Math.exp(-dt * 6));
+        q.new = false;
+        q.g.rotation.z = Math.sin(foot2) * 0.035 * on2;
       }
     },
   };

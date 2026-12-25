@@ -2,7 +2,7 @@
 import React from 'react';
 import { CIRCLES, CITIES, CITY_DONE, LESSONS, REVIEW, circleOf } from './data/cities.js';
 
-const PICTURES = Object.values(
+export const PICTURES = Object.values(
   import.meta.glob('../../assets/roadmap/city-*.webp', { eager: true, query: '?url', import: 'default' })
 );
 
@@ -39,9 +39,9 @@ export function RoadmapCard({ id, road, onOpen, prefetch }) {
               ? 'You earned this city’s stamp.'
               : circle === REVIEW
                 ? 'Only the city review is left.'
-                : `You’re on circle ${circle + 1}, “${circles[circle]}”, with ${left} ${left === 1 ? 'lesson' : 'lessons'} to go.`}
+                : `You’re at stop ${circle + 1}, “${circles[circle]}”, with ${left} ${left === 1 ? 'lesson' : 'lessons'} to go.`}
         </p>
-        <div className="d-dots" role="img" aria-label={`${passed} of ${CIRCLES + 1} circles done`}>
+        <div className="d-dots" role="img" aria-label={`${passed} of ${CIRCLES + 1} stops done`}>
           {Array.from({ length: CIRCLES + 1 }, (_, i) => (
             <i key={i} className={i < passed ? 'on' : i === passed ? 'now' : ''} />
           ))}

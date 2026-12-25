@@ -63,7 +63,7 @@ export function RestDays({ s }) {
   );
 }
 
-/* The full streak card on Ranked Progress */
+/* The full streak card on My Progress */
 export function StreakPanel() {
   const s = progressTracker.streak();
   const span = s.next ? s.next - s.from : 1;

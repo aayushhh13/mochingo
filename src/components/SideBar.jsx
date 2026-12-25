@@ -8,12 +8,12 @@ const ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'roadmap', label: 'Roadmap', load: 'roadmap' },
   { id: 'jlpt', label: 'JLPT' },
-  { id: 'kana', label: 'Kana Bash', load: 'kana' },
-  { id: 'progress', label: 'Ranked Progress', load: 'progress' },
+  { id: 'kana', label: 'Learn Kana', load: 'kana' },
+  { id: 'progress', label: 'My Progress', load: 'progress' },
   { id: 'profile', label: 'Profile' },
 ];
 
-/* The desktop menu. `fixed` is for pages outside the home shell, like Kana Bash. */
+/* The desktop menu. `fixed` is for pages outside the home shell, like Learn Kana. */
 export function SideBar({ current, onPick, onPrefetch, onToggleTheme, inert, fixed }) {
   return (
     <aside className={`d-side${fixed ? ' fixed' : ''}`} inert={inert ? '' : undefined}>

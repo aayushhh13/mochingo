@@ -1,4 +1,4 @@
-/* Back button, moving buttons, the play on the start page, and the menu next to Kana Bash.
+/* Back button, moving buttons, the play on the start page, and the menu next to Learn Kana.
    Colours come from the theme variables in index.css. */
 
 /* ---------- back button ---------- */
@@ -175,7 +175,7 @@
   .wl.au .wl-say { margin-bottom: clamp(58px, 9.500vh, 84px); padding-top: 5px; padding-bottom: 5px; } /* room to walk under the bubble */
 }
 
-/* ---------- the menu next to Kana Bash (desktop) ---------- */
+/* ---------- the menu next to Learn Kana (desktop) ---------- */
 .d-side.fixed { display: none; }
 @media (min-width: 1000px) {
   body.side-on { padding-left: 272px; }
@@ -193,10 +193,10 @@
 
 /* ---------- desktop: a bigger back button at the top of a page ---------- */
 @media (min-width: 1000px) {
-  .d-picker .back-btn, .ka-app .back-btn, .mq-view .back-btn, .legal .back-btn { gap: 14px; min-height: 60px; padding: 6px 28px 6px 8px; border-width: 3px; box-shadow: 0 5px 0 var(--line); font-size: 1.18rem; }
-  .d-picker .back-btn i, .ka-app .back-btn i, .mq-view .back-btn i, .legal .back-btn i { width: 44px; height: 44px; }
-  .d-picker .back-btn svg, .ka-app .back-btn svg, .mq-view .back-btn svg, .legal .back-btn svg { width: 26px; height: 26px; }
-  .d-picker .back-btn:active, .ka-app .back-btn:active, .mq-view .back-btn:active, .legal .back-btn:active { box-shadow: 0 2px 0 var(--line); }
+  .d-picker .back-btn, .mq-view .back-btn, .legal .back-btn { gap: 14px; min-height: 60px; padding: 6px 28px 6px 8px; border-width: 3px; box-shadow: 0 5px 0 var(--line); font-size: 1.18rem; }
+  .d-picker .back-btn i, .mq-view .back-btn i, .legal .back-btn i { width: 44px; height: 44px; }
+  .d-picker .back-btn svg, .mq-view .back-btn svg, .legal .back-btn svg { width: 26px; height: 26px; }
+  .d-picker .back-btn:active, .mq-view .back-btn:active, .legal .back-btn:active { box-shadow: 0 2px 0 var(--line); }
 }
 
 /* ---------- “are you a person?” (see src/utils/captcha.js). Invisible until a click is needed ---------- */

@@ -35,7 +35,7 @@ const modeLoaders = {
   bumpo: () => import('./components/BumpoBash.jsx'),
   vbash: () => import('./components/VocabBash.jsx'),
   progress: () => import('./components/ProgressPage.jsx'),
-  kana: () => import('./components/KanaPage.jsx'),
+  kana: () => import('./features/kana/LearnKana.jsx'),
   about: () => import('./components/ProfilePage.jsx'),
   legal: () => import('./components/LegalPage.jsx'),
   privacy: () => import('./components/PrivacyPage.jsx'),
@@ -59,7 +59,7 @@ const KanjiBash = lazy(() => modeLoaders.bash().then((m) => ({ default: m.KanjiB
 const BumpoBash = lazy(() => modeLoaders.bumpo().then((m) => ({ default: m.BumpoBash })));
 const VocabBash = lazy(() => modeLoaders.vbash().then((m) => ({ default: m.VocabBash })));
 const ProgressPage = lazy(() => modeLoaders.progress().then((m) => ({ default: m.ProgressPage })));
-const KanaPage = lazy(() => modeLoaders.kana().then((m) => ({ default: m.KanaPage })));
+const KanaPage = lazy(() => modeLoaders.kana().then((m) => ({ default: m.LearnKana })));
 const ProfilePage = lazy(() => modeLoaders.about().then((m) => ({ default: m.ProfilePage })));
 const LegalPage = lazy(() => modeLoaders.legal().then((m) => ({ default: m.LegalPage })));
 const PrivacyPage = lazy(() => modeLoaders.privacy().then((m) => ({ default: m.PrivacyPage })));
@@ -246,7 +246,7 @@ export default function App() {
     []
   );
 
-  // Desktop: Kana Bash is outside the home shell, so it brings the menu along
+  // Desktop: Learn Kana is outside the home shell, so it brings the menu along
   const sideOn = started && activeMode === 'kana' && !fullPage;
 
   // Sync body classes and dataset.tab with active state
@@ -647,7 +647,7 @@ export default function App() {
       )}
 
       {visitedModes.has('progress') && (
-        <PageGate active={started && activeMode === 'progress'} shape="progress" name="Ranked Progress">
+        <PageGate active={started && activeMode === 'progress'} shape="progress" name="My Progress">
           <ProgressPage
             active={started && activeMode === 'progress'}
             onStart={start}
@@ -668,7 +668,7 @@ export default function App() {
       )}
 
       {visitedModes.has('kana') && (
-        <PageGate active={started && activeMode === 'kana'} shape="list" name="Kana Bash">
+        <PageGate active={started && activeMode === 'kana'} shape="list" name="Learn Kana">
           <KanaPage active={started && activeMode === 'kana'} onGoMenu={goMenu} />
         </PageGate>
       )}
