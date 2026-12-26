@@ -155,6 +155,8 @@ function saveSoon(ms = SAVE_AFTER) {
   if (state.status === 'in' && !timer) timer = setTimeout(saveNow, ms);
 }
 
+export const isBusy = () => busy;
+
 /* The app says when a round is open. Changes from other devices wait until it is over. */
 export function setBusy(now) {
   if (busy === now) return;

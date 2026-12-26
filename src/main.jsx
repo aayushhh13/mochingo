@@ -15,9 +15,11 @@ import App from './App.jsx';
 import { AppGuard } from './components/States.jsx';
 import { startAccount } from './utils/account.js';
 import { startReports } from './utils/report.js';
+import { startUpdates } from './utils/update.js';
 
 startReports();
 startAccount();
+startUpdates();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
