@@ -10,6 +10,7 @@ import React, {
 } from 'react';
 import { flushSync } from 'react-dom';
 import { isFirstVisit, isNewcomer, progressTracker, store } from './utils/storage.js';
+import { count } from './utils/report.js';
 import { runThemeReveal } from './utils/themeReveal.js';
 import { MochiSymbol } from './components/Icons.jsx';
 import { Petals } from './components/Petals.jsx';
@@ -269,6 +270,12 @@ export default function App() {
     b.classList.toggle('side-on', sideOn);
     b.dataset.tab = currentTab || '';
   }, [introOpen, started, activeMode, currentTab, jlptTheme, roadLesson, touring, sideOn]);
+
+  // Counts which pages are used, without saying by whom (see utils/report.js)
+  const pageName = missing ? 'missing' : touring ? 'tour' : locked && !PublicPage ? (authView ? 'login' : 'start') : started ? activeMode : deskView;
+  useEffect(() => {
+    if (pageName) count('page opened', { page: pageName });
+  }, [pageName]);
 
   // Keep the phone status bar the same colour as the top of the page. iOS reads
   // the .top-tint strip, other browsers read the theme-color tags.

@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { MochiUse } from '../../components/Icons.jsx';
 import { Kana } from '../../components/StartScene.jsx';
 import { dayOf } from '../../utils/memory.js';
+import { count } from '../../utils/report.js';
 import { hasJapaneseVoice, speak, stopSpeaking } from '../../utils/speech.js';
 import { progressTracker } from '../../utils/storage.js';
 import { CITIES } from './data/cities.js';
@@ -671,8 +672,9 @@ export function LessonPlayer({ city, stop, lesson, isNew, tour, doneBefore, onCl
     saved.current = true;
     progressTracker.recMemory(memory.current);
     progressTracker.recRoad(score.asked, score.right);
+    count('lesson finished', { city: city + 1, stop: stop + 1, lesson: lesson + 1, right: score.right, asked: score.asked, visitor: Boolean(tour) });
     onDone();
-  }, [finished, score, onDone]);
+  }, [finished, score, onDone, city, stop, lesson, tour]);
 
   const leave = useCallback(() => (finished ? onFinish(false) : onClose()), [finished, onFinish, onClose]);
 

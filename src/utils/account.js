@@ -3,6 +3,7 @@
    Supabase code is only downloaded when it is needed. */
 import { useSyncExternalStore } from 'react';
 import { captchaAnswer } from './captcha.js';
+import { count, problem } from './report.js';
 import { downloadJson, hasProgress, onSaved, store } from './storage.js';
 import { syncOnce } from './sync.js';
 import { SYNCED_KEYS, local } from './syncLocal.js';
@@ -133,11 +134,14 @@ export function saveNow() {
       await save();
       set({ save: 'saved' });
       return !waiting;
-    } catch {
+    } catch (e) {
       dirty = true;
       // the server ended the session; progress stays on this device
       if (!hasSession()) set({ status: 'out', notice: 'You were logged out. Log in again to keep saving.' });
-      else if (state.status === 'in') set({ save: 'error' });
+      else if (state.status === 'in') {
+        set({ save: 'error' });
+        if (navigator.onLine) problem('save failed', e);
+      }
       return false;
     } finally {
       running = null;
@@ -185,6 +189,7 @@ export function sayError(e) {
   if (known[e?.code]) return known[e.code];
   if (e?.status === 429) return known.over_request_rate_limit;
   if (e?.name === 'AuthRetryableFetchError' || e instanceof TypeError) return 'No connection. Check your internet and try again.';
+  problem('account problem', e);
   return 'That didn’t work. Please try again.';
 }
 
@@ -234,6 +239,7 @@ export async function confirmCode(token) {
   const { user } = ok(await sb.auth.verifyOtp({ email, token, type: kind === 'signup' ? 'email' : 'recovery' }));
   forgetCode();
   if (kind === 'recovery') return 'password';
+  count('account made');
   if (chosen) {
     // Signing up twice before confirming keeps the first password, so set the one typed last.
     // An error here means that it is already the same.

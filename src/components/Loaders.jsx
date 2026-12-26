@@ -2,6 +2,7 @@ import React, { Component, Suspense, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MochiUse } from './Icons.jsx';
 import { isLoadError } from '../utils/loadError.js';
+import { crash } from '../utils/report.js';
 import { Trouble } from './States.jsx';
 
 const SLOW_AFTER = 2000; // ms: after this the bouncing Mochi takes over from the grey shapes
@@ -149,6 +150,7 @@ class LoadGuard extends Component {
 
   componentDidCatch(error) {
     console.error(error);
+    crash(error, 'screen');
   }
 
   // A page that crashed gets a fresh start the next time it is opened

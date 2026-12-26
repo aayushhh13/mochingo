@@ -17,8 +17,8 @@ export function PrivacyPage({ active, onBack, backLabel = 'Back to Profile' }) {
       <section className="panel ab-card">
         <h1>Privacy policy</h1>
         <p>
-          Mochingo keeps only what it needs to save your progress. There are no ads and no tracking, and we don’t sell
-          your data. Last updated 25 December 2026.
+          Mochingo keeps only what it needs to save your progress. There are no ads, we don’t sell your data, and
+          we don’t follow what you do on other sites. Last updated 26 December 2026.
         </p>
       </section>
 
@@ -51,6 +51,29 @@ export function PrivacyPage({ active, onBack, backLabel = 'Back to Profile' }) {
         <p>We email you codes for signing up and for a new password. We don’t send advertising.</p>
       </section>
 
+      <section className="panel ab-card" aria-labelledby="pvReports">
+        <h2 id="pvReports">Crash reports and counts</h2>
+        <p>When something breaks, Mochingo sends us a report so that we can fix it. It also counts what is used.</p>
+        <ul>
+          <li>
+            <b>What is sent:</b> what broke and where in the app, which page was opened, which Roadmap lesson was finished
+            and how many answers were right, when an account is made, and your type of browser and device.
+          </li>
+          <li>
+            <b>What is never sent:</b> your name, email address, password, or anything you type. We don’t record your
+            screen.
+          </li>
+          <li>
+            <b>Not linked to you:</b> reports are not connected to your account, and nothing extra is saved on your device
+            for them.
+          </li>
+          <li>
+            <b>To turn it off:</b> switch on “Do Not Track” or “Global Privacy Control” in your browser. Mochingo then
+            sends none of this.
+          </li>
+        </ul>
+      </section>
+
       <section className="panel ab-card" aria-labelledby="pvWho">
         <h2 id="pvWho">Who handles it</h2>
         <ul>
@@ -63,6 +86,10 @@ export function PrivacyPage({ active, onBack, backLabel = 'Back to Profile' }) {
           <li>
             <b>Cloudflare Turnstile</b> checks that a person, not a robot, is signing up or logging in. For that, it sees
             things like your IP address and details about your browser.
+          </li>
+          <li>
+            <b>PostHog</b> receives the crash reports and counts, and keeps them in the EU. It sees your IP address when a
+            report arrives, but is set not to save it.
           </li>
           <li>
             <b>GitHub Pages</b> delivers the app, and can see the IP address that asks for it.
@@ -102,8 +129,8 @@ export function PrivacyPage({ active, onBack, backLabel = 'Back to Profile' }) {
             child’s data, or to take back their permission.
           </li>
           <li>
-            <b>For everyone:</b> no ads, and no tracking of what you do outside Mochingo. We use answers only to run your
-            practice.
+            <b>For everyone:</b> no ads, and no tracking of what you do outside Mochingo. We use your answers to run
+            your practice, and anonymous lesson scores to make lessons better.
           </li>
         </ul>
       </section>

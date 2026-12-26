@@ -1,4 +1,5 @@
 import React, { Component, useEffect, useState, useSyncExternalStore } from 'react';
+import { crash } from '../utils/report.js';
 import { storageBlocked } from '../utils/storage.js';
 import { MochiFace, MochiSymbol } from './Icons.jsx';
 
@@ -83,6 +84,7 @@ export class AppGuard extends Component {
 
   componentDidCatch(error) {
     console.error(error);
+    crash(error, 'app');
   }
 
   render() {

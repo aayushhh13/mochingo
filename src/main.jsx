@@ -14,7 +14,9 @@ import './styles/motion.css';
 import App from './App.jsx';
 import { AppGuard } from './components/States.jsx';
 import { startAccount } from './utils/account.js';
+import { startReports } from './utils/report.js';
 
+startReports();
 startAccount();
 
 createRoot(document.getElementById('root')).render(

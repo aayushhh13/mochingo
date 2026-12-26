@@ -14,6 +14,7 @@ const notFoundPage = () => ({
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
   base: command === 'serve' ? '/' : process.env.VITE_BASE || '/mochingo/',
+  define: { 'import.meta.env.VITE_APP_VERSION': JSON.stringify(process.env.npm_package_version || 'dev') },
   plugins: [
     react(),
     notFoundPage(),
